@@ -1,7 +1,7 @@
 {
-  "name": "Hunt book",
-  "short_name": "Hunt book",
-  "description": "Hunting log, NZ Topo maps with GPS and DOC layers, stalk planner and NZ deer guide.",
+  "name": "Hunt Mate",
+  "short_name": "Hunt Mate",
+  "description": "Hunting diary and log, NZ Topo maps with GPS, DOC layers, route recording and mates on the map, stalk planner and NZ deer guide.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

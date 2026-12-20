@@ -1,18 +1,18 @@
-/* Hunt book service worker: keeps the app, the areas you save for offline use, and the map tiles you've viewed available without reception. */
-const V = 'hb-v2';
+/* Hunt Mate service worker: keeps the app, the areas you save for offline use, and the map tiles you've viewed available without reception. */
+const V = 'hb-v3';
 const TILES = 'hb-tiles-v1';   // areas you save under Offline maps: kept until you delete them
 const BROWSE = 'hb-browse-v1'; // LINZ map, terrain and bush tiles you've viewed: oldest cleared first
-const DOCC = 'hb-doc-v1';      // DOC layer tiles you've viewed: oldest cleared first
 const FONTS = 'hb-fonts-v1';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './leaflet.js', './leaflet.css',
+const SHELL = ['./', './index.html', './manifest.webmanifest', './leaflet.js', './leaflet-rotate.js', './leaflet.css',
   './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  /* each file is cached on its own, so one missing file doesn't stop the update */
+  e.waitUntil(caches.open(V).then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
-    .then(ks => Promise.all(ks.filter(k => k.startsWith('hb-v') && k !== V).map(k => caches.delete(k))))
+    .then(ks => Promise.all(ks.filter(k => (k.startsWith('hb-v') && k !== V) || k === 'hb-doc-v1').map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
@@ -27,7 +27,6 @@ self.addEventListener('fetch', e => {
     if (u.pathname.endsWith('.json')) { e.respondWith(netFirst(r, BROWSE, tileKey(r.url))); return; }
     e.respondWith(tile(r, BROWSE, tileKey(r.url), 4000)); return;
   }
-  if (u.hostname === 'mapserver.doc.govt.nz' && u.pathname.endsWith('/export')) { e.respondWith(docTile(r)); return; }
   if (/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) { e.respondWith(swr(r, FONTS)); return; }
   if (u.origin === location.origin) {
     if (r.mode === 'navigate') {
@@ -55,24 +54,6 @@ async function tile(req, name, key, cap) {
     if (res.ok) { await c.put(key, res.clone()); if (cap && ++puts % 50 === 0) trim(c, cap); }
     return res;
   } catch (err) { return Response.error(); }
-}
-/* DOC layer pictures: ask for them with CORS so they can be stored without the large size penalty browsers put on opaque responses.
-   If DOC's server refuses, fall back to the plain request and don't store it. */
-async function docTile(req) {
-  if (req.cache === 'no-store') return fetch(req);
-  const key = req.url;
-  const saved = await (await caches.open(TILES)).match(key);
-  if (saved) return saved;
-  const c = await caches.open(DOCC);
-  const hit = await c.match(key);
-  if (hit) return hit;
-  try {
-    const res = await fetch(key, { mode: 'cors', credentials: 'omit' });
-    if (res.ok) { await c.put(key, res.clone()); if (++puts % 50 === 0) trim(c, 1500); }
-    return res;
-  } catch (err) {
-    try { return await fetch(req); } catch (err2) { return Response.error(); }
-  }
 }
 async function netFirst(req, name, key) {
   const c = await caches.open(name);
