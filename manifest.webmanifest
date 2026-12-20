@@ -1,0 +1,16 @@
+{
+  "name": "Hunt book",
+  "short_name": "Hunt book",
+  "description": "Hunting log, NZ Topo maps with GPS and DOC layers, stalk planner and NZ deer guide.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1b3828",
+  "theme_color": "#1b3828",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
