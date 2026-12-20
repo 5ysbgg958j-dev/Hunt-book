@@ -110,6 +110,33 @@ label{display:grid;gap:6px;font-weight:600;font-size:15px}input,select,textarea{
 <div class="acts"><button id="copyCsv" class="btn ghost" type="button">Copy log as CSV</button></div>
 </section>
 
+<section class="tab" data-tab="diary" id="tab-diary" hidden>
+<style>
+.dhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 8px}
+.nextcard{background:var(--bush);color:var(--on);border-radius:20px;padding:16px;margin:10px 0 14px}
+.nextcard .kick{margin:0;font-weight:600;font-size:14px;opacity:.85}.nextcard h3{font-size:28px;margin:4px 0 2px}.nextcard .sub{margin:0;opacity:.85;font-size:15px}
+.wxrows{display:grid;gap:8px;margin:12px 0 8px}
+.wxr{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;align-items:center;padding:9px 10px;border-radius:12px;background:rgba(255,255,255,.09)}
+.wxr .dd b{display:block;font:700 19px/1 "Barlow Condensed",sans-serif}.wxr .dd small{font-size:13px;opacity:.85}
+.wxl{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:15px}.wxl span{display:inline-flex;align-items:center;gap:5px}
+.ico{width:16px;height:16px;flex:none}.ico.wind path{fill:currentColor}
+.nextcard .gbtns button{background:rgba(255,255,255,.1);color:var(--on);border-color:rgba(255,255,255,.28)}
+.htitle{margin:-6px 0 4px;font:700 26px/1.1 "Barlow Condensed",sans-serif}
+.cond{display:grid;grid-template-columns:minmax(104px,auto) minmax(0,1fr);gap:7px 12px;margin:4px 0 0}.cond dt{color:var(--mute);font-size:15px}.cond dd{margin:0;font-weight:600;overflow-wrap:anywhere}.cond dd small{font-weight:500;color:var(--mute);font-size:12px;margin-left:6px;padding:1px 6px;border:1px solid var(--line);border-radius:6px}
+.dsec{margin:18px 0 6px;font:700 13px/1.2 Barlow,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.daybox{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}.daybox .sun b{font-size:17px}.daybox .sun span{font-size:12px}.daybox h4{margin:0 0 6px;font:700 20px/1.1 "Barlow Condensed",sans-serif}
+.kt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:10px 0 4px;text-align:center}.kt div{border-radius:10px;background:var(--bg);padding:6px 2px;font-size:13px;display:grid;justify-items:center;gap:1px}.kt b{font:700 17px/1.1 "Barlow Condensed",sans-serif}
+.pat{margin:0;padding-left:20px;display:grid;gap:6px}
+.fgrp{border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:12px}.fgrp>h4{margin:0;font:700 19px/1.1 "Barlow Condensed",sans-serif}
+</style>
+<div class="dhead"><h2>Hunting diary</h2><button class="btn primary" type="button" id="planBtn">Plan a hunt</button></div>
+<div id="dNext"></div>
+<details class="card how" id="dPat" hidden></details>
+<div id="dList"></div>
+<div class="acts"><button class="btn ghost" type="button" id="dImport">Import from Notes</button><button class="btn ghost" type="button" id="dCopyAll">Copy diary as text</button></div>
+<p class="src">Weather comes from Open-Meteo's forecast and model data (CC BY 4.0) for the spot you set, not from a weather station. Moon, sun and thermal times are calculated on your phone. Conditions fill in whenever you open Hunt book with reception, so open it before you leave.</p>
+</section>
+
 <section class="tab maptab" data-tab="map" id="tab-map" hidden>
 <style>
 .maptab{position:fixed;left:0;right:0;top:var(--top);bottom:var(--bot);z-index:1;background:#d0e7f4}
@@ -142,7 +169,28 @@ label{display:grid;gap:6px;font-weight:600;font-size:15px}input,select,textarea{
 .layerset{display:grid;gap:10px;margin:8px 0 14px}.layerset .check{font-weight:600}.layerset .sw{width:14px;height:14px;border-radius:3px;flex:none;background:var(--c)}
 .pintypes{display:flex;flex-wrap:wrap;gap:8px}.pintypes button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:600}.pintypes i{width:14px;height:14px;border-radius:50%;background:var(--c)}.pintypes button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .idres{border-top:1px solid var(--line);padding:10px 0}.idres:first-child{border-top:0}.idres h4{margin:0 0 4px;font:700 19px/1.15 "Barlow Condensed",sans-serif}.idres dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;margin:0;font-size:15px}.idres dt{color:var(--mute)}.idres dd{margin:0}
+.slist{list-style:none;margin:0;padding:0}.slist li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.slist li:last-child{border:0}
+.slist .dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}.slist .ln{flex:none;width:22px;height:5px;border-radius:3px;background:var(--c)}
+.slist .go{flex:1;display:grid;text-align:left;border:0;background:none;padding:2px 0;min-height:40px}.slist .go b{font-weight:600}.slist .go small{color:var(--mute);font-size:13px}
+.slist input[type=checkbox]{flex:none}
 .prog{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0}.prog i{display:block;height:100%;width:0;background:var(--blaze)}
+.lhd{font:700 13px/1.2 Barlow,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:18px 2px 6px}.lhd:first-child{margin-top:0}
+.lgrp{background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.lrow{display:flex;align-items:center;gap:12px;padding:10px 12px;border-top:1px solid var(--line)}.lgrp>.lrow:first-child{border-top:0}
+.lic{width:32px;height:32px;border-radius:9px;flex:none;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 20%,transparent);color:var(--c)}.lic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ltx{flex:1;display:grid;gap:1px}.ltx b{font-weight:600}.ltx small{color:var(--mute);font-size:13px;line-height:1.3}
+.sw2{position:relative;display:block;width:51px;height:31px;flex:none;font-size:0}.sw2 input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer;z-index:1}
+.sw2 i{position:absolute;inset:0;border-radius:99px;background:color-mix(in srgb,var(--mute) 45%,transparent);transition:background .2s}.sw2 i::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .2s}
+.sw2 input:checked+i{background:#34c759}.sw2 input:checked+i::after{transform:translateX(20px)}.sw2 input:focus-visible+i{outline:3px solid var(--blaze);outline-offset:2px}
+.lop{display:flex;align-items:center;gap:10px;padding:0 12px 10px 56px;font-size:13px;color:var(--mute)}.lop input{flex:1}
+.legend{flex-wrap:wrap;gap:6px 12px}.legend span{display:inline-flex;align-items:center;gap:5px}.legend i{width:14px;height:10px;border-radius:3px}
+.bases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.bcard{border:2px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);padding:0;font-weight:600;font-size:14px;color:var(--ink)}
+.bcard img,.bcard .ph{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#d7ddd3}.bcard span{display:block;padding:6px 4px}.bcard[aria-pressed=true]{border-color:var(--blaze);box-shadow:0 0 0 2px color-mix(in srgb,var(--blaze) 35%,transparent)}
+.hill{mix-blend-mode:multiply}
+#dlChip{bottom:56px;background:#2b7bb9;color:#fff}
+.zrow{display:flex;align-items:center;gap:10px}.zrow input[type=range]{flex:1}
+#zoneCard .gbtns input[type=date]{flex:none;width:auto;min-height:40px;padding:4px 8px;font-size:15px;border-radius:10px;background:var(--card)}
+#zTitle{font-size:19px}#zStory{font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 </style>
 <div id="map" role="application" aria-label="Map"></div>
 <div class="mfloat mmodes">
@@ -151,6 +199,8 @@ label{display:grid;gap:6px;font-weight:600;font-size:15px}input,select,textarea{
 </div>
 <div class="mfloat mtools">
   <button type="button" class="mtool" id="layersBtn" aria-label="Map layers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>
+  <button type="button" class="mtool" id="savedBtn" aria-label="Saved pins and tracks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
+  <button type="button" class="mtool" id="offBtn" aria-label="Offline maps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button>
   <button type="button" class="mtool" id="gpsBtn" aria-label="Turn on GPS" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l7 19-7-4-7 4z"/></svg></button>
   <button type="button" class="mtool" id="centreBtn" aria-label="Centre on me" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
 </div>
@@ -162,7 +212,14 @@ label{display:grid;gap:6px;font-weight:600;font-size:15px}input,select,textarea{
   <p class="hint">DOC layers, your pins and GPS still work without it.</p>
 </div>
 <div class="mfloat offchip" id="offChip" hidden>Offline</div>
+<div class="mfloat offchip" id="dlChip" hidden></div>
 <div class="mfloat mbottom">
+  <div class="mcard" id="zoneCard" hidden>
+    <div class="gtop"><b id="zTitle">Deer zones</b><button type="button" class="btn small ghost" id="zInfo">How it works</button></div>
+    <p class="gco" id="zStory"></p>
+    <div class="zrow"><input type="range" id="zTime" min="0" max="95" step="1" aria-label="Time of day"><b id="zTimeTxt" style="white-space:nowrap"></b></div>
+    <div class="gbtns" style="margin-top:6px"><button type="button" id="zDawn">First light</button><button type="button" id="zMid">Midday</button><button type="button" id="zDusk">Last light</button><button type="button" id="zNow">Now</button><input type="date" id="zDate" aria-label="Date"><button type="button" id="zHide">Hide</button></div>
+  </div>
   <div class="mcard" id="scentCard" hidden>
     <h3>Scent check</h3>
     <p id="scentWind"></p>
@@ -207,6 +264,7 @@ label{display:grid;gap:6px;font-weight:600;font-size:15px}input,select,textarea{
 </div>
 <p class="hint">Tap the outer ring to set where the wind is coming from. Green is where to approach the deer from. The map's scent check uses this wind too.</p>
 <div class="card controls">
+  <div><button type="button" class="btn small ghost" id="fcBtn">Fill in the wind from the forecast</button><p class="hint" id="fcLine" style="margin:6px 0 0"></p></div>
   <label><span class="lv">Wind speed <span id="spdVal">8 km/h</span></span><input type="range" id="spd" min="0" max="60" step="1" value="8"></label>
   <p class="hint" id="beaufort" style="margin-top:-6px">Light breeze</p>
   <label>When<span class="row"><input type="datetime-local" id="when" style="flex:1"><button type="button" id="nowBtn" class="btn small ghost">Now</button></span></label>
@@ -251,7 +309,7 @@ label{display:grid;gap:6px;font-weight:600;font-size:15px}input,select,textarea{
 </main>
 
 <style>
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:2000;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:2000;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;border:0;background:none;color:var(--mute);font-size:13px;font-weight:600}
 .tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tabs button[aria-current=page]{color:var(--ink)}.tabs button[aria-current=page] svg{stroke:var(--blaze)}
@@ -261,12 +319,13 @@ label{display:grid;gap:6px;font-weight:600;font-size:15px}input,select,textarea{
 .form{display:grid;gap:14px}.foot{display:flex;align-items:center;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:6px}.ptsbadge{margin-right:auto;font:700 21px/1 "Barlow Condensed",sans-serif;color:var(--gold)}
 .photo img{max-width:100%;max-height:220px;border-radius:12px;display:block;margin-bottom:8px}.pinline{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px dashed var(--line);border-radius:12px;flex-wrap:wrap}
 .csvbox{font:13px/1.4 ui-monospace,monospace}
-.toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3100;display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100% - 24px);padding:10px 14px;border-radius:14px;background:var(--ink);color:var(--bg);box-shadow:0 6px 20px rgba(0,0,0,.25);font-weight:600}.toast button{border:0;background:none;color:var(--blaze);font-weight:700;min-height:36px;padding:0 6px}
+.toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3100;pointer-events:none;display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100% - 24px);padding:10px 14px;border-radius:14px;background:var(--ink);color:var(--bg);box-shadow:0 6px 20px rgba(0,0,0,.25);font-weight:600}.toast button{border:0;background:none;color:var(--blaze);font-weight:700;min-height:36px;padding:0 6px;pointer-events:auto}
 body.onmap .toast{bottom:auto;top:calc(var(--top) + 62px)}
 .setsec{border-top:1px solid var(--line);padding:14px 0}.setsec:first-child{border-top:0;padding-top:0}.setsec h4{margin:0 0 8px;font:700 19px/1.1 "Barlow Condensed",sans-serif}
 </style>
 <nav class="tabs" id="nav" aria-label="Sections">
   <button type="button" data-go="log" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6z"/><path d="M6 3v18M10 8h6M10 12h6M10 16h4"/></svg>Log</button>
+  <button type="button" data-go="diary"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h3M8 17h6"/></svg>Diary</button>
   <button type="button" data-go="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.4-6-10a6 6 0 0 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>Map</button>
   <button type="button" data-go="stalk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Stalk</button>
   <button type="button" data-go="species"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-7M12 14c-3 0-5-2-5-5V4M7 8L4 6M12 14c3 0 5-2 5-5V4M17 8l3-2M9.3 11.6L6.5 13M14.7 11.6l2.8 1.4"/></svg>Species</button>
@@ -278,7 +337,7 @@ body.onmap .toast{bottom:auto;top:calc(var(--top) + 62px)}
 <script>
 {
 'use strict';
-const APP_VERSION='1.0.0';
+const APP_VERSION='1.2.0';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -307,6 +366,8 @@ const ASPECT_T={N:[1.5,1],NE:[1,2],E:[.75,3],SE:[1.5,3],S:[3,2.5],SW:[3,1.5],W:[
 const BF=[[1,'Calm: smoke rises straight up'],[6,'Light air: smoke drifts'],[12,'Light breeze: you feel it on your face and leaves rustle'],[20,'Gentle breeze: leaves and twigs keep moving'],[29,'Moderate breeze: small branches move'],[39,'Fresh breeze: small trees sway'],[50,'Strong breeze: big branches move'],[62,'Near gale: whole trees move'],[1e9,'Gale']];
 const RUT=[['Red deer',79,120,[91,105]],['Wapiti',74,120],['Sika',84,127],['Fallow',91,135],['White-tail',115,151,[130,140]],['Rusa',196,243],['Sambar',152,243,null,[145,365]]];
 const DOCURL='https://www.doc.govt.nz/parks-and-recreation/things-to-do/hunting/what-to-hunt/deer/';
+/* Red deer field notes, summarised in our own words from Paul Rattray, Secrets of the Reds (3rd edition, 2022). */
+const RED_NOTES=['Hinds tend to feed from first light until about sunrise; stags more often from just before sunset until dark.','Deer keep out of direct sun. In the morning look on faces still in shade (often west-facing) and in shaded gullies; in the afternoon, on east-facing faces.','Prime feeding ground is fresh green feed at the head of a gully, ringed by bush.','Deer disturbed at a feeding spot may stay away for days or weeks, so glass it from a distance.','In the roar, stags usually keep thick cover behind them and face open ground. Work along the tree line from the open side, and watch for hinds: they raise the alarm.','Stags tend to keep their hinds below them, and deer watch downhill more than up, so come down on them from above where you can.','In a gale, look on the lee side near the tops, where deer stand or bed out of the wind. At valley heads the wind swirls.','The author and his hunting mates saw fewer deer by day around the full moon, and more on dull, drizzly days. That comes from their diaries, not from research.','Keep a journal: date, time, place, weather and wind, and deer seen by sex and age. Patterns show up over a few seasons.'];
 const SP=[
  {n:'Red deer',short:'Kaimai Range to Stewart Island',rut:'Late Mar–Apr',url:DOCURL+'red-deer/',
   where:"New Zealand's most widespread deer, in forest and tussock country from the Kaimai Range to Stewart Island. Scarce or absent in Northland, most of Taranaki, Coromandel and Banks Peninsula.",
@@ -383,20 +444,22 @@ const OVER={
   hunting:{label:'DOC hunting permit areas',c:'#ff5a1f',svc:DOCSVC+'DTO/RecHunting/MapServer',min:8,op:.6},
   pcl:{label:'Public conservation land',c:'#3f8f4f',svc:DOCSVC+'Vector/PublicConservationAreas/MapServer',min:7,op:.45},
   tracks:{label:'DOC tracks',c:'#8b5e34',svc:DOCSVC+'DTO/WalkingAndTramping/MapServer',min:10,op:1},
-  huts:{label:'DOC huts',c:'#c4352b',svc:DOCSVC+'DTO/Huts/MapServer',min:9,op:1}
+  huts:{label:'DOC huts',c:'#c4352b',svc:DOCSVC+'DTO/Huts/MapServer',min:9,op:1},
+  campsites:{label:'DOC campsites',c:'#2f9e44',svc:DOCSVC+'DTO/Campsites/MapServer',min:9,op:1}
 };
-const MINE={pins:{label:'My pins',c:'#7b5ea7'},entries:{label:'My log entries',c:'#ff5a1f'},track:{label:'My GPS track',c:'#ff5a1f'}};
+const MINE={pins:{label:'My pins',c:'#7b5ea7'},entries:{label:'My log entries',c:'#ff5a1f'},hunts:{label:'Hunt spots',c:'#2f7d4f'},track:{label:'Current GPS track',c:'#ff5a1f'},saved:{label:'Saved tracks',c:'#2b7bb9'},areas:{label:'Offline areas',c:'#3b4a41'}};
+const TRACK_COLOURS=['#2b7bb9','#7b5ea7','#12867a','#d14b8f','#c98a12','#3f8f4f','#6b4f9e','#b8892e'];
 
 /* ---------- state and storage ---------- */
-const S={tab:'log',entries:[],pins:[],prefs:{},filter:'all',q:'',mapMode:'view',placing:null,scent:null,editing:null,form:null,whenEdited:false,when:''};
+const S={tab:'log',entries:[],pins:[],tracks:[],hunts:[],places:{},areas:[],zt:null,prefs:{},filter:'all',q:'',mapMode:'view',placing:null,scent:null,editing:null,form:null,whenEdited:false,when:''};
 const DEF_PLAN={wind:315,speed:8,aspect:'N',rel:'level',sky:'sun',place:'Taupō and Kaimanawa',lat:'',lng:''};
-function normPrefs(){const p=S.prefs;p.plan={...DEF_PLAN,...(p.plan||{})};if(p.labels===undefined)p.labels=true;if(!p.coneM)p.coneM=500;if(!p.base)p.base='topo';p.layers={hunting:true,pcl:false,tracks:true,huts:true,pins:true,entries:true,track:true,...(p.layers||{})};}
+function normPrefs(){const p=S.prefs;p.plan={...DEF_PLAN,...(p.plan||{})};if(p.labels===undefined)p.labels=true;if(!p.coneM)p.coneM=500;if(!p.base)p.base='topo';p.layers={hunting:true,pcl:false,tracks:true,huts:true,campsites:false,hill:false,slope:false,zones:false,shade:false,pins:true,entries:true,hunts:true,track:true,saved:true,areas:true,...(p.layers||{})};p.op={...(p.op||{})};}
 const LS='huntbook.v1',LST='huntbook.track';
-function load(){try{const j=JSON.parse(localStorage.getItem(LS)||'null');if(j){S.entries=(j.entries||[]).sort((a,b)=>b.ts-a.ts);S.pins=j.pins||[];S.prefs=j.prefs||{};}}catch(e){}normPrefs();
+function load(){try{const j=JSON.parse(localStorage.getItem(LS)||'null');if(j){S.entries=(j.entries||[]).sort((a,b)=>b.ts-a.ts);S.pins=j.pins||[];S.tracks=j.tracks||[];S.hunts=j.hunts||[];S.places=j.places||{};S.areas=j.areas||[];S.prefs=j.prefs||{};}}catch(e){}normPrefs();
   try{const t=JSON.parse(localStorage.getItem(LST)||'null');if(t){gps.track=t.pts||[];gps.dist=t.dist||0;}}catch(e){}}
 let saveT=null;
 function save(){clearTimeout(saveT);saveT=setTimeout(saveNow,250);}
-function saveNow(){try{localStorage.setItem(LS,JSON.stringify({v:1,entries:S.entries,pins:S.pins,prefs:S.prefs}));}catch(e){toast("Couldn't save. This phone's storage for the app may be full.");}}
+function saveNow(){try{localStorage.setItem(LS,JSON.stringify({v:1,entries:S.entries,pins:S.pins,tracks:S.tracks,hunts:S.hunts,places:S.places,areas:S.areas,prefs:S.prefs}));}catch(e){toast("Couldn't save. This phone's storage for the app may be full.");}}
 let trackT=null;
 function saveTrack(){clearTimeout(trackT);trackT=setTimeout(()=>{try{localStorage.setItem(LST,JSON.stringify({pts:gps.track.slice(-6000),dist:gps.dist}));}catch(e){}},1500);}
 let persisted=false;
@@ -406,10 +469,11 @@ function removeItem(kind,id){S[kind]=S[kind].filter(x=>x.id!==id);save();}
 const savePrefs=save;
 
 /* photos live in IndexedDB so the log stays small */
-const idb={p:null,open(){return this.p||(this.p=new Promise((res,rej)=>{const r=indexedDB.open('huntbook',1);r.onupgradeneeded=()=>r.result.createObjectStore('photos');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);}));},
-  async tx(mode,fn){const d=await this.open();return new Promise((res,rej)=>{const t=d.transaction('photos',mode),st=t.objectStore('photos');let out;const rq=fn(st);if(rq)rq.onsuccess=()=>{out=rq.result;};t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error);});},
+const idb={p:null,open(){return this.p||(this.p=new Promise((res,rej)=>{const r=indexedDB.open('huntbook',2);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('photos'))d.createObjectStore('photos');if(!d.objectStoreNames.contains('kv'))d.createObjectStore('kv');};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);}));},
+  async tx(mode,fn,store){store=store||'photos';const d=await this.open();return new Promise((res,rej)=>{const t=d.transaction(store,mode),st=t.objectStore(store);let out;const rq=fn(st);if(rq)rq.onsuccess=()=>{out=rq.result;};t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error||new Error('aborted'));});},
   put(id,blob){return this.tx('readwrite',st=>st.put(blob,id));},get(id){return this.tx('readonly',st=>st.get(id));},del(id){return this.tx('readwrite',st=>st.delete(id));},
-  keys(){return this.tx('readonly',st=>st.getAllKeys());}};
+  keys(){return this.tx('readonly',st=>st.getAllKeys());},
+  kvGet(k){return this.tx('readonly',st=>st.get(k),'kv');},kvPut(k,v){return this.tx('readwrite',st=>st.put(v,k),'kv');},kvDel(k){return this.tx('readwrite',st=>st.delete(k),'kv');},kvClear(){return this.tx('readwrite',st=>st.clear(),'kv');}};
 const photoURLs=new Map();
 async function photoURL(id){if(!id)return '';if(photoURLs.has(id))return photoURLs.get(id);try{const b=await idb.get(id);if(!b)return '';const u=URL.createObjectURL(b);photoURLs.set(id,u);return u;}catch(e){return '';}}
 
@@ -469,11 +533,12 @@ const segSet=(sel,v)=>$$(sel+' button').forEach(b=>b.setAttribute('aria-pressed'
 function layout(){const t=$('#top').getBoundingClientRect().bottom,b=$('#nav').offsetHeight;document.documentElement.style.setProperty('--top',Math.max(0,Math.round(t))+'px');document.documentElement.style.setProperty('--bot',b+'px');if(map)map.invalidateSize();}
 
 function go(t){
-  if(!['log','map','stalk','species'].includes(t))t='log';
+  if(!['log','diary','map','stalk','species'].includes(t))t='log';
   S.tab=t;$$('.tab').forEach(s=>s.hidden=s.dataset.tab!==t);
   $$('.tabs button').forEach(b=>b.dataset.go===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   document.body.classList.toggle('onmap',t==='map');$('#status').hidden=t==='map'||!$('#status').innerHTML;
-  if(t==='map'){window.scrollTo(0,0);layout();initMap();if(map)setTimeout(()=>map.invalidateSize(),60);renderMapUI();}
+  if(t==='map'){window.scrollTo(0,0);layout();initMap();if(map)setTimeout(()=>map.invalidateSize(),60);renderMapUI();renderZoneCard();}
+  if(t==='diary'){renderDiary();refreshDiaryWx();}
   else window.scrollTo(0,0);
   if(t==='stalk'){if(!S.when)$('#when').value=toLocalInput(new Date());renderPlanner();}
   if(location.hash.slice(1)!==t)history.replaceState(null,'','#'+t);
@@ -610,41 +675,47 @@ async function shrink(file,max,q){
 }
 
 /* ---------- map ---------- */
-let map=null,baseLayer=null,pinLayer=null,entryLayer=null,trackLine=null,coneLayer=null,meMarker=null,accCircle=null,tileErrs=0,tileErrAt=0;
+let docOffLayer=null,map=null,baseLayer=null,hillLayer=null,pinLayer=null,entryLayer=null,savedLayer=null,huntLayer=null,areaLayer=null,trackLine=null,coneLayer=null,meMarker=null,accCircle=null,tileErrs=0,tileErrAt=0;
 const overLayers={};
 const linzUrl=set=>`${LINZ}${set}/WebMercatorQuad/{z}/{x}/{y}.webp?api=${encodeURIComponent(S.prefs.linzKey||'')}`;
 let DocTiles=null;
 function initMap(){
   if(map)return;
   if(!window.L){$('#map').innerHTML='<div class="mcard keycard mfloat"><h3>The map didn\'t load</h3><p>Open Hunt book once with a connection so it can save the map code for offline use.</p></div>';return;}
-  DocTiles=L.TileLayer.extend({getTileUrl(c){const o=20037508.342789244,res=2*o/(256*Math.pow(2,c.z)),x0=c.x*256*res-o,y1=o-c.y*256*res,x1=x0+256*res,y0=y1-256*res;
-    return `${this.options.svc}/export?bbox=${x0.toFixed(2)},${y0.toFixed(2)},${x1.toFixed(2)},${y1.toFixed(2)}&bboxSR=3857&imageSR=3857&size=512,512&dpi=192&format=png32&transparent=true&f=image`;}});
+  DocTiles=L.TileLayer.extend({getTileUrl(c){return docTileUrl(this.options.svc,c.z,c.x,c.y);}});
   const v=S.prefs.view||{lat:-41.2,lng:174.2,z:6};
   map=L.map('map',{zoomControl:false,minZoom:5,maxZoom:18,tap:true}).setView([v.lat,v.lng],v.z);
   map.attributionControl.setPrefix(false);
   L.control.scale({imperial:false,position:'bottomleft',maxWidth:110}).addTo(map);
-  for(const k in OVER)overLayers[k]=new DocTiles('',{svc:OVER[k].svc,opacity:OVER[k].op,minZoom:OVER[k].min,maxZoom:18,maxNativeZoom:18,zIndex:5,attribution:'DOC (CC BY 4.0)'});
-  pinLayer=L.layerGroup();entryLayer=L.layerGroup();coneLayer=L.layerGroup().addTo(map);
+  for(const k in OVER)overLayers[k]=new DocTiles('',{svc:OVER[k].svc,opacity:OVER[k].op,minZoom:OVER[k].min,maxZoom:18,maxNativeZoom:DOC_MAXN,zIndex:5,attribution:'DOC (CC BY 4.0)'});
+  makeAidLayers();
+  pinLayer=L.layerGroup();entryLayer=L.layerGroup();savedLayer=L.layerGroup();huntLayer=L.layerGroup();areaLayer=L.layerGroup();coneLayer=L.layerGroup().addTo(map);
   trackLine=L.polyline([],{color:'#ff5a1f',weight:4,opacity:.85,interactive:false});
   setBase();applyLayers();
   map.on('click',onMapClick);
   map.on('moveend',()=>{const c=map.getCenter();S.prefs.view={lat:+c.lat.toFixed(5),lng:+c.lng.toFixed(5),z:map.getZoom()};save();});
   map.on('dragstart',()=>{if(gps.follow){gps.follow=false;renderGps();}});
+  map.on('zoomend moveend',()=>{renderZoneCard();if(S.prefs.layers.zones)ensureZoneWx();});
   renderMapData();
 }
 function setBase(){
-  if(!map)return;if(baseLayer){map.removeLayer(baseLayer);baseLayer=null;}
+  if(!map)return;if(baseLayer){map.removeLayer(baseLayer);baseLayer=null;}if(hillLayer){map.removeLayer(hillLayer);hillLayer=null;}
   const b=BASES[S.prefs.base]||BASES.topo;
   $('#keyCard').hidden=!!S.prefs.linzKey||S.prefs.keyCardHidden;
-  if(!S.prefs.linzKey)return;
-  baseLayer=L.tileLayer(linzUrl(b.set),{maxNativeZoom:b.native,maxZoom:18,crossOrigin:true,zIndex:1,attribution:'© Toitū Te Whenua LINZ (CC BY 4.0)'}).addTo(map);
-  baseLayer.on('tileerror',()=>{tileErrs++;const now=Date.now();if(tileErrs>=6&&navigator.onLine&&now-tileErrAt>60000){tileErrAt=now;tileErrs=0;toast('Map tiles aren\'t loading. Your LINZ key may have expired (they last 90 days).','Update key',openSettings,null,9000);}});
-  baseLayer.on('tileload',()=>{tileErrs=0;});
+  if(S.prefs.linzKey){
+    baseLayer=L.tileLayer(linzUrl(b.set),{maxNativeZoom:b.native,maxZoom:18,crossOrigin:true,zIndex:1,attribution:'© Toitū Te Whenua LINZ (CC BY 4.0)'}).addTo(map);
+    baseLayer.on('tileerror',()=>{tileErrs++;const now=Date.now();if(tileErrs>=6&&navigator.onLine&&now-tileErrAt>60000){tileErrAt=now;tileErrs=0;toast('Map tiles aren\'t loading. Your LINZ key may have expired (they last 90 days).','Update key',openSettings,null,9000);}});
+    baseLayer.on('tileload',()=>{tileErrs=0;});
+    hillLayer=L.tileLayer(linzUrl('hillshade'),{maxNativeZoom:16,maxZoom:18,crossOrigin:true,zIndex:2,className:'hill'});}
+  applyLayers();
 }
 function applyLayers(){
-  if(!map)return;const L1=S.prefs.layers;
-  for(const k in OVER){const on=!!L1[k];if(on&&!map.hasLayer(overLayers[k]))overLayers[k].addTo(map);if(!on&&map.hasLayer(overLayers[k]))map.removeLayer(overLayers[k]);}
-  [['pins',pinLayer],['entries',entryLayer],['track',trackLine]].forEach(([k,ly])=>{if(L1[k]&&!map.hasLayer(ly))ly.addTo(map);if(!L1[k]&&map.hasLayer(ly))map.removeLayer(ly);});
+  if(!map)return;const L1=S.prefs.layers,op=S.prefs.op,tog=(ly,on)=>{if(!ly)return;if(on&&!map.hasLayer(ly))ly.addTo(map);if(!on&&map.hasLayer(ly))map.removeLayer(ly);};
+  for(const k in OVER){if(!overLayers[k])continue;overLayers[k].setOpacity(op[k]??OVER[k].op);tog(overLayers[k],!!L1[k]);}
+  if(hillLayer){hillLayer.setOpacity(op.hill??.5);tog(hillLayer,!!L1.hill);}
+  for(const k in AIDS){if(!aidLayers[k])continue;aidLayers[k].setOpacity(op[k]??1);tog(aidLayers[k],!!L1[k]&&!!S.prefs.linzKey);}
+  [['pins',pinLayer],['entries',entryLayer],['track',trackLine],['saved',savedLayer],['hunts',huntLayer],['areas',areaLayer]].forEach(([k,ly])=>tog(ly,!!L1[k]));
+  renderZoneCard();if(L1.zones)ensureZoneWx();renderDocOffline();
 }
 function markerIcon(c,label,hot){return L.divIcon({className:'pinicon'+(hot?' hot':''),html:`<i style="--c:${c}"></i>${S.prefs.labels&&label?`<span>${esc(label)}</span>`:''}`,iconSize:[22,22],iconAnchor:[11,11]});}
 function renderMapData(){
@@ -654,6 +725,11 @@ function renderMapData(){
   for(const p of S.pins){if(!isFinite(p.lat))continue;const t=PIN_TYPES[p.type]||PIN_TYPES.other;L.marker([p.lat,p.lng],{icon:markerIcon(t.c,p.name||t.label,hot.has(p.id)),title:`${t.label}${p.name?': '+p.name:''}`,keyboard:true}).on('click',()=>openPin(p)).addTo(pinLayer);}
   for(const e of S.entries){if(!e.gps)continue;const t=TYPES[e.type]||TYPES.sighting;L.marker([e.gps.lat,e.gps.lng],{icon:markerIcon(t.c,entryShort(e),hot.has(e.id)),title:`${t.label}: ${entryTitle(e)}`}).on('click',()=>openEntry(e.type,e)).addTo(entryLayer);}
   trackLine.setLatLngs(gps.track.map(p=>[p.lat,p.lng]));
+  huntLayer.clearLayers();const spots={};for(const h of S.hunts){if(!h.loc)continue;const k=placeKey(h.place)||h.id;if(!spots[k]||spots[k].start<h.start)spots[k]=h;}
+  for(const h of Object.values(spots))L.marker([h.loc.lat,h.loc.lng],{icon:markerIcon('#2f7d4f',h.place||'Hunt'),title:`Hunt spot: ${h.place||'Hunt'}`}).on('click',()=>{go('diary');openHunt(h.id);}).addTo(huntLayer);
+  areaLayer.clearLayers();for(const a of S.areas)L.rectangle([[a.b.s,a.b.w],[a.b.n,a.b.e]],{color:'#2b3a32',weight:2,dashArray:'6 6',fill:false,interactive:false}).addTo(areaLayer);
+  savedLayer.clearLayers();
+  S.tracks.forEach((t,i)=>{if(t.show===false||!t.pts||t.pts.length<2)return;L.polyline(t.pts,{color:t.color||TRACK_COLOURS[i%TRACK_COLOURS.length],weight:4,opacity:.85}).bindTooltip(t.name||'Track',{sticky:true}).on('click',ev=>{L.DomEvent.stopPropagation(ev);openTrackItem(t.id);}).addTo(savedLayer);});
   renderCone(hot);
 }
 function renderMapUI(){
@@ -670,11 +746,14 @@ function startPlacing(kind,id){S.placing={kind,id};S.scent=null;go('map');}
 function onMapClick(e){
   const at={lat:+e.latlng.lat.toFixed(6),lng:+e.latlng.lng.toFixed(6)};
   if(S.placing){const pl=S.placing;S.placing=null;
+    if(pl.kind==='hunt'){const h=S.hunts.find(z=>z.id===pl.id);renderMapUI();if(h){h.loc=at;h.wx={};let others=0;const pk=placeKey(h.place);if(pk){S.places[pk]=at;for(const o of S.hunts)if(o!==h&&!o.loc&&placeKey(o.place)===pk){o.loc=at;o.wx={};others++;}}
+      save();renderMapData();toast(others?`Location set for this hunt and ${others} other${others===1?'':'s'} at ${h.place}.`:'Hunt location set.');go('diary');openHunt(h.id);refreshDiaryWx();}return;}
     if(pl.kind==='entry'){const en=S.entries.find(z=>z.id===pl.id);if(en){const had=!!en.gps,before=totalPts();upsert('entries',{...en,gps:{...at,acc:null}});const r1=rankOf(totalPts());toast(r1.i>rankOf(before).i?`New rank: ${r1.name}!`:had?'Location moved':'Location added · +1 pt');renderLog();}}
     else{const p=S.pins.find(z=>z.id===pl.id);if(p){upsert('pins',{...p,...at});toast('Pin moved');}}
     renderMapData();renderMapUI();return;}
   if(S.mapMode==='pin'){openPin(null,at);return;}
   if(S.mapMode==='scent'){S.scent=at;renderMapData();renderMapUI();return;}
+  const L1=S.prefs.layers;if((L1.zones||L1.shade)&&map.getZoom()>=ZMIN&&S.prefs.linzKey){const ll=e.latlng;explainAt(ll).then(h=>identifyAt(ll,h)).catch(()=>identifyAt(ll));return;}
   identifyAt(e.latlng);
 }
 /* DOC information when you tap the map (hunting block conditions, hut names) */
@@ -683,18 +762,20 @@ async function arcgis(url){try{const ctl=new AbortController(),t=setTimeout(()=>
 const SKIP=/^(objectid|fid|shape|shape_length|shape_area|globalid|guid|gis_user|createddate|modifieddate|created|modified|url|displaycode|abc_indicator|episerverguid|point_position_locked|capture_accuracy|equipment|techidentno|scale|ha|block_id|blockid)$/i;
 const NICE={HuntBlockName:'Block',BlockName:'Block',PermitArea:'Permit area',BlockType:'Block type',HuntStatus:'Status',DateConditions:'Dates',AccessConditions:'Access',DogConditions:'Dogs',SpecialConditions:'Special conditions',Conservancy:'Conservancy',DESCRIPTION:'Name',STATUS:'Status',CATEGORY_DESCRIPTION:'Category',OBJECT_TYPE_DESCRIPTION:'Type'};
 let idSeq=0;
-async function identifyAt(ll){
-  if(!map)return;const z=map.getZoom(),on=Object.keys(OVER).filter(k=>S.prefs.layers[k]&&z>=OVER[k].min);if(!on.length)return;
-  const b=map.getBounds(),sz=map.getSize(),seq=++idSeq;
-  const q=`geometry=${ll.lng.toFixed(6)},${ll.lat.toFixed(6)}&geometryType=esriGeometryPoint&sr=4326&layers=all&tolerance=6&mapExtent=${b.getWest()},${b.getSouth()},${b.getEast()},${b.getNorth()}&imageDisplay=${sz.x},${sz.y},96&returnGeometry=false&f=json`;
-  const res=await Promise.all(on.map(k=>arcgis(OVER[k].svc+'/identify?'+q).then(j=>(j.results||[]).map(r=>({k,r}))).catch(()=>null)));
+async function identifyAt(ll,pre){
+  if(!map)return;const z=map.getZoom(),on=Object.keys(OVER).filter(k=>S.prefs.layers[k]&&z>=OVER[k].min),seq=++idSeq;
+  let items=[],offline=false,failed=false;
+  if(on.length){
+    if(navigator.onLine){const b=map.getBounds(),sz=map.getSize();
+      const q=`geometry=${ll.lng.toFixed(6)},${ll.lat.toFixed(6)}&geometryType=esriGeometryPoint&sr=4326&layers=all&tolerance=6&mapExtent=${b.getWest()},${b.getSouth()},${b.getEast()},${b.getNorth()}&imageDisplay=${sz.x},${sz.y},96&returnGeometry=false&f=json`;
+      const res=await Promise.all(on.map(k=>arcgis(OVER[k].svc+'/identify?'+q).then(j=>(j.results||[]).map(r=>({k,r}))).catch(()=>null)));failed=res.every(x=>x===null);items=res.flat().filter(Boolean);}
+    if(!navigator.onLine||failed){items=await offlineIdentify(ll);offline=true;}}
   if(seq!==idSeq||S.mapMode!=='view'||S.placing)return;
-  if(res.every(x=>x===null)){toast("Couldn't reach DOC's map server for details.");return;}
-  const items=res.flat().filter(Boolean);if(!items.length)return;
-  const html=items.slice(0,8).map(({k,r})=>{const a=r.attributes||{},title=a.HuntBlockName||a.BlockName||r.value||a[r.displayFieldName]||r.layerName;
+  if(!items.length){if(pre)sheet('This spot',pre);else if(offline&&S.areas.length)toast('No saved DOC details for this spot.');else if(offline)toast('DOC details need reception. Save the area under Offline maps to have them in the bush.');return;}
+  const html=items.slice(0,8).map(({k,r})=>{const a=r.attributes||{},title=a.HuntBlockName||a.BlockName||a.DESCRIPTION||a.Name||a.NAME||r.value||a[r.displayFieldName]||r.layerName||OVER[k].label;
     const rows=Object.entries(a).filter(([f,v])=>!SKIP.test(f)&&v!==null&&v!==''&&String(v).toLowerCase()!=='null'&&String(v)!==String(title)).slice(0,9).map(([f,v])=>`<dt>${esc(NICE[f]||f.replace(/_/g,' ').toLowerCase().replace(/^\w/,c=>c.toUpperCase()))}</dt><dd>${esc(v)}</dd>`).join('');
     return `<div class="idres"><h4>${esc(title)}</h4><p class="hint" style="margin:0 0 6px">${esc(OVER[k].label)}</p><dl>${rows}</dl></div>`;}).join('');
-  sheet('Here',html+'<p class="hint">From DOC\'s open data. Boundaries are approximate, so check your permit conditions.</p>');
+  sheet(pre?'This spot':'Here',(pre||'')+html+`<p class="hint">${offline?`Saved with your offline area on ${fDate(items[0].at)}. Check DOC for changes before you hunt.`:"From DOC's open data. Boundaries are approximate, so check your permit conditions."}</p>`);
 }
 /* scent cone */
 function cone(){
@@ -731,40 +812,36 @@ function openPin(p,at){
   $('#pf').onsubmit=ev=>{ev.preventDefault();x.name=$('#pfName').value.trim();x.notes=$('#pfNotes').value.trim();closeSheet();upsert('pins',x);renderMapData();toast('Pin saved');};
   if(p){$('#pfDel').onclick=()=>{closeSheet();removeItem('pins',p.id);renderMapData();toast('Pin deleted','Undo',()=>{upsert('pins',p);renderMapData();});};$('#pfMove').onclick=()=>{closeSheet();startPlacing('pin',p.id);};}
 }
-/* layers sheet */
-function openLayers(){
-  const L1=S.prefs.layers,bk=S.prefs.base;
-  sheet('Map layers',`<div class="setsec"><h4>Base map</h4><div class="seg" id="baseSeg" role="group" aria-label="Base map">${Object.entries(BASES).map(([k,b])=>`<button type="button" data-v="${k}" aria-pressed="${k===bk}">${{topo:'Topo + grid',topoclean:'Topo',aerial:'Aerial'}[k]}</button>`).join('')}</div>${S.prefs.linzKey?'':'<p class="hint">Add your LINZ key in Settings to show these.</p>'}</div>
-  <div class="setsec"><h4>DOC layers</h4><div class="layerset">${Object.entries(OVER).map(([k,o])=>`<label class="check"><input type="checkbox" data-l="${k}"${L1[k]?' checked':''}><span class="sw" style="--c:${o.c}"></span>${o.label}</label>`).join('')}</div><p class="hint">DOC layers show once you zoom in. Tap the map in View mode for block conditions and hut details.</p></div>
-  <div class="setsec"><h4>Yours</h4><div class="layerset">${Object.entries(MINE).map(([k,o])=>`<label class="check"><input type="checkbox" data-l="${k}"${L1[k]?' checked':''}><span class="sw" style="--c:${o.c}"></span>${o.label}</label>`).join('')}<label class="check"><input type="checkbox" id="lblChk"${S.prefs.labels?' checked':''}> Show labels</label></div></div>
-  <div class="setsec"><h4>Go to an area</h4><select id="goto"><option value="">Choose an area…</option>${PLACES.map(([n],i)=>`<option value="${i}">${esc(n)}</option>`).join('')}</select></div>
-  <div class="setsec"><h4>Offline maps</h4><p class="hint" style="margin-top:0">Saves the base map for what's on screen, a few zoom levels deep, so it works without reception.</p><button type="button" class="btn ghost" id="saveOff">Save this area for offline</button></div>`);
-  $('#baseSeg').onclick=ev=>{const b=ev.target.closest('button[data-v]');if(!b)return;S.prefs.base=b.dataset.v;segSet('#baseSeg',b.dataset.v);save();setBase();};
-  $$('#sheetBody [data-l]').forEach(ch=>ch.onchange=()=>{S.prefs.layers[ch.dataset.l]=ch.checked;save();applyLayers();});
+/* ---------- layers sheet ---------- */
+const LICON={hunting:'<circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/>',pcl:'<path d="M12 3l5 8h-3l4 6H6l4-6H7z"/><path d="M12 17v4"/>',tracks:'<path d="M4 20c4-1 3-6 7-7s5-5 9-8" stroke-dasharray="3 3"/>',huts:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',campsites:'<path d="M12 4L3 20h18z"/><path d="M12 4v16"/>',hill:'<path d="M2 20l7-11 4 6 3-4 6 9z"/>',slope:'<path d="M3 20h18L3 6z"/>',zones:'<path d="M12 3c3 4 6 6 6 10a6 6 0 0 1-12 0c0-4 3-6 6-10z"/>',shade:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',pins:'<path d="M12 21s-6-5.4-6-10a6 6 0 0 1 12 0c0 4.6-6 10-6 10z"/>',entries:'<circle cx="12" cy="12" r="5"/>',hunts:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',track:'<path d="M4 18c3-6 6 2 9-4s5-6 7-8"/>',saved:'<path d="M6 3h12v18l-6-4-6 4z"/>',areas:'<rect x="4" y="4" width="16" height="16" rx="1" stroke-dasharray="3 2"/>',labels:'<path d="M4 7h16M4 12h10M4 17h13"/>'};
+const LMINZ={hunting:8,pcl:7,tracks:10,huts:9,campsites:9,slope:12,zones:12,shade:12};
+function lrow(k,o,on,sub,opv){const far=map&&LMINZ[k]&&map.getZoom()<LMINZ[k];
+  return `<div class="lrow"><span class="lic" style="--c:${o.c}"><svg viewBox="0 0 24 24" aria-hidden="true">${LICON[k]||''}</svg></span><span class="ltx"><b>${esc(o.label)}</b>${sub||far?`<small>${esc(sub||'')}${far?`${sub?' ':''}Zoom in to see it.`:''}</small>`:''}</span><label class="sw2"><input type="checkbox" data-l="${k}"${on?' checked':''} aria-label="${esc(o.label)}"><i></i></label></div>${opv&&on?`<div class="lop"><span>Opacity</span><input type="range" min="15" max="100" step="5" value="${Math.round((S.prefs.op[k]??opv)*100)}" data-op="${k}" aria-label="${esc(o.label)} opacity"></div>`:''}`;}
+function openLayers(keepScroll){
+  const L1=S.prefs.layers,bk=S.prefs.base,c=map?map.getCenter():{lat:-39.3,lng:176.2},n=2**12,tx=lon2x(c.lng,n),ty=lat2y(c.lat,n),sc=keepScroll?$('.panel').scrollTop:0;
+  const thumb=set=>S.prefs.linzKey?`<img src="${esc(linzUrl(set).replace('{z}',12).replace('{x}',tx).replace('{y}',ty))}" crossorigin="anonymous" alt="">`:'<span class="ph"></span>';
+  const SUB={hunting:'Permit areas and block rules. Tap the map for details.',pcl:'Land managed by DOC',tracks:'DOC walking and tramping tracks',huts:'DOC huts, open and closed',campsites:'DOC campsites',hill:'Shaded relief from LINZ elevation data',slope:'Ground steeper than 25°',zones:'Rule-of-thumb guide. Pick the time on the map card.',shade:'Ground in shade at the time you pick',pins:'',entries:'Sightings, sign and kills with a location',hunts:'Places from your hunting diary',track:'The line GPS is recording now',saved:'Tracks you have saved or imported',areas:'Outlines of areas saved for offline use'};
+  const LEG=(items)=>`<div class="lop legend">${items.map(([t,col])=>`<span><i style="background:${col}"></i>${t}</span>`).join('')}</div>`;
+  sheet('Map layers',`<p class="lhd">Base map</p><div class="bases" id="baseSeg">${Object.entries(BASES).map(([k,b])=>`<button type="button" class="bcard" data-v="${k}" aria-pressed="${k===bk}">${thumb(b.set)}<span>${{topo:'Topo + grid',topoclean:'Topo',aerial:'Aerial'}[k]}</span></button>`).join('')}</div>${S.prefs.linzKey?'':'<p class="hint">Add your LINZ key in Settings to show these.</p>'}
+   <p class="lhd">DOC layers</p><div class="lgrp">${Object.entries(OVER).map(([k,o])=>lrow(k,o,L1[k],SUB[k],o.op)).join('')}</div>
+   <p class="lhd">Terrain and hunting aids</p><div class="lgrp">${lrow('hill',{label:'Hillshade',c:'#6b7a70'},L1.hill,SUB.hill,.5)}${lrow('slope',AIDS.slope,L1.slope,SUB.slope,1)}${L1.slope?LEG([['25–30°','#ffe066'],['30–35°','#ffa94d'],['35–40°','#fa5252'],['40–45°','#be4bdb'],['45°+','#5f3dc4']]):''}${lrow('zones',AIDS.zones,L1.zones,SUB.zones,1)}${L1.zones?LEG([['Possible','#ffd43b'],['Likely','#ff922b'],['Most likely','#e03131']]):''}${lrow('shade',AIDS.shade,L1.shade,SUB.shade,1)}<div class="lrow"><button type="button" class="btn small ghost" id="aidInfo">How these work</button></div></div>
+   <p class="lhd">My layers</p><div class="lgrp">${Object.entries(MINE).map(([k,o])=>lrow(k,o,L1[k],SUB[k])).join('')}<div class="lrow"><span class="lic" style="--c:#56645a"><svg viewBox="0 0 24 24" aria-hidden="true">${LICON.labels}</svg></span><span class="ltx"><b>Labels</b><small>Names next to your pins and hunt spots</small></span><label class="sw2"><input type="checkbox" id="lblChk"${S.prefs.labels?' checked':''} aria-label="Labels"><i></i></label></div></div>
+   <p class="lhd">Offline maps</p><div class="lgrp"><div class="lrow"><span class="ltx"><b>${S.areas.length?`${S.areas.length} saved area${S.areas.length===1?'':'s'}`:'No saved areas yet'}</b><small>Save the areas you hunt so everything works without reception</small></span><button type="button" class="btn small ghost" id="offOpen">Manage</button></div></div>
+   <p class="lhd">Go to an area</p><select id="goto"><option value="">Choose an area…</option>${PLACES.map(([nm],i)=>`<option value="${i}">${esc(nm)}</option>`).join('')}</select>`);
+  if(sc)$('.panel').scrollTop=sc;
+  $('#baseSeg').onclick=ev=>{const b=ev.target.closest('button[data-v]');if(!b)return;S.prefs.base=b.dataset.v;$$('#baseSeg .bcard').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));save();setBase();};
+  $$('#sheetBody [data-l]').forEach(ch=>ch.onchange=()=>{S.prefs.layers[ch.dataset.l]=ch.checked;save();applyLayers();if(['zones','shade','slope'].includes(ch.dataset.l)&&ch.checked&&map&&map.getZoom()<ZMIN)toast('Zoom in closer to see this layer.');openLayers(true);});
+  $$('#sheetBody [data-op]').forEach(r=>r.oninput=()=>{S.prefs.op[r.dataset.op]=+r.value/100;applyLayers();save();});
   $('#lblChk').onchange=e=>{S.prefs.labels=e.target.checked;save();renderMapData();};
   $('#goto').onchange=e=>{const p=PLACES[+e.target.value];if(!p)return;closeSheet();gps.follow=false;renderGps();map.setView([p[1],p[2]],11);};
-  $('#saveOff').onclick=()=>{closeSheet();saveOffline();};
+  $('#offOpen').onclick=openOffline;$('#aidInfo').onclick=openZoneInfo;
 }
+
 /* offline tiles */
 const lon2x=(lon,n)=>Math.floor((lon+180)/360*n);
 const lat2y=(lat,n)=>{const r=lat*RAD;return Math.floor((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n);};
 const tileKey=u=>{const x=new URL(u);x.searchParams.delete('api');return x.href;};
-function saveOffline(){
-  if(!S.prefs.linzKey){toast('Add your LINZ key in Settings first.','Settings',openSettings);return;}
-  if(!('caches' in window)){toast("This browser can't save maps for offline use.");return;}
-  const b=map.getBounds(),base=BASES[S.prefs.base]||BASES.topo,z0=Math.max(9,Math.min(map.getZoom(),base.native));let list=[];
-  for(let z=z0;z<=Math.min(base.native,z0+3,17);z++){const n=2**z,x0=lon2x(b.getWest(),n),x1=lon2x(b.getEast(),n),y0=lat2y(b.getNorth(),n),y1=lat2y(b.getSouth(),n);for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++)list.push([z,x,y]);}
-  if(list.length>4000){toast(`That's ${list.length} tiles. Zoom in to a smaller area first.`);return;}
-  const tpl=linzUrl(base.set);
-  confirmSheet('Save this area?',`This saves ${list.length} map tiles (zoom ${z0}–${list[list.length-1][0]}), roughly ${Math.max(1,Math.round(list.length*0.03))} MB, so this area works without reception.`,'Save',async()=>{
-    sheet('Saving maps',`<p id="offTxt">Starting…</p><div class="prog"><i id="offBar"></i></div><p class="hint">Keep Hunt book open until this finishes.</p><div class="foot"><button type="button" class="btn ghost" id="offStop">Stop</button></div>`);
-    let stop=false,done=0,fail=0;$('#offStop').onclick=()=>{stop=true;};
-    const c=await caches.open('hb-tiles-v1');const q=list.slice();
-    const worker=async()=>{while(q.length&&!stop){const [z,x,y]=q.shift();const url=tpl.replace('{z}',z).replace('{x}',x).replace('{y}',y);try{const key=tileKey(url);if(!(await c.match(key))){const r=await fetch(url,{mode:'cors'});if(r.ok)await c.put(key,r);else fail++;}}catch(e){fail++;}done++;const bar=$('#offBar'),tx=$('#offTxt');if(bar)bar.style.width=(done/list.length*100)+'%';if(tx)tx.textContent=`${done} of ${list.length} tiles`;}};
-    await Promise.all(Array.from({length:6},worker));askPersist();
-    closeSheet();toast(stop?`Stopped after ${done} tiles.`:fail?`Saved, but ${fail} tiles failed. Try again with reception.`:'Area saved for offline use.');
-  },false);
-}
+function saveOffline(){openOfflineNew();}
 
 /* ---------- GPS ---------- */
 const gps={on:false,watch:null,fix:null,compass:null,compassAt:0,course:null,courseAt:0,lastC:null,follow:true,err:'',track:[],dist:0,compassOn:false};
@@ -820,9 +897,90 @@ function renderGps(){
   $('#gFollow').setAttribute('aria-pressed',String(gps.follow));
   $('#gLog').disabled=$('#gPin').disabled=!f;
 }
-function openTrack(){
-  sheet('GPS track',`<p>${gps.track.length} points, ${fmtDist(gps.dist)} walked.</p><p class="hint">The track records while GPS is on and Hunt book is open. It pauses when the screen locks or you switch apps.</p><div class="foot"><button type="button" class="btn ghost danger" id="trClear">Clear track</button><button type="button" class="btn ghost" data-close>Close</button></div>`);
-  $('#trClear').onclick=()=>{confirmSheet('Clear your track?','This removes the line and resets the distance.','Clear',()=>{gps.track=[];gps.dist=0;gps.lastC=null;saveTrack();renderMapData();renderGps();toast('Track cleared');});};
+/* ---------- saved pins and tracks ---------- */
+const pathLen=pts=>{let d=0;for(let i=1;i<pts.length;i++)d+=dist({lat:pts[i-1][0],lng:pts[i-1][1]},{lat:pts[i][0],lng:pts[i][1]});return d;};
+const nextColour=()=>TRACK_COLOURS[S.tracks.length%TRACK_COLOURS.length];
+function flyTo(lat,lng,z){go('map');gps.follow=false;renderGps();setTimeout(()=>{if(map)map.setView([lat,lng],z||15);},120);}
+function openSaved(tab){
+  tab=tab||'places';
+  const places=[...S.pins.filter(p=>isFinite(p.lat)).map(p=>{const t=PIN_TYPES[p.type]||PIN_TYPES.other;return{k:'pin',id:p.id,c:t.c,name:p.name||t.label,sub:t.label,lat:p.lat,lng:p.lng,ts:p.created||0};}),
+    ...S.entries.filter(e=>e.gps).map(e=>{const t=TYPES[e.type]||TYPES.sighting;return{k:'entry',id:e.id,c:t.c,name:entryTitle(e),sub:`${t.label} · ${fDate(e.ts)}`,lat:e.gps.lat,lng:e.gps.lng,ts:e.ts};})].sort((a,b)=>b.ts-a.ts);
+  const pl=places.length?places.map(x=>{const [E,N]=nztm(x.lat,x.lng);return `<li><i class="dot" style="--c:${x.c}"></i><button type="button" class="go" data-k="${x.k}" data-id="${esc(x.id)}"><b>${esc(x.name)}</b><small>${esc(x.sub)} · E ${Math.round(E)} N ${Math.round(N)}</small></button></li>`;}).join(''):'<li class="muted">No saved places yet. Use Pin mode on the map, Pin here with GPS on, or log an entry with a location.</li>';
+  const cur=gps.track.length>1?`<li><i class="ln" style="--c:#ff5a1f"></i><span class="go" style="display:grid"><b>Current track</b><small>${fmtDist(gps.dist)} · ${gps.track.length} points</small></span><button type="button" class="btn small primary" id="trSave">Save</button></li>`:'';
+  const tl=S.tracks.length?S.tracks.slice().sort((a,b)=>b.created-a.created).map(t=>`<li><input type="checkbox" data-show="${esc(t.id)}"${t.show!==false?' checked':''} aria-label="Show ${esc(t.name)} on the map"><i class="ln" style="--c:${t.color||'#2b7bb9'}"></i><button type="button" class="go" data-track="${esc(t.id)}"><b>${esc(t.name)}</b><small>${fmtDist(t.dist||pathLen(t.pts))} · ${fDate(t.created)}${t.src==='import'?' · imported':''}</small></button></li>`).join(''):'<li class="muted">No saved tracks yet. Turn on GPS, walk, then save your track here. You can also import a GPX or KML file from another app.</li>';
+  sheet('Saved',`<div class="seg" id="svSeg" role="group" aria-label="Saved items"><button type="button" data-v="places">Places (${places.length})</button><button type="button" data-v="tracks">Tracks (${S.tracks.length})</button></div>
+  <div id="svPlaces" style="margin-top:10px"><ul class="slist">${pl}</ul></div>
+  <div id="svTracks" style="margin-top:10px"><ul class="slist">${cur}${tl}</ul>${gps.track.length>1?'<div class="row" style="margin-top:8px"><button type="button" class="btn small ghost danger" id="trClear">Clear current track</button></div>':''}<p class="hint">The GPS track records while GPS is on and Hunt book is open. It pauses when the screen locks or you switch apps.</p></div>
+  <div class="setsec" style="margin-top:12px"><h4>Bring pins and tracks across</h4><p class="hint" style="margin-top:0">Import a GPX or KML file exported from another map app (KMZ files need unzipping first). Export sends your pins, logged places and tracks as one GPX file.</p><div class="row"><label class="btn ghost">Import GPX or KML<input type="file" id="geoFile" accept=".gpx,.kml,application/gpx+xml,application/vnd.google-earth.kml+xml,text/xml,application/xml" hidden></label><button type="button" class="btn ghost" id="gpxAll">Export GPX</button></div></div>`);
+  const show=v=>{segSet('#svSeg',v);$('#svPlaces').hidden=v!=='places';$('#svTracks').hidden=v!=='tracks';};show(tab);
+  $('#svSeg').onclick=e=>{const b=e.target.closest('button[data-v]');if(b)show(b.dataset.v);};
+  $('#svPlaces').onclick=e=>{const b=e.target.closest('.go[data-id]');if(!b)return;const x=places.find(z=>z.id===b.dataset.id&&z.k===b.dataset.k);closeSheet();if(x){flyTo(x.lat,x.lng,15);toast(x.name);}};
+  $('#svTracks').addEventListener('change',e=>{const c=e.target.closest('[data-show]');if(!c)return;const t=S.tracks.find(z=>z.id===c.dataset.show);if(t){t.show=c.checked;if(c.checked){S.prefs.layers.saved=true;applyLayers();}save();renderMapData();}});
+  $('#svTracks').addEventListener('click',e=>{const b=e.target.closest('.go[data-track]');if(b)openTrackItem(b.dataset.track);});
+  const ts=$('#trSave');if(ts)ts.onclick=saveCurrentTrack;
+  const tc=$('#trClear');if(tc)tc.onclick=()=>confirmSheet('Clear the current track?','This removes the unsaved line and resets the distance. Saved tracks are not affected.','Clear',()=>{gps.track=[];gps.dist=0;gps.lastC=null;saveTrack();renderMapData();renderGps();toast('Current track cleared');});
+  $('#geoFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)importGeo(f);};
+  $('#gpxAll').onclick=()=>downloadGPX(buildGPX(S.pins,S.entries.filter(e=>e.gps),S.tracks,true),`hunt-book-${dayKey(Date.now())}.gpx`);
+}
+function saveCurrentTrack(){
+  if(gps.track.length<2){toast('Walk a little further first.');return;}
+  const def=`Track ${new Date().toLocaleDateString('en-NZ',{weekday:'short',day:'numeric',month:'short'})}`;
+  sheet('Save track',`<form id="tsf" class="form"><label>Name<input id="tsName" value="${esc(def)}" autocomplete="off"></label><p class="hint">${fmtDist(gps.dist)} · ${gps.track.length} points</p><div class="foot"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn primary" type="submit">Save track</button></div></form>`);
+  $('#tsf').onsubmit=ev=>{ev.preventDefault();const t={id:newId(),name:$('#tsName').value.trim()||def,created:Date.now(),pts:gps.track.map(p=>[p.lat,p.lng]),dist:Math.round(gps.dist),show:true,color:nextColour()};
+    S.tracks.push(t);gps.track=[];gps.dist=0;gps.lastC=null;saveTrack();save();askPersist();closeSheet();renderMapData();renderGps();toast(`Saved “${t.name}”`);};
+}
+function openTrackItem(id){
+  const t=S.tracks.find(z=>z.id===id);if(!t)return;
+  sheet('Track',`<form id="tif" class="form"><label>Name<input id="tiName" value="${esc(t.name)}" autocomplete="off"></label>
+  <p class="hint">${fmtDist(t.dist||pathLen(t.pts))} · ${t.pts.length} points · ${t.src==='import'?'imported':'saved'} ${fDate(t.created)}</p>
+  <label class="check"><input type="checkbox" id="tiShow"${t.show!==false?' checked':''}> Show on the map</label>
+  <div class="foot"><button type="button" class="btn ghost danger" id="tiDel">Delete</button><button type="button" class="btn ghost" id="tiGpx">Export GPX</button><button type="button" class="btn ghost" id="tiFit">Show me</button><button class="btn primary" type="submit">Save</button></div></form>`);
+  const keep=()=>{t.name=$('#tiName').value.trim()||t.name;t.show=$('#tiShow').checked;save();renderMapData();};
+  $('#tif').onsubmit=ev=>{ev.preventDefault();keep();closeSheet();toast('Track saved');};
+  $('#tiFit').onclick=()=>{keep();t.show=true;S.prefs.layers.saved=true;save();closeSheet();go('map');gps.follow=false;renderGps();setTimeout(()=>{applyLayers();renderMapData();if(map)map.fitBounds(L.latLngBounds(t.pts),{padding:[40,40]});},120);};
+  $('#tiGpx').onclick=()=>{keep();downloadGPX(buildGPX([],[],[t],false),`${(t.name||'track').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-')||'track'}.gpx`);};
+  $('#tiDel').onclick=()=>confirmSheet(`Delete “${t.name}”?`,'This permanently removes the track from this phone. Export it first if you want to keep a copy.','Delete',()=>{S.tracks=S.tracks.filter(z=>z.id!==t.id);save();renderMapData();toast('Track deleted');});
+}
+function buildGPX(pins,entries,tracks,withCurrent){
+  const x=v=>esc(v),iso=ts=>new Date(ts).toISOString();
+  let o='<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Hunt book" xmlns="http://www.topografix.com/GPX/1/1">\n';
+  for(const p of pins){const t=PIN_TYPES[p.type]||PIN_TYPES.other;o+=`<wpt lat="${p.lat}" lon="${p.lng}"><name>${x(p.name||t.label)}</name><desc>${x([t.label,p.notes].filter(Boolean).join(': '))}</desc><type>${x(t.label)}</type></wpt>\n`;}
+  for(const e of entries)o+=`<wpt lat="${e.gps.lat}" lon="${e.gps.lng}"><time>${iso(e.ts)}</time><name>${x(entryShort(e))}</name><desc>${x([entryTitle(e),e.place,e.notes].filter(Boolean).join(' · '))}</desc><type>${x((TYPES[e.type]||{}).label||'')}</type></wpt>\n`;
+  const trk=(name,pts)=>`<trk><name>${x(name)}</name><trkseg>${pts.map(p=>`<trkpt lat="${p[0]}" lon="${p[1]}"/>`).join('')}</trkseg></trk>\n`;
+  for(const t of tracks)if(t.pts&&t.pts.length>1)o+=trk(t.name||'Track',t.pts);
+  if(withCurrent&&gps.track.length>1)o+=trk('Current track',gps.track.map(p=>[p.lat,p.lng]));
+  return o+'</gpx>\n';
+}
+function downloadGPX(text,name){const blob=new Blob([text],{type:'application/gpx+xml'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);toast('GPX file ready');}
+function guessType(t){t=(t||'').toLowerCase();if(/bed/.test(t))return'bedding';if(/wallow/.test(t))return'wallow';if(/water|spring|creek|stream|tarn|pool/.test(t))return'water';if(/hut|camp|bivvy|bivouac|tent/.test(t))return'camp';if(/feed|clearing|slip|flat|grass/.test(t))return'feed';if(/glass|lookout|view|knob/.test(t))return'glass';if(/track|road|gate|access|carpark|car park|ford/.test(t))return'track';if(/stand|ambush|blind/.test(t))return'stand';return'other';}
+async function importGeo(file){
+  try{
+    const txt=await file.text(),doc=new DOMParser().parseFromString(txt,'application/xml');
+    if(doc.getElementsByTagName('parsererror').length)throw new Error('bad');
+    const first=(el,tag)=>{const n=el.getElementsByTagName(tag)[0];return n?n.textContent.trim():'';};
+    const okPt=p=>isFinite(p[0])&&isFinite(p[1])&&Math.abs(p[0])<=90&&Math.abs(p[1])<=180&&!(p[0]===0&&p[1]===0);
+    const thin=pts=>{if(pts.length<=5000)return pts;const k=Math.ceil(pts.length/5000),o=pts.filter((_,i)=>i%k===0);if(o[o.length-1]!==pts[pts.length-1])o.push(pts[pts.length-1]);return o;};
+    const base=(file.name||'Imported').replace(/\.[^.]+$/,'');let np=0,nt=0;
+    const addPin=(lat,lng,name,desc)=>{if(!okPt([lat,lng]))return;S.pins.push({id:newId(),type:guessType(name+' '+desc),name:(name||'Imported place').slice(0,60),notes:(desc||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,500),lat:+lat.toFixed(6),lng:+lng.toFixed(6),created:Date.now(),src:'import'});np++;};
+    const addTrack=(name,pts)=>{pts=thin(pts.filter(okPt).map(p=>[+p[0].toFixed(6),+p[1].toFixed(6)]));if(pts.length<2)return;S.tracks.push({id:newId(),name:(name||base).slice(0,60),created:Date.now(),pts,dist:Math.round(pathLen(pts)),show:true,color:nextColour(),src:'import'});nt++;};
+    const root=doc.documentElement.nodeName.toLowerCase();
+    if(root.endsWith('kml')){
+      const coords=s=>s.trim().split(/\s+/).map(c=>{const [lng,lat]=c.split(',').map(Number);return[lat,lng];});
+      for(const pm of [...doc.getElementsByTagName('Placemark')]){const name=first(pm,'name'),desc=first(pm,'description');
+        for(const pt of [...pm.getElementsByTagName('Point')]){const c=coords(first(pt,'coordinates'))[0];if(c)addPin(c[0],c[1],name,desc);}
+        for(const ls of [...pm.getElementsByTagName('LineString')])addTrack(name,coords(first(ls,'coordinates')));
+        const gx=[...pm.getElementsByTagName('gx:coord')];if(gx.length)addTrack(name,gx.map(g=>{const [lng,lat]=g.textContent.trim().split(/\s+/).map(Number);return[lat,lng];}));}
+    }else if(root.endsWith('gpx')){
+      for(const w of [...doc.getElementsByTagName('wpt')])addPin(+w.getAttribute('lat'),+w.getAttribute('lon'),first(w,'name'),first(w,'desc')||first(w,'cmt'));
+      for(const t of [...doc.getElementsByTagName('trk')])addTrack(first(t,'name'),[...t.getElementsByTagName('trkpt')].map(p=>[+p.getAttribute('lat'),+p.getAttribute('lon')]));
+      for(const r of [...doc.getElementsByTagName('rte')])addTrack(first(r,'name'),[...r.getElementsByTagName('rtept')].map(p=>[+p.getAttribute('lat'),+p.getAttribute('lon')]));
+    }else throw new Error('type');
+    if(!np&&!nt){toast('No pins or tracks found in that file.');return;}
+    S.prefs.layers.pins=true;S.prefs.layers.saved=true;save();askPersist();closeSheet();applyLayers();renderMapData();
+    toast(`Imported ${np} pin${np===1?'':'s'} and ${nt} track${nt===1?'':'s'}.`);
+    const all=[...S.tracks.slice(-nt).flatMap(t=>t.pts),...S.pins.slice(-np).map(p=>[p.lat,p.lng])];
+    if(all.length){go('map');setTimeout(()=>{if(map)map.fitBounds(L.latLngBounds(all),{padding:[40,40],maxZoom:15});},150);}
+  }catch(e){toast("Couldn't read that file. Use a GPX or KML file (unzip KMZ files first).");}
 }
 
 /* ---------- stalk planner ---------- */
@@ -846,6 +1004,7 @@ function advice(p,th,fD,tD,sp){
   else if(th.phase==='up')a.push(p.rel==='above'?'Warm air is rising and will carry your scent <b>up to the deer</b>. Climb round and come in level or from above.':p.rel==='below'?'Rising air carries your scent <b>up and away</b> from a deer below you, so coming down on it from above works now.':"Rising air lifts your scent uphill, so don't pass directly below the deer.");
   else a.push(p.rel==='below'?'Cool air is sinking and will carry your scent <b>down to the deer</b>. Drop below it or get level before closing in.':p.rel==='above'?'Sinking air drains your scent <b>downhill and away</b> from a deer above you, so approaching from below works now.':'Sinking air pulls your scent downhill, so stay off the slope directly above the deer.');
   a.push(sp<=6?'In a breeze this light (6 km/h or less), thermals usually steer your scent more than the wind does.':sp<=15?'At 7–15 km/h the wind and thermals both count. Thermals tend to win in sheltered gullies and bush.':'Above about 15 km/h the wind usually overrides thermals, but expect eddies behind spurs and in gully heads.');
+  if(th.sun.rise&&th.sun.set){const t=planDate();if(t>th.sun.rise&&t<th.sun.set)a.push('Deer keep out of direct sun, so in daylight look on faces still in shade: often west-facing in the morning and east-facing in the afternoon.');}
   if(th.sun.dawn&&th.sun.dusk)a.push(`Most deer feed mainly early and late in the day. First light is about <b>${fTime(th.sun.dawn)}</b> and last light about <b>${fTime(th.sun.dusk)}</b>.`);
   return a;
 }
@@ -868,6 +1027,16 @@ function renderPlanner(){
   $('#sun').innerHTML=[['First light',th.sun.dawn],['Sunrise',th.sun.rise],['Sunset',th.sun.set],['Last light',th.sun.dusk]].map(([l,t])=>`<div><span>${l}</span><b>${fTime(t)}</b></div>`).join('');
   $('#advice').innerHTML=advice(p,th,fD,tD,sp).map(s=>`<li>${s}</li>`).join('');
 }
+async function plannerForecast(){
+  const ll=placeLL(),when=planDate(),day=dayKey(when),b=$('#fcBtn');
+  if(!navigator.onLine){toast('The forecast needs reception.');return;}
+  if(day>addD(todayYmd(),15)){toast('The forecast only goes about 16 days ahead.');return;}
+  b.classList.add('busy');const h=await getAreaWx(ll.lat,ll.lng,day);b.classList.remove('busy');
+  const i=when.getHours();if(!h||!h.wd||h.wd[i]==null||!h.ws){toast("Couldn't get the forecast for that time.");return;}
+  const p=S.prefs.plan;p.wind=norm(Math.round(h.wd[i]/22.5)*22.5);p.speed=Math.max(0,Math.min(60,Math.round(h.ws[i]||0)));if(h.cc&&h.cc[i]!=null)p.sky=h.cc[i]>=70?'cloud':'sun';save();applyPlanControls();renderPlanner();renderMapData();renderGps();
+  const bits=[`wind from the ${DNAME[dirOf(h.wd[i])]} at ${Math.round(h.ws[i])} km/h${h.wg&&h.wg[i]!=null?`, gusts ${Math.round(h.wg[i])}`:''}`,h.t&&h.t[i]!=null?`${Math.round(h.t[i])}°C`:'',h.pp&&h.pp[i]!=null?`${h.pp[i]}% chance of rain`:'',h.v&&h.v[i]!=null?`visibility ${Math.max(1,Math.round(h.v[i]/1000))} km`:''].filter(Boolean);
+  $('#fcLine').textContent=`Forecast for ${fTime(new Date(when.getFullYear(),when.getMonth(),when.getDate(),i))}: ${bits.join(', ')}. Open-Meteo model data.`;
+}
 function fillPlaceSelect(){const p=S.prefs.plan;$('#place').innerHTML=`<option value="gps">My GPS position${gps.fix?'':' (turn on GPS on the map)'}</option>`+PLACES.map(([n])=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')+'<option value="custom">Somewhere else (enter latitude and longitude)</option>';$('#place').value=p.place;}
 function applyPlanControls(){
   const p=S.prefs.plan;fillPlaceSelect();
@@ -880,7 +1049,7 @@ function applyPlanControls(){
 function renderSpecies(){
   const t=new Date(),doy=Math.floor((t-new Date(t.getFullYear(),0,0))/864e5),W=x=>(x/365*100).toFixed(2)+'%';
   $('#rutCal').innerHTML=`<div class="rmon"><span></span>${MONTHS.map(m=>`<span>${m[0]}</span>`).join('')}</div>`+RUT.map(([n,a,b,pk,ext])=>`<div class="rrow"><span class="rn">${n}</span><div class="rtrack" role="img" aria-label="${n} rut window">${ext?`<i class="ext" style="left:${W(ext[0])};width:${W(ext[1]-ext[0])}"></i>`:''}<i style="left:${W(a)};width:${W(b-a)}"></i>${pk?`<i class="pk" style="left:${W(pk[0])};width:${W(pk[1]-pk[0])}"></i>`:''}</div></div>`).join('')+`<div class="today" style="left:calc(var(--lab) + (100% - var(--lab)) * ${Math.min(1,doy/365).toFixed(4)})"></div>`;
-  $('#spList').innerHTML=SP.map((s,i)=>`<details class="sp card"${i===0?' open':''}><summary><span><b>${s.n}</b><small>${s.short}</small></span><em>${s.rut}</em></summary><dl>${[['Where',s.where],['Size',s.size],['Rut',s.rutT],['Young',s.young],['Feeding',s.feed],['Water and wallows',s.water],['Bedding and cover',s.cover],['Access and rules',s.rules],['Tips',s.tips]].filter(r=>r[1]).map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl><a href="${s.url}" target="_blank" rel="noopener">DOC's ${s.n.toLowerCase()} page</a></details>`).join('');
+  $('#spList').innerHTML=SP.map((s,i)=>`<details class="sp card"${i===0?' open':''}><summary><span><b>${s.n}</b><small>${s.short}</small></span><em>${s.rut}</em></summary><dl>${[['Where',s.where],['Size',s.size],['Rut',s.rutT],['Young',s.young],['Feeding',s.feed],['Water and wallows',s.water],['Bedding and cover',s.cover],['Access and rules',s.rules],['Tips',s.tips]].filter(r=>r[1]).map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>${s.n==='Red deer'?`<p style="font-weight:700;margin:14px 0 6px">Field notes from Secrets of the Reds</p><ul class="advice">${RED_NOTES.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="src">Summarised in our own words from Paul Rattray's Secrets of the Reds: A Complete Guide to Hunting Red Deer (3rd edition, 2022). His experience is mostly in south-east Queensland, so check local timing.</p>`:''}<a href="${s.url}" target="_blank" rel="noopener">DOC's ${s.n.toLowerCase()} page</a></details>`).join('');
 }
 
 /* ---------- settings, backup ---------- */
@@ -888,7 +1057,7 @@ function parseKey(v){v=(v||'').trim();const m=v.match(/[?&]api=([^&\s#]+)/);retu
 function testKey(key){return new Promise(res=>{const im=new Image();const t=setTimeout(()=>res(null),12000);im.onload=()=>{clearTimeout(t);res(true);};im.onerror=()=>{clearTimeout(t);res(false);};im.src=`${LINZ}topo-raster-gridded/WebMercatorQuad/6/62/39.webp?api=${encodeURIComponent(key)}&t=${Date.now()}`;});}
 async function storeKey(raw){
   const key=parseKey(raw);if(!key){toast('Paste your LINZ key or link first.');return false;}
-  S.prefs.linzKey=key;save();setBase();
+  S.prefs.linzKey=key;save();resetTerrain();setBase();redrawAids();
   const ok=await testKey(key);
   toast(ok===true?'LINZ key saved. Maps are loading.':ok===false?(navigator.onLine?"LINZ didn't accept that key. Check you copied it all.":'Key saved. Maps load once you have reception.'):'Key saved, but LINZ is slow to answer. Maps should appear shortly.',null,null,null,6000);
   return true;
@@ -898,20 +1067,20 @@ async function openSettings(){
   sheet('Settings',`<div class="setsec"><h4>LINZ map key</h4><p class="hint" style="margin-top:0">NZ Topo and aerial maps need a free LINZ key. Open basemaps.linz.govt.nz, copy an API link from its menu, and paste it below. Standard keys last 90 days; LINZ can give you a developer key that doesn't expire (email basemaps@linz.govt.nz).</p>
     <label>Key or link<input id="setKey" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(S.prefs.linzKey||'')}" placeholder="Paste the key or the whole link"></label>
     <div class="row" style="margin-top:10px"><button type="button" class="btn primary" id="setKeySave">Save key</button><a class="btn ghost" href="https://basemaps.linz.govt.nz" target="_blank" rel="noopener">Open LINZ Basemaps</a></div></div>
-  <div class="setsec"><h4>Backup</h4><p class="hint" style="margin-top:0">Your log, pins and photos are saved on this phone only. Export a backup now and then, and keep it somewhere safe.</p><div class="row"><button type="button" class="btn ghost" id="expBtn">Export backup</button><label class="btn ghost">Import backup<input type="file" id="impFile" accept="application/json,.json" hidden></label></div></div>
-  <div class="setsec"><h4>Offline maps</h4><p class="hint" style="margin-top:0">${esc(est||'Saved map tiles are kept on this phone.')}</p><button type="button" class="btn ghost" id="clrTiles">Delete saved map tiles</button></div>
+  <div class="setsec"><h4>Backup</h4><p class="hint" style="margin-top:0">Your log, diary, pins and photos are saved on this phone only. Export a backup now and then, and keep it somewhere safe.</p><div class="row"><button type="button" class="btn ghost" id="expBtn">Export backup</button><label class="btn ghost">Import backup<input type="file" id="impFile" accept="application/json,.json" hidden></label></div></div>
+  <div class="setsec"><h4>Offline maps</h4><p class="hint" style="margin-top:0">${esc(est||'Saved map tiles are kept on this phone.')}</p><div class="row"><button type="button" class="btn ghost" id="offMgr">Offline maps</button><button type="button" class="btn ghost" id="clrTiles">Delete all saved map tiles</button></div></div>
   <div class="setsec"><h4>Start again</h4><button type="button" class="btn ghost danger" id="wipe">Delete all my data</button></div>
-  <div class="setsec"><h4>About</h4><p class="hint" style="margin-top:0">Hunt book ${APP_VERSION}. Topo and aerial maps © Toitū Te Whenua LINZ, CC BY 4.0. Hunting permit areas, huts, tracks and conservation land © Department of Conservation, CC BY 4.0. Species facts from DOC's deer hunting pages, checked December 2026. Wind, thermal and compass guidance is approximate.</p></div>`);
+  <div class="setsec"><h4>About</h4><p class="hint" style="margin-top:0">Hunt book ${APP_VERSION}. Topo and aerial maps © Toitū Te Whenua LINZ, CC BY 4.0. Elevation and Topo50 map data © Toitū Te Whenua LINZ, CC BY 4.0. Hunting permit areas, huts, campsites, tracks and conservation land © Department of Conservation, CC BY 4.0. Weather data by Open-Meteo.com, CC BY 4.0. Sun and moon calculations adapted from SunCalc by Vladimir Agafonkin (BSD licence). Species facts from DOC's deer hunting pages, checked December 2026; red deer field notes summarised from Paul Rattray's Secrets of the Reds. Wind, thermal, deer-zone and compass guidance is approximate.</p></div>`);
   $('#setKeySave').onclick=async()=>{if(await storeKey($('#setKey').value))closeSheet();};
-  $('#expBtn').onclick=exportBackup;
+  $('#expBtn').onclick=exportBackup;$('#offMgr').onclick=openOffline;
   $('#impFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)importBackup(f);};
-  $('#clrTiles').onclick=()=>confirmSheet('Delete saved map tiles?','Maps will load from the internet again, so areas you saved won\'t work offline.','Delete',async()=>{try{await caches.delete('hb-tiles-v1');await caches.delete('hb-doc-v1');}catch(e){}toast('Saved map tiles deleted');});
-  $('#wipe').onclick=()=>confirmSheet('Delete all your data?','This permanently deletes your log, pins, photos, track and settings from this phone. Export a backup first if you want to keep them.','Delete everything',async()=>{try{localStorage.removeItem(LS);localStorage.removeItem(LST);const ks=await idb.keys();for(const k of ks)await idb.del(k);}catch(e){}location.reload();});
+  $('#clrTiles').onclick=()=>confirmSheet('Delete saved map tiles?','Maps will load from the internet again, so areas you saved won\'t work offline.','Delete',async()=>{try{for(const k of ['hb-tiles-v1','hb-browse-v1','hb-doc-v1'])await caches.delete(k);await idb.kvClear();}catch(e){}S.areas=[];save();renderMapData();toast('Saved map tiles deleted');});
+  $('#wipe').onclick=()=>confirmSheet('Delete all your data?','This permanently deletes your log, diary, pins, photos, tracks, saved maps and settings from this phone. Export a backup first if you want to keep them.','Delete everything',async()=>{try{localStorage.removeItem(LS);localStorage.removeItem(LST);const ks=await idb.keys();for(const k of ks)await idb.del(k);await idb.kvClear();for(const k of ['hb-tiles-v1','hb-browse-v1','hb-doc-v1'])await caches.delete(k);}catch(e){}location.reload();});
 }
 async function exportBackup(){
   const photos={};
   for(const e of S.entries){if(!e.photo)continue;try{const b=await idb.get(e.photo);if(b)photos[e.photo]=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(b);});}catch(err){}}
-  const data={app:'hunt-book',version:1,exported:new Date().toISOString(),entries:S.entries,pins:S.pins,prefs:{...S.prefs,linzKey:undefined},track:{pts:gps.track,dist:gps.dist},photos};
+  const data={app:'hunt-book',version:1,exported:new Date().toISOString(),entries:S.entries,pins:S.pins,tracks:S.tracks,hunts:S.hunts,places:S.places,prefs:{...S.prefs,linzKey:undefined},track:{pts:gps.track,dist:gps.dist},photos};
   const blob=new Blob([JSON.stringify(data)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=u;a.download=`hunt-book-backup-${dayKey(Date.now())}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);
   toast('Backup exported');
@@ -921,9 +1090,664 @@ async function importBackup(file){
   try{const j=JSON.parse(await file.text());if(j.app!=='hunt-book')throw new Error('not a backup');
     let n=0;for(const e of j.entries||[]){if(e&&e.id&&TYPES[e.type]&&!S.entries.some(z=>z.id===e.id)){S.entries.push(e);n++;}}
     for(const p of j.pins||[])if(p&&p.id&&!S.pins.some(z=>z.id===p.id))S.pins.push(p);
+    for(const t of j.tracks||[])if(t&&t.id&&Array.isArray(t.pts)&&!S.tracks.some(z=>z.id===t.id))S.tracks.push(t);
+    let nh=0;for(const h of j.hunts||[])if(h&&h.id&&h.start&&!S.hunts.some(z=>z.id===h.id)){S.hunts.push(h);nh++;}Object.assign(S.places,j.places||{});
     for(const [id,u] of Object.entries(j.photos||{})){try{if(typeof u==='string'&&u.startsWith('data:image/'))await idb.put(id,dataUrlToBlob(u));}catch(e){}}
-    S.entries.sort((a,b)=>b.ts-a.ts);saveNow();renderLog();renderMapData();closeSheet();toast(`Imported ${n} new entries.`);
+    S.entries.sort((a,b)=>b.ts-a.ts);saveNow();renderLog();renderDiary();renderMapData();closeSheet();toast(`Imported ${n} new entries${nh?` and ${nh} hunts`:''}.`);
   }catch(e){toast("That file isn't a Hunt book backup.");}
+}
+
+/* ---------- dates ---------- */
+const pYmd=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1);};
+const addD=(s,n)=>{const d=pYmd(s);d.setDate(d.getDate()+n);return dayKey(d);};
+const todayYmd=()=>dayKey(Date.now());
+const daysBetween=(a,b)=>Math.round((pYmd(b)-pYmd(a))/864e5);
+const dayList=(a,b)=>{const out=[];let d=a;b=b||a;for(let i=0;i<31&&d<=b;i++){out.push(d);d=addD(d,1);}return out;};
+const fDay=s=>pYmd(s).toLocaleDateString('en-NZ',{weekday:'short',day:'numeric',month:'short'});
+function fmtRange(a,b,sep){sep=sep||'–';b=b||a;const A=pYmd(a),B=pYmd(b),m=x=>MONTHS[x.getMonth()];
+  if(a===b)return `${A.getDate()} ${m(A)} ${A.getFullYear()}`;
+  if(A.getFullYear()!==B.getFullYear())return `${A.getDate()} ${m(A)} ${A.getFullYear()} ${sep} ${B.getDate()} ${m(B)} ${B.getFullYear()}`;
+  if(A.getMonth()!==B.getMonth())return `${A.getDate()} ${m(A)} ${sep} ${B.getDate()} ${m(B)} ${B.getFullYear()}`;
+  return `${A.getDate()}${sep}${B.getDate()} ${m(A)} ${A.getFullYear()}`;}
+const hourLabel=i=>i===0?'12am':i<12?i+'am':i===12?'12pm':(i-12)+'pm';
+
+/*<astro>*/
+/* Sun and moon positions. Formulas adapted from SunCalc (c) 2011-2015 Vladimir Agafonkin, BSD 2-Clause licence
+   (github.com/mourner/suncalc), which follow Jean Meeus's Astronomical Algorithms; the moon has extra terms from Meeus. */
+const AST=(()=>{
+  const PI=Math.PI,sin=Math.sin,cos=Math.cos,tan=Math.tan,asin=Math.asin,atan=Math.atan2,acos=Math.acos,rad=PI/180,dayMs=864e5,J1970=2440588,J2000=2451545,e=rad*23.4397;
+  const toDays=d=>d.valueOf()/dayMs-0.5+J1970-J2000;
+  const ra=(l,b)=>atan(sin(l)*cos(e)-tan(b)*sin(e),cos(l)),dec=(l,b)=>asin(sin(b)*cos(e)+cos(b)*sin(e)*sin(l));
+  const az=(H,phi,d)=>atan(sin(H),cos(H)*sin(phi)-tan(d)*cos(phi)),alt=(H,phi,d)=>asin(sin(phi)*sin(d)+cos(phi)*cos(d)*cos(H));
+  const sid=(d,lw)=>rad*(280.16+360.9856235*d)-lw;
+  const refr=h=>{if(h<0)h=0;return 0.0002967/Math.tan(h+0.00312536/(h+0.08901179));};
+  const sunC=d=>{const M=rad*(357.5291+0.98560028*d),C=rad*(1.9148*sin(M)+0.02*sin(2*M)+0.0003*sin(3*M)),L=M+C+rad*102.9372+PI;return{dec:dec(L,0),ra:ra(L,0),lon:L};};
+  /* moon position with the largest periodic terms from Meeus, tables 47.A and 47.B, for phases and rise times within minutes */
+  const moonC=d=>{const L=rad*(218.316+13.176396*d),M=rad*(134.963+13.064993*d),F=rad*(93.272+13.229350*d),D=rad*(297.850+12.190749*d),Ms=rad*(357.529+0.98560028*d);
+    const l=L+rad*(6.289*sin(M)+1.274*sin(2*D-M)+0.658*sin(2*D)+0.214*sin(2*M)-0.186*sin(Ms)-0.114*sin(2*F)+0.059*sin(2*D-2*M)+0.057*sin(2*D-Ms-M)+0.053*sin(2*D+M)+0.046*sin(2*D-Ms)+0.041*sin(M-Ms)-0.035*sin(D)-0.030*sin(M+Ms)),
+      b=rad*(5.128*sin(F)+0.281*sin(M+F)+0.278*sin(M-F)+0.173*sin(2*D-F)+0.055*sin(2*D-M+F)+0.046*sin(2*D-M-F)+0.033*sin(2*D+F)),
+      dt=385001-20905*cos(M)-3699*cos(2*D-M)-2956*cos(2*D)-570*cos(2*M);
+    return{ra:ra(l,b),dec:dec(l,b),dist:dt,lon:l};};
+  const n360=a=>((a%360)+360)%360;
+  function sunPos(date,lat,lng){const lw=rad*-lng,phi=rad*lat,d=toDays(date),c=sunC(d),H=sid(d,lw)-c.ra;return{az:n360(az(H,phi,c.dec)/rad+180),alt:alt(H,phi,c.dec)/rad};}
+  function moonPos(date,lat,lng){const lw=rad*-lng,phi=rad*lat,d=toDays(date),c=moonC(d),H=sid(d,lw)-c.ra;let h=alt(H,phi,c.dec);h+=refr(h);return{az:n360(az(H,phi,c.dec)/rad+180),alt:h/rad,altRad:h};}
+  function moonIllum(date){const d=toDays(date),s=sunC(d),m=moonC(d),sd=149598000,phi=acos(sin(s.dec)*sin(m.dec)+cos(s.dec)*cos(m.dec)*cos(s.ra-m.ra)),inc=atan(sd*sin(phi),m.dist-sd*cos(phi)),ang=atan(cos(s.dec)*sin(s.ra-m.ra),sin(s.dec)*cos(m.dec)-cos(s.dec)*sin(m.dec)*cos(s.ra-m.ra));return{frac:(1+cos(inc))/2,phase:0.5+0.5*inc*(ang<0?-1:1)/PI};}
+  /* moon's age as a fraction of the lunar month: 0 new, 0.25 first quarter, 0.5 full, 0.75 last quarter (difference in ecliptic longitude) */
+  function moonAge(date){const d=toDays(date),a=(moonC(d).lon-sunC(d).lon)/(2*PI);return a-Math.floor(a);}
+  /* moonrise and moonset on the local calendar day, from SunCalc's quadratic search */
+  function moonTimes(day,lat,lng){
+    const t=new Date(day.getFullYear(),day.getMonth(),day.getDate()),hc=0.133*rad,H=h=>new Date(t.valueOf()+h*36e5);
+    let h0=moonPos(t,lat,lng).altRad-hc,rise=null,set=null,ye=0;
+    for(let i=1;i<=24;i+=2){const h1=moonPos(H(i),lat,lng).altRad-hc,h2=moonPos(H(i+1),lat,lng).altRad-hc,a=(h0+h2)/2-h1,b=(h2-h0)/2,xe=-b/(2*a);ye=(a*xe+b)*xe+h1;const d=b*b-4*a*h1;let roots=0,x1=0,x2=0;
+      if(d>=0){const dx=Math.sqrt(d)/(Math.abs(a)*2);x1=xe-dx;x2=xe+dx;if(Math.abs(x1)<=1)roots++;if(Math.abs(x2)<=1)roots++;if(x1<-1)x1=x2;}
+      if(roots===1){if(h0<0)rise=i+x1;else set=i+x1;}else if(roots===2){rise=i+(ye<0?x2:x1);set=i+(ye<0?x1:x2);}
+      if(rise!==null&&set!==null)break;h0=h2;}
+    return{rise:rise!==null?H(rise):null,set:set!==null?H(set):null,always:rise===null&&set===null?(ye>0?'up':'down'):null};}
+  return{sunPos,moonPos,moonIllum,moonTimes,moonAge};
+})();
+const PHASES=['New moon','Waxing crescent','First quarter','Waxing gibbous','Full moon','Waning gibbous','Last quarter','Waning crescent'];
+/* Phase for a local calendar day: a principal phase (new, first quarter, full, last quarter) if it happens that day, otherwise the in-between phase at noon. */
+function moonDay(D){const y=D.getFullYear(),mo=D.getMonth(),dd=D.getDate(),p0=AST.moonAge(new Date(y,mo,dd)),p1=AST.moonAge(new Date(y,mo,dd+1)),noon=new Date(y,mo,dd,12),m={phase:AST.moonAge(noon),frac:AST.moonIllum(noon).frac};let name;
+  if(p1<p0)name=PHASES[0];else if(p0<.25&&p1>=.25)name=PHASES[2];else if(p0<.5&&p1>=.5)name=PHASES[4];else if(p0<.75&&p1>=.75)name=PHASES[6];
+  else name=PHASES[m.phase<.25?1:m.phase<.5?3:m.phase<.75?5:7];
+  return{name,pct:Math.round(m.frac*100),phase:m.phase};}
+/*</astro>*/
+/* Moon as seen from New Zealand: a waxing moon is lit on the left. */
+function moonSVG(p){const r=7,c=8,k=Math.cos(2*Math.PI*p),rx=(Math.abs(k)*r).toFixed(2),left=p<.5,cres=k>0,o=left?0:1,ts=left?(cres?1:0):(cres?0:1);
+  return `<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#33433a" stroke="#8a998f" stroke-width=".8"/><path d="M${c} ${c-r}A${r} ${r} 0 0 ${o} ${c} ${c+r}A${rx} ${r} 0 0 ${ts} ${c} ${c-r}Z" fill="#f1e7b8"/></svg>`;}
+const windIco=deg=>deg==null?'':`<svg class="ico wind" viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(${Math.round(norm(deg+180))}deg)"><path d="M12 2l6.5 19L12 16.5 5.5 21z"/></svg>`;
+const rainIco='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4.5 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 3-6.5 6-11z" fill="#4a90c9"/></svg>';
+
+/* ---------- weather from Open-Meteo (free for non-commercial use; data CC BY 4.0) ---------- */
+const WX_F='https://api.open-meteo.com/v1/forecast',WX_A='https://archive-api.open-meteo.com/v1/archive';
+const WXK={temperature_2m:['t',1],relative_humidity_2m:['rh',0],precipitation:['p',1],precipitation_probability:['pp',0],weather_code:['c',0],pressure_msl:['pr',0],cloud_cover:['cc',0],visibility:['v',-2],wind_speed_10m:['ws',0],wind_direction_10m:['wd',0],wind_gusts_10m:['wg',0],snowfall:['sn',1],freezing_level_height:['fz',-1]};
+const WX_SAFE=['temperature_2m','relative_humidity_2m','precipitation','weather_code','pressure_msl','cloud_cover','wind_speed_10m','wind_direction_10m','wind_gusts_10m','snowfall'];
+async function wxFetch(lat,lng,start,end,archive,safe){
+  const vars=archive||safe?WX_SAFE:Object.keys(WXK);
+  const q=new URLSearchParams({latitude:(+lat).toFixed(3),longitude:(+lng).toFixed(3),hourly:vars.join(','),timezone:'Pacific/Auckland',timeformat:'unixtime',wind_speed_unit:'kmh',start_date:start,end_date:end});
+  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),20000);let r;
+  try{r=await fetch((archive?WX_A:WX_F)+'?'+q,{signal:ctl.signal});}finally{clearTimeout(tm);}
+  if(r.status===400&&!archive&&!safe)return wxFetch(lat,lng,start,end,false,true);
+  if(!r.ok)throw new Error('weather '+r.status);
+  const j=await r.json();if(!j||j.error||!j.hourly)throw new Error((j&&j.reason)||'weather');
+  const H=j.hourly,T=H.time||[],out={};
+  T.forEach((ts,i)=>{const d=new Date(ts*1000),k=dayKey(d),hr=d.getHours(),day=out[k]||(out[k]={});
+    for(const v of vars){const arr=H[v];if(!arr)continue;const [s,dp]=WXK[v],x=arr[i];const val=x==null||!isFinite(x)?null:dp>=0?+(+x).toFixed(dp):Math.round(x/10**-dp)*10**-dp;(day[s]||(day[s]=Array(24).fill(null)))[hr]=val;}});
+  return out;}
+const areaWx=new Map();
+async function getAreaWx(lat,lng,day){
+  const k=`${(+lat).toFixed(2)},${(+lng).toFixed(2)},${day}`,hit=areaWx.get(k),t=todayYmd();
+  if(hit&&(hit.fin||Date.now()-hit.at<3*36e5))return hit.h;
+  if(!navigator.onLine||day>addD(t,15))return hit?hit.h:null;
+  try{const data=await wxFetch(lat,lng,day,day,day<addD(t,-92));const h=data[day]||null;areaWx.set(k,{h,at:Date.now(),fin:day<t});return h;}catch(e){return hit?hit.h:null;}}
+const WMO=c=>c==null?'':c===0?'Sunny':c===1?'Mostly sunny':c===2?'Partly cloudy':c===3?'Cloudy':c===45||c===48?'Fog':c>=51&&c<=57?'Drizzle':c>=61&&c<=67?'Rain':c>=71&&c<=77?'Snow':c>=80&&c<=82?'Showers':c===85||c===86?'Snow showers':c>=95?'Thunderstorms':'';
+const WETW=new Set(['Drizzle','Rain','Snow','Showers','Snow showers','Thunderstorms']);
+const D8=['N','NE','E','SE','S','SW','W','NW'];
+const D8NAME={N:'North',NE:'North-east',E:'East',SE:'South-east',S:'South',SW:'South-west',W:'West',NW:'North-west'};
+const pctl=(arr,p)=>{if(!arr.length)return null;const a=[...arr].sort((x,y)=>x-y);return a[Math.min(a.length-1,Math.max(0,Math.round(p*(a.length-1))))];};
+const r5=v=>v==null?null:v<10?Math.round(v):Math.round(v/5)*5;
+const sum=a=>a.reduce((s,v)=>s+v,0);
+/* Summarise hours of model weather. Wind, visibility, cloud and weather words use daylight hours; temperature and rain use the whole day. */
+function wxStats(hours){
+  let L=hours.filter(x=>x.light);if(!L.length)L=hours;
+  const num=(arr,k)=>arr.map(x=>x[k]).filter(v=>v!=null&&isFinite(v));
+  const t=num(hours,'t'),ws=num(L,'ws'),wg=num(L,'wg'),p=num(hours,'p'),pp=num(hours,'pp'),v=num(L,'v'),cc=num(L,'cc'),rh=num(L,'rh'),sn=num(hours,'sn'),fz=num(L,'fz');
+  if(!t.length&&!ws.length)return null;
+  let u=0,w=0,nDir=0;const hist=Array(8).fill(0);
+  for(const x of L){if(x.ws==null||x.wd==null)continue;u+=x.ws*Math.sin(x.wd*RAD);w+=x.ws*Math.cos(x.wd*RAD);hist[Math.round(norm(x.wd)/45)%8]++;nDir++;}
+  const meanWs=ws.length?sum(ws)/ws.length:0;let dir='',dirDeg=null;
+  if(nDir){dirDeg=norm(Math.atan2(u,w)/RAD);const order=hist.map((n,i)=>[n,i]).sort((a,b)=>b[0]-a[0]),[,i1]=order[0],[n2,i2]=order[1];dir=D8[i1];
+    if(n2>=Math.max(2,nDir*.25)&&(Math.abs(i1-i2)===1||Math.abs(i1-i2)===7))dir+='–'+D8[i2];if(meanWs<4)dir='Light and variable';}
+  const cnt={};for(const x of L){const k=WMO(x.c);if(k)cnt[k]=(cnt[k]||0)+1;}
+  const ks=Object.entries(cnt).sort((a,b)=>b[1]-a[1]),dry=ks.filter(([k])=>!WETW.has(k)),wet=ks.filter(([k])=>WETW.has(k));let words='';
+  if(wet.length&&sum(wet.map(x=>x[1]))>=L.length*.5)words=wet[0][0]+(dry.length?`, ${dry[0][0].toLowerCase()} at times`:'');
+  else if(dry.length)words=dry[0][0]+(wet.length?`, ${wet[0][0].toLowerCase()} at times`:'');else if(wet.length)words=wet[0][0];
+  const vm=pctl(v,.5),vmin=v.length?Math.min(...v):null,visW=vm==null?'':vm>=10000?'Good':vm>=4000?'OK':vm>=1000?'Poor':'Very poor';
+  const prL=L.filter(x=>x.pr!=null);
+  return{tMin:t.length?Math.min(...t):null,tMax:t.length?Math.max(...t):null,wsLo:r5(pctl(ws,.2)),wsHi:r5(pctl(ws,.8)),gust:wg.length?Math.round(Math.max(...wg)):null,dir,dirDeg,meanWs,words,
+    vis:vm==null?'':visW+(vmin!=null&&vmin<1000&&vm>=4000?', fog at times':''),visKm:vm==null?null:vm/1000,rain:p.length?sum(p):null,pop:pp.length?Math.max(...pp):null,
+    cloud:cc.length?Math.round(sum(cc)/cc.length):null,rh:rh.length?Math.round(sum(rh)/rh.length):null,pr0:prL.length?prL[0].pr:null,pr1:prL.length?prL[prL.length-1].pr:null,snow:sn.length?sum(sn):null,fz:fz.length?Math.min(...fz):null};}
+const fmtRain=s=>s.rain==null?'':`${s.rain.toFixed(s.rain<10?1:0)} mm${s.pop!=null?` · ${s.pop}% chance`:''}`;
+
+/* ---------- hunting diary ---------- */
+const AREAS=['Sika','Red deer','Fallow','Sambar','Rusa','White-tail','Wapiti','Mixed','Other'];
+const areaLabel=a=>!a?'':a==='Mixed'||a==='Other'||/deer$/i.test(a)?a:a+' deer';
+const RES={shot:{label:'Shot',c:'#c4352b'},seen:{label:'Seen',c:'#ff5a1f'},none:{label:'Blank',c:'#7d8a80'},plan:{label:'Planned',c:'#2b7bb9'},now:{label:'On now',c:'#2f7d4f'}};
+const REC_F=[['moon','Moon'],['ws','Wind speed'],['temp','Temp'],['wd','Wind direction'],['vis','Visibility'],['wx','Weather conditions']];
+const OUT_F=[['seen','Deer spotting'],['shot','Deer shot'],['spotLoc','Spotting location'],['spotTime','Spotting time & date'],['huntLocs','Hunting locations'],['dist','Shooting distance']];
+const placeKey=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
+function newHunt(o){const t=todayYmd();return{id:newId(),place:'',area:'',start:t,end:t,loc:null,party:'',rec:{},out:{},result:'',notes:'',wx:{},created:Date.now(),src:'app',...o};}
+function huntState(h){const t=todayYmd();return h.start>t?'plan':(h.end||h.start)>=t?'now':(h.result||'none');}
+const huntDays=h=>dayList(h.start,h.end||h.start);
+const RUT_OF={'Sika':'Sika','Fallow':'Fallow','White-tail':'White-tail','Wapiti':'Wapiti','Rusa':'Rusa','Sambar':'Sambar'};
+/* rut windows from DOC (see the Species tab); otherwise the red deer seasons: solitary Nov–Feb, group May–Oct */
+function deerSeason(day,area){const D=pYmd(day),doy=Math.floor((D-new Date(D.getFullYear(),0,0))/864e5),r=RUT.find(x=>x[0]===(RUT_OF[area]||'Red deer'));
+  if(r){if(doy>=r[1]&&doy<=r[2])return 'Rut (the roar)';if(doy>r[2]&&doy<=r[2]+30)return 'Post-rut';if(doy<r[1]&&doy>=r[1]-30)return 'Pre-rut';}
+  const m=D.getMonth();return m>=10||m<=1?'Solitary season':m>=4&&m<=9?'Group season':'Pre-rut';}
+function dayHours(h,d){const w=h.wx&&h.wx[d];if(!w||!w.h)return null;const D=pYmd(d),sun=h.loc?sunTimes(new Date(D.getFullYear(),D.getMonth(),D.getDate(),12),h.loc.lat,h.loc.lng):null,out=[];
+  for(let i=0;i<24;i++){const at=new Date(D.getFullYear(),D.getMonth(),D.getDate(),i,30),o={i,light:sun&&sun.dawn&&sun.dusk?at>=sun.dawn&&at<=sun.dusk:i>=6&&i<=20};for(const k in w.h)o[k]=w.h[k]?w.h[k][i]:null;out.push(o);}return out;}
+function huntAuto(h){const days=huntDays(h),hrs=[];for(const d of days){const x=dayHours(h,d);if(x)hrs.push(...x);}
+  const st=hrs.length?wxStats(hrs):null,m0=moonDay(pYmd(days[0])),m1=moonDay(pYmd(days[days.length-1]));
+  const a={moon:m0.name===m1.name?`${m0.name}, ${m0.pct}% lit`:`${m0.name} to ${m1.name.toLowerCase()}`,ws:'',temp:'',wd:'',vis:'',wx:'',rain:'',st,have:hrs.length>0};
+  if(st){if(st.wsHi!=null)a.ws=`${st.wsLo===st.wsHi?st.wsHi:st.wsLo+'–'+st.wsHi} km/h${st.gust!=null&&st.gust>=st.wsHi+10?`, gusts ${st.gust} km/h`:''}`;
+    if(st.tMin!=null)a.temp=`${Math.round(st.tMin)}–${Math.round(st.tMax)}°C`;a.wd=st.dir;a.vis=st.vis;a.wx=st.words;a.rain=fmtRain(st);}
+  return a;}
+function thermTimes(D,loc,cloud){const sun=sunTimes(new Date(D.getFullYear(),D.getMonth(),D.getDate(),12),loc.lat,loc.lng);if(!sun.rise||!sun.set)return null;const k=cloud!=null&&cloud>=70?1.5:1,[a,b]=ASPECT_T.flat,q=t=>new Date(Math.round(t/9e5)*9e5);return{up:q(sun.rise.getTime()+a*k*36e5),down:q(sun.set.getTime()-b*k*36e5)};}
+
+let wxBusy=false;
+/* Fetch weather for hunt days within reach: forecast up to 15 days ahead, model data for the last 92 days, and historical model data before that. A day is final once it has been fetched after it ended. */
+async function refreshDiaryWx(force,only){
+  if(wxBusy||!navigator.onLine)return;wxBusy=true;let changed=false;
+  try{const t=todayYmd(),lo=addD(t,-92),hi=addD(t,15);
+    for(const h of S.hunts){if(only&&h.id!==only)continue;if(!h.loc)continue;h.wx=h.wx||{};
+      const need=huntDays(h).filter(d=>{if(d>hi)return false;const w=h.wx[d];if(!w)return true;if(w.fin)return false;return force||Date.now()-(w.at||0)>2*36e5;});
+      if(!need.length)continue;
+      for(const [gi,g] of [need.filter(d=>d<lo),need.filter(d=>d>=lo)].entries()){if(!g.length)continue;const archive=gi===0;
+        try{const data=await wxFetch(h.loc.lat,h.loc.lng,g[0],g[g.length-1],archive);for(const d of g)if(data[d]){h.wx[d]={src:archive?'archive':'forecast',at:Date.now(),fin:archive||d<t,h:data[d]};changed=true;}}catch(e){h.wxErr=Date.now();}}}
+  }finally{wxBusy=false;}
+  if(changed){save();if(S.tab==='diary')renderDiary();reopenHunt();}
+}
+function reopenHunt(){const m=$('#sheetBody [data-hunt]');if(!m||$('#sheet').hidden)return;const sc=$('.panel').scrollTop;openHunt(m.dataset.hunt);$('.panel').scrollTop=sc;}
+
+function renderDiary(){
+  const t=todayYmd(),hs=[...S.hunts].sort((a,b)=>b.start.localeCompare(a.start)||b.created-a.created);
+  const up=hs.filter(h=>(h.end||h.start)>=t).sort((a,b)=>a.start.localeCompare(b.start));
+  $('#dNext').innerHTML=up.length?nextCard(up[0],up.length-1):'';
+  if(!hs.length)$('#dList').innerHTML='<div class="empty">No hunts yet. Plan your next hunt, or bring your diary across with Import from Notes.</div>';
+  else{let html='<ul class="list">',yr='';for(const h of hs){const y=h.start.slice(0,4);if(y!==yr){yr=y;html+=`<li class="mhead">${y}</li>`;}html+=huntRow(h);}$('#dList').innerHTML=html+'</ul>';}
+  renderPatterns();
+}
+function huntRow(h){const st=huntState(h),r=RES[st]||RES.none,a=huntAuto(h),wd=h.rec.wd||a.wd;
+  const bits=[h.area?areaLabel(h.area):'',h.rec.moon||a.moon.replace(/, \d+% lit$/,''),wd?`wind ${wd}`:''].filter(Boolean);
+  return `<li><button type="button" class="row" data-h="${esc(h.id)}"><span class="tag" style="--c:${r.c}">${r.label}</span><span class="rm"><b>${esc(fmtRange(h.start,h.end))} · ${esc(h.place||'Hunt')}</b><small>${esc(bits.join(' · '))}</small></span>${moonSVG(moonDay(pYmd(h.start)).phase)}</button></li>`;}
+function wxLine(h,d){const hrs=dayHours(h,d),s=hrs?wxStats(hrs):null,hi=addD(todayYmd(),15);
+  if(!s)return `<span>${!h.loc?'Set the location to get the forecast':d>hi?`Forecast from ${fDay(addD(d,-15))}`:navigator.onLine?'Getting the forecast…':'Forecast needs reception'}</span>`;
+  return `<span>${windIco(s.dirDeg)}${esc(s.dir||'—')}${s.wsHi!=null?` ${s.wsLo===s.wsHi?s.wsHi:s.wsLo+'–'+s.wsHi} km/h`:''}${s.gust!=null&&s.wsHi!=null&&s.gust>=s.wsHi+10?`, gusts ${s.gust}`:''}</span>${s.tMin!=null?`<span>${Math.round(s.tMin)}–${Math.round(s.tMax)}°C</span>`:''}<span>${rainIco}${esc(fmtRain(s))}</span>${s.vis?`<span>Visibility ${esc(s.vis.toLowerCase())}</span>`:''}${s.words?`<span>${esc(s.words)}</span>`:''}`;}
+function nextCard(h,more){
+  const t=todayYmd(),st=huntState(h),days=huntDays(h),n=daysBetween(t,h.start);
+  const kick=st==='now'?`On now · day ${daysBetween(h.start,t)+1} of ${days.length}`:n===1?'Tomorrow':`In ${n} days`;
+  const ats=days.map(d=>h.wx&&h.wx[d]&&h.wx[d].at).filter(Boolean),upd=!h.loc?'':ats.length?`Forecast updated ${fDate(Math.max(...ats))}, ${fTime(Math.max(...ats))}. Open-Meteo model data.`:'';
+  const rows=days.slice(0,7).map(d=>{const D=pYmd(d),m=moonDay(D);return `<div class="wxr"><div class="dd"><b>${D.toLocaleDateString('en-NZ',{weekday:'short'})}</b><small>${D.getDate()} ${MONTHS[D.getMonth()]}</small></div><div class="wxl"><span>${moonSVG(m.phase)}${esc(m.name)} ${m.pct}%</span>${wxLine(h,d)}</div></div>`;}).join('');
+  return `<div class="nextcard"><div class="in"><p class="kick">${kick}${more?` · ${more} more planned`:''}</p><h3>${esc(h.place||'Next hunt')}</h3><p class="sub">${esc(fmtRange(h.start,h.end))}${h.area?' · '+esc(areaLabel(h.area)):''}${h.party?' · '+esc(h.party):''}</p><div class="wxrows">${rows}</div>${upd?`<p class="sub" style="font-size:13px;margin:0">${upd}</p>`:''}
+    <div class="gbtns" style="margin-top:10px"><button type="button" data-open="${esc(h.id)}">Open</button>${st==='now'?'<button type="button" data-log="1">Log a sighting</button>':''}${h.loc?`<button type="button" data-zones="${esc(h.id)}">Deer zones</button><button type="button" data-refresh="${esc(h.id)}">Refresh</button>`:`<button type="button" data-setloc="${esc(h.id)}">Set location</button>`}</div></div></div>`;}
+function dayBox(h,d){
+  const D=pYmd(d),m=moonDay(D),loc=h.loc,sun=loc?sunTimes(new Date(D.getFullYear(),D.getMonth(),D.getDate(),12),loc.lat,loc.lng):null,mt=loc?AST.moonTimes(D,loc.lat,loc.lng):null,hrs=dayHours(h,d),s=hrs?wxStats(hrs):null;
+  let o=`<div class="daybox"><h4>${fDay(d)}</h4><p class="wxl" style="margin:0 0 6px"><span>${moonSVG(m.phase)}${esc(m.name)}, ${m.pct}% lit</span>${mt?(mt.always?`<span>Moon ${mt.always==='up'?'up all day':'down all day'}</span>`:`<span>Moonrise ${fTime(mt.rise)}</span><span>Moonset ${fTime(mt.set)}</span>`):''}</p>`;
+  if(sun)o+=`<div class="sun" style="margin:8px 0">${[['First light',sun.dawn],['Sunrise',sun.rise],['Sunset',sun.set],['Last light',sun.dusk]].map(([l,t])=>`<div><span>${l}</span><b>${fTime(t)}</b></div>`).join('')}</div>`;
+  if(s){const kh=[...new Set([sun&&sun.dawn?sun.dawn.getHours():6,9,12,15,sun&&sun.dusk?Math.min(23,sun.dusk.getHours()):20])].sort((a,b)=>a-b);
+    o+=`<div class="kt">${kh.map(i=>{const x=hrs[i];return `<div><span>${hourLabel(i)}</span><b>${x.t!=null?Math.round(x.t)+'°':'—'}</b>${windIco(x.wd)}<span>${x.wd!=null?D8[Math.round(norm(x.wd)/45)%8]:''} ${x.ws!=null?Math.round(x.ws):''}${x.wg!=null&&x.ws!=null&&x.wg>=x.ws+10?'–'+Math.round(x.wg):''}</span>${x.p?`<span>${x.p} mm</span>`:''}</div>`;}).join('')}</div><p class="hint" style="margin:2px 0 6px">Wind in km/h, from the direction shown, with gusts after the dash.</p>`;
+    const ex=[s.rain!=null?`Rain ${fmtRain(s)}`:'',s.cloud!=null?`Cloud ${s.cloud}%`:'',s.rh!=null?`Humidity ${s.rh}%`:'',s.pr0!=null?`Pressure ${s.pr0}→${s.pr1} hPa${s.pr1-s.pr0>=3?', rising':s.pr1-s.pr0<=-3?', falling':', steady'}`:'',s.visKm!=null?`Visibility ${s.vis.toLowerCase()} (${s.visKm>=20?'20+':Math.round(s.visKm)} km)`:'',s.fz!=null&&s.fz<3000?`Freezing level ${Math.round(s.fz/50)*50} m`:'',s.snow?`Snow ${s.snow.toFixed(1)} cm`:''].filter(Boolean);
+    o+=`<p class="wxl" style="margin:0">${ex.map(x=>`<span>${esc(x)}</span>`).join('')}</p>`;
+    if(s.dirDeg!=null&&s.meanWs>=4)o+=`<p class="hint" style="margin:6px 0 0">Wind mostly from the ${DNAME[dirOf(s.dirDeg)]}: plan to come in from the ${DNAME[dirOf(s.dirDeg+180)]}, walking into it, and come down on deer from above where you can.</p>`;
+    const th=thermTimes(D,loc,s.cloud);if(th)o+=`<p class="hint">Thermals (rule of thumb for open faces): air drains downhill until about ${fTime(th.up)}, rises until about ${fTime(th.down)}, then drains again. Shaded faces turn later.</p>`;}
+  else o+=`<p class="hint">${!loc?"Set the hunt's location to get weather, sun and moon times.":d>addD(todayYmd(),15)?`The forecast for this day starts on ${fDay(addD(d,-15))}.`:navigator.onLine?'Getting the weather…':'The weather fills in when you have reception.'}</p>`;
+  return o+'</div>';}
+function srcLine(h){const ws=huntDays(h).map(d=>h.wx&&h.wx[d]).filter(Boolean);if(!ws.length)return '';const arc=ws.some(w=>w.src==='archive'),fin=ws.every(w=>w.fin),at=Math.max(...ws.map(w=>w.at||0));
+  return `Weather from Open-Meteo: ${fin?(arc?'historical model data':'model data for the days')+', saved':`forecast as of ${fDate(at)}, ${fTime(at)}, which updates until each day is over`}. It's worked out for the spot you set, not read from a weather station.`;}
+function openHunt(id){
+  const h=S.hunts.find(z=>z.id===id);if(!h)return;h.rec=h.rec||{};h.out=h.out||{};
+  const a=huntAuto(h),st=huntState(h),r=RES[st]||RES.none,dash='<span class="muted">—</span>';
+  const val=k=>h.rec[k]?`${esc(h.rec[k])}<small>yours</small>`:a[k]?`${esc(a[k])}<small>auto</small>`:dash;
+  const rows=[...REC_F.map(([k,l])=>[l,val(k)]),['Rain',a.rain?`${esc(a.rain)}<small>auto</small>`:dash],['Season',esc(deerSeason(h.start,h.area))],...OUT_F.map(([k,l])=>[l,h.out[k]?esc(h.out[k]):dash]),['Hunting party',h.party?esc(h.party):dash]];
+  if(h.notes)rows.push(['Notes',esc(h.notes).replace(/\n/g,'<br>')]);
+  const inH=ts=>{const k=dayKey(ts);return k>=h.start&&k<=(h.end||h.start);},logs=S.entries.filter(e=>inH(e.ts)),trks=S.tracks.filter(t=>inH(t.created));
+  const loc=h.loc?(()=>{const [E,N]=nztm(h.loc.lat,h.loc.lng);return `E ${Math.round(E)} N ${Math.round(N)}`;})():'No location set';
+  sheet(fmtRange(h.start,h.end),`<div data-hunt="${esc(h.id)}" hidden></div><p class="htitle">${esc(h.place||'Hunt')}</p>
+   <p class="hint" style="margin-top:0"><span class="tag" style="--c:${r.c}">${r.label}</span> ${esc([h.area?areaLabel(h.area)+' area':'',loc].filter(Boolean).join(' · '))}</p>
+   <div class="row" style="margin:8px 0 4px"><button type="button" class="btn small primary" id="hEdit">Edit</button><button type="button" class="btn small ghost" id="hCopy">Copy as text</button>${h.loc?'<button type="button" class="btn small ghost" id="hMap">Map</button><button type="button" class="btn small ghost" id="hZones">Deer zones</button>':'<button type="button" class="btn small ghost" id="hLoc">Set location</button>'}</div>
+   <p class="dsec">Hunting conditions</p><dl class="cond">${rows.map(([l,v])=>`<dt>${l}</dt><dd>${v}</dd>`).join('')}</dl>
+   ${logs.length||trks.length?`<p class="dsec">From your log</p><ul class="slist">${logs.map(e=>`<li><i class="dot" style="--c:${(TYPES[e.type]||TYPES.sighting).c}"></i><button type="button" class="go" data-e="${esc(e.id)}"><b>${esc(entryTitle(e))}</b><small>${esc(fDate(e.ts)+', '+fTime(e.ts)+(e.place?' · '+e.place:''))}</small></button></li>`).join('')}${trks.map(t=>`<li><i class="ln" style="--c:${t.color||'#2b7bb9'}"></i><button type="button" class="go" data-t="${esc(t.id)}"><b>${esc(t.name)}</b><small>${fmtDist(t.dist||pathLen(t.pts))}</small></button></li>`).join('')}</ul>`:''}
+   <p class="dsec">Day by day</p>${huntDays(h).map(d=>dayBox(h,d)).join('')}
+   <p class="hint">${esc(srcLine(h))}</p>
+   <div class="foot"><button type="button" class="btn ghost danger" id="hDel">Delete hunt</button></div>`);
+  $('#hEdit').onclick=()=>editHunt(h);
+  $('#hCopy').onclick=()=>copyOut(huntText(h),'Copy this hunt','Copied. Paste it into Notes.');
+  if(h.loc){$('#hMap').onclick=()=>{closeSheet();flyTo(h.loc.lat,h.loc.lng,14);};$('#hZones').onclick=()=>{closeSheet();zonesForHunt(h);};}
+  else $('#hLoc').onclick=()=>{closeSheet();startPlacing('hunt',h.id);};
+  $('#sheetBody').querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const e=S.entries.find(z=>z.id===b.dataset.e);if(e)openEntry(e.type,e);});
+  $('#sheetBody').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>openTrackItem(b.dataset.t));
+  $('#hDel').onclick=()=>confirmSheet(`Delete this hunt?`,`This removes ${fmtRange(h.start,h.end)} at ${h.place||'this place'} from your diary.`,'Delete',()=>{S.hunts=S.hunts.filter(z=>z.id!==h.id);save();renderDiary();renderMapData();toast('Hunt deleted','Undo',()=>{S.hunts.push(h);save();renderDiary();renderMapData();});});
+}
+function hLocText(loc){if(!loc)return 'No location yet';const [E,N]=nztm(loc.lat,loc.lng);return `Location: E ${Math.round(E)} N ${Math.round(N)}`;}
+function editHunt(h0){
+  const isNew=!h0,last=[...S.hunts].sort((a,b)=>b.created-a.created)[0];
+  const h=h0?JSON.parse(JSON.stringify(h0)):newHunt({place:last?last.place:'',area:last?last.area:'',end:addD(todayYmd(),1)});
+  if(isNew&&h.place)h.loc=S.places[placeKey(h.place)]||null;h.rec=h.rec||{};h.out=h.out||{};
+  const places=[...new Set(S.hunts.map(z=>z.place).filter(Boolean))].slice(0,80),a=huntAuto(h);
+  sheet(isNew?'Plan a hunt':'Edit hunt',`<form id="hf" class="form" novalidate>
+   <label>Place<input id="hfPlace" list="hPlaces" value="${esc(h.place)}" placeholder="Hut, track or block" autocomplete="off"></label><datalist id="hPlaces">${places.map(p=>`<option value="${esc(p)}">`).join('')}</datalist>
+   <div class="row2"><label>Deer area<select id="hfArea"><option value="">Not set</option>${AREAS.map(x=>`<option${x===h.area?' selected':''}>${x}</option>`).join('')}</select></label><label>Hunting party<input id="hfParty" value="${esc(h.party)}" placeholder="Alone, or names"></label></div>
+   <div class="row2"><label>First day<input type="date" id="hfStart" value="${h.start}"></label><label>Last day<input type="date" id="hfEnd" value="${h.end||h.start}"></label></div>
+   <div class="pinline"><span id="hfLocTxt">${esc(hLocText(h.loc))}</span><span class="row"><button type="button" class="btn small ghost" id="hfGps">Use GPS</button><button type="button" class="btn small ghost" id="hfPick">Pick on map</button>${S.pins.length?`<select id="hfPin" style="width:auto;min-height:40px"><option value="">From a pin…</option>${S.pins.map(p=>`<option value="${esc(p.id)}">${esc(p.name||(PIN_TYPES[p.type]||PIN_TYPES.other).label)}</option>`).join('')}</select>`:''}</span></div>
+   <p class="hint" style="margin-top:-6px">The location gives you the weather, sun and moon times, and deer zones for the hunt.</p>
+   <div class="fgrp"><h4>What happened</h4>${OUT_F.map(([k,l])=>k==='seen'?`<label>${l}<textarea id="hfo_${k}" rows="2">${esc(h.out[k]||'')}</textarea></label>`:`<label>${l}<input id="hfo_${k}" value="${esc(h.out[k]||'')}" autocomplete="off"></label>`).join('')}
+    <div class="field"><span>Result</span><div class="seg" id="hfRes" role="group" aria-label="Result"><button type="button" data-v="shot">Shot</button><button type="button" data-v="seen">Seen</button><button type="button" data-v="none">Blank</button></div></div></div>
+   <div class="fgrp"><h4>Hunting conditions</h4><p class="hint" style="margin:-4px 0 0">Leave a box empty to use the automatic value shown in it. Type what you saw to override it.</p>
+    ${REC_F.map(([k,l])=>`<label>${l}<input id="hfr_${k}" value="${esc(h.rec[k]||'')}" placeholder="${esc(a[k]||(h.loc?'Fills in automatically':'Automatic once the location is set'))}" autocomplete="off"></label>`).join('')}</div>
+   <label>Notes<textarea id="hfNotes" rows="3">${esc(h.notes||'')}</textarea></label>
+   <div class="foot">${isNew?'':'<button type="button" class="btn ghost danger" id="hfDel">Delete</button>'}<button type="button" class="btn ghost" data-close>Cancel</button><button class="btn primary" type="submit">${isNew?'Save hunt':'Save'}</button></div></form>`);
+  segSet('#hfRes',h.result);
+  $('#hfRes').onclick=e=>{const b=e.target.closest('button[data-v]');if(!b)return;h.result=h.result===b.dataset.v?'':b.dataset.v;segSet('#hfRes',h.result);};
+  const showLoc=()=>{$('#hfLocTxt').textContent=hLocText(h.loc);};
+  $('#hfPlace').addEventListener('change',()=>{const k=placeKey($('#hfPlace').value);if(!h.loc&&S.places[k]){h.loc=S.places[k];showLoc();toast('Location from your earlier hunt there');}});
+  $('#hfGps').onclick=async()=>{const f=await getFix();if(f){h.loc={lat:+f.lat.toFixed(6),lng:+f.lng.toFixed(6)};showLoc();}};
+  const pinSel=$('#hfPin');if(pinSel)pinSel.onchange=()=>{const p=S.pins.find(z=>z.id===pinSel.value);if(p){h.loc={lat:p.lat,lng:p.lng};showLoc();}};
+  const collect=()=>{h.place=$('#hfPlace').value.trim();h.area=$('#hfArea').value;h.party=$('#hfParty').value.trim();let s=$('#hfStart').value||todayYmd(),e=$('#hfEnd').value||s;if(e<s)[s,e]=[e,s];if(daysBetween(s,e)>30)e=addD(s,30);h.start=s;h.end=e;
+    for(const [k] of OUT_F)h.out[k]=$('#hfo_'+k).value.trim();for(const [k] of REC_F)h.rec[k]=$('#hfr_'+k).value.trim();h.notes=$('#hfNotes').value.trim();};
+  const commit=()=>{collect();const i=S.hunts.findIndex(z=>z.id===h.id),prev=i>=0?S.hunts[i]:null;
+    if(prev&&(JSON.stringify(prev.loc)!==JSON.stringify(h.loc)))h.wx={};else if(prev){const keep={};for(const d of huntDays(h))if(h.wx&&h.wx[d])keep[d]=h.wx[d];h.wx=keep;}
+    if(i>=0)S.hunts[i]=h;else S.hunts.push(h);if(h.loc&&h.place)S.places[placeKey(h.place)]=h.loc;save();askPersist();};
+  $('#hfPick').onclick=()=>{commit();closeSheet();renderDiary();startPlacing('hunt',h.id);};
+  $('#hf').onsubmit=ev=>{ev.preventDefault();commit();closeSheet();renderDiary();renderMapData();openHunt(h.id);refreshDiaryWx(false,h.id);toast(isNew?'Hunt saved':'Saved');};
+  if(!isNew)$('#hfDel').onclick=()=>{closeSheet();const old=S.hunts.find(z=>z.id===h.id);S.hunts=S.hunts.filter(z=>z.id!==h.id);save();renderDiary();renderMapData();if(old)toast('Hunt deleted','Undo',()=>{S.hunts.push(old);save();renderDiary();renderMapData();});};
+}
+function zonesForHunt(h){if(!h.loc)return;const D=pYmd(h.start),st=sunTimes(new Date(D.getFullYear(),D.getMonth(),D.getDate(),12),h.loc.lat,h.loc.lng),m=st.dawn?Math.ceil((st.dawn.getHours()*60+st.dawn.getMinutes())/15)*15:360;
+  S.zt={d:h.start,m};S.prefs.layers.zones=true;save();go('map');gps.follow=false;renderGps();setTimeout(()=>{if(map){map.setView([h.loc.lat,h.loc.lng],14);applyLayers();redrawAids();}},150);}
+async function copyOut(text,title,okMsg){try{await navigator.clipboard.writeText(text);toast(okMsg||'Copied');}catch(e){sheet(title||'Copy',`<textarea class="csvbox" readonly rows="14">${esc(text)}</textarea><p class="hint">Select all of it and copy.</p>`);}}
+function huntText(h){const a=huntAuto(h),v=k=>(h.rec&&h.rec[k])||a[k]||'',o=k=>(h.out&&h.out[k])||'',area=h.area?` (${areaLabel(h.area).replace(/\b\w/g,c=>c.toUpperCase())} Area)`:'';
+  const L=[`${fmtRange(h.start,h.end,'-')} - ${h.place||'Hunt'}${area}`,'','HUNTING CONDITIONS',`Moon\t${v('moon')}`,`Wind Speed\t${v('ws')}`,`Temp\t${v('temp')}`,`Wind Direction\t${v('wd')}`,`Visibility\t${v('vis')}`,`Weather Conditions\t${v('wx')}`,`Season\t${deerSeason(h.start,h.area)}`,
+    `Deer Spotting\t${o('seen')}`,`Deer shot\t${o('shot')}`,`Spotting Location\t${o('spotLoc')}`,`Spotting Time&date\t${o('spotTime')}`,`Hunting Party\t${h.party||''}`,`Hunting Locations\t${o('huntLocs')}`,`Shooting Distance\t${o('dist')}`];
+  if(a.rain&&!(h.rec&&h.rec.wx))L.push(`Rain\t${a.rain}`);if(h.notes)L.push(`Notes\t${h.notes.replace(/\n/g,' / ')}`);return L.join('\n');}
+const diaryText=()=>'Hunting Diary\n\n'+[...S.hunts].sort((a,b)=>a.start.localeCompare(b.start)).map(huntText).join('\n\n');
+
+/*<notes>*/
+/* Read hunts pasted from a notes diary: a line such as "24-26 Jan 2026 - Kaweka Flats Bivy (Sika Deer Area)" starts each hunt, followed by lines of "Label<tab>value". */
+const NOTE_MON={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+const noteMon=s=>{const k=String(s||'').toLowerCase().slice(0,3);return k in NOTE_MON?NOTE_MON[k]:-1;};
+const NOTE_KEYS=[['moon phase','moon'],['moon','moon'],['wind speed','ws'],['windspeed','ws'],['temperature','temp'],['temp','temp'],['wind direction','wd'],['wind dir','wd'],['visibility','vis'],['weather conditions','wx'],['weather','wx'],['conditions','wx'],['deer spotting','seen'],['deer spotted','seen'],['deer seen','seen'],['deer shot','shot'],['shot','shot'],['spotting location','spotLoc'],['location','spotLoc'],['spotting time & date','spotTime'],['spotting time and date','spotTime'],['spotting time','spotTime'],['time of spotting','spotTime'],['date of spotting','spotDate'],['hunting party','party'],['party','party'],['hunting locations','huntLocs'],['hunting location','huntLocs'],['shooting distance','dist'],['shot distance','dist'],['distance','dist'],['notes','notes'],['deer','seen']];
+const NOTE_RX=NOTE_KEYS.map(([p,f])=>{const body=p.split(' ').map(w=>w==='&'?'&':w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\s*');return{f,len:p.length,full:new RegExp('^'+body+'\\s*:?$','i'),pre:new RegExp('^'+body+'(?=[\\s:]|$)[\\s:]*','i')};}).sort((a,b)=>b.len-a.len);
+const NOTE_EMPTY=/^(?:-+|—|km\/?h(?:r)?|deg(?:rees)?|°c?|n\/a)?$/i;
+const NOTE_WX=/^(rain(?:ing|y)?|snow(?:ing|y)?|mist(?:y)?|fog(?:gy)?|sunny|fine|clear|cloud(?:y)?|overcast|showers?|drizzle|cold|hot|windy|frost(?:y)?|hail|humid|calm)\b/i;
+function noteKey(s){const c=String(s).trim();for(const r of NOTE_RX)if(r.full.test(c))return r.f;return null;}
+function noteKeyPrefix(line){const c=String(line).trim();for(const r of NOTE_RX){const m=c.match(r.pre);if(m){const v=c.slice(m[0].length).trim();if(v)return[r.f,v];}}return null;}
+function noteArea(s){const t=String(s||'');return /sika/i.test(t)?'Sika':/\bred\b/i.test(t)?'Red deer':/fallow/i.test(t)?'Fallow':/sambar/i.test(t)?'Sambar':/rusa/i.test(t)?'Rusa':/white/i.test(t)?'White-tail':/wapiti|elk/i.test(t)?'Wapiti':t.replace(/\s*deer\s*(area)?\s*$/i,'').trim();}
+function noteTitle(line){
+  let m=line.match(/^\s*(\d{1,2})\s+([A-Za-z]{3,9})\.?\s*[-–—]\s*(\d{1,2})\s+([A-Za-z]{3,9})\.?,?\s+(\d{4})\s*[-–—:]\s*(.+?)\s*$/),y,m1,d1,m2,d2,rest;
+  if(m){d1=+m[1];m1=noteMon(m[2]);d2=+m[3];m2=noteMon(m[4]);y=+m[5];rest=m[6];if(m1<0||m2<0)return null;}
+  else{m=line.match(/^\s*(\d{1,2})(?:\s*[-–—]\s*(\d{1,2}))?\s+([A-Za-z]{3,9})\.?,?\s+(\d{4})\s*[-–—:]\s*(.+?)\s*$/);if(!m)return null;d1=+m[1];d2=m[2]?+m[2]:d1;m1=m2=noteMon(m[3]);y=+m[4];rest=m[5];if(m1<0)return null;}
+  if(d1<1||d1>31||d2<1||d2>31||y<1990||y>2100)return null;
+  const p=n=>String(n).padStart(2,'0'),ys=m2<m1?y-1:y,start=`${ys}-${p(m1+1)}-${p(d1)}`,end=`${y}-${p(m2+1)}-${p(d2)}`;
+  let area='',place=rest;const pm=rest.match(/\(([^)]*)\)\s*$/);if(pm){area=noteArea(pm[1]);place=rest.slice(0,pm.index).trim();}
+  return{start,end:end<start?start:end,place,area};}
+function noteSmart(h,c){let m;
+  if((m=c.match(/^(.*?)\s*moon(?:\s*phase)?$/i))){if(m[1])h.rec.moon=m[1].trim();return true;}
+  if((m=c.match(/^(.*?)\s*wind\s*dir(?:ection)?$/i))){if(m[1])h.rec.wd=m[1].trim();return true;}
+  if((m=c.match(/^(.*?)\s*wind\s*speed$/i))){if(m[1])h.rec.ws=m[1].trim();return true;}
+  if(/^-?\d+(?:\.\d+)?\s*(?:°\s*c?|deg(?:rees)?)\b/i.test(c)||/^-?\d+(?:\.\d+)?\s*°/.test(c)){h.rec.temp=c;return true;}
+  if(NOTE_WX.test(c)){if(!(h.rec.wx||'').toLowerCase().split(/,\s*/).includes(c.toLowerCase()))h.rec.wx=h.rec.wx?h.rec.wx+', '+c:c;return true;}
+  return false;}
+function noteSet(h,k,v){if(k==='spotDate'){h.out.spotTime=(h.out.spotTime?h.out.spotTime+' · ':'')+v;return;}if(k==='party'){h.party=v;return;}if(k==='notes'){h.notes=(h.notes?h.notes+'\n':'')+v;return;}
+  if(['moon','ws','temp','wd','vis','wx'].includes(k))h.rec[k]=v;else h.out[k]=v;}
+function parseNotes(text){
+  const out=[];let h=null;
+  for(const raw of String(text||'').replace(/\r\n?/g,'\n').split('\n')){
+    const line=raw.replace(/\u00a0/g,' ').replace(/\s+$/,'');if(!line.trim())continue;
+    const t=noteTitle(line);if(t){h={...t,party:'',rec:{},out:{},notes:''};out.push(h);continue;}
+    if(!h)continue;if(/^\s*hunt\w*\s+conditions\s*:?\s*$/i.test(line))continue;
+    let cells=line.split('\t').map(s=>s.trim()).filter(Boolean);
+    if(cells.length===1&&/\S\s{2,}\S/.test(cells[0]))cells=cells[0].split(/\s{2,}/);
+    let key=noteKey(cells[0]),val=cells.slice(1).join(' ').trim();
+    if(!key&&cells.length===1){const kp=noteKeyPrefix(cells[0]);if(kp){key=kp[0];val=kp[1];}}
+    if(key){if(!NOTE_EMPTY.test(val))noteSet(h,key,val);continue;}
+    const left=cells.filter(c=>!noteSmart(h,c));if(left.length)h.notes=(h.notes?h.notes+'\n':'')+left.join(' · ');}
+  const none=/^(none|no|nil|nothing|0|zero)\b/i;
+  for(const x of out){const seen=!!x.out.seen&&!none.test(x.out.seen),kill=!!x.out.shot&&!none.test(x.out.shot)&&!/miss/i.test(x.out.shot);x.result=kill?'shot':seen?'seen':'none';}
+  return out;}
+/*</notes>*/
+function openImport(){
+  sheet('Import from Notes',`<p class="hint" style="margin-top:0">In Notes, open your hunting diary, tap in the text until the menu shows Select All, then Copy, and paste it below. Each hunt starts with a line like "24-26 Jan 2026 - Kaweka Flats Bivy (Sika Deer Area)". Your diary stays on this phone.</p>
+   <label>Your diary<textarea id="impTxt" rows="9" placeholder="Paste your diary here"></textarea></label><p class="hint" id="impInfo"></p>
+   <div class="foot"><button type="button" class="btn ghost" data-close>Cancel</button><button type="button" class="btn primary" id="impGo" disabled>Import</button></div>`);
+  const ta=$('#impTxt'),dup=x=>S.hunts.some(h=>h.start===x.start&&placeKey(h.place)===placeKey(x.place));
+  const upd=()=>{const r=parseNotes(ta.value),fresh=r.filter(x=>!dup(x));$('#impInfo').textContent=r.length?`Found ${r.length} hunt${r.length===1?'':'s'}${r.length!==fresh.length?`, ${r.length-fresh.length} already in your diary`:''}.`:ta.value.trim()?'No hunts found. Each hunt needs a first line that starts with its date, like "8 May 2026 - Clemens Mill Road".':'';
+    $('#impGo').disabled=!fresh.length;$('#impGo').textContent=fresh.length?`Import ${fresh.length}`:'Import';return fresh;};
+  ta.addEventListener('input',upd);
+  $('#impGo').onclick=()=>{const fresh=upd();for(const x of fresh)S.hunts.push(newHunt({...x,loc:S.places[placeKey(x.place)]||null,src:'notes'}));save();askPersist();closeSheet();renderDiary();renderMapData();
+    const noLoc=new Set(fresh.filter(x=>!S.places[placeKey(x.place)]).map(x=>placeKey(x.place))).size;
+    toast(`Imported ${fresh.length} hunts.${noLoc?` Set a location for each place to add weather.`:''}`,null,null,null,6000);refreshDiaryWx();};
+}
+function renderPatterns(){
+  const el=$('#dPat'),t=todayYmd(),past=S.hunts.filter(h=>(h.end||h.start)<t);if(past.length<3){el.hidden=true;return;}
+  const res=h=>h.result||'none',seen=past.filter(h=>res(h)!=='none'),shot=past.filter(h=>res(h)==='shot'),L=[`Deer seen on <b>${seen.length} of ${past.length}</b> hunts, and shot on <b>${shot.length}</b>.`];
+  const byP={};for(const h of past){const k=placeKey(h.place);if(!k)continue;const o=byP[k]||(byP[k]={n:h.place,c:0,s:0});o.c++;if(res(h)!=='none')o.s++;}
+  const best=Object.values(byP).filter(o=>o.c>=2&&o.s).sort((a,b)=>b.s/b.c-a.s/a.c||b.c-a.c)[0];if(best)L.push(`Best place so far: <b>${esc(best.n)}</b>, deer seen on ${best.s} of ${best.c} hunts there.`);
+  const STOP=/^(ridge|near|same|area|in|by|above|below|left|right|from|towards|on|at|and|where)$/i,spots={};
+  for(const h of seen){const s=((h.out&&(h.out.spotLoc||h.out.huntLocs))||'').split(/[,.(–\-]/)[0].trim();if(!s)continue;const w=[];for(const x of s.split(/\s+/)){if(STOP.test(x))break;w.push(x);}const k=w.join(' ').toLowerCase();if(k&&k!=='none')(spots[k]=spots[k]||{n:w.join(' '),c:0}).c++;}
+  const sp=Object.values(spots).sort((a,b)=>b.c-a.c)[0];if(sp&&sp.c>=2)L.push(`Spot where you've seen deer most: <b>${esc(sp.n)}</b> (${sp.c} hunts).`);
+  const times=[];for(const h of seen){const s=(h.out&&h.out.spotTime)||'',re=/(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/gi;let m;while((m=re.exec(s))){if(!m[2]&&!m[3])continue;if(m.index>0&&/[-–]/.test(s[m.index-1]))continue;let hr=+m[1];const mi=+(m[2]||0),ap=(m[3]||'').toLowerCase();if(hr>23||mi>59)continue;if(ap==='pm'&&hr<12)hr+=12;else if(ap==='am'&&hr===12)hr=0;else if(!ap&&hr>=1&&hr<=5)hr+=12;times.push(hr*60+mi);}}
+  if(times.length>=3){const am=times.filter(x=>x<720).sort((a,b)=>a-b),pm=times.filter(x=>x>=720).sort((a,b)=>a-b),f=x=>fTime(new Date(2000,0,1,Math.floor(x/60),x%60)),rg=a=>a.length>1&&a[0]!==a[a.length-1]?`${f(a[0])}–${f(a[a.length-1])}`:f(a[0]);
+    L.push(`Sighting times: ${[am.length?`${am.length} in the morning (${rg(am)})`:'',pm.length?`${pm.length} in the afternoon or evening (${rg(pm)})`:''].filter(Boolean).join(', ')}.`);}
+  const WN={north:'N',northerly:'N',south:'S',southerly:'S',east:'E',easterly:'E',west:'W',westerly:'W'},winds={};
+  for(const h of seen){const a=huntAuto(h),wd=String((h.rec&&h.rec.wd)||a.wd||'').toLowerCase();if(!wd)continue;const m=wd.match(/\b(n|ne|e|se|s|sw|w|nw|nne|ene|ese|sse|ssw|wsw|wnw|nnw)\b|(north|south)[\s-]?(east|west)(erly)?|\b(north|south|east|west)(erly)?\b/);if(!m)continue;
+    let k=m[1]?m[1].toUpperCase():m[2]?(m[2][0]+m[3][0]).toUpperCase():WN[m[5]];if(k&&k.length===3)k=k.slice(1);if(k)winds[k]=(winds[k]||0)+1;}
+  const wl=Object.entries(winds).sort((a,b)=>b[1]-a[1]).slice(0,2);if(wl.length&&wl[0][1]>=2)L.push(`Wind on hunts with sightings: mostly ${wl.map(([k,n])=>`${D8NAME[k]?D8NAME[k].toLowerCase():k} (${n})`).join(' and ')}.`);
+  const fam=h=>{const s=String((h.rec&&h.rec.moon)||huntAuto(h).moon).toLowerCase();return /wax/.test(s)?'waxing':/wan/.test(s)?'waning':/full/.test(s)?'full':/new/.test(s)?'new':'';};
+  const blank=past.filter(h=>res(h)==='none'),wx1=seen.filter(h=>fam(h)==='waxing').length,wx2=blank.filter(h=>fam(h)==='waxing').length;
+  if(seen.length>=3&&blank.length>=2)L.push(`Moon: waxing on ${wx1} of ${seen.length} hunts with sightings, and on ${wx2} of ${blank.length} blank hunts.`);
+  const bySeas={};for(const h of past){const k=/rut/i.test(deerSeason(h.start,h.area))?'Around the rut':deerSeason(h.start,h.area);const o=bySeas[k]||(bySeas[k]={c:0,s:0});o.c++;if(res(h)!=='none')o.s++;}
+  const ss=Object.entries(bySeas).sort((a,b)=>b[1].c-a[1].c);if(ss.length>1)L.push(`By season: ${ss.map(([k,o])=>`${k.toLowerCase()} ${o.c} hunt${o.c===1?'':'s'} (deer seen on ${o.s})`).join(', ')}.`);
+  const nearFull=h=>huntDays(h).some(d=>Math.abs(moonDay(pYmd(d)).phase-.5)<.07),fm=past.filter(nearFull),nf=past.filter(h=>!nearFull(h));
+  if(fm.length&&nf.length>=2)L.push(`Within about 2 days of a full moon: ${fm.length} hunt${fm.length===1?'':'s'}, deer seen on ${fm.filter(h=>res(h)!=='none').length}. Other hunts: deer seen on ${nf.filter(h=>res(h)!=='none').length} of ${nf.length}.`);
+  el.innerHTML=`<summary><h3>Patterns from your diary</h3><p class="hint" style="margin:4px 0 0">${L[0].replace(/<[^>]+>/g,'')} Tap for more.</p></summary><ul class="pat" style="margin-top:10px">${L.slice(1).map(x=>`<li>${x}</li>`).join('')}</ul><p class="hint">Based on ${past.length} hunts, so treat these as hints rather than rules.</p>`;el.hidden=false;
+}
+
+/*<mvt>*/
+/* Minimal Mapbox Vector Tile reader: layers, features, properties and geometry rings in tile units. */
+function mvtDecode(u8,want){
+  const out={},td=new TextDecoder();let p=0;
+  const vint=()=>{let r=0,m=1,b;do{b=u8[p++];r+=(b&127)*m;m*=128;}while(b&128);return r;};
+  const skip=w=>{if(w===0)vint();else if(w===1)p+=8;else if(w===2){const l=vint();p+=l;}else if(w===5)p+=4;else throw new Error('wire '+w);};
+  const str=()=>{const l=vint(),s=td.decode(u8.subarray(p,p+l));p+=l;return s;};
+  while(p<u8.length){const tag=vint(),f=Math.floor(tag/8),wt=tag%8;
+    if(f!==3||wt!==2){skip(wt);continue;}
+    const len=vint(),end=p+len;let name='',extent=4096;const keys=[],vals=[],feats=[];
+    while(p<end){const t=vint(),ff=Math.floor(t/8),w=t%8;
+      if(ff===1&&w===2)name=str();
+      else if(ff===2&&w===2){const l=vint();feats.push([p,p+l]);p+=l;}
+      else if(ff===3&&w===2)keys.push(str());
+      else if(ff===4&&w===2){const l=vint(),e2=p+l;let v=null;while(p<e2){const t2=vint(),f2=Math.floor(t2/8),w2=t2%8;
+          if(f2===1&&w2===2)v=str();else if(f2===2&&w2===5){v=new DataView(u8.buffer,u8.byteOffset+p,4).getFloat32(0,true);p+=4;}else if(f2===3&&w2===1){v=new DataView(u8.buffer,u8.byteOffset+p,8).getFloat64(0,true);p+=8;}
+          else if((f2===4||f2===5)&&w2===0)v=vint();else if(f2===6&&w2===0){const z=vint();v=z%2?-(z+1)/2:z/2;}else if(f2===7&&w2===0)v=!!vint();else skip(w2);}vals.push(v);}
+      else if(ff===5&&w===0)extent=vint();
+      else skip(w);}
+    p=end;if(want&&!want(name))continue;
+    const ly=out[name]||(out[name]={extent,features:[]});
+    for(const [a,b] of feats){p=a;let type=0,tags=null,geom=null;
+      while(p<b){const t=vint(),ff=Math.floor(t/8),w=t%8;
+        if(ff===2&&w===2){const l=vint(),e2=p+l;tags=[];while(p<e2)tags.push(vint());}
+        else if(ff===3&&w===0)type=vint();
+        else if(ff===4&&w===2){const l=vint(),e2=p+l;geom=[];while(p<e2)geom.push(vint());}
+        else skip(w);}
+      const props={};if(tags)for(let i=0;i+1<tags.length;i+=2)props[keys[tags[i]]]=vals[tags[i+1]];
+      ly.features.push({type,props,rings:geom?mvtGeom(geom):[]});}
+    p=end;}
+  return out;}
+function mvtGeom(g){const rings=[];let x=0,y=0,i=0,cur=null;
+  while(i<g.length){const ci=g[i++],cmd=ci&7,cnt=ci>>3;
+    if(cmd===1||cmd===2){for(let k=0;k<cnt&&i+1<g.length;k++){const dx=g[i++],dy=g[i++];x+=(dx>>>1)^-(dx&1);y+=(dy>>>1)^-(dy&1);if(cmd===1||!cur){cur=[x,y];rings.push(cur);}else cur.push(x,y);}}
+    else if(cmd!==7)break;}
+  return rings;}
+/*</mvt>*/
+
+/* ---------- terrain and bush data for the hunting aids (LINZ elevation and Topo50 vector data) ---------- */
+const AIDS={zones:{label:'Likely deer zones',c:'#e8590c'},shade:{label:'Sun and shade',c:'#36506b'},slope:{label:'Slope angle',c:'#be4bdb'}};
+const ZN=128,ZMIN=12,ZMAX=14;
+const aidLayers={},demCache=new Map(),vecCache=new Map();
+let topoTpl=null,topoTplP=null,zq=Promise.resolve(),zoneRedrawT=null,zoneNoVeg=false,zoneWx=null,zoneWxBusy=false,lastZq=0,scratch=null;
+const aidOn=()=>!!(S.prefs.layers&&(S.prefs.layers.zones||S.prefs.layers.shade));
+const keyQ=()=>encodeURIComponent(S.prefs.linzKey||'');
+const demUrl=(z,x,y)=>`${LINZ}elevation/WebMercatorQuad/${z}/${x}/${y}.png?pipeline=terrain-rgb&api=${keyQ()}`;
+function scr(n){if(!scratch)scratch=document.createElement('canvas');if(scratch.width!==n||scratch.height!==n){scratch.width=n;scratch.height=n;}return scratch.getContext('2d',{willReadFrequently:true});}
+function lruGet(m,k,make,max){if(m.has(k)){const v=m.get(k);m.delete(k);m.set(k,v);return v;}const v=make();m.set(k,v);while(m.size>max)m.delete(m.keys().next().value);return v;}
+function resetTerrain(){topoTpl=null;topoTplP=null;demCache.clear();vecCache.clear();}
+/* elevation tiles use the Mapbox terrain-RGB encoding: height = -10000 + (R*65536 + G*256 + B) * 0.1 m */
+function getDem(z,x,y){const k=`${z}/${x}/${y}`;return lruGet(demCache,k,async()=>{try{const r=await fetch(demUrl(z,x,y));if(r.status===404||r.status===204)return null;if(!r.ok)throw 0;
+  const bm=await createImageBitmap(await r.blob()),W=bm.width,f=Math.max(1,Math.round(W/ZN)),cx=scr(W);cx.clearRect(0,0,W,W);cx.drawImage(bm,0,0);if(bm.close)bm.close();
+  const d=cx.getImageData(0,0,W,W).data,out=new Float32Array(ZN*ZN);
+  for(let j=0;j<ZN;j++)for(let i=0;i<ZN;i++){let s=0,n=0;for(let b=0;b<f;b++)for(let a=0;a<f;a++){const q=((j*f+b)*W+i*f+a)*4;if(d[q+3]<128)continue;s+=(d[q]*65536+d[q+1]*256+d[q+2])*0.1-10000;n++;}out[j*ZN+i]=n?s/n:NaN;}
+  return out;}catch(e){setTimeout(()=>demCache.delete(k),0);return null;}},180);}
+function topoTemplate(){if(topoTpl)return Promise.resolve(topoTpl);
+  if(!topoTplP)topoTplP=(async()=>{let t='';try{const r=await fetch(`${LINZ}topographic/WebMercatorQuad/tile.json?api=${keyQ()}`);if(r.ok){const j=await r.json();t=(j.tiles&&j.tiles[0])||'';}}catch(e){}
+    const ok=!!t;if(!t)t=`${LINZ}topographic/WebMercatorQuad/{z}/{x}/{y}.pbf`;else if(t.startsWith('/'))t='https://basemaps.linz.govt.nz'+t;
+    t=t.replace(/([?&])api=[^&]*&?/,'$1').replace(/[?&]$/,'');t+=(t.includes('?')?'&':'?')+'api='+keyQ();if(ok)topoTpl=t;topoTplP=null;return t;})();
+  return topoTplP;}
+const VB={cover:1,scrub:2,bare:4,water:8,wet:16,track:32,road:64};
+const VLAYERS=new Set(['landcover','land','water','water_polygons','waterway','water_lines','transportation','streets']);
+function vclass(ln,f){const p=f.props,cl=p.class!=null?p.class:p.kind,t=f.type;
+  if(ln==='landcover'||ln==='land'){if(t!==3)return null;if(p.tree==='native'||p.tree==='exotic')return 'cover';if(p.natural==='scrub'||cl==='scrub')return 'scrub';if(['scree','shingle','sand','rock','moraine','moraine_wall','ice'].includes(cl))return 'bare';if(cl==='wetland'||p.wetland_type==='swamp')return 'wet';return null;}
+  if(ln==='water'||ln==='water_polygons')return t===3?'water':null;
+  if(ln==='waterway'||ln==='water_lines')return t===2?'water':null;
+  if(ln==='transportation'||ln==='streets'){if(t!==2)return null;if(cl==='track')return 'track';if(['ferry','rail','cable_car','ski_tow','ski_lift','aerialway'].includes(cl))return null;return 'road';}
+  return null;}
+/* bush, scrub, bare ground, water, tracks and roads from the Topo50 vector tiles, as bit flags on a 128 x 128 grid */
+function getVec(z,x,y){const k=`${z}/${x}/${y}`;return lruGet(vecCache,k,async()=>{try{const tpl=await topoTemplate(),r=await fetch(tpl.replace('{z}',z).replace('{x}',x).replace('{y}',y)),mask=new Uint8Array(ZN*ZN);
+  if(r.status===404||r.status===204)return mask;if(!r.ok)throw 0;
+  const L1=mvtDecode(new Uint8Array(await r.arrayBuffer()),n=>VLAYERS.has(n)),groups={};
+  for(const [ln,ly] of Object.entries(L1))for(const f of ly.features){const c=vclass(ln,f);if(c)(groups[c]||(groups[c]=[])).push([f,ZN/ly.extent]);}
+  const cx=scr(ZN);
+  for(const [c,list] of Object.entries(groups)){cx.clearRect(0,0,ZN,ZN);cx.fillStyle=cx.strokeStyle='#000';cx.lineWidth=1.5;cx.lineJoin=cx.lineCap='round';const line=new Path2D();let hl=false;
+    for(const [f,s] of list){const P=f.type===3?new Path2D():line;for(const rg of f.rings){if(rg.length<4)continue;P.moveTo(rg[0]*s,rg[1]*s);for(let q=2;q<rg.length;q+=2)P.lineTo(rg[q]*s,rg[q+1]*s);if(f.type===3)P.closePath();}if(f.type===3)cx.fill(P,'evenodd');else hl=true;}
+    if(hl)cx.stroke(line);const d=cx.getImageData(0,0,ZN,ZN).data,b=VB[c];for(let q=0;q<ZN*ZN;q++)if(d[q*4+3]>=110)mask[q]|=b;}
+  return mask;}catch(e){setTimeout(()=>vecCache.delete(k),0);return null;}},180);}
+function nb(z,x,y){const n=2**z,a=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)a.push([z,((x+dx)%n+n)%n,y+dy]);return a;}
+function zoneData(z,x,y,needVec){const T=nb(z,x,y),n=2**z,ok=t=>t[2]>=0&&t[2]<n;
+  return Promise.all([Promise.all(T.map(t=>ok(t)?getDem(...t):null)),needVec?Promise.all(T.map(t=>ok(t)?getVec(...t):null)):Array(9).fill(null)]).then(([d,v])=>({d,v}));}
+function zoneJob(kind,c,cv){return zoneData(c.z,c.x,c.y,kind==='zones').then(({d,v})=>new Promise(res=>{zq=zq.then(async()=>{
+  try{if(cv.parentNode&&d[4]){if(kind==='zones'&&!v[4])zoneNoVeg=true;else{const r=zoneCompute(c.z,c.x,c.y,d,v,kind,zoneWhen(),zoneWindNow(),null);cv.getContext('2d').putImageData(new ImageData(r.img,ZN,ZN),0,0);}}}catch(e){}
+  res();await new Promise(r2=>setTimeout(r2,0));});}));}
+/* distance (in grid cells) from every cell to the nearest cell whose mask equals val: two-pass chamfer */
+function dtx(mask,M,val){const INF=1e9,d=new Float32Array(M*M),D=1.4142;
+  for(let q=0;q<M*M;q++)d[q]=mask[q]===val?0:INF;
+  for(let j=0;j<M;j++)for(let i=0;i<M;i++){const q=j*M+i;let v=d[q];if(!v)continue;if(i>0&&d[q-1]+1<v)v=d[q-1]+1;if(j>0){if(d[q-M]+1<v)v=d[q-M]+1;if(i>0&&d[q-M-1]+D<v)v=d[q-M-1]+D;if(i<M-1&&d[q-M+1]+D<v)v=d[q-M+1]+D;}d[q]=v;}
+  for(let j=M-1;j>=0;j--)for(let i=M-1;i>=0;i--){const q=j*M+i;let v=d[q];if(!v)continue;if(i<M-1&&d[q+1]+1<v)v=d[q+1]+1;if(j<M-1){if(d[q+M]+1<v)v=d[q+M]+1;if(i<M-1&&d[q+M+1]+D<v)v=d[q+M+1]+D;if(i>0&&d[q+M-1]+D<v)v=d[q+M-1]+D;}d[q]=v;}
+  return d;}
+const zSeason=d=>{const m=d.getMonth();return m===11||m<=1?'summer':m<=4?'autumn':m<=7?'winter':'spring';};
+const zRut=d=>{const doy=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);return doy>=80&&doy<=127;};
+function zPhase(when,lat,lng){const st=sunTimes(new Date(when.getFullYear(),when.getMonth(),when.getDate(),12),lat,lng);if(!st.rise||!st.dawn)return{phase:'day',st};const t=when.getTime();
+  if(t<st.dawn.getTime()||t>st.dusk.getTime())return{phase:'night',st};if(t<st.rise.getTime()+2*36e5)return{phase:'dawn',st};if(t>st.set.getTime()-2*36e5)return{phase:'dusk',st};return{phase:'day',st};}
+/* Rule-of-thumb score (0 to 1) for how likely deer are to use a cell at the chosen time. Feeding early, late and at night in the open near cover; bedding in cover near edges through the day; shade in summer, sun in winter; wallow ground in the roar; away from tracks; sheltered from strong wind. */
+function zModel(f,cx){
+  const ph=cx.phase,feed=ph!=='day',why=[],cl=f.cls,s=f.slope;let base;
+  if(cl==='water')return{s:0,why};
+  if(feed){if(cl==='open')base=f.dEdge<=250?.55+.45*(1-f.dEdge/250):f.dEdge<=600?.55-.15*(f.dEdge-250)/350:ph==='night'?.5:.35;else if(cl==='wet')base=.75;else if(cl==='scrub')base=.7;else if(cl==='cover')base=f.dEdge<=60?.6:f.dEdge<=200?.4:.25;else base=.15;}
+  else{if(cl==='cover'||cl==='scrub')base=f.dEdge<=150?.9:f.dEdge<=400?.65:.45;else if(cl==='open')base=f.dEdge<=60?.45:cx.season==='summer'&&f.elev>900?.3:.15;else if(cl==='wet')base=.2;else base=.05;}
+  const sf=feed?(s<=20?1:s<=35?1-.5*(s-20)/15:s<=45?.5-.35*(s-35)/10:.1):(s<5?.6:s<15?.6+.4*(s-5)/10:s<=35?1:s<=45?1-.5*(s-35)/10:.2);
+  let sc=base*sf;const add=(v,txt)=>{sc+=v;if(cx.ex&&txt&&Math.abs(v)>=.05)why.push([v,txt]);};
+  if(cx.ex){if(feed&&cl==='open'&&f.dEdge<=250)why.push([.3,'open ground close to cover']);else if(!feed&&(cl==='cover'||cl==='scrub')&&f.dEdge<=150)why.push([.3,'in cover close to open feeding ground']);else if(base<=.2)why.push([-.3,feed?'little feed or cover here':'no cover to bed in']);if(sf<.5)why.push([-.2,'very steep']);}
+  if(f.bench)add(feed?.1:.25,'a flat bench on a steeper slope');
+  const sunny=f.north*Math.min(1,s/15);
+  if(cx.season==='winter'){add(.15*sunny,sunny>.3?'a sunny north-facing slope':sunny<-.3?'a cold south-facing slope':'');if(ph==='day'||ph==='dawn')add(f.lit?.15:-.05,f.lit?'in the sun':'');}
+  else if(cx.season==='summer'){if(ph==='day'){add(f.lit?-.2:.15,f.lit?'in the sun in the heat of the day':'in shade');add(-.1*sunny,'');}else if(ph==='dusk'&&!f.lit)add(.05,'');}
+  else if(cx.season==='spring'){if(feed)add(.15*sunny,sunny>.3?'a sunny face with new growth':'');}
+  else if(feed)add(.08*sunny,'');
+  if(feed&&cx.sunUp){const k=cx.season==='winter'?.5:1;add(f.lit?-.12*k:.1*k,f.lit?'in direct sun':'in shade, where deer feed in daylight');}
+  if(ph==='day'&&!f.lit&&(cx.season==='spring'||cx.season==='autumn'))add(.05,'in shade');
+  if(ph==='day'){if(f.tpi>6&&s>10)add(.08,'on a spur');if(f.tpi<-6)add(cx.season==='summer'?.08:.03,'in a gully');}
+  else{if((cl==='open'||cl==='scrub'||cl==='wet')&&f.tpi<-4&&f.dEdge<=120&&s<30)add(.12,'a grassy gully head close to bush');else if(f.tpi<-4&&s<25)add(.05,'in a basin or gully head');if(f.dWater<150&&s<10&&ph!=='dusk')add(.08,'flat ground near water');}
+  if(cx.fullMoon&&ph!=='night'){if(cl==='open'||cl==='wet')add(-.08,'full moon, when deer tend to stay in cover by day');else if(cl==='cover'||cl==='scrub')add(.04,'');}
+  if(cx.dull&&ph==='day'&&(cl==='open'||cl==='wet'||cl==='scrub')&&f.dEdge<=200)add(.1,'dull or drizzly weather, when deer feed for longer');
+  if(cx.group&&ph==='dawn'&&s<8&&f.tpi>4&&f.dEdge<=60)add(.1,'a flat knob beside brush, the kind of spot stags use as a stamping ground');
+  if(cx.season==='summer'&&f.dWater<200)add(.08,'close to water');
+  if(cx.rut){if((cl==='cover'||cl==='scrub')&&f.dEdge<=60&&s>=10)add(.15,'a bush edge on a hillside, where roaring stags hold');if(s<8&&f.dWater<150&&(cl!=='open'||f.dEdge<100))add(.2,'likely wallow ground');if(f.tpi<-5)add(.05,'');if(f.tpi>6&&(ph==='dawn'||ph==='dusk'))add(.05,'');}
+  if(f.dHuman<100)add(ph==='day'?-.25:ph==='night'?0:-.12,'close to a track or road');else if(f.dHuman<250&&ph==='day')add(-.1,'near a track or road');
+  if(cx.windKmh>=20&&cx.windFrom!=null&&s>6){const lee=Math.cos((f.aspect-(cx.windFrom+180))*RAD)*Math.min(1,s/12);if(ph==='day')add(.12*lee,lee>.5?'sheltered from the wind':lee<-.5?'facing into the wind':'');if(cx.windKmh>=35&&f.tpi>8&&lee<.3)add(-.15,'exposed to strong wind');if(cx.windKmh>=35&&f.tpi<-6)add(.08,'');if(cx.windKmh>=40&&lee>.4&&f.tpi>0)add(.12,'the lee side near the top, where deer shelter in a gale');}
+  if(cx.season==='winter'){if(cx.fz!=null&&f.elev>cx.fz-200)add(-.2,'likely snow at this height');else if(f.elev>1200)add(-.15,'high and cold for winter');}
+  return{s:Math.max(0,Math.min(1,sc)),why};}
+const SLOPE_C=[[45,[95,61,196],.6],[40,[190,75,219],.55],[35,[250,82,82],.5],[30,[255,169,77],.5],[25,[255,224,102],.45]];
+/* One tile of a hunting aid on a 128 x 128 grid, using a 3 x 3 block of tiles around it so slopes, shadows and distances run across tile edges. */
+function zoneCompute(z,x,y,dem9,vec9,kind,when,wind,ex){
+  const N=ZN,M=3*N,MM=M*M,E=new Float32Array(MM),SEA=new Uint8Array(MM),V=new Uint8Array(MM),c0=dem9[4];
+  for(let t=0;t<9;t++){const tx=t%3,ty=(t/3)|0,d=dem9[t],v=vec9[t];
+    for(let j=0;j<N;j++){const row=(ty*N+j)*M+tx*N;for(let i=0;i<N;i++){let e;if(d)e=d[j*N+i];else{const ci=Math.min(N-1,Math.max(0,tx*N+i-N)),cj=Math.min(N-1,Math.max(0,ty*N+j-N));e=c0[cj*N+ci];}
+      if(e!==e){SEA[row+i]=1;e=0;}E[row+i]=e;if(v)V[row+i]=v[j*N+i];}}}
+  const n=2**z,latC=Math.atan(Math.sinh(Math.PI*(1-2*(y+.5)/n)))/RAD,lngC=(x+.5)/n*360-180,res=40075016.686*Math.cos(latC*RAD)/(N*n),k8=8*res;
+  const SL=new Float32Array(MM),AS=new Float32Array(MM);
+  for(let j=1;j<M-1;j++)for(let i=1;i<M-1;i++){const q=j*M+i,a=E[q-M-1],b=E[q-M],c=E[q-M+1],d=E[q-1],f=E[q+1],g=E[q+M-1],h=E[q+M],k=E[q+M+1],dx=((c+2*f+k)-(a+2*d+g))/k8,dy=((g+2*h+k)-(a+2*b+c))/k8;SL[q]=Math.atan(Math.sqrt(dx*dx+dy*dy))/RAD;AS[q]=(Math.atan2(-dx,dy)/RAD+360)%360;}
+  const out=new Uint8ClampedArray(N*N*4);
+  if(kind==='slope'){for(let j=0;j<N;j++)for(let i=0;i<N;i++){const q=(j+N)*M+i+N;if(SEA[q])continue;const s=SL[q];for(const [lim,c,a] of SLOPE_C)if(s>=lim){const o=(j*N+i)*4;out[o]=c[0];out[o+1]=c[1];out[o+2]=c[2];out[o+3]=Math.round(a*255);break;}}return{img:out};}
+  const sp=AST.sunPos(when,latC,lngC),alt=sp.alt,zen=(90-alt)*RAD,saz=sp.az*RAD,tanA=Math.tan(Math.max(alt,.2)*RAD),sx=Math.sin(saz),sy=-Math.cos(saz),cz=Math.cos(zen),sz=Math.sin(zen);
+  const STEPS=[1,2,3,4,5,6,7,9,11,13,16,19,23,28,34,41,50,60,72,86,103,122];
+  const sunAt=(I,J)=>{if(alt<=0)return[0,0];const q=J*M+I,sl=SL[q]*RAD,ci=cz*Math.cos(sl)+sz*Math.sin(sl)*Math.cos(saz-AS[q]*RAD);if(ci<=0)return[0,ci];const h0=E[q];
+    for(const s of STEPS){const ii=Math.round(I+sx*s),jj=Math.round(J+sy*s);if(ii<0||jj<0||ii>=M||jj>=M)break;if(E[jj*M+ii]>h0+s*res*tanA+1.5)return[0,ci];}return[1,ci];};
+  if(kind==='shade'&&!ex){for(let j=0;j<N;j++)for(let i=0;i<N;i++){const o=(j*N+i)*4,[lt,ci]=sunAt(i+N,j+N),a=alt<=0?.42:!lt?.52:.5*Math.pow(1-Math.max(0,ci),2);out[o]=16;out[o+1]=28;out[o+2]=48;out[o+3]=Math.round(a*255);}return{img:out};}
+  const sat=A=>{const W=M+1,T=new Float64Array(W*W);for(let j=0;j<M;j++){let rs=0;for(let i=0;i<M;i++){rs+=A[j*M+i];T[(j+1)*W+i+1]=T[j*W+i+1]+rs;}}return T;};
+  const box=(T,I,J,r)=>{const W=M+1,x0=Math.max(0,I-r),y0=Math.max(0,J-r),x1=Math.min(M-1,I+r),y1=Math.min(M-1,J+r);return(T[(y1+1)*W+x1+1]-T[y0*W+x1+1]-T[(y1+1)*W+x0]+T[y0*W+x0])/((x1-x0+1)*(y1-y0+1));};
+  const TE=sat(E),TS=sat(SL),rT=Math.max(2,Math.min(40,Math.round(150/res))),rB=Math.max(1,Math.min(12,Math.round(60/res)));
+  const COV=new Uint8Array(MM),WAT=new Uint8Array(MM),HUM=new Uint8Array(MM);for(let q=0;q<MM;q++){const v=V[q];COV[q]=v&3?1:0;WAT[q]=(v&8)||SEA[q]?1:0;HUM[q]=v&96?1:0;}
+  const dOut=dtx(COV,M,1),dIn=dtx(COV,M,0),dW=dtx(WAT,M,1),dH=dtx(HUM,M,1);
+  const mp=moonDay(when).phase,mo=when.getMonth(),cx={phase:zPhase(when,latC,lngC).phase,season:zSeason(when),rut:zRut(when),group:mo>=4&&mo<=9,sunUp:alt>0,fullMoon:Math.abs(mp-.5)<.085,dull:!!wind&&((wind.cc!=null&&wind.cc>=85)||(wind.code!=null&&wind.code>=51&&wind.code<=61)),windFrom:wind?wind.from:null,windKmh:wind?wind.kmh:0,fz:wind?wind.fz:null,ex:!!ex};
+  const feat=(i,j)=>{const I=i+N,J=j+N,q=J*M+I,v=V[q],[lt,ci]=sunAt(I,J),cov=COV[q];
+    return{sea:!!SEA[q],v,cls:SEA[q]||(v&8)?'water':v&1?'cover':v&2?'scrub':v&4?'bare':v&16?'wet':'open',elev:E[q],slope:SL[q],aspect:AS[q],north:Math.cos(AS[q]*RAD),lit:lt,cosI:ci,
+      tpi:E[q]-box(TE,I,J,rT),bench:SL[q]<14&&box(TS,I,J,rB)>24,dEdge:(cov?dIn[q]:dOut[q])*res,dWater:dW[q]*res,dHuman:dH[q]*res};};
+  if(ex){const f=feat(ex.i,ex.j);return{f,m:zModel(f,cx),ctx:{...cx,alt,az:sp.az,when,wind}};}
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){if(SEA[(j+N)*M+i+N])continue;const f=feat(i,j);if(f.cls==='water')continue;const s=zModel(f,cx).s;if(s<.5)continue;const t=(s-.5)/.5,o=(j*N+i)*4;
+    let r,g,b;if(t<.5){const u=t*2;r=255;g=Math.round(212-66*u);b=Math.round(59-16*u);}else{const u=(t-.5)*2;r=Math.round(255-31*u);g=Math.round(146-97*u);b=Math.round(43+6*u);}
+    out[o]=r;out[o+1]=g;out[o+2]=b;out[o+3]=Math.round((.22+.43*t)*255);}
+  return{img:out};}
+
+/* ---------- hunting aids on the map ---------- */
+function makeAidLayers(){
+  const Grid=L.GridLayer.extend({createTile(c,done){const cv=document.createElement('canvas');cv.width=cv.height=ZN;zoneJob(this.options.kind,c,cv).then(()=>done(null,cv),()=>done(null,cv));return cv;}});
+  const o=(kind,z,maxN)=>new Grid({kind,minZoom:ZMIN,maxZoom:18,minNativeZoom:ZMIN,maxNativeZoom:maxN,zIndex:z,opacity:(S.prefs.op&&S.prefs.op[kind])||1,updateWhenIdle:true,keepBuffer:1,className:'aid-'+kind});
+  aidLayers.slope=o('slope',3,15);aidLayers.shade=o('shade',3,ZMAX);aidLayers.zones=o('zones',4,ZMAX);}
+function zoneWhen(){const zt=S.zt||{},now=new Date(),base=zt.d?pYmd(zt.d):now,mins=zt.m!=null?zt.m:now.getHours()*60+now.getMinutes();return new Date(base.getFullYear(),base.getMonth(),base.getDate(),Math.floor(mins/60),mins%60);}
+function zoneWindNow(){const w=zoneWx;if(!w||!w.h)return null;const when=zoneWhen();if(w.day!==dayKey(when))return null;const i=when.getHours(),h=w.h,from=h.wd?h.wd[i]:null,kmh=h.ws?h.ws[i]:null;if(from==null||kmh==null)return null;return{from,kmh,fz:h.fz?h.fz[i]:null,cc:h.cc?h.cc[i]:null,code:h.c?h.c[i]:null};}
+async function ensureZoneWx(){if(!map||!S.prefs.layers.zones)return;const c=map.getCenter(),day=dayKey(zoneWhen());
+  if(zoneWx&&zoneWx.day===day&&dist(zoneWx,{lat:c.lat,lng:c.lng})<15000)return;if(zoneWxBusy||!navigator.onLine)return;zoneWxBusy=true;
+  try{const h=await getAreaWx(c.lat,c.lng,day);if(h){zoneWx={lat:c.lat,lng:c.lng,day,h};renderZoneCard();redrawAids('zones');}}finally{zoneWxBusy=false;}}
+function redrawAids(which){clearTimeout(zoneRedrawT);zoneRedrawT=setTimeout(()=>{zoneNoVeg=false;for(const k in aidLayers)if((!which||which===k)&&k!=='slope'&&map&&map.hasLayer(aidLayers[k]))aidLayers[k].redraw();},150);}
+const PH_LABEL={night:'at night',dawn:'around first light',day:'through the middle of the day',dusk:'around last light'};
+function zoneStory(ph,season,rut,full){
+  const D={summer:'In the heat of the day deer bed in cover near their feeding ground, in shade and out of the wind. Stags often bed high on a hillside in thick cover with a view.',winter:'On winter days deer bed and feed on sunny, sheltered faces, lower down.',spring:'Through the day deer bed in cover near feed, out of direct sun. Sunny faces with new growth draw them out early and late.',autumn:'Through the day deer bed in cover near feed, often on benches and spurs, out of direct sun.'};
+  let s=ph==='day'?D[season]:ph==='dawn'?'Around first light deer feed in the open close to cover: clearings, slips, grassy gully heads and bush edges. Hinds often feed until about sunrise, then move into shade and cover.':ph==='dusk'?'Late in the day deer come out to feed close to cover, starting on faces already in shade. Stags often feed from just before sunset until dark.':'At night deer feed further out in the open, on flats, grass and farm edges.';
+  if(rut)s+=' It’s the roar: stags hold bush edges with thick cover behind them and open ground in front, near wallows. Work along the tree line from the open side and watch for hinds.';if(full&&ph!=='night')s+=' Around the full moon, deer are often seen less in daylight.';return s;}
+function renderZoneCard(){
+  const card=$('#zoneCard');if(!card)return;const on=aidOn()&&!!map&&S.tab==='map';card.hidden=!on;if(!on)return;
+  const when=zoneWhen(),c=map.getCenter(),ph=zPhase(when,c.lat,c.lng),season=zSeason(when),zt=S.zt||{},L1=S.prefs.layers;
+  $('#zTitle').textContent=L1.zones?`Deer zones · ${season[0].toUpperCase()+season.slice(1)}`:'Sun and shade';
+  $('#zTime').value=Math.round((when.getHours()*60+when.getMinutes())/15);
+  $('#zTimeTxt').textContent=(zt.d&&zt.d!==todayYmd()?fDay(zt.d)+', ':'')+fTime(when)+(zt.m==null?' (now)':'');$('#zDate').value=dayKey(when);
+  let story;const sp=AST.sunPos(when,c.lat,c.lng);
+  if(map.getZoom()<ZMIN)story='Zoom in closer to see this layer (until the scale bar shows about 1 km).';
+  else if(!S.prefs.linzKey)story='Add your LINZ key in Settings. This layer uses LINZ terrain and map data.';
+  else{story=L1.zones?zoneStory(ph.phase,season,zRut(when),Math.abs(moonDay(when).phase-.5)<.085):sp.alt<=0?'The sun is down.':`Sun ${Math.round(sp.alt)}° up in the ${DNAME[dirOf(sp.az)]}. Darker ground is in shade.`;
+    const w=zoneWindNow();if(L1.zones&&w)story+=` Wind from the ${DNAME[dirOf(w.from)]} at ${Math.round(w.kmh)} km/h (forecast).`;
+    if(L1.zones&&L1.shade)story+=' Darker ground is in shade.';if(L1.zones&&zoneNoVeg)story+=' Bush data didn’t load for part of the map, so that part is blank.';}
+  $('#zStory').textContent=story;}
+async function explainAt(ll){
+  const L1=S.prefs.layers;if(!map||!(L1.zones||L1.shade||L1.slope)||map.getZoom()<ZMIN||!S.prefs.linzKey)return '';
+  const z=Math.min(ZMAX,Math.max(ZMIN,map.getZoom())),n=2**z,fx=(ll.lng+180)/360*n,r=ll.lat*RAD,fy=(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n,x=Math.floor(fx),y=Math.floor(fy);
+  const i=Math.min(ZN-1,Math.floor((fx-x)*ZN)),j=Math.min(ZN-1,Math.floor((fy-y)*ZN)),{d,v}=await zoneData(z,x,y,true);if(!d[4])return '';
+  const info=zoneCompute(z,x,y,d,v,'zones',zoneWhen(),zoneWindNow(),{i,j});info.haveVeg=!!v[4];return zoneExplainHTML(info);}
+function zoneExplainHTML(x){const f=x.f,m=x.m,c=x.ctx,L1=S.prefs.layers,tm=fTime(c.when);
+  const ground=f.sea?'Sea, or outside the elevation data':!x.haveVeg?'Unknown (map data didn’t load)':f.v&8?'Water':f.v&1?`In bush or forest, ${fmtDist(f.dEdge)} from the edge`:f.v&2?`In scrub, ${fmtDist(f.dEdge)} from open ground`:f.v&4?'Scree, shingle or rock':f.v&16?'Swamp or wetland':`Open ground (grass, tussock or farmland)${f.dEdge<5000?`, ${fmtDist(f.dEdge)} from bush or scrub`:''}`;
+  const slope=f.slope<4?'Flat ground':`${D8NAME[D8[Math.round(f.aspect/45)%8]]}-facing slope, ${Math.round(f.slope)}°`,terr=[f.bench?'a bench':'',f.tpi>6?'spur or ridge':f.tpi<-6?'gully or basin':''].filter(Boolean).join(', ');
+  const sun=c.alt<=0?`Sun is down at ${tm}`:f.lit?`In sun at ${tm}`:`In shade at ${tm}`;
+  const rows=[['Ground',ground],['Slope',slope+(terr?` · ${terr}`:'')],['Sun',sun],['Height',`${Math.round(f.elev).toLocaleString('en-NZ')} m`]];
+  if(x.haveVeg&&f.dWater<1500)rows.push(['Water',`${fmtDist(f.dWater)} away`]);if(x.haveVeg&&f.dHuman<1500)rows.push(['Track or road',`${fmtDist(f.dHuman)} away`]);
+  if(c.wind)rows.push(['Wind',`From the ${DNAME[dirOf(c.wind.from)]} at ${Math.round(c.wind.kmh)} km/h (forecast)`]);
+  let head,why='';
+  if(L1.zones&&x.haveVeg&&!f.sea){head=`<h4>${m.s>=.7?'Higher':m.s>=.5?'Medium':'Lower'} chance of deer ${PH_LABEL[c.phase]}</h4><p style="margin:0 0 6px">${esc(zoneStory(c.phase,c.season,c.rut,c.fullMoon))}</p>`;
+    const pos=m.why.filter(w=>w[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,3).map(w=>w[1]),neg=m.why.filter(w=>w[0]<0).sort((a,b)=>a[0]-b[0]).slice(0,2).map(w=>w[1]);
+    why=`<p class="hint">${pos.length?'In its favour: '+esc(pos.join(', '))+'. ':''}${neg.length?'Against it: '+esc(neg.join(', '))+'.':''}</p>`;}
+  else head=`<h4>${esc(sun)}</h4>`;
+  return `<div class="idres">${head}<dl>${rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>${why}<p class="hint" style="margin:4px 0 0">A rule-of-thumb guide from LINZ terrain and map data, not a sighting.</p></div>`;}
+function openZoneInfo(){sheet('How the hunting aids work',`<div class="setsec"><h4>Likely deer zones</h4><p style="margin-top:0">Colours ground where deer are more likely to be at the time you pick: yellow, then orange, then red for more likely. It's a rule-of-thumb guide built from:</p><ul class="advice">
+  <li>Bush, scrub, open ground, water, tracks and roads from LINZ Topo50 map data.</li>
+  <li>Slope, aspect, benches, spurs and gullies from LINZ's 8 m elevation model (1 m LiDAR where LINZ has it).</li>
+  <li>Sun and shade at that time, including shadows cast by ridges.</li>
+  <li>Season and time of day: feeding in the open near cover early, late and at night; bedding in cover near edges through the day; shade in summer, sun in winter; wallow ground during the roar.</li>
+  <li>Wind from the Open-Meteo forecast for the area: sheltered faces count for more in strong wind.</li>
+  <li>Distance from tracks and roads, where people disturb deer.</li>
+  <li>Red deer habits summarised from Paul Rattray's book Secrets of the Reds: deer keep out of direct sun and feed on shaded faces, favour grassy gully heads ringed by bush, are seen less by day around the full moon and more in dull drizzly weather, shelter on lee faces near the tops in a gale, and roaring stags keep thick cover behind them facing open ground.</li></ul>
+  <p>It can't see deer, local feed or hunting pressure, so use it to choose where to glass rather than as a promise. Tap the map in View mode to see why a spot scores the way it does.</p></div>
+  <div class="setsec"><h4>Sun and shade</h4><p style="margin-top:0">Shows which ground is in shade at the time you pick (darker), including shadows cast by ridges. Handy for finding cool bedding faces in summer and warm faces in winter.</p></div>
+  <div class="setsec"><h4>Slope angle</h4><p style="margin-top:0">Colours ground steeper than 25°: yellow 25–30°, orange 30–35°, red 35–40°, purple 40–45°, dark purple 45° and steeper. Worked out from the elevation model, so small bluffs can be missed.</p></div>`);}
+
+/* ---------- offline areas: base map, hillshade, DOC layers, DOC details and terrain data for an area ---------- */
+const DOC_MAXN=15;
+function docTileUrl(svc,z,x,y){const o=20037508.342789244,res=2*o/(256*Math.pow(2,z)),x0=x*256*res-o,y1=o-y*256*res,x1=x0+256*res,y0=y1-256*res;
+  return `${svc}/export?bbox=${x0.toFixed(2)},${y0.toFixed(2)},${x1.toFixed(2)},${y1.toFixed(2)}&bboxSR=3857&imageSR=3857&size=512,512&dpi=192&format=png32&transparent=true&f=image`;}
+const KB={base:28,aerial:45,hill:12,doc:6,dem:70,vec:25};
+let dl=null;
+function areaTiles(b,o){
+  const out=[],seen=new Set(),add=(kind,u,key)=>{if(seen.has(key))return;seen.add(key);out.push({kind,url:u,key});};
+  const each=(z,pad,fn)=>{const n=2**z,x0=Math.max(0,lon2x(b.w,n)-pad),x1=Math.min(n-1,lon2x(b.e,n)+pad),y0=Math.max(0,lat2y(b.n,n)-pad),y1=Math.min(n-1,lat2y(b.s,n)+pad);for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++)fn(z,x,y);};
+  const fill=(t,z,x,y)=>t.replace('{z}',z).replace('{x}',x).replace('{y}',y);
+  for(const k of o.bases){const B=BASES[k];if(!B)continue;const tpl=linzUrl(B.set);for(let z=6;z<=Math.min(B.native,o.z1);z++)each(z,0,(z2,x,y)=>{const u=fill(tpl,z2,x,y);add(k==='aerial'?'aerial':'base',u,tileKey(u));});}
+  if(o.hill){const tpl=linzUrl('hillshade');for(let z=8;z<=Math.min(16,o.z1);z++)each(z,0,(z2,x,y)=>{const u=fill(tpl,z2,x,y);add('hill',u,tileKey(u));});}
+  for(const k of o.docs){const D=OVER[k];if(!D)continue;for(let z=D.min;z<=Math.min(DOC_MAXN,o.z1);z++)each(z,0,(z2,x,y)=>{const u=docTileUrl(D.svc,z2,x,y);add('doc',u,u);});}
+  if(o.terrain){for(let z=ZMIN;z<=15;z++)each(z,1,(z2,x,y)=>{const d=demUrl(z2,x,y);add('dem',d,tileKey(d));if(z2<=ZMAX&&o.vecTpl){const v=fill(o.vecTpl,z2,x,y);add('vec',v,tileKey(v));}});}
+  return out;}
+const estMB=list=>Math.max(1,Math.round(list.reduce((s,t)=>s+(KB[t.kind]||20),0)/1024));
+function ptInRings(rings,x,y){let inside=false;for(const r of rings)for(let i=0,j=r.length-1;i<r.length;j=i++){const xi=r[i][0],yi=r[i][1],xj=r[j][0],yj=r[j][1];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))inside=!inside;}return inside;}
+/* DOC hunting blocks, huts and campsites for an area, saved so tapping the map works without reception */
+async function docQueryArea(svc,b){const out=[];let layers=[{id:0,name:''}];
+  try{const j=await arcgis(`${svc}?f=json`);const ls=(j.layers||[]).filter(l=>!l.subLayerIds||!l.subLayerIds.length);if(ls.length)layers=ls.slice(0,6);}catch(e){}
+  for(const l of layers){const q=`where=1%3D1&geometry=${b.w.toFixed(5)},${b.s.toFixed(5)},${b.e.toFixed(5)},${b.n.toFixed(5)}&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=true&outSR=4326&maxAllowableOffset=0.0001&geometryPrecision=5&f=json`;
+    try{const j=await arcgis(`${svc}/${l.id}/query?${q}`);for(const f of j.features||[])out.push({l:l.name||'',a:f.attributes||{},g:f.geometry||null});}catch(e){}}
+  return out;}
+async function offlineIdentify(ll){const out=[],z=map.getZoom(),tol=Math.max(40,14*40075016*Math.cos(ll.lat*RAD)/(256*2**z)),keys=new Set();
+  for(const a of S.areas){const b=a.b;if(ll.lat<b.s||ll.lat>b.n||ll.lng<b.w||ll.lng>b.e)continue;let doc=null;try{doc=await idb.kvGet('adoc:'+a.id);}catch(e){}if(!doc)continue;
+    for(const [k,feats] of Object.entries(doc.layers||{})){if(!S.prefs.layers[k])continue;for(const f of feats){const g=f.g;if(!g)continue;
+      const hit=g.rings?ptInRings(g.rings,ll.lng,ll.lat):g.x!=null&&dist({lat:g.y,lng:g.x},ll)<=tol;if(!hit)continue;const s=k+JSON.stringify(f.a);if(keys.has(s))continue;keys.add(s);out.push({k,r:{attributes:f.a,layerName:f.l},at:doc.at});}}}
+  return out;}
+function renderDl(){const chip=$('#dlChip');if(!dl){chip.hidden=true;return;}const pc=Math.floor(dl.done/Math.max(1,dl.total)*100);chip.hidden=false;chip.textContent=`Saving ${dl.name} ${pc}%`;
+  const t=$('#dlTxt'),b=$('#dlBar');if(t)t.textContent=`${dl.phase||'Saving map tiles'}: ${dl.done.toLocaleString('en-NZ')} of ${dl.total.toLocaleString('en-NZ')}${dl.fail?` · ${dl.fail} failed`:''}`;if(b)b.style.width=pc+'%';}
+async function runDownload(area,list){
+  if(dl){toast('Another area is still saving.');return;}
+  dl={name:area.name,total:list.length,done:0,fail:0,stop:false,phase:'Saving map tiles'};renderDl();
+  const c=await caches.open('hb-tiles-v1'),q=list.slice(),keys=[];let bytes=0;
+  const one=async t=>{try{const hit=await c.match(t.key);if(hit){keys.push(t.key);bytes+=+(hit.headers.get('X-Size')||0)||(KB[t.kind]||20)*1024;return;}
+      let r;try{r=await fetch(t.url,{mode:'cors',cache:'no-store'});}catch(e){await new Promise(z=>setTimeout(z,600));r=await fetch(t.url,{mode:'cors',cache:'no-store'});}
+      if(!r.ok&&r.status>=500){await new Promise(z=>setTimeout(z,600));r=await fetch(t.url,{mode:'cors',cache:'no-store'});}
+      if(r.status===404||r.status===204){return;}if(!r.ok){dl.fail++;return;}
+      const blob=await r.blob();await c.put(t.key,new Response(blob,{headers:{'Content-Type':r.headers.get('Content-Type')||'application/octet-stream','X-Size':String(blob.size)}}));bytes+=blob.size;keys.push(t.key);}catch(e){if(e&&e.name==='QuotaExceededError'){dl.stop=true;dl.quota=true;}if(t.kind==='doc')dl.docFail=(dl.docFail||0)+1;dl.fail++;}};
+  const worker=async()=>{while(q.length&&!dl.stop){await one(q.shift());dl.done++;if(dl.done%5===0||!q.length)renderDl();}};
+  await Promise.all(Array.from({length:6},worker));
+  let docs=null;
+  if(!dl.stop&&area.docData&&navigator.onLine){dl.phase='Saving DOC details';renderDl();docs={at:Date.now(),layers:{}};for(const k of ['hunting','huts','campsites'])if(OVER[k])docs.layers[k]=await docQueryArea(OVER[k].svc,area.b);
+    try{await idb.kvPut('adoc:'+area.id,docs);}catch(e){}}
+  const stopped=dl.stop,fail=dl.fail,quota=!!dl.quota,docOnly=fail>0&&dl.docFail===fail;
+  try{const old=(await idb.kvGet('akeys:'+area.id))||[];await idb.kvPut('akeys:'+area.id,[...new Set([...old,...keys])]);}catch(e){}
+  area.tiles=keys.length;area.bytes=bytes;area.updated=Date.now();area.status=stopped?'partial':fail?'partial':'done';
+  const i=S.areas.findIndex(a=>a.id===area.id);if(i>=0)S.areas[i]=area;else S.areas.push(area);save();askPersist();
+  dl=null;renderDl();renderMapData();if($('#sheetBody [data-offline]'))openOffline();
+  const nDoc=docs?Object.values(docs.layers).reduce((s,a)=>s+a.length,0):0;
+  toast(quota?`This phone's storage for Hunt book is full, so ${area.name} is only partly saved. Delete an offline area or save a smaller one.`:stopped?`Stopped. ${area.name} is partly saved.`:docOnly?`${area.name} saved. DOC's server didn't allow its layer pictures to be saved, so offline the DOC layers show as outlines from the saved DOC details.`:fail?`${area.name} saved, but ${fail} tile${fail===1?'':'s'} failed. Tap Update with better reception.`:`${area.name} saved for offline use: ${keys.length.toLocaleString('en-NZ')} tiles, about ${Math.max(1,Math.round(bytes/1048576))} MB${nDoc?`, plus ${nDoc} DOC records`:''}.`,null,null,null,7000);
+}
+async function openOffline(){
+  let est='';try{if(navigator.storage&&navigator.storage.estimate){const e=await navigator.storage.estimate();est=`Hunt book is using about ${Math.round((e.usage||0)/1048576).toLocaleString('en-NZ')} MB on this phone.`;}}catch(e){}
+  const rows=S.areas.slice().sort((a,b)=>b.created-a.created).map(a=>`<li style="display:grid;gap:8px"><span class="go" style="display:grid;min-height:0"><b>${esc(a.name)}</b><small>${esc(`${fDate(a.updated||a.created)} · ${(a.tiles||0).toLocaleString('en-NZ')} tiles · about ${Math.max(1,Math.round((a.bytes||0)/1048576))} MB${a.status==='partial'?' · not complete, tap Update':''}`)}</small></span><span class="row"><button type="button" class="btn small ghost" data-ashow="${esc(a.id)}">Show on map</button><button type="button" class="btn small ghost" data-aupd="${esc(a.id)}">Update</button><button type="button" class="btn small ghost danger" data-adel="${esc(a.id)}">Delete</button></span></li>`).join('');
+  sheet('Offline maps',`<div data-offline hidden></div><p class="hint" style="margin-top:0">Save the areas you hunt before you go. Saved areas keep the topo map, the DOC layers you have switched on, DOC block and hut details for tapping, and terrain data for deer zones, slope and shade, all without reception.</p>
+   ${dl?`<div class="card" style="margin:0 0 12px"><p id="dlTxt" style="margin:0"></p><div class="prog"><i id="dlBar"></i></div><p class="hint" style="margin:0 0 8px">It keeps going if you close this, as long as Hunt book stays open.</p><button type="button" class="btn small ghost" id="dlStop">Stop</button></div>`:''}
+   ${rows?`<ul class="slist">${rows}</ul>`:'<div class="empty">No saved areas yet.</div>'}
+   <div class="row" style="margin-top:12px"><button type="button" class="btn primary" id="offNew"${dl?' disabled':''}>Save the area on screen</button></div>
+   <p class="hint">${esc(est)} Areas you've only browsed are kept too, but older ones are cleared to save space.</p>`);
+  renderDl();
+  const st=$('#dlStop');if(st)st.onclick=()=>{if(dl)dl.stop=true;};
+  $('#offNew').onclick=()=>{closeSheet();go('map');setTimeout(openOfflineNew,80);};
+  $('#sheetBody').querySelectorAll('[data-ashow]').forEach(b=>b.onclick=()=>{const a=S.areas.find(z=>z.id===b.dataset.ashow);if(!a)return;closeSheet();go('map');gps.follow=false;renderGps();setTimeout(()=>{S.prefs.layers.areas=true;applyLayers();map.fitBounds([[a.b.s,a.b.w],[a.b.n,a.b.e]]);},120);});
+  $('#sheetBody').querySelectorAll('[data-aupd]').forEach(b=>b.onclick=async()=>{const a=S.areas.find(z=>z.id===b.dataset.aupd);if(!a)return;if(!navigator.onLine){toast('Updating needs reception.');return;}const list=areaTiles(a.b,{...a.opt,vecTpl:a.opt.terrain?await topoTemplate():null});closeSheet();runDownload({...a},list);openOffline();});
+  $('#sheetBody').querySelectorAll('[data-adel]').forEach(b=>b.onclick=()=>{const a=S.areas.find(z=>z.id===b.dataset.adel);if(!a)return;confirmSheet(`Delete ${a.name}?`,'Its saved map tiles and DOC details are removed from this phone, except tiles another saved area also uses.','Delete',async()=>{await deleteArea(a);toast(`${a.name} deleted`);openOffline();});});
+}
+/* With no reception, saved DOC hunting blocks, huts and campsites are drawn from the saved DOC details, in case DOC's layer pictures weren't saved. */
+let docOffSeq=0;
+async function renderDocOffline(){
+  if(!map)return;const seq=++docOffSeq;if(docOffLayer){map.removeLayer(docOffLayer);docOffLayer=null;}
+  if(navigator.onLine||!S.areas.length)return;const L1=S.prefs.layers,g=L.layerGroup();
+  for(const a of S.areas){let doc=null;try{doc=await idb.kvGet('adoc:'+a.id);}catch(e){}if(!doc||seq!==docOffSeq)continue;
+    for(const f of (L1.hunting&&doc.layers.hunting)||[])if(f.g&&f.g.rings)L.polygon(f.g.rings.map(r=>r.map(([x,y])=>[y,x])),{color:'#ff5a1f',weight:2,fillOpacity:.06,interactive:false}).addTo(g);
+    for(const [k,c] of [['huts','#c4352b'],['campsites','#2f9e44']])for(const f of (L1[k]&&doc.layers[k])||[])if(f.g&&f.g.x!=null)L.circleMarker([f.g.y,f.g.x],{radius:6,color:'#fff',weight:2,fillColor:c,fillOpacity:1,interactive:false}).addTo(g);}
+  if(seq===docOffSeq){docOffLayer=g.addTo(map);}}
+async function deleteArea(a){try{const mine=(await idb.kvGet('akeys:'+a.id))||[],keep=new Set();for(const o of S.areas)if(o.id!==a.id)for(const k of ((await idb.kvGet('akeys:'+o.id))||[]))keep.add(k);
+    const c=await caches.open('hb-tiles-v1');for(const k of mine)if(!keep.has(k))await c.delete(k);await idb.kvDel('akeys:'+a.id);await idb.kvDel('adoc:'+a.id);}catch(e){}
+  S.areas=S.areas.filter(z=>z.id!==a.id);save();renderMapData();}
+function nearestPlace(ll){let best=null,bd=1e12;for(const [n,la,ln] of PLACES){const d=dist(ll,{lat:la,lng:ln});if(d<bd){bd=d;best=n;}}for(const h of S.hunts)if(h.loc&&h.place){const d=dist(ll,h.loc);if(d<bd){bd=d;best=h.place;}}return bd<40000?best:'';}
+async function openOfflineNew(){
+  if(!map)return;if(!S.prefs.linzKey){toast('Add your LINZ key in Settings first.','Settings',openSettings);return;}
+  if(!('caches' in window)){toast("This browser can't save maps for offline use.");return;}
+  const bb=map.getBounds(),b={s:bb.getSouth(),w:bb.getWest(),n:bb.getNorth(),e:bb.getEast()},c=map.getCenter(),L1=S.prefs.layers;
+  const o={bases:[S.prefs.base==='aerial'?'topo':S.prefs.base],z1:16,hill:!!L1.hill,docs:Object.keys(OVER).filter(k=>L1[k]),terrain:true,docData:true};
+  const name0=nearestPlace({lat:c.lat,lng:c.lng})||`Area ${S.areas.length+1}`;
+  sheet('Save this area',`<form id="ofF" class="form" novalidate><p class="hint" style="margin:0">Saves what's on screen now. Zoom or pan first to frame the area you'll hunt.</p>
+    <label>Name<input id="ofName" value="${esc(name0)}" autocomplete="off"></label>
+    <div class="field"><span>Detail</span><div class="seg" id="ofDet" role="group" aria-label="Detail"><button type="button" data-v="15">Standard</button><button type="button" data-v="16">Most detail</button></div></div>
+    <div class="layerset">
+     <label class="check"><input type="checkbox" id="ofTopo" checked> NZ Topo map</label>
+     <label class="check"><input type="checkbox" id="ofAer"${S.prefs.base==='aerial'?' checked':''}> Aerial photos (adds a lot)</label>
+     <label class="check"><input type="checkbox" id="ofDoc"${o.docs.length?' checked':''}> DOC layers that are switched on${o.docs.length?` (${o.docs.length})`:''}, and DOC block and hut details</label>
+     <label class="check"><input type="checkbox" id="ofTer" checked> Terrain and bush data for deer zones, slope and shade</label>
+     <label class="check"><input type="checkbox" id="ofHill"${o.hill?' checked':''}> Hillshade</label></div>
+    <p id="ofEst" class="hint" style="margin:0"></p>
+    <div class="foot"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn primary" type="submit" id="ofGo">Save area</button></div></form>`);
+  let det=16;segSet('#ofDet','16');
+  const plan=(vecTpl)=>{const p={bases:[],z1:det,hill:$('#ofHill').checked,docs:$('#ofDoc').checked?o.docs:[],terrain:$('#ofTer').checked,docData:$('#ofDoc').checked,vecTpl};if($('#ofTopo').checked)p.bases.push(S.prefs.base==='topoclean'?'topoclean':'topo');if($('#ofAer').checked)p.bases.push('aerial');return p;};
+  const upd=()=>{const p=plan('https://basemaps.linz.govt.nz/v1/tiles/topographic/WebMercatorQuad/{z}/{x}/{y}.pbf'),list=areaTiles(b,p),n=list.length;$('#ofEst').textContent=n?`About ${n.toLocaleString('en-NZ')} tiles, roughly ${estMB(list).toLocaleString('en-NZ')} MB.${n>12000?' That’s too big: zoom in to a smaller area or choose Standard.':n>6000?' That’s a big download, so use wifi if you can.':''}`:'Choose something to save.';$('#ofGo').disabled=!n||n>12000;};
+  $('#ofDet').onclick=e=>{const bt=e.target.closest('button[data-v]');if(!bt)return;det=+bt.dataset.v;segSet('#ofDet',bt.dataset.v);upd();};
+  $('#ofF').addEventListener('change',upd);upd();
+  $('#ofF').onsubmit=async ev=>{ev.preventDefault();if(!navigator.onLine){toast('Saving an area needs reception.');return;}const name=$('#ofName').value.trim()||name0,p=plan(null);if(p.terrain)p.vecTpl=await topoTemplate();
+    const area={id:newId(),name,b,opt:{...p,vecTpl:undefined},docData:p.docData,created:Date.now(),tiles:0,bytes:0,status:'partial'};closeSheet();runDownload(area,areaTiles(b,p));openOffline();};
 }
 
 /* ---------- csv ---------- */
@@ -949,10 +1773,24 @@ function bind(){
   addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet();});
   $('#mapModes').addEventListener('click',e=>{const b=e.target.closest('button[data-mode]');if(!b)return;S.placing=null;S.mapMode=b.dataset.mode;if(S.mapMode!=='scent')S.scent=null;renderMapData();renderMapUI();});
   $('#mapHint').addEventListener('click',e=>{if(e.target.closest('#cancelPlace')){S.placing=null;renderMapUI();}});
-  $('#layersBtn').onclick=openLayers;
+  $('#layersBtn').onclick=()=>openLayers();$('#offBtn').onclick=openOffline;
+  $('#planBtn').onclick=()=>editHunt(null);$('#dImport').onclick=openImport;
+  $('#dCopyAll').onclick=()=>{if(!S.hunts.length){toast('Your diary is empty.');return;}copyOut(diaryText(),'Copy your diary','Diary copied. Paste it into Notes.');};
+  $('#dList').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(b)openHunt(b.dataset.h);});
+  $('#dNext').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+    if(d.open)openHunt(d.open);else if(d.log)openEntry('sighting');else if(d.zones){const h=S.hunts.find(z=>z.id===d.zones);if(h)zonesForHunt(h);}
+    else if(d.setloc)startPlacing('hunt',d.setloc);else if(d.refresh){toast(navigator.onLine?'Updating the forecast…':'The forecast needs reception.');refreshDiaryWx(true,d.refresh);}});
+  $('#fcBtn').onclick=plannerForecast;
+  $('#zTime').addEventListener('input',e=>{const m=+e.target.value*15,w=zoneWhen();$('#zTimeTxt').textContent=fTime(new Date(w.getFullYear(),w.getMonth(),w.getDate(),Math.floor(m/60),m%60));});
+  $('#zTime').addEventListener('change',e=>{S.zt={...(S.zt||{}),m:Math.min(1425,+e.target.value*15)};renderZoneCard();redrawAids();ensureZoneWx();});
+  $('#zDate').addEventListener('change',e=>{const v=e.target.value||null,n=new Date();S.zt={...(S.zt||{}),d:v};if(S.zt.m==null)S.zt.m=n.getHours()*60+Math.floor(n.getMinutes()/15)*15;renderZoneCard();redrawAids();ensureZoneWx();});
+  for(const [id,k] of [['zDawn','dawn'],['zMid','noon'],['zDusk','dusk']])$('#'+id).onclick=()=>{if(!map)return;const w=zoneWhen(),c=map.getCenter(),st=sunTimes(new Date(w.getFullYear(),w.getMonth(),w.getDate(),12),c.lat,c.lng),t=st[k];if(!t)return;const mm=(t.getHours()*60+t.getMinutes())/15;S.zt={d:dayKey(w),m:(k==='dawn'?Math.ceil(mm):k==='dusk'?Math.floor(mm):Math.round(mm))*15};renderZoneCard();redrawAids();ensureZoneWx();};
+  $('#zNow').onclick=()=>{S.zt=null;renderZoneCard();redrawAids();ensureZoneWx();};
+  $('#zInfo').onclick=openZoneInfo;
+  $('#zHide').onclick=()=>{S.prefs.layers.zones=false;S.prefs.layers.shade=false;save();applyLayers();};
   $('#gpsBtn').onclick=()=>{if(gps.on){if(gps.fix&&map){gps.follow=true;map.setView([gps.fix.lat,gps.fix.lng],Math.max(map.getZoom(),15));renderGps();}}else gpsStart();};
   $('#centreBtn').onclick=()=>{if(gps.fix&&map){gps.follow=true;map.setView([gps.fix.lat,gps.fix.lng],Math.max(map.getZoom(),15));renderGps();}};
-  $('#gStop').onclick=gpsStop;$('#gTrack').onclick=openTrack;
+  $('#gStop').onclick=gpsStop;$('#gTrack').onclick=()=>openSaved('tracks');$('#savedBtn').onclick=()=>openSaved('places');
   $('#gFollow').onclick=()=>{gps.follow=!gps.follow;if(gps.follow&&gps.fix&&map)map.setView([gps.fix.lat,gps.fix.lng]);renderGps();};
   $('#gLog').onclick=()=>{if(!gps.fix)return;const f=gps.fix;openEntry('sighting',null,{gps:{lat:+f.lat.toFixed(6),lng:+f.lng.toFixed(6),acc:Math.round(f.acc)}});};
   $('#gPin').onclick=()=>{if(!gps.fix)return;openPin(null,{lat:+gps.fix.lat.toFixed(6),lng:+gps.fix.lng.toFixed(6)});};
@@ -968,8 +1806,10 @@ function bind(){
   $('#place').onchange=e=>{S.prefs.plan.place=e.target.value;$('#customLL').hidden=e.target.value!=='custom';save();renderPlanner();};
   for(const k of ['lat','lng'])$('#'+k).addEventListener('input',e=>{S.prefs.plan[k]=e.target.value.trim();save();renderPlanner();});
   for(const k of ['rel','sky'])$('#'+k).addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;S.prefs.plan[k]=b.dataset.v;segSet('#'+k,b.dataset.v);save();renderPlanner();});
-  setInterval(()=>{if(S.tab==='stalk'&&!S.when){$('#when').value=toLocalInput(new Date());renderPlanner();}if(gps.on)renderGps();},30000);
-  addEventListener('online',renderStatus);addEventListener('offline',renderStatus);
+  setInterval(()=>{if(S.tab==='stalk'&&!S.when){$('#when').value=toLocalInput(new Date());renderPlanner();}if(gps.on)renderGps();
+    if(aidOn()&&S.tab==='map'&&!(S.zt&&S.zt.m!=null)){const q=Math.floor(Date.now()/9e5);if(q!==lastZq){lastZq=q;renderZoneCard();redrawAids();}}},30000);
+  setInterval(()=>refreshDiaryWx(),30*60000);
+  addEventListener('online',()=>{renderStatus();refreshDiaryWx();renderDocOffline();});addEventListener('offline',()=>{renderStatus();renderDocOffline();});
   addEventListener('resize',layout);addEventListener('orientationchange',()=>setTimeout(layout,300));
   addEventListener('pagehide',saveNow);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveNow();});
 }
@@ -977,7 +1817,8 @@ function bind(){
 function start(){
   load();
   $('#aspect').innerHTML=ASPECTS.map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
-  applyPlanControls();bind();renderSpecies();renderLog();renderPlanner();renderStatus();layout();
+  applyPlanControls();bind();renderSpecies();renderLog();renderDiary();renderPlanner();renderStatus();layout();
+  setTimeout(()=>refreshDiaryWx(),1500);
   go(location.hash.slice(1)||'log');
   if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){try{navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}}
 }
