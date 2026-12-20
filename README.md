@@ -7,7 +7,9 @@ A personal hunting app for New Zealand that runs in your phone's browser and can
 - **Map:**
   - NZ Topo50 (with or without grid) and aerial maps from LINZ, switched with the round button on the map.
   - Two-finger rotation, with a compass button that puts north back up.
-  - Quick buttons down the left side to switch hunting areas, tracks and huts, streams and water, wind, deer zones, and sun and shade on and off.
+  - Quick buttons down the left side to switch hunting areas, tracks and huts, streams and water, wind, deer zones, sun and shade, and the grid on and off.
+  - A blue NZTM grid like NZ Topo's, labelled and spaced to suit the zoom (100 m to 100 km), on any base map. A crosshair in the middle shows its grid coordinates and height.
+  - A satellite button for GPS: tap it to turn GPS on or off. Grey is off, flashing amber is searching, green is a good fix (within 20 m), amber is fair (20 to 50 m) and red is weak or blocked. The number under it is the accuracy in metres.
   - DOC huts, campsites, tracks, hunting areas (shaded by permit status) and conservation land from DOC's open data. A key at the top shows how many hunting areas are in view; tap it for the list.
   - Tap a DOC track or one of your tracks for its elevation and distance profile, with your GPS position on the slope.
   - Streams and water: perennial streams, intermittent streams, and lakes, tarns, ponds, swamps, springs and waterfalls, each as a layer you can switch on and off.
@@ -18,6 +20,7 @@ A personal hunting app for New Zealand that runs in your phone's browser and can
   - Offline areas that keep all of this on your phone.
 - **Stalk planner:** wind (fill it in from the forecast), thermals through the day, and first and last light.
 - **Species:** the seven NZ deer species, with rut timing and DOC's access rules, plus red deer field notes.
+- **Calls:** what each NZ deer species sounds like, including stag, hind, fawn and distress calls, with recordings you add yourself to play back in the field.
 
 ## Setting it up
 
@@ -28,7 +31,7 @@ A personal hunting app for New Zealand that runs in your phone's browser and can
 
 ## Updating
 
-Upload the changed files to the repository (**Add file → Upload files**), then open the app with reception. Version 1.4 changes `index.html`, `sw.js` and `README.md`. (Version 1.3 added `leaflet-rotate.js` and `LEAFLET-ROTATE-LICENSE.txt` and changed the icons, so upload those too if you skipped 1.3.)
+Upload the changed files to the repository (**Add file → Upload files**), then open the app with reception. Versions 1.4 and 1.5 change `index.html`, `sw.js` and `README.md`. (Version 1.3 added `leaflet-rotate.js` and `LEAFLET-ROTATE-LICENSE.txt` and changed the icons, so upload those too if you skipped 1.3.)
 
 An app already on your Home Screen keeps its old name and icon. To get the new ones, first export a backup (**Settings → Export backup**). Then remove the app, add it to the Home Screen again, and import the backup. Removing the app can delete what it has saved on the phone. The LINZ key isn't in the backup, so paste it in again.
 
@@ -49,12 +52,23 @@ LINZ's Topo50 data shows where streams are, but New Zealand's national map data 
 - It's an estimate, not a survey. Rainfall, rock type, springs, swamps and the season all change whether a stream runs. Use your own knowledge of the area and carry water.
 - Sorting starts at zoom 12 (scale bar about 1 km). Zoomed out further, all streams are drawn in one style. Tap a stream to see its estimated catchment.
 
+## Calls
+
+The Calls tab describes each call and what it tells you. Hunt Mate doesn't come with recordings: most deer recordings online are copyrighted, so you add your own.
+
+- **Add file** takes an audio file from your phone (MP3, M4A or WAV work best on iPhone).
+- **Record** records with the phone's microphone, for up to 2 minutes.
+- **Find recordings online** searches [Freesound](https://freesound.org), where many recordings are free to download with an account. Each one has its own licence, so check it before you share a recording with anyone.
+- Recordings are kept on your phone and play without reception. They aren't in the backup file.
+- Calling can bring in other hunters as well as deer. Wear blaze orange, keep cover behind you, and identify every target beyond doubt. Check your permit conditions before using a phone or electronic caller.
+
 ## Good to know
 
 - Your log, diary, pins, photos and tracks are stored only on your phone. Use **Settings → Export backup** now and then.
 - Weather fills in whenever you open the app with reception; web apps can't fetch in the background. Open it before you leave so the forecast for your hunt is saved.
 - Save the areas you hunt under **Offline maps** before you go. The DOC layers, streams and terrain data are saved with them, so stream sorting and track profiles work offline too. Areas you've only browsed are kept too, but older map tiles are cleared to save space.
 - Route recording works while Hunt Mate is open on screen. iPhones stop web apps using GPS when the screen locks, so a gap is joined with a straight line. **Keep screen on** on the recording card helps, at the cost of battery, where the phone allows it.
+- Browsers don't say how many satellites the phone can see, so the satellite button's colour comes from the accuracy the phone reports.
 - The compass is corrected for New Zealand's magnetic declination using an approximation, so treat it and the magnetic bearings as a guide. The walking direction from GPS doesn't depend on it.
 - Wind arrows, thermals, scent and deer-zone guidance are rules of thumb, and the weather is model data rather than station readings. DOC boundaries are approximate; always check your permit conditions.
 - Track profiles use the LINZ elevation model, so short climbs and drops can be smoothed out. The walking time uses Naismith's rule (5 km/h plus an hour for every 600 m of climb); bush tracks are often slower.
