@@ -7,9 +7,13 @@ A personal hunting app for New Zealand that runs in your phone's browser and can
 - **Map:**
   - NZ Topo50 (with or without grid) and aerial maps from LINZ, switched with the round button on the map.
   - Two-finger rotation, with a compass button that puts north back up.
-  - DOC huts, campsites, tracks, hunting areas and conservation land from DOC's open data. Tap them for details.
+  - Quick buttons down the left side to switch hunting areas, tracks and huts, streams and water, wind, deer zones, and sun and shade on and off.
+  - DOC huts, campsites, tracks, hunting areas (shaded by permit status) and conservation land from DOC's open data. A key at the top shows how many hunting areas are in view; tap it for the list.
+  - Tap a DOC track or one of your tracks for its elevation and distance profile, with your GPS position on the slope.
+  - Streams and water: perennial streams, intermittent streams, and lakes, tarns, ponds, swamps, springs and waterfalls, each as a layer you can switch on and off.
   - Wind arrows bent by the terrain, deer zones, sun and shade, slope angle and hillshade.
-  - Route recording, a measure tool with distances, bearings and climb, and a spot card for any place you tap.
+  - Route recording, a measure tool with distances, bearings, climb and a profile, and a spot card for any place you tap, showing the slope, which way it faces, and the wind and sun at the time you pick.
+  - Every card and window has a × in the corner to close it.
   - Your pins, hunt spots and tracks, and your mates' positions.
   - Offline areas that keep all of this on your phone.
 - **Stalk planner:** wind (fill it in from the forecast), thermals through the day, and first and last light.
@@ -24,7 +28,7 @@ A personal hunting app for New Zealand that runs in your phone's browser and can
 
 ## Updating
 
-Upload the changed files to the repository (**Add file → Upload files**), then open the app with reception. Version 1.3 adds `leaflet-rotate.js` and `LEAFLET-ROTATE-LICENSE.txt`, and changes `index.html`, `sw.js`, `manifest.webmanifest`, `README.md` and the three icon files.
+Upload the changed files to the repository (**Add file → Upload files**), then open the app with reception. Version 1.4 changes `index.html`, `sw.js` and `README.md`. (Version 1.3 added `leaflet-rotate.js` and `LEAFLET-ROTATE-LICENSE.txt` and changed the icons, so upload those too if you skipped 1.3.)
 
 An app already on your Home Screen keeps its old name and icon. To get the new ones, first export a backup (**Settings → Export backup**). Then remove the app, add it to the Home Screen again, and import the backup. Removing the app can delete what it has saved on the phone. The LINZ key isn't in the backup, so paste it in again.
 
@@ -36,14 +40,24 @@ An app already on your Home Screen keeps its old name and icon. To get the new o
 - Sharing needs mobile data on both phones and works while Hunt Mate is open.
 - With no data, **Text my position** writes a text with your NZTM grid reference and latitude and longitude. A mate can paste it into **Add a position from a text** to put you on their map.
 
+## Streams: perennial or intermittent?
+
+LINZ's Topo50 data shows where streams are, but New Zealand's national map data doesn't record whether a stream flows all year. Hunt Mate estimates it:
+
+- For each point along a stream, the phone works out the stream's **catchment** (the area of land that drains to that point) from the LINZ elevation model, using the Priority-Flood method.
+- Streams with a catchment under the size you choose (10, 25, 50 or 100 ha; 25 ha to start with) are drawn dashed as **intermittent**, because small headwater streams are the ones most likely to dry up in a dry summer. Bigger ones are drawn solid as **perennial**, thicker as the catchment grows.
+- It's an estimate, not a survey. Rainfall, rock type, springs, swamps and the season all change whether a stream runs. Use your own knowledge of the area and carry water.
+- Sorting starts at zoom 12 (scale bar about 1 km). Zoomed out further, all streams are drawn in one style. Tap a stream to see its estimated catchment.
+
 ## Good to know
 
 - Your log, diary, pins, photos and tracks are stored only on your phone. Use **Settings → Export backup** now and then.
 - Weather fills in whenever you open the app with reception; web apps can't fetch in the background. Open it before you leave so the forecast for your hunt is saved.
-- Save the areas you hunt under **Offline maps** before you go. The DOC layers and terrain data are saved with them. Areas you've only browsed are kept too, but older map tiles are cleared to save space.
+- Save the areas you hunt under **Offline maps** before you go. The DOC layers, streams and terrain data are saved with them, so stream sorting and track profiles work offline too. Areas you've only browsed are kept too, but older map tiles are cleared to save space.
 - Route recording works while Hunt Mate is open on screen. iPhones stop web apps using GPS when the screen locks, so a gap is joined with a straight line. **Keep screen on** on the recording card helps, at the cost of battery, where the phone allows it.
 - The compass is corrected for New Zealand's magnetic declination using an approximation, so treat it and the magnetic bearings as a guide. The walking direction from GPS doesn't depend on it.
 - Wind arrows, thermals, scent and deer-zone guidance are rules of thumb, and the weather is model data rather than station readings. DOC boundaries are approximate; always check your permit conditions.
+- Track profiles use the LINZ elevation model, so short climbs and drops can be smoothed out. The walking time uses Naismith's rule (5 km/h plus an hour for every 600 m of climb); bush tracks are often slower.
 
 ## Credits
 
@@ -55,3 +69,4 @@ An app already on your Home Screen keeps its old name and icon. To get the new o
 - Maps drawn with [Leaflet](https://leafletjs.com) 1.9.4 (BSD 2-Clause licence, see `LEAFLET-LICENSE.txt`).
 - Map rotation by [leaflet-rotate](https://github.com/Raruto/leaflet-rotate) 0.6.2 by Raruto and contributors, GNU GPL v3 (see `LEAFLET-ROTATE-LICENSE.txt`). Hunt Mate's copy is changed so a two-finger twist must pass 12° before the map turns; the change is marked in the file.
 - Mates' positions are relayed by [ntfy.sh](https://ntfy.sh).
+- Stream catchments are worked out with the Priority-Flood method described by Barnes, Lehman and Mulla (2014), *Computers & Geosciences* 62: 117–127.

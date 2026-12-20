@@ -1,5 +1,5 @@
 /* Hunt Mate service worker: keeps the app, the areas you save for offline use, and the map tiles you've viewed available without reception. */
-const V = 'hb-v3';
+const V = 'hb-v4';
 const TILES = 'hb-tiles-v1';   // areas you save under Offline maps: kept until you delete them
 const BROWSE = 'hb-browse-v1'; // LINZ map, terrain and bush tiles you've viewed: oldest cleared first
 const FONTS = 'hb-fonts-v1';
