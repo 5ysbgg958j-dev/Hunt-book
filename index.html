@@ -250,7 +250,7 @@ label{display:grid;gap:6px;font-weight:600;font-size:15px}input,select,textarea{
     <button type="button" class="cx" id="rcX" aria-label="Close">×</button>
     <div class="gtop"><b id="rcTitle">Recording</b><button type="button" class="btn small ghost" id="rcWake" aria-pressed="false">Keep screen on</button></div>
     <div class="gwind" id="rcStats"></div><div class="gco" id="rcNote"></div>
-    <div class="gbtns"><button type="button" id="rcPause">Pause</button><button type="button" id="rcStop">Stop and save</button></div>
+    <div class="gbtns"><button type="button" id="rcPause">Pause</button><button type="button" id="rcPocket">Pocket</button><button type="button" id="rcStop">Stop and save</button></div>
   </div>
   <div class="mcard" id="spotCard" hidden>
     <button type="button" class="cx" id="spClose" aria-label="Close">×</button>
@@ -406,6 +406,19 @@ body.onmap .toast{bottom:auto;top:calc(var(--top) + 62px)}
 .pfwait{height:112px;border-radius:10px;background:linear-gradient(90deg,var(--line),transparent,var(--line));background-size:200% 100%;animation:shim 1.2s linear infinite}@keyframes shim{to{background-position:-200% 0}}
 #pfStats b{color:var(--ink)}
 .lop .check input{flex:none;width:20px;height:20px}
+#rcWake[aria-pressed=true]{background:#2b7bb9;color:#fff;border-color:transparent}
+.pocket{position:fixed;inset:0;z-index:3050;background:#000;color:#8a8f8c;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+.pocket[hidden]{display:none}
+.pkbox{position:absolute;left:0;right:0;top:30%;padding:0 24px;text-align:center;transition:transform 1.2s ease}
+.pkclock{font:600 64px/1 "Barlow Condensed",sans-serif;color:#5f6562}
+.pkrec{margin-top:16px;font:700 19px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#a8432a;display:flex;align-items:center;justify-content:center;gap:8px}
+.pkdot{width:10px;height:10px;border-radius:50%;background:currentColor}.pocket.paused .pkrec{color:#6c6c6c}
+.pkstats{margin-top:8px;font-size:17px;color:#737875}
+.pknote{margin:14px auto 0;font-size:14.5px;line-height:1.35;color:#9a8642;max-width:290px}.pknote:empty{display:none}
+.pkslide{position:absolute;left:22px;right:22px;bottom:calc(34px + env(safe-area-inset-bottom));height:62px;border-radius:31px;background:#111;border:1px solid #222;display:flex;align-items:center;justify-content:center;color:#5b605d;font-size:16.5px}
+.pkslide span{opacity:calc(1 - var(--pk,0) * 1.4);padding-left:40px}
+.pkknob{position:absolute;left:4px;top:4px;width:52px;height:52px;border-radius:50%;background:#262626;display:grid;place-items:center;transition:transform .25s ease;touch-action:none;cursor:grab}
+.pkknob svg{width:26px;height:26px;fill:none;stroke:#8c918e;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .gridread{position:absolute;left:50%;top:50%;transform:translate(-50%,calc(-100% - 26px));z-index:900;pointer-events:none;background:rgba(22,35,26,.84);color:#fff;font:700 14.5px/1 Barlow,sans-serif;letter-spacing:.2px;padding:7px 11px;border-radius:10px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .satbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}.satbtn svg{width:25px;height:25px}.satbtn .sx{display:none}.satbtn.sat-err .sx{display:inline}
 #gpsBtn[aria-pressed=true]{background:var(--card)}.sat-off{color:var(--mute)!important}.sat-wait,.sat-fair{color:#e8a200!important}.sat-good{color:#2f9e44!important}.sat-poor,.sat-err{color:#e03131!important}
@@ -426,6 +439,10 @@ body.onmap .toast{bottom:auto;top:calc(var(--top) + 62px)}
   <button type="button" data-go="calls"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>Calls</button>
 </nav>
 <div id="sheet" class="sheet" hidden><div class="scrim" data-close></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><div class="phead"><h3 id="sheetTitle"></h3><button type="button" class="x" data-close aria-label="Close">×</button></div><div id="sheetBody"></div></div></div>
+<div id="pocket" class="pocket" hidden role="dialog" aria-modal="true" aria-label="Pocket screen">
+ <div class="pkbox" id="pkBox"><div class="pkclock" id="pkClock"></div><div class="pkrec"><span class="pkdot"></span><span id="pkTitle">Recording</span></div><div class="pkstats" id="pkStats"></div><div class="pknote" id="pkNote"></div></div>
+ <div class="pkslide" id="pkSlide"><span>Slide to unlock</span><div class="pkknob" id="pkKnob" role="button" aria-label="Slide right to unlock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></div></div>
+</div>
 <div id="toast" class="toast" role="status" hidden></div>
 
 <script src="leaflet.js"></script>
@@ -433,7 +450,7 @@ body.onmap .toast{bottom:auto;top:calc(var(--top) + 62px)}
 <script>
 {
 'use strict';
-const APP_VERSION='1.5.0';
+const APP_VERSION='1.5.1';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -549,15 +566,16 @@ const TRACK_COLOURS=['#2b7bb9','#7b5ea7','#12867a','#d14b8f','#c98a12','#3f8f4f'
 /* ---------- state and storage ---------- */
 const S={tab:'log',meas:[],spot:null,entries:[],pins:[],tracks:[],hunts:[],places:{},areas:[],zt:null,prefs:{},filter:'all',q:'',mapMode:'view',placing:null,scent:null,editing:null,form:null,whenEdited:false,when:''};
 const DEF_PLAN={wind:315,speed:8,aspect:'N',rel:'level',sky:'sun',place:'Taupō and Kaimanawa',lat:'',lng:''};
-function normPrefs(){const p=S.prefs;p.plan={...DEF_PLAN,...(p.plan||{})};if(p.labels===undefined)p.labels=true;if(!p.coneM)p.coneM=500;if(!p.base)p.base='topo';p.layers={hunting:true,pcl:false,tracks:true,huts:true,campsites:false,grid:false,perennial:false,intermittent:false,water:false,hill:false,slope:false,zones:false,shade:false,wind:false,mates:true,pins:true,entries:true,hunts:true,track:true,saved:true,areas:true,...(p.layers||{})};p.op={...(p.op||{})};if(!p.devId)p.devId=newId()+newId();}
+function normPrefs(){const p=S.prefs;p.plan={...DEF_PLAN,...(p.plan||{})};if(p.labels===undefined)p.labels=true;if(!p.coneM)p.coneM=500;if(!p.base)p.base='topo';p.layers={hunting:true,pcl:false,tracks:true,huts:true,campsites:false,grid:false,perennial:false,intermittent:false,water:false,hill:false,slope:false,zones:false,shade:false,wind:false,mates:true,pins:true,entries:true,hunts:true,track:true,saved:true,areas:true,...(p.layers||{})};p.op={...(p.op||{})};if(!p.devId)p.devId=newId()+newId();if(p.wakeV!==2){delete p.wake;p.wakeV=2;}}
 const LS='huntbook.v1',LST='huntbook.track';
 function load(){try{const j=JSON.parse(localStorage.getItem(LS)||'null');if(j){S.entries=(j.entries||[]).sort((a,b)=>b.ts-a.ts);S.pins=j.pins||[];S.tracks=j.tracks||[];S.hunts=j.hunts||[];S.places=j.places||{};S.areas=j.areas||[];S.prefs=j.prefs||{};}}catch(e){}normPrefs();
-  try{const t=JSON.parse(localStorage.getItem(LST)||'null');if(t){gps.track=t.pts||[];gps.dist=t.dist||0;}recFrom(t);}catch(e){}rec.wakeWant=!!S.prefs.wake;}
+  try{const t=JSON.parse(localStorage.getItem(LST)||'null');if(t){gps.track=t.pts||[];gps.dist=t.dist||0;}recFrom(t);}catch(e){}rec.wakeWant=S.prefs.wake!==false;}
 let saveT=null;
 function save(){clearTimeout(saveT);saveT=setTimeout(saveNow,250);}
 function saveNow(){try{localStorage.setItem(LS,JSON.stringify({v:1,entries:S.entries,pins:S.pins,tracks:S.tracks,hunts:S.hunts,places:S.places,areas:S.areas,prefs:S.prefs}));}catch(e){toast("Couldn't save. This phone's storage for the app may be full.");}}
 let trackT=null;
-function saveTrack(){clearTimeout(trackT);trackT=setTimeout(()=>{try{localStorage.setItem(LST,JSON.stringify({pts:gps.track.slice(-6000),dist:gps.dist,rec:{on:rec.on,paused:rec.paused,start:rec.start,acc:recDur(),up:Math.round(rec.up),down:Math.round(rec.down)}}));}catch(e){}},800);}
+function saveTrackNow(){clearTimeout(trackT);try{localStorage.setItem(LST,JSON.stringify({pts:gps.track.slice(-6000),dist:gps.dist,rec:{on:rec.on,paused:rec.paused,start:rec.start,acc:recDur(),up:Math.round(rec.up),down:Math.round(rec.down)}}));}catch(e){}}
+function saveTrack(){clearTimeout(trackT);trackT=setTimeout(saveTrackNow,800);}
 let persisted=false;
 function askPersist(){if(persisted)return;persisted=true;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}catch(e){}}
 function upsert(kind,obj){const arr=S[kind],i=arr.findIndex(x=>x.id===obj.id);if(i>=0)arr[i]=obj;else arr.push(obj);if(kind==='entries')arr.sort((a,b)=>b.ts-a.ts);save();askPersist();}
@@ -797,7 +815,7 @@ async function shrink(file,max,q){
 }
 
 /* ---------- map ---------- */
-let map=null,baseLayer=null,hillLayer=null,pinLayer=null,entryLayer=null,savedLayer=null,huntLayer=null,areaLayer=null,trackLine=null,coneLayer=null,meMarker=null,accCircle=null,tileErrs=0,tileErrAt=0;
+let map=null,baseLayer=null,hillLayer=null,pinLayer=null,entryLayer=null,savedLayer=null,huntLayer=null,areaLayer=null,trackLine=null,trackGaps=null,coneLayer=null,meMarker=null,accCircle=null,tileErrs=0,tileErrAt=0;
 const linzUrl=set=>`${LINZ}${set}/WebMercatorQuad/{z}/{x}/{y}.webp?api=${encodeURIComponent(S.prefs.linzKey||'')}`;
 function initMap(){
   if(map)return;
@@ -810,7 +828,7 @@ function initMap(){
   DV.canvas=L.canvas({padding:.5,tolerance:8});DV.canvasArea=L.canvas({pane:'docAreas',padding:.5});for(const k in OVER)DV.grp[k]=L.layerGroup([],{attribution:'DOC (CC BY 4.0)'});
   makeAidLayers();makeWindLayer();makeWaterLayer();makeGridLayer();
   pinLayer=L.layerGroup();entryLayer=L.layerGroup();savedLayer=L.layerGroup();huntLayer=L.layerGroup();areaLayer=L.layerGroup();coneLayer=L.layerGroup().addTo(map);
-  trackLine=L.polyline([],{color:'#ff5a1f',weight:4,opacity:.85,interactive:false});
+  trackLine=L.polyline([],{color:'#ff5a1f',weight:4,opacity:.85,interactive:false});trackGaps=L.polyline([],{color:'#ff5a1f',weight:3.5,opacity:.9,dashArray:'4 9',lineCap:'round',interactive:false});
   setBase();applyLayers();
   map.on('click',onMapClick);map.on('dblclick zoomstart movestart',()=>clearTimeout(clickT));
   map.on('moveend',()=>{const c=map.getCenter();S.prefs.view={lat:+c.lat.toFixed(5),lng:+c.lng.toFixed(5),z:map.getZoom(),b:Math.round(bearingNow())};save();});
@@ -840,7 +858,7 @@ function applyLayers(){
   if(hillLayer){hillLayer.setOpacity(op.hill??.5);tog(hillLayer,!!L1.hill);}
   for(const k in AIDS){if(!aidLayers[k])continue;aidLayers[k].setOpacity(op[k]??1);tog(aidLayers[k],!!L1[k]&&!!S.prefs.linzKey);}
   if(aidLayers.wind){aidLayers.wind.setOpacity(op.wind??1);tog(aidLayers.wind,!!L1.wind);}
-  [['pins',pinLayer],['entries',entryLayer],['track',trackLine],['saved',savedLayer],['hunts',huntLayer],['areas',areaLayer]].forEach(([k,ly])=>tog(ly,!!L1[k]));
+  [['pins',pinLayer],['entries',entryLayer],['track',trackLine],['track',trackGaps],['saved',savedLayer],['hunts',huntLayer],['areas',areaLayer]].forEach(([k,ly])=>tog(ly,!!L1[k]));
   renderMateMarkers();renderZoneCard();if(L1.zones||L1.wind)ensureZoneWx();applyWater();applyGrid();renderQuick();renderHuntLegend();
 }
 /* in Measure or Scent mode, or while placing something, tapping a marker or line counts as tapping the map there */
@@ -852,12 +870,14 @@ function renderMapData(){
   pinLayer.clearLayers();entryLayer.clearLayers();
   for(const p of S.pins){if(!isFinite(p.lat))continue;const t=PIN_TYPES[p.type]||PIN_TYPES.other;L.marker([p.lat,p.lng],{icon:markerIcon(t.c,p.name||t.label,hot.has(p.id)),title:`${t.label}${p.name?': '+p.name:''}`,keyboard:true}).on('click',ev=>{if(!modeTap(ev))openPin(p);}).addTo(pinLayer);}
   for(const e of S.entries){if(!e.gps)continue;const t=TYPES[e.type]||TYPES.sighting;L.marker([e.gps.lat,e.gps.lng],{icon:markerIcon(t.c,entryShort(e),hot.has(e.id)),title:`${t.label}: ${entryTitle(e)}`}).on('click',ev=>{if(!modeTap(ev))openEntry(e.type,e);}).addTo(entryLayer);}
-  trackLine.setLatLngs(gps.track.map(p=>[p.lat,p.lng]));
+  drawLiveTrack();
   huntLayer.clearLayers();const spots={};for(const h of S.hunts){if(!h.loc)continue;const k=placeKey(h.place)||h.id;if(!spots[k]||spots[k].start<h.start)spots[k]=h;}
   for(const h of Object.values(spots))L.marker([h.loc.lat,h.loc.lng],{icon:markerIcon('#2f7d4f',h.place||'Hunt'),title:`Hunt spot: ${h.place||'Hunt'}`}).on('click',ev=>{if(!modeTap(ev)){go('diary');openHunt(h.id);}}).addTo(huntLayer);
   areaLayer.clearLayers();for(const a of S.areas)L.rectangle([[a.b.s,a.b.w],[a.b.n,a.b.e]],{color:'#2b3a32',weight:2,dashArray:'6 6',fill:false,interactive:false}).addTo(areaLayer);
   savedLayer.clearLayers();
-  S.tracks.forEach((t,i)=>{if(t.show===false||!t.pts||t.pts.length<2)return;L.polyline(t.pts,{color:t.color||TRACK_COLOURS[i%TRACK_COLOURS.length],weight:4,opacity:.85}).bindTooltip(t.name||'Track',{sticky:true}).on('click',ev=>{L.DomEvent.stopPropagation(ev);if(!modeTap(ev))pfSavedTap(t);}).addTo(savedLayer);});
+  S.tracks.forEach((t,i)=>{if(t.show===false||!t.pts||t.pts.length<2)return;const col=t.color||TRACK_COLOURS[i%TRACK_COLOURS.length],tap=ev=>{L.DomEvent.stopPropagation(ev);if(!modeTap(ev))pfSavedTap(t);},{segs,gaps}=splitGaps(t.pts,t.gaps);
+    L.polyline(segs.length>1?segs:segs[0],{color:col,weight:4,opacity:.85}).bindTooltip(t.name||'Track',{sticky:true}).on('click',tap).addTo(savedLayer);
+    if(gaps.length)L.polyline(gaps,{color:col,weight:3.5,opacity:.9,dashArray:'4 9',lineCap:'round'}).bindTooltip(`${t.name||'Track'}: not tracked here`,{sticky:true}).on('click',tap).addTo(savedLayer);});
   renderCone(hot);
 }
 function renderMapUI(){
@@ -972,25 +992,26 @@ function gpsStart(){
   try{const D=window.DeviceOrientationEvent;if(D&&typeof D.requestPermission==='function')D.requestPermission().then(s=>{if(s==='granted')addCompass();}).catch(()=>{});else addCompass();}catch(e){}
   renderGps();
 }
-function gpsStop(){clearInterval(gps.qt);if(rec.on&&!rec.paused){recPause();toast('Recording paused because GPS is off.');}if(gps.watch!=null)navigator.geolocation.clearWatch(gps.watch);gps.watch=null;gps.on=false;if(meMarker){meMarker.remove();meMarker=null;}if(accCircle){accCircle.remove();accCircle=null;}renderGps();}
+function gpsStop(){clearInterval(gps.qt);clearTimeout(gps.kickT);if(rec.on&&!rec.paused){recPause();toast('Recording paused because GPS is off.');}if(gps.watch!=null)navigator.geolocation.clearWatch(gps.watch);gps.watch=null;gps.on=false;if(meMarker){meMarker.remove();meMarker=null;}if(accCircle){accCircle.remove();accCircle=null;}renderGps();}
 let hdT=0;
 function addCompass(){if(gps.compassOn)return;gps.compassOn=true;const h=e=>{let hd=null;if(typeof e.webkitCompassHeading==='number'&&!isNaN(e.webkitCompassHeading))hd=e.webkitCompassHeading;else if(e.absolute&&typeof e.alpha==='number')hd=360-e.alpha;if(hd==null||!gps.on)return;const so=(screen.orientation&&screen.orientation.angle)||0;gps.compass=norm(hd+so+decl(gps.fix&&gps.fix.lat));gps.compassAt=Date.now();const now=performance.now();if(now-hdT>250){hdT=now;renderGps();}};addEventListener('deviceorientationabsolute',h,true);addEventListener('deviceorientation',h,true);}
 function onFix(p){
   const c=p.coords,f={lat:c.latitude,lng:c.longitude,acc:c.accuracy,alt:c.altitude,speed:c.speed,heading:c.heading,t:p.timestamp||Date.now()};
-  gps.err='';gps.fix=f;
+  gps.err='';gps.fix=f;{const now=Date.now();if(rec.on&&!rec.paused&&gps.fixAt&&now-gps.fixAt>45000)rec.gapNext=true;gps.fixAt=now;}
   if(typeof c.heading==='number'&&!isNaN(c.heading)&&(c.speed||0)>0.6){gps.course=c.heading;gps.courseAt=Date.now();}
   else if(gps.lastC){if(f.acc<=35&&dist(gps.lastC,f)>=12){gps.course=bearing(gps.lastC,f);gps.courseAt=Date.now();gps.lastC=f;}}
   else gps.lastC=f;
-  if(rec.on&&!rec.paused&&f.acc<=50){const last=gps.track[gps.track.length-1];if(!last||dist(last,f)>=8){if(last)gps.dist+=dist(last,f);gps.track.push({lat:+f.lat.toFixed(6),lng:+f.lng.toFixed(6),t:f.t});recAlt(f.alt);saveTrack();if(trackLine)trackLine.addLatLng([f.lat,f.lng]);renderRec();}}
-  if(map){const ll=[f.lat,f.lng];
-    if(!meMarker)meMarker=L.marker(ll,{icon:L.divIcon({className:'meicon',html:'<svg viewBox="0 0 44 44"><path class="dir" d="M22 2 L30 18 L22 14 L14 18 Z"/><circle cx="22" cy="22" r="8"/></svg>',iconSize:[44,44],iconAnchor:[22,22]}),interactive:false,zIndexOffset:1000}).addTo(map);else meMarker.setLatLng(ll);
-    if(!accCircle)accCircle=L.circle(ll,{radius:f.acc,color:'#2b7bb9',weight:1,fillColor:'#2b7bb9',fillOpacity:.12,interactive:false}).addTo(map);else{accCircle.setLatLng(ll);accCircle.setRadius(f.acc);}
-    if(gps.follow)map.setView(ll,Math.max(map.getZoom(),14),{animate:true});}
+  if(rec.on&&!rec.paused&&f.acc<=50){const last=gps.track[gps.track.length-1];if(!last||dist(last,f)>=8){if(last)gps.dist+=dist(last,f);const pt={lat:+f.lat.toFixed(6),lng:+f.lng.toFixed(6),t:f.t};if(rec.gapNext&&last)pt.g=1;rec.gapNext=false;gps.track.push(pt);recAlt(f.alt);saveTrack();if(!pocket.on)trackAdd(pt);renderRec();}}
+  if(map&&!pocket.on)fixToMap(f);
   renderGps();if(S.tab==='stalk'&&S.prefs.plan.place==='gps')renderPlanner();
   matePublish();
   if(PF&&PF.h&&Date.now()-(PF.meAt||0)>2000){PF.meAt=Date.now();pfMe();}
   fixWaiters.splice(0).forEach(fn=>fn(f));
 }
+function fixToMap(f){if(!map)return;const ll=[f.lat,f.lng];
+    if(!meMarker)meMarker=L.marker(ll,{icon:L.divIcon({className:'meicon',html:'<svg viewBox="0 0 44 44"><path class="dir" d="M22 2 L30 18 L22 14 L14 18 Z"/><circle cx="22" cy="22" r="8"/></svg>',iconSize:[44,44],iconAnchor:[22,22]}),interactive:false,zIndexOffset:1000}).addTo(map);else meMarker.setLatLng(ll);
+    if(!accCircle)accCircle=L.circle(ll,{radius:f.acc,color:'#2b7bb9',weight:1,fillColor:'#2b7bb9',fillOpacity:.12,interactive:false}).addTo(map);else{accCircle.setLatLng(ll);accCircle.setRadius(f.acc);}
+    if(gps.follow)map.setView(ll,Math.max(map.getZoom(),14),{animate:true});}
 function onFixErr(e){
   if(e.code===1){gps.err="Location is blocked for Hunt Mate. Allow it in your phone's settings (on iPhone: Settings > Privacy & Security > Location Services > Safari Websites), then tap GPS again.";gpsStop();toast('GPS permission was refused.');}
   else if(e.code===2)gps.err="Can't get a GPS fix yet. Try somewhere with a clearer view of the sky.";
@@ -1037,7 +1058,7 @@ function openSaved(tab){
   const tl=S.tracks.length?S.tracks.slice().sort((a,b)=>b.created-a.created).map(t=>`<li><input type="checkbox" data-show="${esc(t.id)}"${t.show!==false?' checked':''} aria-label="Show ${esc(t.name)} on the map"><i class="ln" style="--c:${t.color||'#2b7bb9'}"></i><button type="button" class="go" data-track="${esc(t.id)}"><b>${esc(t.name)}</b><small>${fmtDist(t.dist||pathLen(t.pts))} · ${fDate(t.created)}${t.src==='import'?' · imported':''}</small></button></li>`).join(''):'<li class="muted">No saved tracks yet. Tap the red Record button on the map to record your route, or import a GPX or KML file from another app.</li>';
   sheet('Saved',`<div class="seg" id="svSeg" role="group" aria-label="Saved items"><button type="button" data-v="places">Places (${places.length})</button><button type="button" data-v="tracks">Tracks (${S.tracks.length})</button></div>
   <div id="svPlaces" style="margin-top:10px"><ul class="slist">${pl}</ul></div>
-  <div id="svTracks" style="margin-top:10px"><ul class="slist">${cur}${tl}</ul>${gps.track.length>1?'<div class="row" style="margin-top:8px"><button type="button" class="btn small ghost danger" id="trClear">Discard current track</button></div>':''}<p class="hint">Tap the red Record button on the map to record a route. It records while Hunt Mate is open on screen; phones pause it when the screen locks.</p></div>
+  <div id="svTracks" style="margin-top:10px"><ul class="slist">${cur}${tl}</ul>${gps.track.length>1?'<div class="row" style="margin-top:8px"><button type="button" class="btn small ghost danger" id="trClear">Discard current track</button></div>':''}<p class="hint">Tap the red Record button on the map to record a route. Phones pause web apps while they're locked, so the screen stays on while you record; tap Pocket on the recording card before the phone goes in your pocket. Anything that couldn't be tracked shows as a dashed line.</p></div>
   <div class="setsec" style="margin-top:12px"><h4>Bring pins and tracks across</h4><p class="hint" style="margin-top:0">Import a GPX or KML file exported from another map app (KMZ files need unzipping first). Export sends your pins, logged places and tracks as one GPX file.</p><div class="row"><label class="btn ghost">Import GPX or KML<input type="file" id="geoFile" accept=".gpx,.kml,application/gpx+xml,application/vnd.google-earth.kml+xml,text/xml,application/xml" hidden></label><button type="button" class="btn ghost" id="gpxAll">Export GPX</button></div></div>`);
   const show=v=>{segSet('#svSeg',v);$('#svPlaces').hidden=v!=='places';$('#svTracks').hidden=v!=='tracks';};show(tab);
   $('#svSeg').onclick=e=>{const b=e.target.closest('button[data-v]');if(b)show(b.dataset.v);};
@@ -1053,7 +1074,7 @@ function saveCurrentTrack(){recStop();}
 function openTrackItem(id){
   const t=S.tracks.find(z=>z.id===id);if(!t)return;
   sheet('Track',`<form id="tif" class="form"><label>Name<input id="tiName" value="${esc(t.name)}" autocomplete="off"></label>
-  <p class="hint">${fmtDist(t.dist||pathLen(t.pts))} · ${t.pts.length} points · ${t.src==='import'?'imported':'saved'} ${fDate(t.created)}</p>
+  <p class="hint">${fmtDist(t.dist||pathLen(t.pts))} · ${t.pts.length} points · ${t.src==='import'?'imported':'saved'} ${fDate(t.created)}${esc(gapText((t.gaps||[]).length))}</p>
   <label class="check"><input type="checkbox" id="tiShow"${t.show!==false?' checked':''}> Show on the map</label>
   <div class="foot"><button type="button" class="btn ghost danger" id="tiDel">Delete</button><button type="button" class="btn ghost" id="tiGpx">Export GPX</button><button type="button" class="btn ghost" id="tiProf">Profile</button><button type="button" class="btn ghost" id="tiFit">Show me</button><button class="btn primary" type="submit">Save</button></div></form>`);
   const keep=()=>{t.name=$('#tiName').value.trim()||t.name;t.show=$('#tiShow').checked;save();renderMapData();};
@@ -1068,9 +1089,9 @@ function buildGPX(pins,entries,tracks,withCurrent){
   let o='<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Hunt Mate" xmlns="http://www.topografix.com/GPX/1/1">\n';
   for(const p of pins){const t=PIN_TYPES[p.type]||PIN_TYPES.other;o+=`<wpt lat="${p.lat}" lon="${p.lng}"><name>${x(p.name||t.label)}</name><desc>${x([t.label,p.notes].filter(Boolean).join(': '))}</desc><type>${x(t.label)}</type></wpt>\n`;}
   for(const e of entries)o+=`<wpt lat="${e.gps.lat}" lon="${e.gps.lng}"><time>${iso(e.ts)}</time><name>${x(entryShort(e))}</name><desc>${x([entryTitle(e),e.place,e.notes].filter(Boolean).join(' · '))}</desc><type>${x((TYPES[e.type]||{}).label||'')}</type></wpt>\n`;
-  const trk=(name,pts)=>`<trk><name>${x(name)}</name><trkseg>${pts.map(p=>`<trkpt lat="${p[0]}" lon="${p[1]}"/>`).join('')}</trkseg></trk>\n`;
-  for(const t of tracks)if(t.pts&&t.pts.length>1)o+=trk(t.name||'Track',t.pts);
-  if(withCurrent&&gps.track.length>1)o+=trk('Current track',gps.track.map(p=>[p.lat,p.lng]));
+  const trk=(name,pts,gi)=>`<trk><name>${x(name)}</name>${splitGaps(pts,gi).segs.map(sg=>`<trkseg>${sg.map(p=>`<trkpt lat="${p[0]}" lon="${p[1]}"/>`).join('')}</trkseg>`).join('')}</trk>\n`;
+  for(const t of tracks)if(t.pts&&t.pts.length>1)o+=trk(t.name||'Track',t.pts,t.gaps);
+  if(withCurrent&&gps.track.length>1)o+=trk('Current track',gps.track.map(p=>[p.lat,p.lng]),gapIdx(gps.track));
   return o+'</gpx>\n';
 }
 function downloadGPX(text,name){const blob=new Blob([text],{type:'application/gpx+xml'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);toast('GPX file ready');}
@@ -1081,10 +1102,13 @@ async function importGeo(file){
     if(doc.getElementsByTagName('parsererror').length)throw new Error('bad');
     const first=(el,tag)=>{const n=el.getElementsByTagName(tag)[0];return n?n.textContent.trim():'';};
     const okPt=p=>isFinite(p[0])&&isFinite(p[1])&&Math.abs(p[0])<=90&&Math.abs(p[1])<=180&&!(p[0]===0&&p[1]===0);
-    const thin=pts=>{if(pts.length<=5000)return pts;const k=Math.ceil(pts.length/5000),o=pts.filter((_,i)=>i%k===0);if(o[o.length-1]!==pts[pts.length-1])o.push(pts[pts.length-1]);return o;};
     const base=(file.name||'Imported').replace(/\.[^.]+$/,'');let np=0,nt=0;
     const addPin=(lat,lng,name,desc)=>{if(!okPt([lat,lng]))return;S.pins.push({id:newId(),type:guessType(name+' '+desc),name:(name||'Imported place').slice(0,60),notes:(desc||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,500),lat:+lat.toFixed(6),lng:+lng.toFixed(6),created:Date.now(),src:'import'});np++;};
-    const addTrack=(name,pts)=>{pts=thin(pts.filter(okPt).map(p=>[+p[0].toFixed(6),+p[1].toFixed(6)]));if(pts.length<2)return;S.tracks.push({id:newId(),name:(name||base).slice(0,60),created:Date.now(),pts,dist:Math.round(pathLen(pts)),show:true,color:nextColour(),src:'import'});nt++;};
+    /* separate GPX track segments mean the GPS stopped in between, so they come in as dashed gaps; long tracks are thinned to 5000 points, keeping the gaps */
+    const addTrack=(name,raw,gi)=>{const G=new Set(gi||[]);let a=[];raw.forEach((q,i)=>{if(okPt(q))a.push([+q[0].toFixed(6),+q[1].toFixed(6),G.has(i)?1:0]);else if(G.has(i))G.add(i+1);});
+      if(a.length>5000){const k=Math.ceil(a.length/5000),o=[];let c=0;a.forEach((q,i)=>{c|=q[2];if(i%k===0||i===a.length-1){o.push([q[0],q[1],c]);c=0;}});a=o;}
+      if(a.length<2)return;const pts=a.map(q=>[q[0],q[1]]),gaps=[];a.forEach((q,i)=>{if(i&&q[2])gaps.push(i);});
+      const t={id:newId(),name:(name||base).slice(0,60),created:Date.now(),pts,dist:Math.round(pathLen(pts)),show:true,color:nextColour(),src:'import'};if(gaps.length)t.gaps=gaps;S.tracks.push(t);nt++;};
     const root=doc.documentElement.nodeName.toLowerCase();
     if(root.endsWith('kml')){
       const coords=s=>s.trim().split(/\s+/).map(c=>{const [lng,lat]=c.split(',').map(Number);return[lat,lng];});
@@ -1094,7 +1118,10 @@ async function importGeo(file){
         const gx=[...pm.getElementsByTagName('gx:coord')];if(gx.length)addTrack(name,gx.map(g=>{const [lng,lat]=g.textContent.trim().split(/\s+/).map(Number);return[lat,lng];}));}
     }else if(root.endsWith('gpx')){
       for(const w of [...doc.getElementsByTagName('wpt')])addPin(+w.getAttribute('lat'),+w.getAttribute('lon'),first(w,'name'),first(w,'desc')||first(w,'cmt'));
-      for(const t of [...doc.getElementsByTagName('trk')])addTrack(first(t,'name'),[...t.getElementsByTagName('trkpt')].map(p=>[+p.getAttribute('lat'),+p.getAttribute('lon')]));
+      for(const t of [...doc.getElementsByTagName('trk')]){const pts=[],gi=[],tp=q=>[+q.getAttribute('lat'),+q.getAttribute('lon')];
+        for(const sg of [...t.getElementsByTagName('trkseg')]){const sp=[...sg.getElementsByTagName('trkpt')];if(!sp.length)continue;if(pts.length)gi.push(pts.length);for(const q of sp)pts.push(tp(q));}
+        if(!pts.length)for(const q of [...t.getElementsByTagName('trkpt')])pts.push(tp(q));
+        addTrack(first(t,'name'),pts,gi);}
       for(const r of [...doc.getElementsByTagName('rte')])addTrack(first(r,'name'),[...r.getElementsByTagName('rtept')].map(p=>[+p.getAttribute('lat'),+p.getAttribute('lon')]));
     }else throw new Error('type');
     if(!np&&!nt){toast('No pins or tracks found in that file.');return;}
@@ -2104,7 +2131,7 @@ function renderBaseBtn(){const b=$('#baseBtn');if(!b)return;const nk=nextBase(),
 function flipBase(){S.prefs.base=nextBase();save();setBase();renderBaseBtn();toast(BASES[S.prefs.base].label);}
 
 /* ---------- recording your route ---------- */
-/* The route records while Hunt Mate is open on screen. Phones stop web apps getting GPS when the screen locks, so a gap is joined with a straight line. */
+/* The route records while Hunt Mate is on screen: phones pause web apps while they're locked. Screen on, the Pocket screen and dashed gaps are in the block before bind(). */
 const rec={on:false,paused:false,start:0,acc:0,since:0,up:0,down:0,altRef:null,wake:null,wakeWant:false,tick:null};
 function recFrom(t){const r=t&&t.rec;if(r)Object.assign(rec,{on:!!r.on,paused:!!r.on,start:r.start||0,acc:r.acc||0,since:Date.now(),up:r.up||0,down:r.down||0,resumeAsk:!!(r.on&&!r.paused)});
   else if(gps.track.length>1)Object.assign(rec,{on:true,paused:true,start:gps.track[0].t||Date.now(),acc:0,since:Date.now(),legacy:true});}
@@ -2116,36 +2143,32 @@ function recStart(){if(rec.on){if(rec.cardHidden){rec.cardHidden=false;renderRec
     $('#rsNew').onclick=()=>{closeSheet();recBegin();};$('#rsSave').onclick=()=>{rec.on=true;rec.paused=true;openSaveTrack();};return;}
   recBegin();}
 function recBegin(){gps.track=[];gps.dist=0;Object.assign(rec,{on:true,paused:false,start:Date.now(),acc:0,since:Date.now(),up:0,down:0,altRef:null,resumeAsk:false});
-  if(trackLine)trackLine.setLatLngs([]);S.prefs.layers.track=true;applyLayers();gps.follow=true;gpsStart();saveTrack();renderRec();if(rec.wakeWant)wakeOn();
-  toast('Recording your route. Keep Hunt Mate open on screen for the most complete track.',null,null,null,5000);}
-function recPause(){if(!rec.on)return;rec.legacy=false;if(rec.paused){rec.paused=false;rec.since=Date.now();rec.altRef=null;rec.resumeAsk=false;gpsStart();if(rec.wakeWant)wakeOn();}else{rec.paused=true;rec.acc+=Date.now()-rec.since;wakeOff();}saveTrack();renderRec();}
-function recStop(){if(!rec.on&&gps.track.length<2)return;if(rec.on&&!rec.paused){rec.acc+=Date.now()-rec.since;rec.paused=true;}rec.on=true;saveTrack();wakeOff();renderRec();openSaveTrack();}
-function recDiscard(){gps.track=[];gps.dist=0;Object.assign(rec,{on:false,paused:false,acc:0,up:0,down:0,altRef:null,resumeAsk:false});wakeOff();saveTrack();if(trackLine)trackLine.setLatLngs([]);renderRec();renderMapData();renderGps();}
+  rec.gapNext=false;drawLiveTrack();S.prefs.layers.track=true;applyLayers();gps.follow=true;gpsStart();saveTrack();renderRec();if(rec.wakeWant)wakeOn();
+  toast(rec.wakeWant&&('wakeLock' in navigator)?'Recording. The screen stays on so the track keeps going. Tap Pocket before you put the phone away.':'Recording. Keep Hunt Mate on screen: phones pause web apps while they are locked.',null,null,null,6000);}
+function recPause(){if(!rec.on)return;rec.legacy=false;if(rec.paused){rec.paused=false;rec.since=Date.now();rec.altRef=null;rec.resumeAsk=false;rec.gapNext=true;gpsStart();if(rec.wakeWant)wakeOn();}else{rec.paused=true;rec.acc+=Date.now()-rec.since;wakeOff();}saveTrack();renderRec();}
+function recStop(){pocketOff();if(!rec.on&&gps.track.length<2)return;if(rec.on&&!rec.paused){rec.acc+=Date.now()-rec.since;rec.paused=true;}rec.on=true;saveTrack();wakeOff();renderRec();openSaveTrack();}
+function recDiscard(){gps.track=[];gps.dist=0;Object.assign(rec,{on:false,paused:false,acc:0,up:0,down:0,altRef:null,resumeAsk:false});wakeOff();pocketOff();saveTrack();drawLiveTrack();renderRec();renderMapData();renderGps();}
 function huntOn(ts){const k=dayKey(ts);return S.hunts.filter(h=>k>=h.start&&k<=(h.end||h.start)).sort((a,b)=>b.created-a.created)[0]||null;}
 function openSaveTrack(){
   if(gps.track.length<2){toast('No track recorded yet. Walk a bit with GPS on first.');recDiscard();return;}
   const st=gps.track[0].t||rec.start||Date.now(),h=huntOn(st),c=gps.track[gps.track.length-1],near=nearestPlace({lat:c.lat,lng:c.lng});
   const def=`${(h&&h.place)||near||'Track'} ${new Date(st).toLocaleDateString('en-NZ',{day:'numeric',month:'short'})}`;
-  sheet('Save your track',`<form id="tsf" class="form" novalidate><p class="hint" style="margin:0">${esc(`${fmtDist(gps.dist)} · ${fmtDur(recDur())} · ↑ ${Math.round(rec.up)} m ↓ ${Math.round(rec.down)} m (from GPS height)`)}</p>
+  sheet('Save your track',`<form id="tsf" class="form" novalidate><p class="hint" style="margin:0">${esc(`${fmtDist(gps.dist)} · ${fmtDur(recDur())} · ↑ ${Math.round(rec.up)} m ↓ ${Math.round(rec.down)} m (from GPS height)${gapText(gapIdx(gps.track).length)}`)}</p>
    <label>Name<input id="tsName" value="${esc(def)}" autocomplete="off"></label>
    ${h?`<label class="check"><input type="checkbox" id="tsHunt" checked> Add it to your diary hunt: ${esc(fmtRange(h.start,h.end))}, ${esc(h.place||'Hunt')}</label>`:''}
    <div class="foot"><button type="button" class="btn ghost danger" id="tsDiscard">Discard</button><button type="button" class="btn ghost" id="tsResume">Keep recording</button><button class="btn primary" type="submit">Save track</button></div></form>`);
   $('#tsDiscard').onclick=()=>confirmSheet('Discard this track?',`The ${fmtDist(gps.dist)} you recorded will be deleted.`,'Discard',()=>{recDiscard();toast('Track discarded');});
   $('#tsResume').onclick=()=>{closeSheet();if(rec.paused)recPause();};
   $('#tsf').onsubmit=ev=>{ev.preventDefault();const id=newId(),hk=$('#tsHunt');
-    const t={id,name:$('#tsName').value.trim()||def,created:st,ended:gps.track[gps.track.length-1].t||Date.now(),pts:gps.track.map(p=>[p.lat,p.lng]),dist:Math.round(gps.dist),dur:recDur(),up:Math.round(rec.up),down:Math.round(rec.down),show:true,color:nextColour(),src:'rec'};
+    const t={id,name:$('#tsName').value.trim()||def,created:st,ended:gps.track[gps.track.length-1].t||Date.now(),pts:gps.track.map(p=>[p.lat,p.lng]),dist:Math.round(gps.dist),dur:recDur(),up:Math.round(rec.up),down:Math.round(rec.down),show:true,color:nextColour(),src:'rec'};{const gi=gapIdx(gps.track);if(gi.length)t.gaps=gi;}
     if(h&&hk&&hk.checked)t.hunt=h.id;S.tracks.push(t);S.prefs.layers.saved=true;closeSheet();recDiscard();save();applyLayers();renderMapData();toast('Track saved','Show',()=>openTrackItem(id));};}
-function renderRec(){const card=$('#recCard'),btn=$('#recBtn');if(!card)return;const show=rec.on&&(gps.track.length>0||!rec.paused);
+function renderRec(){renderPocket();const card=$('#recCard'),btn=$('#recBtn');if(!card)return;const show=rec.on&&(gps.track.length>0||!rec.paused);
   btn.classList.toggle('on',rec.on&&!rec.paused);btn.classList.toggle('paused',rec.on&&rec.paused);btn.setAttribute('aria-label',rec.on?'Stop and save your track':'Record your route');
   card.hidden=!show||S.tab!=='map'||!!rec.cardHidden;clearInterval(rec.tick);rec.tick=null;if(card.hidden)return;
   $('#rcTitle').textContent=rec.paused?(rec.legacy?'Unsaved track from before':rec.resumeAsk?'Recording stopped when Hunt Mate closed':'Recording paused'):'Recording';$('#rcTitle').classList.toggle('live',!rec.paused);
-  const upd=()=>{$('#rcStats').textContent=`${fmtDur(recDur())} · ${fmtDist(gps.dist)} · ↑ ${Math.round(rec.up)} m ↓ ${Math.round(rec.down)} m`;};upd();if(!rec.paused)rec.tick=setInterval(upd,15000);
+  const upd=()=>{$('#rcStats').textContent=`${fmtDur(recDur())} · ${fmtDist(gps.dist)} · ↑ ${Math.round(rec.up)} m ↓ ${Math.round(rec.down)} m`;$('#rcNote').textContent=recNote();};upd();if(!rec.paused)rec.tick=setInterval(upd,15000);
   $('#rcPause').textContent=rec.paused?'Resume':'Pause';$('#rcWake').setAttribute('aria-pressed',String(!!rec.wakeWant));
-  $('#rcNote').textContent=!rec.paused&&!gps.fix?'Waiting for GPS…':rec.wakeWant&&!rec.wake&&!rec.paused?"The screen can't be kept on, so keep it awake yourself.":'';}
-async function wakeOn(){if(rec.wake)return;try{if(!('wakeLock' in navigator))throw new Error('none');rec.wake=await navigator.wakeLock.request('screen');rec.wake.addEventListener('release',()=>{rec.wake=null;renderRec();});}catch(e){rec.wake=null;}renderRec();}
-function wakeOff(){try{if(rec.wake)rec.wake.release();}catch(e){}rec.wake=null;}
-function toggleWake(){rec.wakeWant=!rec.wakeWant;S.prefs.wake=rec.wakeWant;save();if(rec.wakeWant&&rec.on&&!rec.paused)wakeOn();else wakeOff();renderRec();
-  toast(rec.wakeWant?('wakeLock' in navigator?'The screen stays on while recording. It uses more battery.':"This phone doesn't let web apps keep the screen on."):'The screen can sleep. Recording pauses while it does.');}
+  $('#rcPocket').hidden=!!rec.paused;}
 
 /* ---------- wind arrows ---------- */
 /* Arrows show where the air is moving to at the time picked on the map card. Zoomed in (with a LINZ key) they're bent by the terrain:
@@ -2709,6 +2732,70 @@ async function callDelete(id){const r=callRecs[id];if(!r)return;if(callPlaying==
 function bindCalls(){$('#callList').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const row=b.closest('[data-call]');if(!row)return;const id=row.dataset.call,a=b.dataset.act;
     if(a==='play')callPlay(id);else if(a==='add')callPick(id);else if(a==='rec')callRecord(id);else if(a==='del')callDelete(id);});
   $('#callFile').addEventListener('change',callFileChosen);}
+/* ---------- recording: gaps, screen on, Pocket screen ---------- */
+/* iPhones pause web apps while the phone is locked, so Hunt Mate can't get GPS then. While recording, the screen is kept on
+   so the phone doesn't lock, and the Pocket screen covers it in your pocket. Any stretch that couldn't be tracked (the phone
+   was locked, Hunt Mate was closed, recording was paused or GPS was lost for a while) is drawn as a dashed line. */
+
+/* a point with g:1 starts after a gap; saved tracks keep the same thing as a list of indexes in t.gaps */
+function gapIdx(pts){const g=[];for(let i=1;i<pts.length;i++)if(pts[i].g)g.push(i);return g;}
+function splitGaps(lls,gi){const segs=[],gaps=[],G=new Set(gi||[]);let cur=[];
+  lls.forEach((ll,i)=>{if(i&&G.has(i)){gaps.push([lls[i-1],ll]);if(cur.length)segs.push(cur);cur=[];}cur.push(ll);});
+  if(cur.length)segs.push(cur);return{segs,gaps};}
+const gapText=n=>n?` · ${n} gap${n===1?'':'s'} not tracked (dashed)`:'';
+function drawLiveTrack(){if(!trackLine)return;const lls=gps.track.map(p=>[p.lat,p.lng]),{segs,gaps}=splitGaps(lls,gapIdx(gps.track));
+  trackLine.setLatLngs(segs.length>1?segs:(segs[0]||[]));if(trackGaps)trackGaps.setLatLngs(gaps);}
+function trackAdd(p){if(!trackLine)return;if(p.g){drawLiveTrack();return;}
+  const ls=trackLine.getLatLngs();trackLine.addLatLng([p.lat,p.lng],ls.length&&Array.isArray(ls[0])?ls[ls.length-1]:ls);}
+
+/* what the recording card and the Pocket screen tell you */
+function recNote(){if(!rec.on)return '';
+  if(rec.paused)return rec.resumeAsk?"Tap Resume to carry on. The part it didn't record will show as a dashed line.":'';
+  if(!gps.fix||Date.now()-(gps.fixAt||0)>60000)return 'Waiting for GPS…';
+  if(!rec.wakeWant)return "The screen can lock. While it's locked, the track has a gap.";
+  if(!rec.wake&&!rec.wakeBusy)return 'wakeLock' in navigator?'The screen may still lock. Tap the screen once to keep it on.':
+    "This phone won't let Hunt Mate keep the screen on. Set Auto-Lock to Never (Settings > Display & Brightness) while you hunt.";
+  return '';}
+
+/* keeping the screen on: iOS drops the lock whenever the app goes off screen, and sometimes refuses to take it back
+   until you touch the screen, so a refusal is retried on the next tap */
+async function wakeOn(){if(rec.wake||rec.wakeBusy||document.hidden)return;rec.wakeBusy=true;
+  try{if(!('wakeLock' in navigator))throw new Error('none');const w=await navigator.wakeLock.request('screen');
+    if(!rec.on||rec.paused||!rec.wakeWant){w.release().catch(()=>{});}
+    else{rec.wake=w;rec.wakeErr=false;w.addEventListener('release',()=>{if(rec.wake===w)rec.wake=null;renderRec();});}}
+  catch(e){rec.wake=null;rec.wakeErr=true;wakeRetryOnTap();}
+  rec.wakeBusy=false;renderRec();}
+function wakeOff(){try{if(rec.wake)rec.wake.release();}catch(e){}rec.wake=null;rec.wakeErr=false;}
+function wakeRetryOnTap(){if(rec.wakeTap||!('wakeLock' in navigator))return;rec.wakeTap=true;
+  const ev=['pointerup','touchend','keydown'],h=()=>{ev.forEach(n=>removeEventListener(n,h,true));rec.wakeTap=false;if(rec.wakeWant&&rec.on&&!rec.paused)wakeOn();};
+  ev.forEach(n=>addEventListener(n,h,true));}
+function toggleWake(){rec.wakeWant=!rec.wakeWant;S.prefs.wake=rec.wakeWant;save();if(rec.wakeWant&&rec.on&&!rec.paused)wakeOn();else wakeOff();renderRec();
+  toast(rec.wakeWant?('wakeLock' in navigator?'The screen stays on while recording. Tap Pocket before it goes in your pocket.':"This phone won't let Hunt Mate keep the screen on. Set Auto-Lock to Never in Settings while you hunt."):"The screen can lock now. While it's locked, the track has a gap.",null,null,null,4000);}
+
+/* after the phone is unlocked iOS normally starts sending positions again; if none arrive within 8 seconds, GPS is restarted */
+function gpsKick(){if(!gps.on)return;const t0=Date.now();clearTimeout(gps.kickT);
+  gps.kickT=setTimeout(()=>{if(!gps.on||document.hidden||(gps.fixAt||0)>=t0)return;try{navigator.geolocation.clearWatch(gps.watch);}catch(e){}
+    gps.watch=navigator.geolocation.watchPosition(onFix,onFixErr,{enableHighAccuracy:true,maximumAge:3000,timeout:30000});},8000);}
+
+/* the Pocket screen: black, so OLED screens light almost nothing; slide to unlock. The map isn't redrawn while it's up. */
+const pocket={on:false,t:null};
+function pocketOn(){if(!rec.on)return;pocket.on=true;$('#pocket').hidden=false;if(rec.wakeWant&&!rec.paused)wakeOn();renderPocket();
+  clearInterval(pocket.t);pocket.t=setInterval(renderPocket,20000);}
+function pocketOff(){if(!pocket.on)return;pocket.on=false;$('#pocket').hidden=true;clearInterval(pocket.t);pocket.t=null;
+  drawLiveTrack();if(gps.fix&&map)fixToMap(gps.fix);}
+function renderPocket(){if(!pocket.on)return;$('#pocket').classList.toggle('paused',!!rec.paused);
+  $('#pkClock').textContent=new Date().toLocaleTimeString('en-NZ',{hour:'numeric',minute:'2-digit'});
+  $('#pkTitle').textContent=rec.paused?'Paused':'Recording';
+  $('#pkStats').textContent=`${fmtDur(recDur())} · ${fmtDist(gps.dist)}`;
+  $('#pkNote').textContent=recNote();
+  /* moved a little each minute so nothing sits in one place on the screen for hours */
+  const m=Math.floor(Date.now()/60000);$('#pkBox').style.transform=`translate(${(m*7)%25-12}px,${(m*13)%41-20}px)`;}
+function bindPocket(){const k=$('#pkKnob'),tr=$('#pkSlide');let x0=null,dx=0,max=0;
+  k.addEventListener('pointerdown',e=>{e.preventDefault();x0=e.clientX;dx=0;max=tr.clientWidth-k.offsetWidth-8;k.style.transition='none';try{k.setPointerCapture(e.pointerId);}catch(_){}});
+  k.addEventListener('pointermove',e=>{if(x0==null)return;dx=Math.max(0,Math.min(max,e.clientX-x0));k.style.transform=`translateX(${dx}px)`;tr.style.setProperty('--pk',max>0?(dx/max).toFixed(2):'0');});
+  const end=()=>{if(x0==null)return;x0=null;k.style.transition='';const done=max>0&&dx>=max*.88;k.style.transform='';tr.style.setProperty('--pk','0');if(done)pocketOff();};
+  k.addEventListener('pointerup',end);k.addEventListener('pointercancel',end);k.addEventListener('lostpointercapture',end);
+  $('#pocket').addEventListener('contextmenu',e=>e.preventDefault());}
 function bind(){
   $$('.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.go));
   addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==S.tab)go(h);});
@@ -2726,7 +2813,7 @@ function bind(){
   $('#mapHint').addEventListener('click',e=>{if(e.target.closest('#cancelPlace')){S.placing=null;renderMapUI();}});
   $('#layersBtn').onclick=()=>openLayers();$('#offBtn').onclick=openOffline;$('#matesBtn').onclick=openMates;$('#compassBtn').onclick=northUp;
   {const b=$('#baseBtn');let lp=null,long=false;b.addEventListener('pointerdown',()=>{long=false;clearTimeout(lp);lp=setTimeout(()=>{long=true;openLayers();},550);});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>clearTimeout(lp)));b.addEventListener('click',()=>{if(long){long=false;return;}flipBase();});b.addEventListener('contextmenu',e=>e.preventDefault());}
-  $('#recBtn').onclick=recStart;$('#rcPause').onclick=recPause;$('#rcStop').onclick=recStop;$('#rcWake').onclick=toggleWake;
+  $('#recBtn').onclick=recStart;$('#rcPause').onclick=recPause;$('#rcStop').onclick=recStop;$('#rcWake').onclick=toggleWake;$('#rcPocket').onclick=pocketOn;bindPocket();
   $('#spClose').onclick=hideSpot;$('#spMore').onclick=spotDetails;$('#spPin').onclick=()=>{const p=S.spot;if(p){hideSpot();openPin(null,{lat:p.lat,lng:p.lng});}};
   $('#spMeas').onclick=()=>{const p=S.spot;if(!p)return;hideSpot();S.mapMode='measure';S.meas=[];if(gps.fix)S.meas.push({lat:+gps.fix.lat.toFixed(6),lng:+gps.fix.lng.toFixed(6)});S.meas.push({lat:p.lat,lng:p.lng});renderMapUI();if(!gps.fix)toast('Turn on GPS to measure from you, or tap more points.');};
   $('#mAdd').onclick=()=>{if(map)measAdd(map.getCenter());};$('#mMe').onclick=measFromMe;$('#mUndo').onclick=()=>{S.meas.pop();renderMeas();};$('#mClear').onclick=()=>{S.meas=[];renderMeas();};$('#mSave').onclick=measSave;$('#mDone').onclick=()=>{S.mapMode='view';S.meas=[];renderMapUI();};
@@ -2780,7 +2867,7 @@ function bind(){
   setInterval(()=>refreshDiaryWx(),30*60000);
   addEventListener('online',()=>{renderStatus();refreshDiaryWx();dvSchedule();mateTick();});addEventListener('offline',()=>{renderStatus();});
   addEventListener('resize',layout);addEventListener('orientationchange',()=>setTimeout(layout,300));
-  addEventListener('pagehide',saveNow);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveNow();else{if(rec.wakeWant&&rec.on&&!rec.paused)wakeOn();mateTick();renderRec();}});
+  addEventListener('pagehide',()=>{saveNow();saveTrackNow();});document.addEventListener('visibilitychange',()=>{if(document.hidden){saveNow();saveTrackNow();}else{if(rec.wakeWant&&rec.on&&!rec.paused)wakeOn();gpsKick();mateTick();renderRec();}});
 }
 
 function start(){

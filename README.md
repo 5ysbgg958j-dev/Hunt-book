@@ -14,7 +14,8 @@ A personal hunting app for New Zealand that runs in your phone's browser and can
   - Tap a DOC track or one of your tracks for its elevation and distance profile, with your GPS position on the slope.
   - Streams and water: perennial streams, intermittent streams, and lakes, tarns, ponds, swamps, springs and waterfalls, each as a layer you can switch on and off.
   - Wind arrows bent by the terrain, deer zones, sun and shade, slope angle and hillshade.
-  - Route recording, a measure tool with distances, bearings, climb and a profile, and a spot card for any place you tap, showing the slope, which way it faces, and the wind and sun at the time you pick.
+  - Route recording that keeps the screen on, with a black **Pocket** screen for your pocket and dashed lines where the track has gaps.
+  - A measure tool with distances, bearings, climb and a profile, and a spot card for any place you tap, showing the slope, which way it faces, and the wind and sun at the time you pick.
   - Every card and window has a × in the corner to close it.
   - Your pins, hunt spots and tracks, and your mates' positions.
   - Offline areas that keep all of this on your phone.
@@ -67,7 +68,9 @@ The Calls tab describes each call and what it tells you. Hunt Mate doesn't come 
 - Your log, diary, pins, photos and tracks are stored only on your phone. Use **Settings → Export backup** now and then.
 - Weather fills in whenever you open the app with reception; web apps can't fetch in the background. Open it before you leave so the forecast for your hunt is saved.
 - Save the areas you hunt under **Offline maps** before you go. The DOC layers, streams and terrain data are saved with them, so stream sorting and track profiles work offline too. Areas you've only browsed are kept too, but older map tiles are cleared to save space.
-- Route recording works while Hunt Mate is open on screen. iPhones stop web apps using GPS when the screen locks, so a gap is joined with a straight line. **Keep screen on** on the recording card helps, at the cost of battery, where the phone allows it.
+- Web apps can't use GPS while the phone is locked, because iPhones pause them. So while you record, Hunt Mate keeps the screen on (**Keep screen on** on the recording card, on by default). On an iPhone this needs iOS 18.4 or later when Hunt Mate is opened from the Home Screen; if your screen still locks, set Auto-Lock to Never while you hunt. Tap **Pocket** before the phone goes in your pocket: the black screen stops bumps pressing buttons and, on phones with OLED screens, uses far less battery than the map. Slide to unlock.
+- If the phone is locked anyway, you switch apps, Hunt Mate is closed, you pause, or GPS drops out for a while, the stretch it missed shows as a dashed line. Recording picks up again as soon as you're back; after Hunt Mate has been closed, tap **Resume**. Dashed gaps are kept in saved tracks and in GPX files (as separate track segments).
+- For an unbroken track with the phone locked away, record in a native app that tracks in the background and import the GPX file under **Saved → Bring pins and tracks across**.
 - Browsers don't say how many satellites the phone can see, so the satellite button's colour comes from the accuracy the phone reports.
 - The compass is corrected for New Zealand's magnetic declination using an approximation, so treat it and the magnetic bearings as a guide. The walking direction from GPS doesn't depend on it.
 - Wind arrows, thermals, scent and deer-zone guidance are rules of thumb, and the weather is model data rather than station readings. DOC boundaries are approximate; always check your permit conditions.

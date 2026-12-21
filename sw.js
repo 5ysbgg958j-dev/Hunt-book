@@ -1,5 +1,5 @@
 /* Hunt Mate service worker: keeps the app, the areas you save for offline use, and the map tiles you've viewed available without reception. */
-const V = 'hb-v5';
+const V = 'hb-v6';
 const TILES = 'hb-tiles-v1';   // areas you save under Offline maps: kept until you delete them
 const BROWSE = 'hb-browse-v1'; // LINZ map, terrain and bush tiles you've viewed: oldest cleared first
 const FONTS = 'hb-fonts-v1';
@@ -11,9 +11,11 @@ self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys()
-    .then(ks => Promise.all(ks.filter(k => (k.startsWith('hb-v') && k !== V) || k === 'hb-doc-v1').map(k => caches.delete(k))))
-    .then(() => self.clients.claim()));
+  /* old copies of the app are only cleared once the new one has its page saved */
+  const clear = ok => caches.keys().then(ks => Promise.all(ks
+    .filter(k => (ok && k.startsWith('hb-v') && k !== V) || k === 'hb-doc-v1')
+    .map(k => caches.delete(k))));
+  e.waitUntil(caches.open(V).then(c => c.match('./index.html')).then(clear).then(() => self.clients.claim()));
 });
 
 /* LINZ tile URLs carry your API key; the cache key drops it so a new key still finds saved tiles. */
@@ -30,8 +32,18 @@ self.addEventListener('fetch', e => {
   if (/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) { e.respondWith(swr(r, FONTS)); return; }
   if (u.origin === location.origin) {
     if (r.mode === 'navigate') {
-      e.respondWith(fetch(r).then(res => { const cp = res.clone(); caches.open(V).then(c => c.put('./index.html', cp)); return res; })
-        .catch(() => caches.match('./index.html')));
+      /* only a real copy of Hunt Mate is saved, never an error page or a Wi-Fi sign-in page;
+         if the site returns an error (say index.html went missing), the saved copy is used */
+      e.respondWith(fetch(r).then(res => {
+        if (res.ok) {
+          const cp = res.clone();
+          e.waitUntil(cp.text().then(t => {
+            if (t.includes('const APP_VERSION=')) return caches.open(V).then(c => c.put('./index.html', new Response(t, { headers: { 'Content-Type': 'text/html; charset=utf-8' } })));
+          }).catch(() => {}));
+          return res;
+        }
+        return caches.match('./index.html').then(m => m || res);
+      }).catch(() => caches.match('./index.html')));
       return;
     }
     e.respondWith(caches.match(r).then(m => m || fetch(r)));
