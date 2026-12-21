@@ -4,7 +4,15 @@ A personal hunting app for New Zealand that runs in your phone's browser and can
 
 - **Log:** your hunts and results, pulled from the diary, with season totals. Quick buttons for a sighting, sign, kill or blank day in the field; anything logged while a diary hunt is on is added to that hunt, with the place and wind filled in.
 - **Diary:** a hunting diary with dropdowns for every field. Moon phase, wind, temperature, visibility, weather and season fill in automatically from the place and dates. You can import an existing diary from Notes, copy entries back out as text, and see patterns across your hunts. Add photos to each hunt, such as the deer you shot, with captions and a full-screen viewer.
+  - **Trip intentions** for each hunt, sent as a text or email to someone at home, with a calendar reminder for your back-out time and an **I'm out safe** button.
+  - **Gear checklists** for day hunts, overnighters and fly-ins, ticked off per hunt.
+  - **Permits and licence** with their expiry dates: Hunt Mate warns you a month before, and can add calendar reminders.
+  - **Insights**: how often you've seen deer by wind, moon, season, month and place, when in the day you see them, and a map of where.
 - **Map:**
+  - **Search** (the magnifier): any peak, saddle, river, hut or place by name, without reception, or coordinates in any form.
+  - **Go here** on any spot, pin or search result: an arrow, distance and bearing that point the way, also on the Pocket screen.
+  - **What can I see from here**: shades the ground you could see from a spot, for picking glassing spots.
+  - **Recovery**: **Mark shot** on the GPS card marks the shot spot, then one tap marks each spot of blood, hair or sign as you follow up.
   - NZ Topo50 (with or without grid) and aerial maps from LINZ, switched with the round button on the map.
   - Two-finger rotation, with a compass button that puts north back up.
   - Quick buttons down the left side to switch hunting areas, tracks and huts, streams and water, wind, deer zones, sun and shade, and the grid on and off.
@@ -21,7 +29,8 @@ A personal hunting app for New Zealand that runs in your phone's browser and can
   - Your pins, hunt spots and tracks, and your mates' positions.
   - Offline areas that keep all of this on your phone.
   - **Data downloads** (Layers → Data downloads): whole datasets saved on your phone, like NZ Topo's layer list. They include DOC huts, campsites, tracks, hunting areas and conservation land; DOC pesticide (1080) operations; deer, tahr, chamois, pig and goat ranges; WARO concessions; avalanche terrain (ATES); DOC mountain bike tracks and roads; customary fisheries areas; Fish & Game hunting and fishing access points; public access land and Te Araroa from Herenga ā Nuku; the NZ Cycle Trail; mineral permits; and OpenStreetMap 4WD tracks and off-road cycling routes. Each has Install, Update and Delete, and **Show all** or **Installed only**. **Update** checks each download against its source and lists anything new DOC has published.
-- **Stalk planner:** wind (fill it in from the forecast), thermals through the day, and first and last light.
+- **Stalk planner:** wind (fill it in from the forecast), thermals through the day, and first and last light. A **range card** for your rifle and load, and a **shot range** for any spot you tap on the map, corrected for shooting up or down a slope.
+- **Share** pins, tracks and hunts with mates as a link or a file that opens in their Hunt Mate.
 - **Species:** the seven NZ deer species, with rut timing and DOC's access rules, plus red deer field notes.
 - **Calls:** what each NZ deer species sounds like, including stag, hind, fawn and distress calls, with recordings you add yourself to play back in the field.
 
@@ -34,7 +43,7 @@ A personal hunting app for New Zealand that runs in your phone's browser and can
 
 ## Updating
 
-Upload the changed files to the repository (**Add file → Upload files**), then open the app with reception. Versions 1.4 to 1.6 change `index.html`, `sw.js` and `README.md`. (Version 1.3 added `leaflet-rotate.js` and `LEAFLET-ROTATE-LICENSE.txt` and changed the icons, so upload those too if you skipped 1.3.)
+Upload the changed files to the repository (**Add file → Upload files**), then open the app with reception. Versions 1.4 to 1.7 change `index.html`, `sw.js` and `README.md`. (Version 1.3 added `leaflet-rotate.js` and `LEAFLET-ROTATE-LICENSE.txt` and changed the icons, so upload those too if you skipped 1.3.)
 
 An app already on your Home Screen keeps its old name and icon. To get the new ones, first export a backup (**Settings → Export backup**). Then remove the app, add it to the Home Screen again, and import the backup. Removing the app can delete what it has saved on the phone. The LINZ key isn't in the backup, so paste it in again.
 
@@ -62,6 +71,49 @@ An app already on your Home Screen keeps its old name and icon. To get the new o
 - Areas you tap show any downloaded areas they're inside, such as a 1080 operation or a deer range, on the spot card.
 - Check important things, like pesticide operations and access conditions, with the source before you go. Some sources update their data more often than others.
 - Not included: airspace (OpenAIP needs an account), council hunting blocks such as Greater Wellington's (no open map service found), and the NZ memorials register.
+
+## Search and Go here
+
+- Tap the magnifier on the map and type a name: peaks, saddles, ridges, rivers, streams, lakes, huts, campsites, places, DOC tracks and hunting areas, and your own pins, hunt spots and tracks. Spelling with or without macrons both work, and **Mt** finds **Mount**.
+- For names anywhere in New Zealand without reception, install **Place names for Search** in **Data downloads** (on Wi-Fi). It comes from OpenStreetMap and isn't drawn on the map; the topo map already shows names.
+- Coordinates work too: NZTM easting and northing (E 1891300 N 5646300), a grid reference like 913 463 (or 9130 4635), decimal degrees (−39.28, 176.38) or degrees and minutes (39°17′S 176°22′E). A grid reference repeats every 100 km, so Hunt Mate picks the one nearest you, or the map centre if GPS is off.
+- **Go here** shows a card with an arrow, the distance, the true and magnetic bearing, and the climb, and draws a dashed line on the map. With the compass, the arrow points the way when you hold the phone flat; while you walk it goes by your direction of travel; otherwise it shows the way on the map. It's a straight line, not a route, so watch for bluffs and rivers. Tap × to stop.
+
+## What can I see from here
+
+- Tap a spot on the map, then **What can I see**. Pick how far to look (1 to 5 km), whether you're standing, sitting or lying down, and whether you're looking for a deer or the bare ground.
+- Yellow is in sight and dark is hidden. It's worked out on your phone from the LINZ elevation model, allowing for the curve of the earth. Bush, scrub and buildings aren't in the model, so in the bush you'll see less than it shows.
+- It needs the LINZ key, and reception or an offline area saved with terrain.
+
+## Recovery
+
+- After a shot, tap **Mark shot** on the GPS card. Your GPS position becomes the shot spot.
+- **Where it stood**: tap where the animal was on the map, or point the phone at it and pick the distance.
+- As you follow up, tap **Blood**, **Hair**, **Sign** or **Lost trail** to mark where you're standing. The marks are joined into a line from the shot spot. With GPS off they go at the map centre.
+- **Back to shot** and **To last blood** use Go here to take you back. **Found** finishes, and can open a kill entry with the place and time filled in.
+- Recoveries are kept under **Saved → Recoveries**, and show on the map as **Recovery trails** (Layers → My layers).
+
+## Range card
+
+- On the **Stalk** tab, tap **Add your rifle** and fill in the bullet weight, its ballistic coefficient (BC) and whether it's G1 or G7, the muzzle velocity, the zero distance and the scope height. The box or the bullet maker gives the BC; a chronograph gives your real velocity.
+- The card shows where the bullet lands against your aim from 50 to 500 m, how far to dial (in MOA or mil, with clicks), the drift in a 10 km/h crosswind, and the energy. Set the height and temperature you hunt at, as thinner or warmer air changes the drop a little.
+- **Shot range** (on the spot card) works out a shot from where you are to the spot you tapped: the distance from the map, the angle up or down from the elevation model, and the crosswind from the Stalk planner's wind. On a slope the bullet drops less against your line of sight, and the card shows by how much.
+- It's a point-mass model with the standard G1 and G7 drag functions. Checked against Hornady's published table for a 150 grain .308 factory load, it agreed to within about 3 mm of drop out to 500 yards, but your rifle will differ: check your drops at known distances on paper before you rely on them.
+
+## Trip intentions, checklists and permits
+
+- In the **Diary**, tap **Intentions** on the next hunt (or **Fill in** on any planned hunt). Fill in where you're going, your route, who's going, your vehicle, emergency gear, and when you'll be back out, then **Send**, **Text it** or **Email it** to someone you trust who isn't coming. NZ Mountain Safety Council advises against relying on a phone call, as your contact has to remember it all.
+- The message tells your contact what to do if you're overdue: try you and the others, wait an hour and try again, check with the others' emergency contacts, then call 111 and ask for the Police.
+- **Calendar reminder** adds an alert at your back-out time. Web apps can't send alerts when they're closed, so the phone's calendar does it. If you're past your back-out time, Hunt Mate shows a warning until you tap **I'm out safe**, which texts your contact.
+- **Checklist** opens a gear list for the hunt: day hunt, overnight (adds to the day list) or fly-in (adds to both). Tick things off as you pack, add extras for one hunt, or change the lists with **Edit the lists**.
+- **Permits and licence** at the bottom of the Diary: add each one with its expiry date. Hunt Mate warns you from 30 days out, and when one runs out before a planned hunt. **Calendar reminders** adds alerts 30 days and 7 days before.
+
+## Sharing with mates
+
+- Tap **Share** on a pin, a saved track or a hunt in the Diary (a hunt brings its tracks along). **Send a link** opens the phone's share sheet; **Send as a file** sends a `.huntmate` file; **GPX for other apps** suits other map apps.
+- Everything is inside the link itself, so nothing is stored on a server, but anyone with the link can see what's in it. Photos and weather aren't included.
+- Your mate taps the link and then **Add to Hunt Mate**. On an iPhone, links open in Safari, which keeps its own copy of Hunt Mate; to add the items to the Hunt Mate on the Home Screen, copy the link, open Hunt Mate, and use **Map → Saved → Paste a shared link**. A `.huntmate` file opens with **Saved → Import files**.
+- A long track makes a long link. If a link doesn't come through whole, send a file instead.
 
 ## Mates
 
@@ -114,4 +166,6 @@ The Calls tab describes each call and what it tells you. Hunt Mate doesn't come 
 - Maps drawn with [Leaflet](https://leafletjs.com) 1.9.4 (BSD 2-Clause licence, see `LEAFLET-LICENSE.txt`).
 - Map rotation by [leaflet-rotate](https://github.com/Raruto/leaflet-rotate) 0.6.2 by Raruto and contributors, GNU GPL v3 (see `LEAFLET-ROTATE-LICENSE.txt`). Hunt Mate's copy is changed so a two-finger twist must pass 12° before the map turns; the change is marked in the file.
 - Mates' positions are relayed by [ntfy.sh](https://ntfy.sh).
+- Place names for Search © OpenStreetMap contributors, ODbL.
+- The range card uses the standard G1 and G7 drag functions, from tables published by the US Army Ballistic Research Laboratory (public domain).
 - Stream catchments are worked out with the Priority-Flood method described by Barnes, Lehman and Mulla (2014), *Computers & Geosciences* 62: 117–127.
