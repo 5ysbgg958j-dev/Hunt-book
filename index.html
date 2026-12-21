@@ -226,6 +226,7 @@ label{display:grid;gap:6px;font-weight:600;font-size:15px}input,select,textarea{
 <div class="mfloat offchip" id="dlChip" hidden></div>
 <div class="mfloat mbottom">
   <div class="mrow">
+    <button type="button" class="mtool fsbtn" id="fullBtn" aria-label="Full-screen map" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
     <button type="button" class="mtool rec" id="recBtn" aria-label="Record your route"><i></i></button>
     <button type="button" class="mtool" id="centreBtn" aria-label="Centre on me" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
     <button type="button" class="mtool satbtn sat-off" id="gpsBtn" aria-label="GPS is off. Tap to turn it on." aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(45 14.5 9.5)"><rect x="12.5" y="7" width="4" height="5" rx="1"/><rect x="6.4" y="8" width="4.6" height="3" rx=".6"/><rect x="18" y="8" width="4.6" height="3" rx=".6"/><path d="M11 9.5h1.5M16.5 9.5H18"/></g><path class="sw1" d="M6.2 13.6a4.3 4.3 0 0 0 4.3 4.3"/><path class="sw2" d="M2.6 13.6a7.9 7.9 0 0 0 7.9 7.9"/><path class="sx" d="M3.5 3.5l17 17"/></svg><b class="sacc"></b></button>
@@ -406,6 +407,35 @@ body.onmap .toast{bottom:auto;top:calc(var(--top) + 62px)}
 .pfwait{height:112px;border-radius:10px;background:linear-gradient(90deg,var(--line),transparent,var(--line));background-size:200% 100%;animation:shim 1.2s linear infinite}@keyframes shim{to{background-position:-200% 0}}
 #pfStats b{color:var(--ink)}
 .lop .check input{flex:none;width:20px;height:20px}
+.hpstrip{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;-webkit-overflow-scrolling:touch}
+.hpth,.hpadd{flex:none;width:96px;height:96px;border-radius:12px;overflow:hidden}
+.hpth{padding:0;border:0;background:var(--line)}.hpth img{width:100%;height:100%;object-fit:cover;display:block}
+.hpadd{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1.5px dashed var(--mute);color:var(--mute);font-size:13px;cursor:pointer;background:transparent;text-align:center}
+.hpadd svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}.hpadd.busy{opacity:.55;pointer-events:none}
+.hpv{position:fixed;inset:0;z-index:3060;background:#000;color:#eee;display:flex;flex-direction:column}.hpv[hidden]{display:none}
+.hpvtop{display:flex;align-items:center;justify-content:space-between;padding:calc(8px + env(safe-area-inset-top)) 10px 6px;font-size:15px}.hpvsp{width:44px}
+.hpvx{width:44px;height:44px;border-radius:50%;border:0;background:#262626;color:#fff;font-size:28px;line-height:1}
+.hpvimg{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
+.hpvimg img{max-width:100%;max-height:100%;object-fit:contain;-webkit-user-select:none;user-select:none}
+.hpvnav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:64px;border:0;border-radius:10px;background:rgba(40,40,40,.6);color:#fff;font-size:34px;line-height:1}
+.hpvnav.prev{left:6px}.hpvnav.next{right:6px}.hpvnav[hidden]{display:none}
+.hpvbot{padding:8px 12px calc(12px + env(safe-area-inset-bottom));display:grid;gap:8px}
+.hpvbot input{background:#161616;color:#eee;border:1px solid #333;border-radius:10px;min-height:44px;padding:0 12px;font-size:16px}
+.hpvrow{display:flex;gap:8px;justify-content:space-between}.hpv .btn{background:#2b2b2b;color:#fff;border:1px solid #3a3a3a}.hpv .btn.danger{color:#ff8f80}
+.catbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.catbar .seg button{padding:8px 12px;font-size:15px;white-space:nowrap}.catbar .btn{white-space:nowrap}
+.catlist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}.catlist .empty{padding:8px 0}
+.catit{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}.catit.inst{border-color:#8fc29f}
+.cattop{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.cattop b{font-size:16.5px}
+.catnew,.catup{font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;background:#e7f5ff;color:#1864ab}.catup{background:#fff4e6;color:#c2410c}
+.catd{margin:6px 0 0;font-size:14.5px;line-height:1.35}.catm{margin:6px 0 0;font-size:12.5px;color:var(--mute)}
+.catleg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:13px}.catleg span{display:inline-flex;align-items:center;gap:5px}.catleg i{width:12px;height:12px;border-radius:3px}
+.catbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.catbtns .btn[disabled]{opacity:.45}
+.catprog{margin:10px 0 0;font-size:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.catmore{margin-top:16px}.catmore summary{font-weight:700;cursor:pointer;padding:8px 0}.catmore input{margin:4px 0 2px}
+.mrow{position:relative}.fsbtn{position:absolute;right:0;bottom:calc(100% + 8px)}
+body.fullmap #top,body.fullmap #nav,body.fullmap #mapModes,body.fullmap .qtog,body.fullmap .mtools,body.fullmap #huntLeg{display:none!important}
+body.fullmap .mmodes{top:calc(10px + env(safe-area-inset-top))}body.fullmap .mbottom{bottom:calc(18px + env(safe-area-inset-bottom))}
+body.fullmap .fsbtn{background:var(--bush);color:var(--on)}
 #rcWake[aria-pressed=true]{background:#2b7bb9;color:#fff;border-color:transparent}
 .pocket{position:fixed;inset:0;z-index:3050;background:#000;color:#8a8f8c;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
 .pocket[hidden]{display:none}
@@ -443,6 +473,11 @@ body.onmap .toast{bottom:auto;top:calc(var(--top) + 62px)}
  <div class="pkbox" id="pkBox"><div class="pkclock" id="pkClock"></div><div class="pkrec"><span class="pkdot"></span><span id="pkTitle">Recording</span></div><div class="pkstats" id="pkStats"></div><div class="pknote" id="pkNote"></div></div>
  <div class="pkslide" id="pkSlide"><span>Slide to unlock</span><div class="pkknob" id="pkKnob" role="button" aria-label="Slide right to unlock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></div></div>
 </div>
+<div id="hpv" class="hpv" hidden role="dialog" aria-modal="true" aria-label="Photo">
+ <div class="hpvtop"><button type="button" class="hpvx" id="hpvX" aria-label="Close">×</button><span id="hpvN"></span><span class="hpvsp"></span></div>
+ <div class="hpvimg" id="hpvArea"><img id="hpvImg" alt="" draggable="false"><button type="button" class="hpvnav prev" id="hpvPrev" aria-label="Previous photo">‹</button><button type="button" class="hpvnav next" id="hpvNext" aria-label="Next photo">›</button></div>
+ <div class="hpvbot"><input id="hpvCap" placeholder="Add a caption" maxlength="120" autocomplete="off" aria-label="Caption"><div class="hpvrow"><button type="button" class="btn small" id="hpvShare">Save or share</button><button type="button" class="btn small ghost danger" id="hpvDel">Delete</button></div></div>
+</div>
 <div id="toast" class="toast" role="status" hidden></div>
 
 <script src="leaflet.js"></script>
@@ -450,7 +485,7 @@ body.onmap .toast{bottom:auto;top:calc(var(--top) + 62px)}
 <script>
 {
 'use strict';
-const APP_VERSION='1.5.1';
+const APP_VERSION='1.6.0';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -644,7 +679,7 @@ const segSet=(sel,v)=>$$(sel+' button').forEach(b=>b.setAttribute('aria-pressed'
 function layout(){const t=$('#top').getBoundingClientRect().bottom,b=$('#nav').offsetHeight;document.documentElement.style.setProperty('--top',Math.max(0,Math.round(t))+'px');document.documentElement.style.setProperty('--bot',b+'px');if(map)map.invalidateSize();}
 
 function go(t){
-  if(!['log','diary','map','stalk','species','calls'].includes(t))t='log';
+  if(!['log','diary','map','stalk','species','calls'].includes(t))t='log';if(t!=='map'&&S.full)setFull(false);
   if(t!=='calls'&&typeof callStop==='function'){callStop();if(callRec&&callRec.mr.state!=='inactive')callRec.mr.stop();}
   S.tab=t;$$('.tab').forEach(s=>s.hidden=s.dataset.tab!==t);
   $$('.tabs button').forEach(b=>b.dataset.go===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
@@ -854,7 +889,7 @@ function setBase(){
 function applyLayers(){
   if(!map)return;const L1=S.prefs.layers,op=S.prefs.op,tog=(ly,on)=>{if(!ly)return;if(on&&!map.hasLayer(ly))ly.addTo(map);if(!on&&map.hasLayer(ly))map.removeLayer(ly);};
   DV.op=DV.op||{};for(const k in OVER){const o=op[k]??OVER[k].op;if(DV.op[k]!=null&&DV.op[k]!==o)dvRestyle(k);DV.op[k]=o;}
-  dvSchedule();
+  dvSchedule();xlApply();
   if(hillLayer){hillLayer.setOpacity(op.hill??.5);tog(hillLayer,!!L1.hill);}
   for(const k in AIDS){if(!aidLayers[k])continue;aidLayers[k].setOpacity(op[k]??1);tog(aidLayers[k],!!L1[k]&&!!S.prefs.linzKey);}
   if(aidLayers.wind){aidLayers.wind.setOpacity(op.wind??1);tog(aidLayers.wind,!!L1.wind);}
@@ -958,10 +993,11 @@ function openLayers(keepScroll){
   const LEG=(items)=>`<div class="lop legend">${items.map(([t,col])=>`<span><i style="background:${col}"></i>${t}</span>`).join('')}</div>`;
   sheet('Map layers',`<p class="lhd">Base map</p><div class="bases" id="baseSeg">${Object.entries(BASES).map(([k,b])=>`<button type="button" class="bcard" data-v="${k}" aria-pressed="${k===bk}">${thumb(b.set)}<span>${{topo:'Topo + grid',topoclean:'Topo',aerial:'Aerial'}[k]}</span></button>`).join('')}</div>${S.prefs.linzKey?'':'<p class="hint">Add your LINZ key in Settings to show these.</p>'}
    <p class="lhd">Grid</p><div class="lgrp">${lrow('grid',{label:'NZTM grid',c:'#0062cc'},L1.grid,SUB.grid)}${L1.grid?`<div class="lop"><label class="check" style="margin:0"><input type="checkbox" id="gxChk"${S.prefs.gridXhair!==false?' checked':''}> Crosshair showing grid coordinates and height</label></div>`+(S.prefs.base==='topo'?'<p class="hint">The Topo + grid base map also has the printed Topo50 grid. Pick Topo for the blue grid on its own.</p>':''):''}</div>
-   <p class="lhd">DOC layers</p><div class="lgrp">${Object.entries(OVER).map(([k,o])=>lrow(k,o,L1[k],SUB[k],o.op)+(k==='hunting'&&L1.hunting?LEG([['Open to hunting','#e8590c'],['Roar block','#9c36b5'],['Gamebird','#4263eb'],['Restricted','#f08c00'],['Closed','#c92a2a']])+`<div class="lop"><label class="check" style="margin:0"><input type="checkbox" id="legChk"${S.prefs.huntLegend!==false?' checked':''}> Show the count and key on the map</label></div>`:k==='tracks'&&L1.tracks?LEG([['Track','#c2255c'],['Route: dashed','#c2255c']]):'')).join('')}</div>
+   <p class="lhd">DOC layers</p><div class="lgrp">${Object.entries(OVER).map(([k,o])=>lrow(k,o,L1[k],SUB[k]+((S.prefs.cat||{})[k]?' Downloaded for offline use.':''),o.op)+(k==='hunting'&&L1.hunting?LEG([['Open to hunting','#e8590c'],['Roar block','#9c36b5'],['Gamebird','#4263eb'],['Restricted','#f08c00'],['Closed','#c92a2a']])+`<div class="lop"><label class="check" style="margin:0"><input type="checkbox" id="legChk"${S.prefs.huntLegend!==false?' checked':''}> Show the count and key on the map</label></div>`:k==='tracks'&&L1.tracks?LEG([['Track','#c2255c'],['Route: dashed','#c2255c']]):'')).join('')}</div>
    <p class="lhd">Streams and water</p><div class="lgrp">${lrow('perennial',WATER.perennial,L1.perennial,SUB.perennial)}${lrow('intermittent',WATER.intermittent,L1.intermittent,SUB.intermittent)}${L1.perennial||L1.intermittent?LEG([['Likely flows all year','#1864ab'],['May dry up: dashed','#228be6']])+`<div class="lop"><span>Dashed below</span><select id="flowHa" aria-label="Catchment size below which streams are drawn dashed">${FLOW_HA.map(v=>`<option value="${v}"${v===flowHa()?' selected':''}>${v} ha catchment</option>`).join('')}</select></div>`:''}${lrow('water',WATER.water,L1.water,SUB.water)}<div class="lrow"><button type="button" class="btn small ghost" id="waterInfo">How streams are sorted</button></div></div>
    <p class="lhd">Terrain and hunting aids</p><div class="lgrp">${lrow('hill',{label:'Hillshade',c:'#6b7a70'},L1.hill,SUB.hill,.5)}${lrow('slope',AIDS.slope,L1.slope,SUB.slope,1)}${L1.slope?LEG([['25–30°','#ffe066'],['30–35°','#ffa94d'],['35–40°','#fa5252'],['40–45°','#be4bdb'],['45°+','#5f3dc4']]):''}${lrow('zones',AIDS.zones,L1.zones,SUB.zones,1)}${L1.zones?LEG([['Possible','#ffd43b'],['Likely','#ff922b'],['Most likely','#e03131']]):''}${lrow('shade',AIDS.shade,L1.shade,SUB.shade,1)}${lrow('wind',{label:'Wind arrows',c:'#1c7ed6'},L1.wind,SUB.wind,1)}${L1.wind?LEG([['Wind','#ffffff'],['Thermal drift','#ffa94d'],['Eddy','#e5dbff']]):''}<div class="lrow"><button type="button" class="btn small ghost" id="aidInfo">How these work</button></div></div>
    <p class="lhd">My layers</p><div class="lgrp">${Object.entries(MINE).map(([k,o])=>lrow(k,o,L1[k],SUB[k])).join('')}<div class="lrow"><span class="lic" style="--c:#56645a"><svg viewBox="0 0 24 24" aria-hidden="true">${LICON.labels}</svg></span><span class="ltx"><b>Labels</b><small>Names next to your pins and hunt spots</small></span><label class="sw2"><input type="checkbox" id="lblChk"${S.prefs.labels?' checked':''} aria-label="Labels"><i></i></label></div></div>
+   <p class="lhd">Downloaded data</p><div class="lgrp">${catLayerRows()}<div class="lrow"><span class="ltx"><b>Data downloads</b><small>Huts, tracks, hunting areas, 1080 drops, deer ranges, access points and more, saved for use without reception</small></span><button type="button" class="btn small ghost" id="catOpenBtn">Open</button></div></div>
    <p class="lhd">Offline maps</p><div class="lgrp"><div class="lrow"><span class="ltx"><b>${S.areas.length?`${S.areas.length} saved area${S.areas.length===1?'':'s'}`:'No saved areas yet'}</b><small>Save the areas you hunt so everything works without reception</small></span><button type="button" class="btn small ghost" id="offOpen">Manage</button></div></div>
    <p class="lhd">Go to an area</p><select id="goto"><option value="">Choose an area…</option>${PLACES.map(([nm],i)=>`<option value="${i}">${esc(nm)}</option>`).join('')}</select>`);
   if(sc)$('.panel').scrollTop=sc;
@@ -970,7 +1006,8 @@ function openLayers(keepScroll){
   $$('#sheetBody [data-op]').forEach(r=>r.oninput=()=>{S.prefs.op[r.dataset.op]=+r.value/100;applyLayers();save();});
   $('#lblChk').onchange=e=>{S.prefs.labels=e.target.checked;save();renderMapData();};
   $('#goto').onchange=e=>{const p=PLACES[+e.target.value];if(!p)return;closeSheet();gps.follow=false;renderGps();map.setView([p[1],p[2]],11);};
-  $('#offOpen').onclick=openOffline;$('#aidInfo').onclick=openZoneInfo;$('#waterInfo').onclick=openWaterInfo;
+  $('#offOpen').onclick=openOffline;$('#catOpenBtn').onclick=()=>catOpen();
+  $$('#sheetBody [data-xl]').forEach(ch=>ch.onchange=()=>{const x=catState(ch.dataset.xl);if(!x)return;x.on=ch.checked;if(!ch.checked){xlReset(ch.dataset.xl);XL.cache.delete(ch.dataset.xl);}save();applyLayers();});$('#aidInfo').onclick=openZoneInfo;$('#waterInfo').onclick=openWaterInfo;
   {const gx=$('#gxChk');if(gx)gx.onchange=e=>{S.prefs.gridXhair=e.target.checked;save();renderGridRead();gridReadHeight();};}
   {const fh=$('#flowHa');if(fh)fh.onchange=e=>{S.prefs.flowHa=+e.target.value;save();applyWater();};const lc=$('#legChk');if(lc)lc.onchange=e=>{S.prefs.huntLegend=e.target.checked;save();renderHuntLegend();};}
 }
@@ -1059,7 +1096,7 @@ function openSaved(tab){
   sheet('Saved',`<div class="seg" id="svSeg" role="group" aria-label="Saved items"><button type="button" data-v="places">Places (${places.length})</button><button type="button" data-v="tracks">Tracks (${S.tracks.length})</button></div>
   <div id="svPlaces" style="margin-top:10px"><ul class="slist">${pl}</ul></div>
   <div id="svTracks" style="margin-top:10px"><ul class="slist">${cur}${tl}</ul>${gps.track.length>1?'<div class="row" style="margin-top:8px"><button type="button" class="btn small ghost danger" id="trClear">Discard current track</button></div>':''}<p class="hint">Tap the red Record button on the map to record a route. Phones pause web apps while they're locked, so the screen stays on while you record; tap Pocket on the recording card before the phone goes in your pocket. Anything that couldn't be tracked shows as a dashed line.</p></div>
-  <div class="setsec" style="margin-top:12px"><h4>Bring pins and tracks across</h4><p class="hint" style="margin-top:0">Import a GPX or KML file exported from another map app (KMZ files need unzipping first). Export sends your pins, logged places and tracks as one GPX file.</p><div class="row"><label class="btn ghost">Import GPX or KML<input type="file" id="geoFile" accept=".gpx,.kml,application/gpx+xml,application/vnd.google-earth.kml+xml,text/xml,application/xml" hidden></label><button type="button" class="btn ghost" id="gpxAll">Export GPX</button></div></div>`);
+  <div class="setsec" style="margin-top:12px"><h4>Bring pins and tracks across</h4><p class="hint" style="margin-top:0">Bring in pins and tracks from other map apps or Google Earth: GPX, KML, KMZ, GeoJSON, Garmin TCX, or CSV with latitude and longitude (or NZTM easting and northing) columns. You can pick several files at once. Export sends your pins, logged places and tracks as one GPX file.</p><div class="row"><label class="btn ghost">Import files<input type="file" id="geoFile" multiple hidden></label><button type="button" class="btn ghost" id="gpxAll">Export GPX</button></div></div>`);
   const show=v=>{segSet('#svSeg',v);$('#svPlaces').hidden=v!=='places';$('#svTracks').hidden=v!=='tracks';};show(tab);
   $('#svSeg').onclick=e=>{const b=e.target.closest('button[data-v]');if(b)show(b.dataset.v);};
   $('#svPlaces').onclick=e=>{const b=e.target.closest('.go[data-id]');if(!b)return;const x=places.find(z=>z.id===b.dataset.id&&z.k===b.dataset.k);closeSheet();if(x){flyTo(x.lat,x.lng,15);toast(x.name);}};
@@ -1067,7 +1104,7 @@ function openSaved(tab){
   $('#svTracks').addEventListener('click',e=>{const b=e.target.closest('.go[data-track]');if(b)openTrackItem(b.dataset.track);});
   const ts=$('#trSave');if(ts)ts.onclick=()=>{closeSheet();recStop();};
   const tc=$('#trClear');if(tc)tc.onclick=()=>confirmSheet('Discard the current track?','This deletes the track being recorded and stops recording. Saved tracks are not affected.','Discard',()=>{recDiscard();toast('Current track discarded');});
-  $('#geoFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)importGeo(f);};
+  $('#geoFile').onchange=e=>{const fs=[...e.target.files];e.target.value='';if(fs.length)importFiles(fs);};
   $('#gpxAll').onclick=()=>downloadGPX(buildGPX(S.pins,S.entries.filter(e=>e.gps),S.tracks,true),`hunt-mate-${dayKey(Date.now())}.gpx`);
 }
 function saveCurrentTrack(){recStop();}
@@ -1095,42 +1132,8 @@ function buildGPX(pins,entries,tracks,withCurrent){
   return o+'</gpx>\n';
 }
 function downloadGPX(text,name){const blob=new Blob([text],{type:'application/gpx+xml'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);toast('GPX file ready');}
-function guessType(t){t=(t||'').toLowerCase();if(/bed/.test(t))return'bedding';if(/wallow/.test(t))return'wallow';if(/water|spring|creek|stream|tarn|pool/.test(t))return'water';if(/hut|camp|bivvy|bivouac|tent/.test(t))return'camp';if(/feed|clearing|slip|flat|grass/.test(t))return'feed';if(/glass|lookout|view|knob/.test(t))return'glass';if(/track|road|gate|access|carpark|car park|ford/.test(t))return'track';if(/stand|ambush|blind/.test(t))return'stand';return'other';}
-async function importGeo(file){
-  try{
-    const txt=await file.text(),doc=new DOMParser().parseFromString(txt,'application/xml');
-    if(doc.getElementsByTagName('parsererror').length)throw new Error('bad');
-    const first=(el,tag)=>{const n=el.getElementsByTagName(tag)[0];return n?n.textContent.trim():'';};
-    const okPt=p=>isFinite(p[0])&&isFinite(p[1])&&Math.abs(p[0])<=90&&Math.abs(p[1])<=180&&!(p[0]===0&&p[1]===0);
-    const base=(file.name||'Imported').replace(/\.[^.]+$/,'');let np=0,nt=0;
-    const addPin=(lat,lng,name,desc)=>{if(!okPt([lat,lng]))return;S.pins.push({id:newId(),type:guessType(name+' '+desc),name:(name||'Imported place').slice(0,60),notes:(desc||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,500),lat:+lat.toFixed(6),lng:+lng.toFixed(6),created:Date.now(),src:'import'});np++;};
-    /* separate GPX track segments mean the GPS stopped in between, so they come in as dashed gaps; long tracks are thinned to 5000 points, keeping the gaps */
-    const addTrack=(name,raw,gi)=>{const G=new Set(gi||[]);let a=[];raw.forEach((q,i)=>{if(okPt(q))a.push([+q[0].toFixed(6),+q[1].toFixed(6),G.has(i)?1:0]);else if(G.has(i))G.add(i+1);});
-      if(a.length>5000){const k=Math.ceil(a.length/5000),o=[];let c=0;a.forEach((q,i)=>{c|=q[2];if(i%k===0||i===a.length-1){o.push([q[0],q[1],c]);c=0;}});a=o;}
-      if(a.length<2)return;const pts=a.map(q=>[q[0],q[1]]),gaps=[];a.forEach((q,i)=>{if(i&&q[2])gaps.push(i);});
-      const t={id:newId(),name:(name||base).slice(0,60),created:Date.now(),pts,dist:Math.round(pathLen(pts)),show:true,color:nextColour(),src:'import'};if(gaps.length)t.gaps=gaps;S.tracks.push(t);nt++;};
-    const root=doc.documentElement.nodeName.toLowerCase();
-    if(root.endsWith('kml')){
-      const coords=s=>s.trim().split(/\s+/).map(c=>{const [lng,lat]=c.split(',').map(Number);return[lat,lng];});
-      for(const pm of [...doc.getElementsByTagName('Placemark')]){const name=first(pm,'name'),desc=first(pm,'description');
-        for(const pt of [...pm.getElementsByTagName('Point')]){const c=coords(first(pt,'coordinates'))[0];if(c)addPin(c[0],c[1],name,desc);}
-        for(const ls of [...pm.getElementsByTagName('LineString')])addTrack(name,coords(first(ls,'coordinates')));
-        const gx=[...pm.getElementsByTagName('gx:coord')];if(gx.length)addTrack(name,gx.map(g=>{const [lng,lat]=g.textContent.trim().split(/\s+/).map(Number);return[lat,lng];}));}
-    }else if(root.endsWith('gpx')){
-      for(const w of [...doc.getElementsByTagName('wpt')])addPin(+w.getAttribute('lat'),+w.getAttribute('lon'),first(w,'name'),first(w,'desc')||first(w,'cmt'));
-      for(const t of [...doc.getElementsByTagName('trk')]){const pts=[],gi=[],tp=q=>[+q.getAttribute('lat'),+q.getAttribute('lon')];
-        for(const sg of [...t.getElementsByTagName('trkseg')]){const sp=[...sg.getElementsByTagName('trkpt')];if(!sp.length)continue;if(pts.length)gi.push(pts.length);for(const q of sp)pts.push(tp(q));}
-        if(!pts.length)for(const q of [...t.getElementsByTagName('trkpt')])pts.push(tp(q));
-        addTrack(first(t,'name'),pts,gi);}
-      for(const r of [...doc.getElementsByTagName('rte')])addTrack(first(r,'name'),[...r.getElementsByTagName('rtept')].map(p=>[+p.getAttribute('lat'),+p.getAttribute('lon')]));
-    }else throw new Error('type');
-    if(!np&&!nt){toast('No pins or tracks found in that file.');return;}
-    S.prefs.layers.pins=true;S.prefs.layers.saved=true;save();askPersist();closeSheet();applyLayers();renderMapData();
-    toast(`Imported ${np} pin${np===1?'':'s'} and ${nt} track${nt===1?'':'s'}.`);
-    const all=[...S.tracks.slice(-nt).flatMap(t=>t.pts),...S.pins.slice(-np).map(p=>[p.lat,p.lng])];
-    if(all.length){go('map');setTimeout(()=>{if(map)map.fitBounds(L.latLngBounds(all),{padding:[40,40],maxZoom:15});},150);}
-  }catch(e){toast("Couldn't read that file. Use a GPX or KML file (unzip KMZ files first).");}
-}
+/* words are matched from their start, so Hungerford isn't a ford and a review isn't a view */
+function guessType(t){t=(t||'').toLowerCase();if(/\bbed/.test(t))return'bedding';if(/\bwallow/.test(t))return'wallow';if(/\b(water|spring|creek|stream|tarn|pool)/.test(t))return'water';if(/\b(hut|camp|bivvy|bivouac|tent)/.test(t))return'camp';if(/\b(feed|clearing|slip|flat|grass)/.test(t))return'feed';if(/\b(glass|lookout|view|knob)/.test(t))return'glass';if(/\b(track|road|gate|access|carpark|car park|ford\b)/.test(t))return'track';if(/\b(stand|ambush|blind)/.test(t))return'stand';return'other';}
 
 /* ---------- stalk planner ---------- */
 function dialSVG(from){
@@ -1230,7 +1233,7 @@ async function openSettings(){
 }
 async function exportBackup(){
   const photos={};
-  for(const e of S.entries){if(!e.photo)continue;try{const b=await idb.get(e.photo);if(b)photos[e.photo]=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(b);});}catch(err){}}
+  for(const id of [...S.entries.map(e=>e.photo),...S.hunts.flatMap(hpIds)]){if(!id)continue;try{const b=await idb.get(id);if(b)photos[id]=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(b);});}catch(err){}}
   const data={app:'hunt-book',version:1,exported:new Date().toISOString(),entries:S.entries,pins:S.pins,tracks:S.tracks,hunts:S.hunts,places:S.places,prefs:{...S.prefs,linzKey:undefined},track:{pts:gps.track,dist:gps.dist},photos};
   const blob=new Blob([JSON.stringify(data)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=u;a.download=`hunt-mate-backup-${dayKey(Date.now())}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);
@@ -1409,7 +1412,7 @@ function renderDiary(){
   renderPatterns();
 }
 function huntRow(h){const st=huntState(h),r=RES[st]||RES.none,a=huntAuto(h),wd=h.rec.wd||a.wd;
-  const bits=[h.area?areaLabel(h.area):'',h.rec.moon||a.moon.replace(/, \d+% lit$/,''),wd?`wind ${wd}`:''].filter(Boolean);
+  const np=(h.photos||[]).length,bits=[h.area?areaLabel(h.area):'',h.rec.moon||a.moon.replace(/, \d+% lit$/,''),wd?`wind ${wd}`:'',np?`${np} photo${np===1?'':'s'}`:''].filter(Boolean);
   return `<li><button type="button" class="row" data-h="${esc(h.id)}"><span class="tag" style="--c:${r.c}">${r.label}</span><span class="rm"><b>${esc(fmtRange(h.start,h.end))} · ${esc(h.place||'Hunt')}</b><small>${esc(bits.join(' · '))}</small></span>${moonSVG(moonDay(pYmd(h.start)).phase)}</button></li>`;}
 function wxLine(h,d){const hrs=dayHours(h,d),s=hrs?wxStats(hrs):null,hi=addD(todayYmd(),15);
   if(!s)return `<span>${!h.loc?'Set the location to get the forecast':d>hi?`Forecast from ${fDay(addD(d,-15))}`:navigator.onLine?'Getting the forecast…':'Forecast needs reception'}</span>`;
@@ -1446,18 +1449,20 @@ function openHunt(id){
   sheet(fmtRange(h.start,h.end),`<div data-hunt="${esc(h.id)}" hidden></div><p class="htitle">${esc(h.place||'Hunt')}</p>
    <p class="hint" style="margin-top:0"><span class="tag" style="--c:${r.c}">${r.label}</span> ${esc([h.area?areaLabel(h.area)+' area':'',loc].filter(Boolean).join(' · '))}</p>
    <div class="row" style="margin:8px 0 4px"><button type="button" class="btn small primary" id="hEdit">Edit</button><button type="button" class="btn small ghost" id="hCopy">Copy as text</button>${h.loc?'<button type="button" class="btn small ghost" id="hMap">Map</button><button type="button" class="btn small ghost" id="hZones">Deer zones</button>':'<button type="button" class="btn small ghost" id="hLoc">Set location</button>'}</div>
+   <p class="dsec">Photos</p><div id="hPh"></div>
    <p class="dsec">Hunting conditions</p><dl class="cond">${rows.map(([l,v])=>`<dt>${l}</dt><dd>${v}</dd>`).join('')}</dl>
    ${logs.length||trks.length?`<p class="dsec">From your log</p><ul class="slist">${logs.map(e=>`<li><i class="dot" style="--c:${(TYPES[e.type]||TYPES.sighting).c}"></i><button type="button" class="go" data-e="${esc(e.id)}"><b>${esc(entryTitle(e))}</b><small>${esc(fDate(e.ts)+', '+fTime(e.ts)+(e.place?' · '+e.place:''))}</small></button></li>`).join('')}${trks.map(t=>`<li><i class="ln" style="--c:${t.color||'#2b7bb9'}"></i><button type="button" class="go" data-t="${esc(t.id)}"><b>${esc(t.name)}</b><small>${fmtDist(t.dist||pathLen(t.pts))}</small></button></li>`).join('')}</ul>`:''}
    <p class="dsec">Day by day</p>${huntDays(h).map(d=>dayBox(h,d)).join('')}
    <p class="hint">${esc(srcLine(h))}</p>
    <div class="foot"><button type="button" class="btn ghost danger" id="hDel">Delete hunt</button></div>`);
+  hpBind($('#hPh'),{arr:()=>(h.photos=h.photos||[]),commit:()=>{save();renderDiary();},live:true,title:h.place||'Hunt'});
   $('#hEdit').onclick=()=>editHunt(h);
   $('#hCopy').onclick=()=>copyOut(huntText(h),'Copy this hunt','Copied. Paste it into Notes.');
   if(h.loc){$('#hMap').onclick=()=>{closeSheet();flyTo(h.loc.lat,h.loc.lng,14);};$('#hZones').onclick=()=>{closeSheet();zonesForHunt(h);};}
   else $('#hLoc').onclick=()=>{closeSheet();startPlacing('hunt',h.id);};
   $('#sheetBody').querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const e=S.entries.find(z=>z.id===b.dataset.e);if(e)openEntry(e.type,e);});
   $('#sheetBody').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>openTrackItem(b.dataset.t));
-  $('#hDel').onclick=()=>confirmSheet(`Delete this hunt?`,`This removes ${fmtRange(h.start,h.end)} at ${h.place||'this place'} from your diary.`,'Delete',()=>{S.hunts=S.hunts.filter(z=>z.id!==h.id);save();renderDiary();renderMapData();toast('Hunt deleted','Undo',()=>{S.hunts.push(h);save();renderDiary();renderMapData();});});
+  $('#hDel').onclick=()=>confirmSheet(`Delete this hunt?`,`This removes ${fmtRange(h.start,h.end)} at ${h.place||'this place'} from your diary.`,'Delete',()=>{S.hunts=S.hunts.filter(z=>z.id!==h.id);save();renderDiary();renderMapData();toast('Hunt deleted','Undo',()=>{S.hunts.push(h);save();renderDiary();renderMapData();},()=>{if(!S.hunts.some(z=>z.id===h.id))hpDel(hpIds(h));});});
 }
 function hLocText(loc){if(!loc)return 'No location yet';const [E,N]=nztm(loc.lat,loc.lng);return `Location: E ${Math.round(E)} N ${Math.round(N)}`;}
 /* ---------- diary entry form: dropdowns for every field, with weather, moon and season filled in automatically ---------- */
@@ -1513,6 +1518,7 @@ function editHunt(h0){
     <div class="field"><span>Result</span><div class="seg" id="hfRes" role="group" aria-label="Result"><button type="button" data-v="shot">Shot</button><button type="button" data-v="seen">Seen</button><button type="button" data-v="none">Blank</button></div></div>
     <div class="field"><span>Deer seen</span><div id="hfSeen" class="ddrows"></div><div class="row"><button type="button" class="btn small ghost" id="hfSeenAdd">Add deer seen</button><label class="check" style="min-height:40px"><input type="checkbox" id="hfHeard"${heard?' checked':''}> Heard a stag roar</label></div><input id="hfSeenNote" value="${esc(seenNote)}" placeholder="Other details" autocomplete="off"></div>
     <div class="field"><span>Deer shot</span><div id="hfShot" class="ddrows"></div><button type="button" class="btn small ghost" id="hfShotAdd">Add a deer shot</button><input id="hfShotNote" value="${esc(shotNote)}" placeholder="Other details, like a missed shot" autocomplete="off"></div>
+    <div class="field"><span>Photos</span><div id="hfPh"></div></div>
     <label>Shooting distance${ddSel('hfo_dist',DIST_OPTS,o.dist&&!o.distAuto?o.dist:'','From the deer shot, or not set')}</label>
     <label>Spotting location<input id="hfo_spotLoc" list="hSpots" value="${esc(o.spotLoc||'')}" placeholder="Spur, face or slip" autocomplete="off"></label>
     <div class="field"><span>Spotting time</span><div class="ddrow"><select id="hfSpD" aria-label="Day"></select><select id="hfSpA" aria-label="From"><option value="">Time</option>${TIME_OPTS.map(x=>`<option${x===st0.a?' selected':''}>${x}</option>`).join('')}</select><select id="hfSpB" aria-label="To"><option value="">to…</option>${TIME_OPTS.map(x=>`<option${x===st0.b?' selected':''}>${x}</option>`).join('')}</select></div>${spotOther?`<input id="hfSpOther" value="${esc(spotOther)}" autocomplete="off">`:''}</div>
@@ -1540,6 +1546,7 @@ function editHunt(h0){
   const datesChanged=()=>{const ds=days();h.start=ds[0];h.end=ds[ds.length-1];fillDays();fromLog();loadWx();};
   const setLoc=ll=>{h.loc=ll;h.wx={};showLoc();fillSpots();loadWx();};
   rowsHTML();segSet('#hfRes',h.result);fillDays();fillSpots();fromLog();loadWx();
+  hpBind($('#hfPh'),{arr:()=>(h.photos=h.photos||[]),commit:()=>{},live:false,title:h.place||'Hunt'});
   $('#hf').addEventListener('input',e=>{const g=grpOf(e.target);if(g)dirty.add(g);});
   $('#hf').addEventListener('change',e=>{const s=e.target,g=grpOf(s);if(g)dirty.add(g);if(s.matches('select[data-dd]')){const ot=document.getElementById(s.id+'_o');if(ot){ot.hidden=s.value!=='__other';if(!ot.hidden)ot.focus();}}
     const row=s.closest('.ddrow[data-i]');if(row&&s.dataset.k){const arr=row.parentNode.id==='hfSeen'?seenRows:shotRows;arr[+row.dataset.i][s.dataset.k]=s.value;autoRes();}});
@@ -1567,10 +1574,10 @@ function editHunt(h0){
     if(!isD('spot')){}else if(sa||sd){o.spotT={d:sd,a:sa,b:sb};o.spotTime=[sa?(sb&&sb!==sa?`${sa.replace(/ (am|pm)$/,sa.slice(-2)===sb.slice(-2)?'':' $1')}–${sb}`:sa):'',sd?new Date(pYmd(sd)).toLocaleDateString('en-NZ',{day:'numeric',month:'short'}):''].filter(Boolean).join(', ');}
     else{delete o.spotT;o.spotTime=other?other.value.trim():'';}
     h.notes=$('#hfNotes').value.trim();const keep={};for(const d of huntDays(h))if(h.wx&&h.wx[d])keep[d]=h.wx[d];h.wx=keep;};
-  const commit=()=>{collect();const i=S.hunts.findIndex(z=>z.id===h.id);if(i>=0)S.hunts[i]=h;else S.hunts.push(h);if(h.loc&&h.place)S.places[placeKey(h.place)]=h.loc;save();askPersist();};
+  const commit=()=>{collect();if(h0){const keep=new Set(hpIds(h));hpDel(hpIds(h0).filter(id=>!keep.has(id)));}const i=S.hunts.findIndex(z=>z.id===h.id);if(i>=0)S.hunts[i]=h;else S.hunts.push(h);if(h.loc&&h.place)S.places[placeKey(h.place)]=h.loc;save();askPersist();};
   $('#hfPick').onclick=()=>{commit();closeSheet();renderDiary();renderLog();startPlacing('hunt',h.id);};
   $('#hf').onsubmit=ev=>{ev.preventDefault();commit();closeSheet();renderDiary();renderLog();renderMapData();openHunt(h.id);refreshDiaryWx(false,h.id);toast(isNew?'Hunt saved':'Saved');};
-  if(!isNew)$('#hfDel').onclick=()=>{closeSheet();const old=S.hunts.find(z=>z.id===h.id);S.hunts=S.hunts.filter(z=>z.id!==h.id);save();renderDiary();renderLog();renderMapData();if(old)toast('Hunt deleted','Undo',()=>{S.hunts.push(old);save();renderDiary();renderLog();renderMapData();});};
+  if(!isNew)$('#hfDel').onclick=()=>{closeSheet();const old=S.hunts.find(z=>z.id===h.id);S.hunts=S.hunts.filter(z=>z.id!==h.id);save();renderDiary();renderLog();renderMapData();if(old)toast('Hunt deleted','Undo',()=>{S.hunts.push(old);save();renderDiary();renderLog();renderMapData();},()=>{if(!S.hunts.some(z=>z.id===old.id))hpDel(hpIds(old));});};
 }
 
 function zonesForHunt(h){if(!h.loc)return;const D=pYmd(h.start),st=sunTimes(new Date(D.getFullYear(),D.getMonth(),D.getDate(),12),h.loc.lat,h.loc.lng),m=st.dawn?Math.ceil((st.dawn.getHours()*60+st.dawn.getMinutes())/15)*15:360;
@@ -1923,11 +1930,11 @@ async function openOffline(){
   sheet('Offline maps',`<div data-offline hidden></div><p class="hint" style="margin-top:0">Save the areas you hunt before you go. Saved areas keep the topo map, DOC huts, tracks, campsites, hunting areas and conservation land, and terrain data for deer zones, slope, shade, wind arrows, streams, heights and track profiles, all without reception.</p>
    ${dl?`<div class="card" style="margin:0 0 12px"><p id="dlTxt" style="margin:0"></p><div class="prog"><i id="dlBar"></i></div><p class="hint" style="margin:0 0 8px">It keeps going if you close this, as long as Hunt Mate stays open.</p><button type="button" class="btn small ghost" id="dlStop">Stop</button></div>`:''}
    ${rows?`<ul class="slist">${rows}</ul>`:'<div class="empty">No saved areas yet.</div>'}
-   <div class="row" style="margin-top:12px"><button type="button" class="btn primary" id="offNew"${dl?' disabled':''}>Save the area on screen</button></div>
+   <div class="row" style="margin-top:12px"><button type="button" class="btn primary" id="offNew"${dl?' disabled':''}>Save the area on screen</button><button type="button" class="btn ghost" id="offCat">Data downloads</button></div>
    <p class="hint">${esc(est)} Areas you've only browsed are kept too, but older ones are cleared to save space.</p>`);
   renderDl();
   const st=$('#dlStop');if(st)st.onclick=()=>{if(dl)dl.stop=true;};
-  $('#offNew').onclick=()=>{closeSheet();go('map');setTimeout(openOfflineNew,80);};
+  $('#offNew').onclick=()=>{closeSheet();go('map');setTimeout(openOfflineNew,80);};$('#offCat').onclick=()=>catOpen();
   $('#sheetBody').querySelectorAll('[data-ashow]').forEach(b=>b.onclick=()=>{const a=S.areas.find(z=>z.id===b.dataset.ashow);if(!a)return;closeSheet();go('map');gps.follow=false;renderGps();setTimeout(()=>{S.prefs.layers.areas=true;applyLayers();map.fitBounds([[a.b.s,a.b.w],[a.b.n,a.b.e]]);},120);});
   $('#sheetBody').querySelectorAll('[data-aupd]').forEach(b=>b.onclick=async()=>{const a=S.areas.find(z=>z.id===b.dataset.aupd);if(!a)return;if(!navigator.onLine){toast('Updating needs reception.');return;}const list=areaTiles(a.b,{...a.opt,vecTpl:a.opt.terrain?await topoTemplate():null});closeSheet();runDownload({...a},list);openOffline();});
   $('#sheetBody').querySelectorAll('[data-adel]').forEach(b=>b.onclick=()=>{const a=S.areas.find(z=>z.id===b.dataset.adel);if(!a)return;confirmSheet(`Delete ${a.name}?`,'Its saved map tiles and DOC details are removed from this phone, except tiles another saved area also uses.','Delete',async()=>{await deleteArea(a);toast(`${a.name} deleted`);openOffline();});});
@@ -1992,12 +1999,12 @@ function dvWarn(){if(DV.warned||DV.fail<3||!navigator.onLine)return;DV.warned=tr
 /* Make sure one tile of one DOC layer is in memory: from the phone if it's there and recent, otherwise from DOC. */
 function dvEnsure(k,lv,t,force){const tk=dvTK(k,lv,t);if(!force&&DV.tiles.has(tk))return Promise.resolve(DV.tiles.get(tk));if(DV.busy.has(tk))return DV.busy.get(tk);
   const p=(async()=>{let rec=null;try{rec=await idb.kvGet('dv:'+tk);}catch(e){}
-    if(rec&&((!force&&Date.now()-rec.at<DV_AGE)||!navigator.onLine)){await dvLoad(k,lv,rec.ids);DV.tiles.set(tk,rec);return rec;}
+    if(rec&&((!force&&(rec.inst||Date.now()-rec.at<DV_AGE))||!navigator.onLine)){await dvLoad(k,lv,rec.ids);DV.tiles.set(tk,rec);return rec;}
     if(!navigator.onLine)return null;
     await dvSlot();
     try{const ids=await dvIds(k,t);await dvLoad(k,lv,ids);const need=rec||force?ids:ids.filter(id=>!DV.feats.has(dvFK(k,lv,id)));
       if(need.length){const fs=await dvFeats(k,lv,need),puts=[];for(const f of fs){const fk=dvFK(k,lv,f.id);DV.feats.set(fk,f);puts.push(['df:'+fk,f]);}try{await idb.kvPutMany(puts);}catch(e){}}
-      const nr={ids,at:Date.now()};DV.tiles.set(tk,nr);try{await idb.kvPut('dv:'+tk,nr);}catch(e){}DV.fail=0;return nr;}
+      const nr={ids,at:Date.now(),...(rec&&rec.inst?{inst:1}:{})};DV.tiles.set(tk,nr);try{await idb.kvPut('dv:'+tk,nr);}catch(e){}DV.fail=0;return nr;}
     catch(e){DV.fail++;dvWarn();if(rec){await dvLoad(k,lv,rec.ids);DV.tiles.set(tk,rec);return rec;}return null;}
     finally{dvFree();}})().finally(()=>DV.busy.delete(tk));
   DV.busy.set(tk,p);return p;}
@@ -2079,13 +2086,13 @@ function showSpot(ll,pre){if(!map)return;closeProfile();const seq=++spotSeq,p={l
   $('#spTitle').textContent='This spot';
   $('#spCo').textContent=`E ${Math.round(E)} N ${Math.round(N)} · grid ref ${gridRef(E,N)}`;$('#spMe').textContent=meText(p);
   $('#spDoc').innerHTML=hits.slice(0,3).map(({k,f})=>`<span class="sptag" style="--c:${k==='hunting'?huntCol(f.a):'#2b8a3e'}">${esc(k==='hunting'?[f.a.HuntBlockName||'Hunting area',f.a.HuntStatus].filter(Boolean).join(' · '):f.a.Name||'Conservation land')}</span>`).join('');
-  $('#spDoc').hidden=!hits.length;$('#spotCard').hidden=false;
+  $('#spDoc').hidden=!hits.length;xlSpotTags(p);$('#spotCard').hidden=false;
   $('#spIntel').hidden=true;spotIntel(p).then(t=>{if(seq!==spotSeq||!t)return;const el=$('#spIntel');el.textContent=t;el.hidden=false;}).catch(()=>{});
   waterAt(p).then(w=>{if(seq!==spotSeq||!w)return;const d=$('#spDoc');d.insertAdjacentHTML('beforeend',`<span class="sptag" style="--c:#1971c2">${esc(waterText(w))}</span>`);d.hidden=false;}).catch(()=>{});
   Promise.all([elevAt(p),gps.fix?elevAt(gps.fix):null]).then(([h,hm])=>{if(seq!==spotSeq||$('#spotCard').hidden)return;if(h!=null)$('#spCo').textContent+=` · ${Math.round(h).toLocaleString('en-NZ')} m high`;$('#spMe').textContent=meText(p,h!=null&&hm!=null?h-hm:null);});}
 function hideSpot(){spotSeq++;S.spot=null;const c=$('#spotCard');if(c)c.hidden=true;if(spotMk&&map&&map.hasLayer(spotMk))map.removeLayer(spotMk);}
 function spotDetails(){const p=S.spot;if(!p)return;const hits=dvHits(p),L1=S.prefs.layers;
-  sheet('This spot',`${spotHTML(p)}<div id="sdMore"></div>${p.pre||''}${hits.map(({k,f})=>docBlock(k,f)).join('')}${hits.length?`<p class="hint">From DOC's open data. Boundaries are approximate, so check your permit conditions.</p>`:L1.hunting&&map&&map.getZoom()>=OVER.hunting.min?'<p class="hint">No DOC hunting area here, going by the DOC data on this phone.</p>':''}
+  sheet('This spot',`${spotHTML(p)}<div id="sdMore"></div>${p.pre||''}${hits.map(({k,f})=>docBlock(k,f)).join('')}${xlSpotBlocks(p)}${hits.length?`<p class="hint">From DOC's open data. Boundaries are approximate, so check your permit conditions.</p>`:L1.hunting&&map&&map.getZoom()>=OVER.hunting.min?'<p class="hint">No DOC hunting area here, going by the DOC data on this phone.</p>':''}
    <div class="row" style="margin-top:10px"><button type="button" class="btn small ghost" id="sdPin">Pin here</button><button type="button" class="btn small ghost" id="sdCopy">Copy coordinates</button></div>`);
   spotFill(p);$('#sdPin').onclick=()=>{closeSheet();openPin(null,{lat:p.lat,lng:p.lng});};
   Promise.all([spotIntel(p).catch(()=>''),waterAt(p).catch(()=>null)]).then(([t,w])=>{const el=$('#sdMore');if(!el)return;el.innerHTML=(t?`<p class="gwind" style="margin:4px 0 8px">${esc(t)}</p>`:'')+(w?`<p class="hint" style="margin:0 0 8px">Water: ${esc(waterText(w))}.${w.k==='stream'&&w.cl!=='u'?' <button type="button" class="linkbtn" id="sdWater">How this is worked out</button>':''}</p>`:'');const b=$('#sdWater');if(b)b.onclick=openWaterInfo;});
@@ -2796,6 +2803,418 @@ function bindPocket(){const k=$('#pkKnob'),tr=$('#pkSlide');let x0=null,dx=0,max
   const end=()=>{if(x0==null)return;x0=null;k.style.transition='';const done=max>0&&dx>=max*.88;k.style.transform='';tr.style.setProperty('--pk','0');if(done)pocketOff();};
   k.addEventListener('pointerup',end);k.addEventListener('pointercancel',end);k.addEventListener('lostpointercapture',end);
   $('#pocket').addEventListener('contextmenu',e=>e.preventDefault());}
+/* ---------- importing pins and tracks from other apps ---------- */
+/* Reads GPX, KML and KMZ (Google Earth and Google My Maps), GeoJSON (including Google's saved places), Garmin TCX, CSV with
+   latitude and longitude or NZTM easting and northing columns, and zip files holding any of these. Several files can be picked
+   at once. Anything already in Hunt Mate is skipped, and the whole import can be undone. */
+async function unzipEntries(buf,want){const dv=new DataView(buf),u8=new Uint8Array(buf),n0=buf.byteLength;let e=-1;
+  for(let i=n0-22;i>=Math.max(0,n0-65557);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break;}
+  if(e<0)throw new Error('zip');const cnt=dv.getUint16(e+10,true),td=new TextDecoder(),out=[];let p=dv.getUint32(e+16,true);
+  for(let k=0;k<cnt&&p+46<=n0;k++){if(dv.getUint32(p,true)!==0x02014b50)break;
+    const meth=dv.getUint16(p+10,true),csz=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),off=dv.getUint32(p+42,true),name=td.decode(u8.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;
+    if(name.endsWith('/')||!want(name))continue;
+    const st=off+30+dv.getUint16(off+26,true)+dv.getUint16(off+28,true),data=u8.subarray(st,st+csz);let bytes;
+    if(meth===0)bytes=data;
+    else if(meth===8){if(typeof DecompressionStream==='undefined')throw new Error('nodeflate');bytes=new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());}
+    else continue;
+    out.push({name,bytes});}
+  return out;}
+const geoTxt=s=>String(s||'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ').trim();
+const xmlFirst=(el,tag)=>{const n=el.getElementsByTagName(tag)[0];return n?n.textContent.trim():'';};
+const kidText=(el,tag)=>{for(const c of el.children)if(c.localName===tag)return c.textContent.trim();return '';};
+function parseKML(doc){const R={pins:[],tracks:[]},cs=s=>String(s||'').trim().replace(/\s*,\s*/g,',').split(/\s+/).map(c=>{const v=c.split(',').map(Number);return[v[1],v[0]];}).filter(q=>isFinite(q[0])&&isFinite(q[1]));
+  for(const pm of [...doc.getElementsByTagName('Placemark')]){const name=kidText(pm,'name'),desc=geoTxt(kidText(pm,'description'));
+    for(const pt of [...pm.getElementsByTagName('Point')]){const c=cs(xmlFirst(pt,'coordinates'))[0];if(c)R.pins.push({lat:c[0],lng:c[1],name,desc});}
+    for(const ls of [...pm.getElementsByTagName('LineString')])R.tracks.push({name,pts:cs(xmlFirst(ls,'coordinates'))});
+    for(const pg of [...pm.getElementsByTagName('Polygon')]){const ob=pg.getElementsByTagName('outerBoundaryIs')[0]||pg,ring=ob.getElementsByTagName('LinearRing')[0];if(ring)R.tracks.push({name,pts:cs(xmlFirst(ring,'coordinates'))});}
+    /* Google Earth's recorded tracks; a multi-track's pieces come in with dashed gaps between them */
+    const gts=[...pm.getElementsByTagName('gx:Track')];if(gts.length){const pts=[],gaps=[];
+      for(const gt of gts){const seg=[...gt.getElementsByTagName('gx:coord')].map(g=>{const v=g.textContent.trim().split(/\s+/).map(Number);return[v[1],v[0]];}).filter(q=>isFinite(q[0])&&isFinite(q[1]));if(!seg.length)continue;if(pts.length)gaps.push(pts.length);for(const q of seg)pts.push(q);}
+      if(pts.length)R.tracks.push({name,pts,gaps});}}
+  return R;}
+function parseGPX(doc){const R={pins:[],tracks:[]},ll=q=>[+q.getAttribute('lat'),+q.getAttribute('lon')];
+  for(const w of [...doc.getElementsByTagName('wpt')])R.pins.push({lat:+w.getAttribute('lat'),lng:+w.getAttribute('lon'),name:kidText(w,'name'),desc:geoTxt(kidText(w,'desc')||kidText(w,'cmt')),sym:kidText(w,'sym')});
+  /* separate track segments mean the GPS stopped in between, so they come in as dashed gaps */
+  for(const t of [...doc.getElementsByTagName('trk')]){const pts=[],gaps=[];
+    for(const sg of [...t.getElementsByTagName('trkseg')]){const sp=[...sg.getElementsByTagName('trkpt')];if(!sp.length)continue;if(pts.length)gaps.push(pts.length);for(const q of sp)pts.push(ll(q));}
+    if(!pts.length)for(const q of [...t.getElementsByTagName('trkpt')])pts.push(ll(q));
+    R.tracks.push({name:kidText(t,'name'),pts,gaps});}
+  for(const r of [...doc.getElementsByTagName('rte')])R.tracks.push({name:kidText(r,'name'),pts:[...r.getElementsByTagName('rtept')].map(ll)});
+  return R;}
+function parseTCX(doc){const R={pins:[],tracks:[]},pos=el=>{const a=xmlFirst(el,'LatitudeDegrees'),b=xmlFirst(el,'LongitudeDegrees');return a!==''&&b!==''&&isFinite(+a)&&isFinite(+b)?[+a,+b]:null;};
+  for(const a of [...doc.getElementsByTagName('Activity'),...doc.getElementsByTagName('Course')]){let name=kidText(a,'Name');
+    if(!name){const d=new Date(kidText(a,'Id')),sp=a.getAttribute('Sport');if(!isNaN(d))name=`${sp&&sp!=='Other'?sp:'Activity'} ${fDate(+d)}`;}
+    const pts=[],gaps=[];for(const tr of [...a.getElementsByTagName('Track')]){const seg=[];for(const tp of [...tr.getElementsByTagName('Trackpoint')]){const q=pos(tp);if(q)seg.push(q);}if(!seg.length)continue;if(pts.length)gaps.push(pts.length);for(const q of seg)pts.push(q);}
+    if(pts.length)R.tracks.push({name,pts,gaps});
+    for(const cp of [...a.getElementsByTagName('CoursePoint')]){const q=pos(cp);if(q)R.pins.push({lat:q[0],lng:q[1],name:kidText(cp,'Name'),desc:kidText(cp,'Notes')});}}
+  return R;}
+/* GeoJSON is longitude first; NZ files sometimes use NZTM metres instead, which are converted */
+function geoLL(x,y){x=+x;y=+y;if(Math.abs(x)>180||Math.abs(y)>90){if(x>9e5&&x<2.3e6&&y>4.6e6&&y<6.4e6){const p=nztmInv(x,y);return[p.lat,p.lng];}return[NaN,NaN];}return[y,x];}
+function parseGeoJSON(j){const R={pins:[],tracks:[]},str=v=>v==null||typeof v==='object'?'':String(v).trim();
+  const nm=p=>str(p.name)||str(p.Name)||str(p.NAME)||str(p.title)||str(p.Title)||str(p.label)||str(p.Label)||(p.location&&str(p.location.name))||(p.Location&&(str(p.Location['Business Name'])||str(p.Location.Address)))||'';
+  const ds=p=>geoTxt(str(p.description)||str(p.Description)||str(p.desc)||str(p.notes)||str(p.Notes)||str(p.comment)||(p.location&&str(p.location.address))||(p.Location&&str(p.Location.Address))||'');
+  const line=c=>(c||[]).map(q=>geoLL(q[0],q[1]));
+  const geom=(g,p)=>{if(!g)return;const t=g.type,c=g.coordinates;
+    if(t==='Point'){if(c){const q=geoLL(c[0],c[1]);R.pins.push({lat:q[0],lng:q[1],name:nm(p),desc:ds(p)});}}
+    else if(t==='MultiPoint')(c||[]).forEach(x=>{const q=geoLL(x[0],x[1]);R.pins.push({lat:q[0],lng:q[1],name:nm(p),desc:ds(p)});});
+    else if(t==='LineString')R.tracks.push({name:nm(p),pts:line(c)});
+    else if(t==='MultiLineString'){const pts=[],gaps=[];for(const l of c||[]){if(!l||!l.length)continue;if(pts.length)gaps.push(pts.length);for(const q of line(l))pts.push(q);}R.tracks.push({name:nm(p),pts,gaps});}
+    else if(t==='Polygon'){if(c&&c[0])R.tracks.push({name:nm(p),pts:line(c[0])});}
+    else if(t==='MultiPolygon')(c||[]).forEach(pl=>{if(pl&&pl[0])R.tracks.push({name:nm(p),pts:line(pl[0])});});
+    else if(t==='GeometryCollection')(g.geometries||[]).forEach(x=>geom(x,p));};
+  const walk=o=>{if(Array.isArray(o)){o.forEach(walk);return;}if(!o||typeof o!=='object')return;
+    if(o.type==='FeatureCollection')(o.features||[]).forEach(walk);else if(o.type==='Feature')geom(o.geometry,o.properties||{});else if(o.type)geom(o,{});};
+  walk(j);return R;}
+function parseCSV(txt){const lines=txt.split(/\r\n|\n|\r/).filter(l=>l.trim());if(!lines.length)return null;
+  const cnt=(s,d)=>s.split(d).length-1,delim=[',',';','\t'].sort((a,b)=>cnt(lines[0],b)-cnt(lines[0],a))[0];
+  const split=l=>{const out=[];let cur='',q=false;for(let i=0;i<l.length;i++){const ch=l[i];if(q){if(ch==='"'){if(l[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=ch;}else if(ch==='"')q=true;else if(ch===delim){out.push(cur);cur='';}else cur+=ch;}out.push(cur);return out.map(s=>s.trim());};
+  const rows=lines.map(split),head=rows[0].map(h=>h.toLowerCase().replace(/[^a-z0-9]/g,'')),find=(...ns)=>head.findIndex(h=>ns.includes(h)),num=s=>s!=null&&s!==''&&isFinite(+s);
+  let iLa=find('lat','latitude','y','latdd','latdeg','ycoord','wgs84lat'),iLo=find('lon','lng','long','longitude','x','londd','londeg','xcoord','wgs84lon');
+  const iE=find('easting','eastings','e','nztme','nztmeasting','x2193'),iN=find('northing','northings','n','nztmn','nztmnorthing','y2193');
+  const iNm=find('name','title','label','waypoint','wpt','ident','place','placename'),iDs=find('desc','description','notes','note','comment','comments','cmt');
+  let body=rows.slice(1);
+  if((iLa<0||iLo<0)&&(iE<0||iN<0)){const r0=rows[0];if(r0.length>=2&&num(r0[0])&&num(r0[1])){body=rows;iLa=0;iLo=1;}else return null;}
+  const R={pins:[],tracks:[]};
+  for(const r of body){let la,lo;
+    if(iLa>=0&&iLo>=0){if(!num(r[iLa])||!num(r[iLo]))continue;la=+r[iLa];lo=+r[iLo];
+      if(Math.abs(la)>1e5||Math.abs(lo)>1e5){const q=nztmInv(Math.min(la,lo),Math.max(la,lo));la=q.lat;lo=q.lng;}
+      else if(Math.abs(la)>90&&Math.abs(lo)<=90)[la,lo]=[lo,la];}
+    else{if(!num(r[iE])||!num(r[iN]))continue;const q=nztmInv(+r[iE],+r[iN]);la=q.lat;lo=q.lng;}
+    R.pins.push({lat:la,lng:lo,name:iNm>=0?r[iNm]||'':'',desc:iDs>=0?geoTxt(r[iDs]):''});}
+  return R;}
+function parseGeoText(txt,name){const s=String(txt||'').replace(/^\uFEFF/,'').trim();if(!s)return null;
+  if(s[0]==='<'){const doc=new DOMParser().parseFromString(s,'application/xml');if(doc.getElementsByTagName('parsererror').length)return null;const root=(doc.documentElement.localName||'').toLowerCase();
+    if(root==='kml'||root==='document'||root==='folder')return parseKML(doc);if(root==='gpx')return parseGPX(doc);if(root==='trainingcenterdatabase')return parseTCX(doc);return null;}
+  if(s[0]==='{'||s[0]==='['){try{return parseGeoJSON(JSON.parse(s));}catch(e){return null;}}
+  if(/\.(csv|txt|tsv)$/i.test(name||'')||/[,;\t]/.test(s.split(/\r?\n/)[0]))return parseCSV(s);
+  return null;}
+async function readGeoFile(f){const buf=await f.arrayBuffer(),u8=new Uint8Array(buf);
+  if(u8.length>=12&&String.fromCharCode(u8[8],u8[9],u8[10],u8[11])==='.FIT')throw new Error('fit');
+  if(u8[0]===0x50&&u8[1]===0x4b){const R={pins:[],tracks:[]},td=new TextDecoder();
+    for(const e of await unzipEntries(buf,n=>/\.(kml|gpx|geojson|json|tcx|csv)$/i.test(n)&&!/(^|\/)(__MACOSX\/|\._)/.test(n))){const r=parseGeoText(td.decode(e.bytes),e.name);if(r){for(const x of r.pins)R.pins.push(x);for(const x of r.tracks)R.tracks.push(x);}}
+    return R;}
+  return parseGeoText(new TextDecoder().decode(buf),f.name);}
+const geoOk=q=>q&&isFinite(q[0])&&isFinite(q[1])&&Math.abs(q[0])<=90&&Math.abs(q[1])<=180&&!(+q[0]===0&&+q[1]===0);
+/* long tracks are thinned to 5000 points, keeping their gaps */
+function geoTrack(t0,now){const G=new Set(t0.gaps||[]);let a=[];
+  (t0.pts||[]).forEach((q,i)=>{if(geoOk(q))a.push([+(+q[0]).toFixed(6),+(+q[1]).toFixed(6),G.has(i)?1:0]);else if(G.has(i))G.add(i+1);});
+  if(a.length>5000){const k=Math.ceil(a.length/5000),o=[];let c=0;a.forEach((q,i)=>{c|=q[2];if(i%k===0||i===a.length-1){o.push([q[0],q[1],c]);c=0;}});a=o;}
+  if(a.length<2)return null;const pts=a.map(q=>[q[0],q[1]]),gaps=[];a.forEach((q,i)=>{if(i&&q[2])gaps.push(i);});
+  const t={id:newId(),name:String(t0.name||'Imported track').slice(0,60),created:now,pts,dist:Math.round(pathLen(pts)),show:true,color:nextColour(),src:'import'};if(gaps.length)t.gaps=gaps;return t;}
+async function importFiles(files){files=[...files].filter(Boolean);if(!files.length)return;
+  const got={pins:[],tracks:[]},bad=[];let fit=false,zipErr=false;
+  for(const f of files){if(f.size>60e6){bad.push(f.name);continue;}
+    try{const r=await readGeoFile(f);if(!r||(!r.pins.length&&!r.tracks.length)){bad.push(f.name);continue;}
+      const base=(f.name||'Imported').replace(/\.[^.]+$/,'');for(const t of r.tracks){if(!t.name)t.name=base;got.tracks.push(t);}for(const p of r.pins)got.pins.push(p);}
+    catch(e){if(e.message==='fit')fit=true;else if(e.message==='nodeflate')zipErr=true;bad.push(f.name);}}
+  const kP=p=>`${String(p.name||'').toLowerCase()}|${(+p.lat).toFixed(5)}|${(+p.lng).toFixed(5)}`,kT=t=>`${String(t.name||'').toLowerCase()}|${t.pts.length}|${t.pts[0].join()}|${t.pts[t.pts.length-1].join()}`;
+  const haveP=new Set(S.pins.map(kP)),haveT=new Set(S.tracks.filter(t=>t.pts&&t.pts.length).map(kT)),pinIds=[],trkIds=[],now=Date.now();let dup=0,cap=false;
+  for(const p of got.pins){if(!geoOk([+p.lat,+p.lng]))continue;if(pinIds.length>=3000){cap=true;break;}
+    const pin={id:newId(),type:guessType([p.name,p.desc,p.sym].join(' ')),name:String(p.name||'Imported place').slice(0,60),notes:geoTxt(p.desc).slice(0,500),lat:+(+p.lat).toFixed(6),lng:+(+p.lng).toFixed(6),created:now,src:'import'};
+    const k=kP(pin);if(haveP.has(k)){dup++;continue;}haveP.add(k);S.pins.push(pin);pinIds.push(pin.id);}
+  for(const t0 of got.tracks){const t=geoTrack(t0,now);if(!t)continue;const k=kT(t);if(haveT.has(k)){dup++;continue;}haveT.add(k);S.tracks.push(t);trkIds.push(t.id);}
+  const np=pinIds.length,nt=trkIds.length,many=files.length>1;
+  if(!np&&!nt){toast(dup?`Nothing new: ${dup===1&&!many?"it's":'they are'} already in Hunt Mate.`:fit?"Garmin .fit files can't be read here. Export the activity as GPX instead.":zipErr?"This phone can't open zipped files like KMZ. Save it as KML instead.":`No pins or tracks found in ${many?'those files':'that file'}. Hunt Mate reads GPX, KML, KMZ, GeoJSON, TCX and CSV.`,null,null,null,7000);return;}
+  S.prefs.layers.pins=true;S.prefs.layers.saved=true;save();askPersist();closeSheet();applyLayers();renderMapData();
+  const P=new Set(pinIds),T=new Set(trkIds);
+  let msg=`Imported ${np} pin${np===1?'':'s'} and ${nt} track${nt===1?'':'s'}.`;if(dup)msg+=` ${dup} already here.`;if(cap)msg+=' Stopped at 3000 pins.';if(bad.length)msg+=` Couldn't read ${bad.length===1?bad[0]:bad.length+' files'}.`;
+  toast(msg,'Undo',()=>{S.pins=S.pins.filter(p=>!P.has(p.id));S.tracks=S.tracks.filter(t=>!T.has(t.id));save();renderMapData();toast('Import undone');},null,9000);
+  const all=[];for(const t of S.tracks)if(T.has(t.id))for(const q of t.pts)all.push(q);for(const p of S.pins)if(P.has(p.id))all.push([p.lat,p.lng]);
+  if(all.length){go('map');setTimeout(()=>{if(map)map.fitBounds(L.latLngBounds(all),{padding:[40,40],maxZoom:15});},150);}}
+async function importGeo(file){return importFiles([file]);}
+/* ---------- diary photos ---------- */
+/* A hunt's photos are made smaller (2048 px on the long side, still sharp on a phone) and kept in Hunt Mate's database on this
+   phone, with a small copy for the strips. A photo taken with "Take Photo" from Hunt Mate isn't in your Photos library until you
+   use "Save or share". */
+const HP_MAX=2048,HP_Q=.85,HP_TH=420;
+async function hpAdd(files){const out=[];
+  for(const f of files){if(f.type?!/^image\//.test(f.type):!/\.(jpe?g|png|heic|heif|webp|gif)$/i.test(f.name||''))continue;
+    const full=await shrink(f,HP_MAX,HP_Q),id='hp_'+newId();await idb.put(id,full);try{await idb.put(id+'_t',await shrink(full,HP_TH,.74));}catch(e){}
+    out.push({id,t:f.lastModified||Date.now(),cap:''});}
+  return out;}
+async function hpThumb(id){let u=await photoURL(id+'_t');if(u)return u;
+  try{const b=await idb.get(id);if(!b)return '';await idb.put(id+'_t',await shrink(b,HP_TH,.74));u=await photoURL(id+'_t');}catch(e){}return u||photoURL(id);}
+function hpForget(id){for(const k of [id,id+'_t']){const u=photoURLs.get(k);if(u){URL.revokeObjectURL(u);photoURLs.delete(k);}}}
+async function hpDel(ids){for(const id of ids){hpForget(id);for(const k of [id,id+'_t'])try{await idb.del(k);}catch(e){}}}
+const hpIds=h=>(h&&h.photos||[]).map(p=>p.id);
+/* photos left behind by a hunt form that was cancelled, or by a hunt deleted just before the app closed */
+async function hpGC(){try{if(!S.hunts.length)return;const keep=new Set();for(const h of S.hunts)for(const id of hpIds(h)){keep.add(id);keep.add(id+'_t');}
+  for(const k of await idb.keys())if(typeof k==='string'&&k.startsWith('hp_')&&!keep.has(k))await idb.del(k);}catch(e){}}
+const hpIco='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.6"/></svg>';
+function hpStripHTML(list){return `<div class="hpstrip">${(list||[]).map((p,i)=>`<button type="button" class="hpth" data-hpi="${i}" aria-label="Photo ${i+1}${p.cap?': '+esc(p.cap):''}"><img data-hp="${esc(p.id)}" alt=""></button>`).join('')}<label class="hpadd">${hpIco}<span>Add photos</span><input type="file" accept="image/*" multiple hidden></label></div>`;}
+async function hpFill(root){for(const im of [...root.querySelectorAll('img[data-hp]')]){if(im.getAttribute('src'))continue;const u=await hpThumb(im.dataset.hp);if(u&&im.isConnected)im.src=u;}}
+/* ctx.arr() is the photo list to change and ctx.commit() keeps it: the hunt itself, or nothing yet while its form is open.
+   ctx.live says a deleted photo's space can be freed once Undo has gone. */
+function hpBind(el,ctx){const draw=()=>{if(!el.isConnected)return;el.innerHTML=hpStripHTML(ctx.arr());hpFill(el);};ctx.redraw=draw;
+  el.addEventListener('click',e=>{const b=e.target.closest('.hpth');if(b)hpView(ctx,+b.dataset.hpi);});
+  el.addEventListener('change',async e=>{const inp=e.target;if(!inp.matches('input[type=file]'))return;const files=[...inp.files];inp.value='';if(!files.length)return;
+    const lbl=inp.closest('.hpadd');lbl.classList.add('busy');lbl.querySelector('span').textContent='Adding…';
+    try{const items=await hpAdd(files);for(const x of items)ctx.arr().push(x);if(items.length){ctx.commit();askPersist();}toast(items.length?`${items.length} photo${items.length===1?'':'s'} added`:"That wasn't a photo.");}
+    catch(err){toast("Couldn't save the photo. The phone may be short of space.",null,null,null,5000);}
+    draw();});
+  draw();}
+/* full-screen viewer: swipe or use the arrows, add a caption, save or share, delete */
+const HPV={ctx:null,i:0,x0:null,y0:0};
+function hpView(ctx,i){HPV.ctx=ctx;HPV.i=i;$('#hpv').hidden=false;document.body.classList.add('noscroll');hpvShow();}
+async function hpvShow(){const ctx=HPV.ctx;if(!ctx)return;const list=ctx.arr(),p=list[HPV.i];if(!p){hpvClose();return;}
+  $('#hpvN').textContent=list.length>1?`${HPV.i+1} of ${list.length}`:'';$('#hpvCap').value=p.cap||'';$('#hpvPrev').hidden=HPV.i<=0;$('#hpvNext').hidden=HPV.i>=list.length-1;
+  const im=$('#hpvImg'),still=()=>HPV.ctx===ctx&&ctx.arr()[HPV.i]===p;im.removeAttribute('src');im.alt=p.cap||'Photo';
+  const t=await hpThumb(p.id);if(t&&still())im.src=t;const u=await photoURL(p.id);if(u&&still())im.src=u;}
+function hpvClose(){$('#hpv').hidden=true;if($('#sheet').hidden)document.body.classList.remove('noscroll');const c=HPV.ctx;HPV.ctx=null;if(c&&c.redraw)c.redraw();}
+function hpvGo(k){if(!HPV.ctx)return;const j=HPV.i+k;if(j<0||j>=HPV.ctx.arr().length)return;HPV.i=j;hpvShow();}
+async function hpvShare(){const ctx=HPV.ctx;if(!ctx)return;const p=ctx.arr()[HPV.i];if(!p)return;let b=null;try{b=await idb.get(p.id);}catch(e){}if(!b)return;
+  const nm=`${String(ctx.title||'Hunt').replace(/[^\w\- ]+/g,'').trim().slice(0,40)||'Hunt'} ${HPV.i+1}.jpg`,file=new File([b],nm,{type:b.type||'image/jpeg'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});}catch(e){}}else toast('Press and hold the photo to save it.');}
+function hpvDelete(){const ctx=HPV.ctx;if(!ctx)return;const list=ctx.arr(),i=HPV.i,p=list[i];if(!p)return;list.splice(i,1);ctx.commit();
+  if(list.length){HPV.i=Math.min(i,list.length-1);hpvShow();}else hpvClose();if(ctx.redraw)ctx.redraw();
+  toast('Photo deleted','Undo',()=>{list.splice(Math.min(i,list.length),0,p);ctx.commit();if(ctx.redraw)ctx.redraw();},
+    ctx.live?()=>{if(!S.hunts.some(h=>hpIds(h).includes(p.id)))hpDel([p.id]);}:null);}
+function bindHpv(){$('#hpvX').onclick=hpvClose;$('#hpvPrev').onclick=()=>hpvGo(-1);$('#hpvNext').onclick=()=>hpvGo(1);$('#hpvShare').onclick=hpvShare;$('#hpvDel').onclick=hpvDelete;
+  $('#hpvCap').addEventListener('change',e=>{const ctx=HPV.ctx;if(!ctx)return;const p=ctx.arr()[HPV.i];if(!p)return;p.cap=e.target.value.trim().slice(0,120);ctx.commit();});
+  const a=$('#hpvArea');a.addEventListener('pointerdown',e=>{HPV.x0=e.target.closest('button')?null:e.clientX;HPV.y0=e.clientY;});a.addEventListener('pointercancel',()=>{HPV.x0=null;});
+  $('#hpvImg').addEventListener('dragstart',e=>e.preventDefault());
+  a.addEventListener('pointerup',e=>{if(HPV.x0==null)return;const dx=e.clientX-HPV.x0,dy=e.clientY-HPV.y0;HPV.x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)hpvGo(dx<0?1:-1);});
+  addEventListener('keydown',e=>{if($('#hpv').hidden||e.target.id==='hpvCap')return;if(e.key==='Escape')hpvClose();else if(e.key==='ArrowRight')hpvGo(1);else if(e.key==='ArrowLeft')hpvGo(-1);});}
+/* ---------- data downloads ---------- */
+/* Whole datasets downloaded straight from their sources and kept on this phone, so they work anywhere without reception, much
+   like NZ Topo's layer list. DOC's huts, campsites, tracks, hunting areas and conservation land fill the store the DOC layers
+   already use, so they look and behave as before. Everything else is drawn by the code below. "Check for updates" compares each
+   download with its source's last-edit date, and lists anything new DOC has published since the last check. */
+const HAN='https://services2.arcgis.com/b5ADKIcWivL5vNaV/ArcGIS/rest/services/';
+const HAN_REG=['Northland','Auckland','Waikato','Bay_of_Plenty','Gisborne','Hawkes_Bay','Taranaki','Manawatu','Wellington','Tasman','Nelson','Marlborough','West_Coast','Canterbury','Otago','Southland'];
+const DOCINFO='https://www.doc.govt.nz/our-work/maps-and-data/',HANINFO='https://www.herengaanuku.govt.nz/maps/help',OSMINFO='https://www.openstreetmap.org/copyright';
+const fau=(n,label,c)=>({svc:AGO+n+'/FeatureServer',label,c});
+const CAT=[
+ {id:'huts',kind:'over',k:'huts',name:'DOC huts',desc:'Backcountry huts and bivvies, with facilities and booking details.',src:'DOC',lic:'CC BY 4.0',info:DOCINFO},
+ {id:'campsites',kind:'over',k:'campsites',name:'DOC campsites',desc:'Campsites run by DOC, from basic to serviced.',src:'DOC',lic:'CC BY 4.0',info:DOCINFO},
+ {id:'tracks',kind:'over',k:'tracks',name:'DOC tracks',desc:'Walking and tramping tracks and routes managed by DOC.',src:'DOC',lic:'CC BY 4.0',info:DOCINFO},
+ {id:'hunting',kind:'over',k:'hunting',name:'DOC hunting areas',desc:'Where a DOC hunting permit applies, roar ballot blocks, gamebird areas, and restricted or closed areas.',src:'DOC',lic:'CC BY 4.0',info:DOCINFO},
+ {id:'pcl',kind:'over',k:'pcl',name:'Public conservation land',desc:'National parks, forest parks and reserves managed by DOC. A large download, so use Wi-Fi.',src:'DOC',lic:'CC BY 4.0',info:DOCINFO},
+ {id:'doc-1080',kind:'agol',name:'DOC pesticide operations (1080)',desc:"Recent, upcoming and proposed pesticide drops such as 1080. Keep dogs out of these areas and check DOC's notices before you go.",src:'DOC',lic:'CC BY 4.0',info:DOCINFO,fo:.2,
+  parts:[{svc:AGO+'Pesticides_HaveBeenLaid_HFV/FeatureServer',label:'Laid recently',c:'#c92a2a'},{svc:AGO+'Pesticides_WillBeLaid_HFV/FeatureServer',label:'Will be laid',c:'#e8590c'},{svc:AGO+'Pesticides_ProposedApplication_HFV/FeatureServer',label:'Proposed',c:'#d4a106'}]},
+ {id:'deer',kind:'agol',name:'Deer ranges',desc:"Where each deer species is found, from DOC's distribution maps (red deer 2014, the others 2007). Ranges change, so treat them as a guide.",src:'DOC',lic:'CC BY 4.0',info:DOCINFO,fo:.12,
+  parts:[fau('FAUNA_RedDeer_2014_BDI_simplified_distribution','Red deer','#c0392b'),fau('FAUNA_SikaDeer_2007_BDI_simplified_distribution','Sika','#8e44ad'),fau('FAUNA_FallowDeer_2007_BDI_simplified_distribution','Fallow','#d35400'),fau('FAUNA_SambarDeer_2007_BDI_simplified_distribution','Sambar','#0e8a74'),fau('FAUNA_RusaDeer_2007_BDI_simplified_distribution','Rusa','#2475b0'),fau('FAUNA_Wapiti_2007_BDI_simplified_distribution','Wapiti','#6d4c41'),fau('FAUNA_WhitetailedDeer_2007_BDI_simplified_distribution','White-tailed','#5f6b73')]},
+ {id:'game',kind:'agol',name:'Tahr, chamois, pig and goat ranges',desc:"DOC's distribution maps for Himalayan tahr (2014), chamois (2007), feral pigs (2007) and feral goats (2014).",src:'DOC',lic:'CC BY 4.0',info:DOCINFO,fo:.12,
+  parts:[fau('FAUNA_HimalayanTahr_2014_BDI_simplified_distribution','Tahr','#4c6ef5'),fau('FAUNA_Chamois_2007_BDI_simplified_distribution','Chamois','#0ca678'),fau('FAUNA_FeralPig_2007_BDI_simplified_distribution','Pigs','#d6336c'),fau('FAUNA_FeralGoat_2014_BDI_simplified_distribution','Goats','#74b816')]},
+ {id:'doc-waro',kind:'agol',name:'WARO concessions',desc:'Areas where wild animal recovery (helicopter) operators hold DOC concessions.',src:'DOC',lic:'CC BY 4.0',info:DOCINFO,c:'#5f3dc4',fo:.1,parts:[{svc:AGO+'National_WARO_Concession_Locations_view/FeatureServer'}]},
+ {id:'doc-ates',kind:'agol',name:'Avalanche terrain (ATES)',desc:"DOC's avalanche terrain ratings for alpine areas and routes. Know what the ratings mean before relying on them.",src:'DOC',lic:'CC BY 4.0',info:DOCINFO,c:'#1c7ed6',fo:.18,parts:[{svc:AGO+'ATES_Avalanche_Classification/FeatureServer'}]},
+ {id:'doc-mtb',kind:'agol',name:'DOC mountain bike tracks',desc:'Tracks on conservation land where mountain biking is allowed.',src:'DOC',lic:'CC BY 4.0',info:DOCINFO,c:'#7048e8',parts:[{svc:AGO+'DOC_Mountain_Bike_Tracks/FeatureServer'}]},
+ {id:'doc-roads',kind:'agol',name:'DOC roads',desc:'Roads managed by DOC, including many backcountry access roads.',src:'DOC',lic:'CC BY 4.0',info:DOCINFO,c:'#8d6e3f',parts:[{svc:AGO+'DOC_Roads_Open_Data/FeatureServer'}]},
+ {id:'customary',kind:'agol',name:'Customary fisheries areas',desc:'Mātaitai and taiāpure areas, where local fishing rules apply (DOC data from December 2021).',src:'DOC',lic:'CC BY 4.0',info:DOCINFO,fo:.16,
+  parts:[{svc:AGO+'mataitai_dec_2021/FeatureServer',label:'Mātaitai',c:'#0b7285'},{svc:AGO+'taiapure_dec_2021/FeatureServer',label:'Taiāpure',c:'#15aabf'}]},
+ {id:'fg-access',kind:'agol',name:'Hunting and fishing access',desc:'Access points for hunting and fishing from Fish & Game, published by Herenga ā Nuku (the Walking Access Commission). Check the conditions before you go.',src:'Fish & Game, Herenga ā Nuku',lic:'see source',info:HANINFO,c:'#2f9e44',
+  parts:HAN_REG.map(r=>({svc:HAN+r+'/FeatureServer',match:'^Hunting and Fishing$'}))},
+ {id:'public-access',kind:'agol',name:'Public access land',desc:'Reserves, parks, walkway easements and other land the public has a right to use, from Herenga ā Nuku. A large download, so use Wi-Fi.',src:'Herenga ā Nuku',lic:'see source',info:HANINFO,c:'#37b24d',fo:.14,
+  parts:[{svc:HAN+'Public_Access_Areas/FeatureServer',match:'Easements|Reserve Land|Other Parks|Other Public Access'}]},
+ {id:'teararoa',kind:'agol',name:'Te Araroa trail',desc:'The trail from Cape Reinga to Bluff, from Herenga ā Nuku.',src:'Herenga ā Nuku',lic:'see source',info:HANINFO,c:'#e67700',w:3.4,parts:HAN_REG.map(r=>({svc:HAN+r+'/FeatureServer',match:'^Te Araroa$'}))},
+ {id:'cycle',kind:'agol',name:'NZ Cycle Trail',desc:'Great Rides and Heartland Rides of Ngā Haerenga, the New Zealand Cycle Trail.',src:'Ngā Haerenga',lic:'see source',info:'https://www.nzcycletrail.com/',c:'#2b8a3e',parts:[{svc:'https://services.arcgis.com/CXBb7LAjgIIdcsPt/ArcGIS/rest/services/TIO_NZCycleTrail/FeatureServer/0'}]},
+ {id:'nzpam',kind:'agol',name:'Mineral permits',desc:'Active prospecting, exploration and mining permits from NZ Petroleum & Minerals.',src:'NZP&M',lic:'see source',info:'https://www.nzpam.govt.nz/maps-geoscience/minerals-webmaps',c:'#e8590c',fo:.1,
+  parts:[{svc:'https://gis.nzpam.govt.nz/server/rest/services/Public/Permits_Minerals_Layers/FeatureServer',match:'active'}]},
+ {id:'osm-4wd',kind:'osm',name:'OSM 4WD tracks',desc:'Rough vehicle tracks from OpenStreetMap, graded 3 to 5 or marked 4WD only. Many cross private land, so check access. A large download, so use Wi-Fi.',src:'OpenStreetMap',lic:'ODbL, © OpenStreetMap contributors',info:OSMINFO,c:'#a0522d',dash:'8 5',
+  q:'way["highway"="track"]["tracktype"~"^grade[345]$"];way["highway"="track"]["4wd_only"="yes"];'},
+ {id:'osm-mtb',kind:'osm',name:'OSM off-road cycling',desc:'Unsealed cycleways, and paths with a mountain bike grade, from OpenStreetMap.',src:'OpenStreetMap',lic:'ODbL, © OpenStreetMap contributors',info:OSMINFO,c:'#ae3ec9',dash:'6 4',
+  q:'way["mtb:scale"];way["highway"~"^(cycleway|path)$"]["bicycle"~"^(designated|yes)$"]["surface"~"^(dirt|gravel|ground|unpaved|compacted|fine_gravel|earth|grass|mud|sand|rock|pebblestone|woodchips)$"];'}
+];
+const CAT_USED=new Set([...Object.values(OVER).map(o=>o.url),...CAT.flatMap(e=>(e.parts||[]).map(p=>p.svc))].filter(u=>u.startsWith(AGO)).map(u=>u.slice(AGO.length).split('/')[0]));
+const prettySvc=n=>n.replace(/_(HFV|HFLr|FHV|DTO|EAM|view|WFL1|Open_Data|Prod)$/i,'').replace(/_/g,' ').replace(/\s+/g,' ').trim();
+function docEntry(n){return{id:'doc:'+n,kind:'agol',name:prettySvc(n),desc:"From DOC's open data.",src:'DOC',lic:'CC BY 4.0',info:DOCINFO,c:'#2b7bb9',fo:.14,parts:[{svc:AGO+n+'/FeatureServer'}]};}
+const catGet=id=>CAT.find(e=>e.id===id)||(String(id).startsWith('doc:')?docEntry(id.slice(4)):null);
+const catState=id=>(S.prefs.cat||{})[id]||null;
+const CATJ={busy:null,prog:'',cancel:false,checking:false,view:'all',q:'',more:false};
+idb.kvDelPrefix=function(pre){return this.tx('readwrite',st=>st.delete(IDBKeyRange.bound(pre,pre+'\uffff')),'kv');};
+const NZB={s:-47.6,w:166,n:-34,e:179};
+
+/* ---- network ---- */
+async function catJSON(url,ms){for(let a=0;;a++){const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),ms||25000);
+  try{const r=await fetch(url,{signal:ctl.signal});if(!r.ok)throw new Error('http '+r.status);const j=await r.json();if(j&&j.error)throw new Error(j.error.message||'error');return j;}
+  catch(e){if(CATJ.cancel)throw new Error('cancel');if(a>=2)throw e;await new Promise(r=>setTimeout(r,1200*(a+1)));}finally{clearTimeout(t);}}}
+/* queries go as form posts: no length limit and no extra round trip for permission */
+async function catPost(url,params,ms){for(let a=0;;a++){const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),ms||60000);
+  try{const r=await fetch(url,{method:'POST',body:new URLSearchParams(params),signal:ctl.signal});if(r.status===429||r.status===504)throw new Error('busy');if(!r.ok)throw new Error('http '+r.status);const j=await r.json();if(j&&j.error)throw new Error(j.error.message||'error');return j;}
+  catch(e){if(CATJ.cancel)throw new Error('cancel');if(a>=2)throw e;await new Promise(r=>setTimeout(r,1500*(a+1)));}finally{clearTimeout(t);}}}
+const catVer=m=>{const ei=m&&m.editingInfo||{};return ei.dataLastEditDate||ei.lastEditDate||0;};
+const catGeomKind=t=>/Point/.test(t||'')?'pt':/Polyline/.test(t||'')?'line':/Polygon/.test(t||'')?'poly':null;
+function symCol(s){if(!s)return null;let c=s.color;if((!c||c[3]===0)&&s.outline)c=s.outline.color;if(!c||c.length<3)return null;return `rgb(${c[0]},${c[1]},${c[2]})`;}
+/* the source's own colours, for simple and unique-value styles */
+function catRen(m){const r=m&&m.drawingInfo&&m.drawingInfo.renderer;if(!r)return null;
+  if(r.type==='uniqueValue'&&r.field1){const map={};for(const u of r.uniqueValueInfos||[]){const c=symCol(u.symbol);if(c)map[String(u.value)]={c,l:u.label||String(u.value)};}
+    for(const g of r.uniqueValueGroups||[])for(const cl of g.classes||[]){const c=symCol(cl.symbol);if(c)for(const v of cl.values||[])map[String(v[0])]={c,l:cl.label||String(v[0])};}
+    return{f:r.field1,map,def:symCol(r.defaultSymbol)};}
+  if(r.type==='simple'){const c=symCol(r.symbol);return c?{c}:null;}return null;}
+function catFields(m,ren){const skip=/^(objectid|fid|globalid|shape|shape__area|shape__length|shape_area|shape_length|st_area\(shape\)|st_length\(shape\)|created_user|created_date|last_edited_user|last_edited_date|creationdate|creator|editdate|editor)$/i,ok=/String|Integer|Double|Single|Date/;
+  const want=new Set([m.displayField,ren&&ren.f].filter(Boolean)),out=[];
+  for(const f of m.fields||[]){if(!f||!f.name||skip.test(f.name)||!ok.test(f.type||''))continue;if(out.length>=12&&!want.has(f.name))continue;
+    const x={n:f.name,a:f.alias||f.name};if(/Date/.test(f.type))x.d=1;if(f.domain&&f.domain.type==='codedValue'){x.cv={};for(const c of f.domain.codedValues||[])x.cv[c.code]=c.name;}out.push(x);}
+  return out;}
+function catConv(g,a0,flds){if(!g)return null;let geo,b;
+  if(g.x!=null){if(!isFinite(g.x)||!isFinite(g.y))return null;geo=[+(+g.y).toFixed(6),+(+g.x).toFixed(6)];b=[geo[0],geo[1],geo[0],geo[1]];}
+  else{const parts=g.rings||g.paths;if(!parts||!parts.length)return null;let s=90,w=180,n=-90,e=-180;
+    geo=parts.map(p=>p.map(c=>{const la=+c[1],ln=+c[0];if(la<s)s=la;if(la>n)n=la;if(ln<w)w=ln;if(ln>e)e=ln;return[la,ln];}));b=[s,w,n,e];}
+  const a={};for(const fl of flds){const v=(a0||{})[fl.n];if(v!=null&&v!=='')a[fl.n]=v;}return{a,g:geo,b};}
+async function catLayersOf(e){const out=[];
+  for(const p of e.parts){if(CATJ.cancel)throw new Error('cancel');
+    if(/\/(FeatureServer|MapServer)\/\d+$/.test(p.svc)){out.push({url:p.svc,label:p.label,c:p.c});continue;}
+    const j=await catJSON(p.svc+'?f=json'),re=p.match?new RegExp(p.match,'i'):null;
+    for(const ly of j.layers||[]){if(re&&!re.test(ly.name||''))continue;out.push({url:p.svc+'/'+ly.id,label:p.label,c:p.c});}}
+  return out;}
+async function catPullAgol(url,m,g,flds,prog){const oid=m.objectIdField||((m.fields||[]).find(f=>f.type==='esriFieldTypeOID')||{}).name||'OBJECTID';
+  const ids=((await catPost(url+'/query',{where:'1=1',returnIdsOnly:'true',f:'json'})).objectIds||[]).sort((a,b)=>a-b);
+  const chunk=Math.min(m.maxRecordCount||1000,g==='pt'?1000:g==='line'?250:120),tol=g==='pt'?0:g==='line'?.00002:.00004,out=[];
+  for(let i=0;i<ids.length;i+=chunk){if(CATJ.cancel)throw new Error('cancel');
+    const j=await catPost(url+'/query',{objectIds:ids.slice(i,i+chunk).join(','),outFields:flds.map(f=>f.n).join(',')||oid,returnGeometry:'true',outSR:'4326',geometryPrecision:'5',...(tol?{maxAllowableOffset:String(tol)}:{}),f:'json'});
+    for(const f of j.features||[]){const gm=f.geometry;if(gm&&gm.points){for(const pt of gm.points){const x=catConv({x:pt[0],y:pt[1]},f.attributes,flds);if(x)out.push(x);}continue;}const x=catConv(gm,f.attributes,flds);if(x)out.push(x);}
+    prog(Math.min(i+chunk,ids.length),ids.length);}
+  return out;}
+const catProg=(e,t)=>{CATJ.prog=t;const el=document.querySelector(`[data-catprog="${CSS.escape(e.id)}"]`);if(el)el.textContent=`Downloading… ${t}`;};
+const nf=n=>Number(n||0).toLocaleString('en-NZ'),fDateY=t=>new Date(t).toLocaleDateString('en-NZ',{day:'numeric',month:'short',year:'numeric'});
+
+/* ---- installing ---- */
+/* DOC's own layers: every feature at each level of detail, plus a record for every map tile over NZ, so nothing is fetched again */
+async function instOver(e){const k=e.k,o=OVER[k],lvs=DLV[o.g],m=await catJSON(o.url+'?f=json');
+  const ids=((await catPost(o.url+'/query',{where:'1=1',returnIdsOnly:'true',f:'json'})).objectIds||[]).sort((a,b)=>a-b);if(!ids.length)throw new Error('empty');let bytes=0;
+  for(let lv=0;lv<lvs.length;lv++){const L0=lvs[lv],tiles=new Map(),chunk=o.g==='pt'?1000:o.g==='line'?250:lv?80:200;
+    for(let i=0;i<ids.length;i+=chunk){if(CATJ.cancel)throw new Error('cancel');
+      const j=await catPost(o.url+'/query',{objectIds:ids.slice(i,i+chunk).join(','),outFields:o.f,returnGeometry:'true',outSR:'4326',geometryPrecision:String(L0.prec),...(L0.tol?{maxAllowableOffset:String(L0.tol)}:{}),f:'json'});
+      const puts=[];for(const f of j.features||[]){const x=dvConv(k,f);if(!x)continue;puts.push(['df:'+dvFK(k,lv,x.id),x]);bytes+=JSON.stringify(x).length;
+        for(const t of dvTiles({s:x.b[0],w:x.b[1],n:x.b[2],e:x.b[3]},L0.z)){const tk=dvTK(k,lv,t);let a=tiles.get(tk);if(!a)tiles.set(tk,a=[]);a.push(x.id);}}
+      await idb.kvPutMany(puts);catProg(e,`${nf(Math.min(i+chunk,ids.length))} of ${nf(ids.length)}${lvs.length>1?(lv?', detail':', overview'):''}`);}
+    const at=Date.now(),recs=new Map();for(const t of dvTiles(NZB,L0.z))recs.set(dvTK(k,lv,t),[]);for(const [tk,a] of tiles)recs.set(tk,a);
+    const arr=[...recs].map(([tk,a])=>['dv:'+tk,{ids:a,at,inst:1}]);for(let i=0;i<arr.length;i+=2000)await idb.kvPutMany(arr.slice(i,i+2000));}
+  for(const key of [...DV.tiles.keys()])if(key.startsWith(k+':'))DV.tiles.delete(key);for(const key of [...DV.feats.keys()])if(key.startsWith(k+':'))DV.feats.delete(key);
+  const st=S.prefs.cat||(S.prefs.cat={});st[e.id]={v:catVer(m),at:Date.now(),n:ids.length,kb:Math.round(bytes/1024)};S.prefs.layers[k]=true;save();dvRestyle(k);applyLayers();}
+async function catStore(e,layers,v){const st=S.prefs.cat||(S.prefs.cat={}),old=await idb.kvGet('xlm:'+e.id),meta={id:e.id,v,at:Date.now(),layers:[],n:0,kb:0};
+  for(const lr of layers){meta.layers.push({...lr,feats:undefined});meta.n+=lr.n;meta.kb+=lr.kb;}
+  await idb.kvPut('xlm:'+e.id,meta);if(old)for(const lr of old.layers)if(!meta.layers.some(x=>x.key===lr.key))await idb.kvDel('xl:'+lr.key);
+  st[e.id]={v,at:meta.at,n:meta.n,kb:meta.kb,on:st[e.id]?st[e.id].on!==false:true};save();xlReset(e.id);XL.cache.delete(e.id);applyLayers();}
+/* each download goes under new keys, so a failed or cancelled update leaves the old copy working */
+async function instAgol(e){const lys=await catLayersOf(e),stamp=Date.now().toString(36),done=[];let v=0,n=0;if(!lys.length)throw new Error('empty');
+  try{for(const ly of lys){const m=await catJSON(ly.url+'?f=json'),g=catGeomKind(m.geometryType);if(!g)continue;
+      const ren=ly.c?null:catRen(m),flds=catFields(m,ren),n0=n,part=lys.length>1?`, part ${done.length+1} of ${lys.length}`:'';
+      const feats=await catPullAgol(ly.url,m,g,flds,(d,t)=>catProg(e,`${nf(n0+d)} features${part}`));
+      const key=`${e.id}:${stamp}:${done.length}`;await idb.kvPut('xl:'+key,feats);
+      done.push({key,label:ly.label||m.name||e.name,g,c:ly.c||null,ren,disp:m.displayField||'',fields:flds,n:feats.length,kb:Math.round(JSON.stringify(feats).length/1024)});n+=feats.length;v=Math.max(v,catVer(m));}
+    if(!done.length)throw new Error('empty');await catStore(e,done,v);}
+  catch(err){for(const lr of done)await idb.kvDel('xl:'+lr.key).catch(()=>{});throw err;}}
+/* OpenStreetMap, through the Overpass service, in six boxes so no single answer is huge */
+const OSM_BOX=[[-37.6,172.4,-34.0,179.0],[-39.6,172.4,-37.6,179.0],[-42.1,172.4,-39.6,179.0],[-42.1,166.0,-39.6,172.4],[-44.6,166.0,-42.1,174.6],[-47.6,166.0,-44.6,172.6]];
+const OSM_F=[['name','Name'],['highway','Type'],['tracktype','Grade'],['surface','Surface'],['4wd_only','4WD only'],['mtb:scale','Mountain bike grade'],['access','Access'],['bicycle','Bikes'],['motor_vehicle','Vehicles']];
+async function instOsm(e){const feats=[],seen=new Set(),stamp=Date.now().toString(36);let v=0;
+  for(let i=0;i<OSM_BOX.length;i++){if(CATJ.cancel)throw new Error('cancel');catProg(e,`area ${i+1} of ${OSM_BOX.length}, ${nf(feats.length)} tracks so far`);
+    const j=await catPost('https://overpass-api.de/api/interpreter',{data:`[out:json][timeout:180][bbox:${OSM_BOX[i].join(',')}];(${e.q});out tags geom qt;`},240000);
+    if(j.osm3s&&j.osm3s.timestamp_osm_base)v=Math.max(v,Date.parse(j.osm3s.timestamp_osm_base)||0);
+    for(const el of j.elements||[]){if(el.type!=='way'||!el.geometry||seen.has(el.id))continue;seen.add(el.id);let s=90,w=180,n=-90,ea=-180;const g=[];
+      for(const q of el.geometry){if(!q||!isFinite(q.lat))continue;const la=+q.lat.toFixed(5),ln=+q.lon.toFixed(5);g.push([la,ln]);if(la<s)s=la;if(la>n)n=la;if(ln<w)w=ln;if(ln>ea)ea=ln;}
+      if(g.length<2)continue;const t=el.tags||{},a={};for(const [k] of OSM_F)if(t[k])a[k]=t[k];feats.push({a,g:[g],b:[s,w,n,ea]});}}
+  if(!feats.length)throw new Error('empty');const key=`${e.id}:${stamp}:0`;await idb.kvPut('xl:'+key,feats);
+  await catStore(e,[{key,label:e.name,g:'line',c:e.c,ren:null,disp:'name',fields:OSM_F.map(([n,a])=>({n,a})),n:feats.length,kb:Math.round(JSON.stringify(feats).length/1024)}],v||Date.now());}
+async function catInstall(e){if(CATJ.busy){toast('One download at a time: wait for the current one to finish.');return;}
+  if(!navigator.onLine){toast('Downloading needs reception.');return;}
+  CATJ.busy=e.id;CATJ.cancel=false;CATJ.prog='starting';catRefresh();askPersist();
+  try{if(e.kind==='over')await instOver(e);else if(e.kind==='osm')await instOsm(e);else await instAgol(e);
+    const s=catState(e.id);if(s)s.up=0;save();toast(`${e.name} downloaded${s&&s.n?`: ${nf(s.n)} features`:''}`);}
+  catch(err){const m=String(err&&err.message||'');
+    toast(m==='cancel'?'Download cancelled':m==='empty'?`${e.name} has nothing to download right now.`:m==='busy'?'The source is busy right now. Try again in a few minutes.':`Couldn't download ${e.name}. ${navigator.onLine?'The source may be busy, so try again later.':'You need reception.'}`,null,null,null,6000);}
+  finally{CATJ.busy=null;CATJ.prog='';CATJ.cancel=false;catRefresh();}}
+async function catDelete(e){const st=S.prefs.cat||{};
+  if(e.kind==='over'){const k=e.k;await idb.kvDelPrefix('dv:'+k+':');await idb.kvDelPrefix('df:'+k+':');
+    for(const key of [...DV.tiles.keys()])if(key.startsWith(k+':'))DV.tiles.delete(key);for(const key of [...DV.feats.keys()])if(key.startsWith(k+':'))DV.feats.delete(key);dvRestyle(k);}
+  else{const m=await idb.kvGet('xlm:'+e.id);if(m)for(const lr of m.layers)await idb.kvDel('xl:'+lr.key);await idb.kvDel('xlm:'+e.id);xlReset(e.id);XL.cache.delete(e.id);}
+  delete st[e.id];save();applyLayers();}
+/* ---- checking for updates and for anything new DOC has published ---- */
+async function catRemoteVer(e){if(e.kind==='over')return catVer(await catJSON(OVER[e.k].url+'?f=json'));let v=0;for(const ly of await catLayersOf(e))v=Math.max(v,catVer(await catJSON(ly.url+'?f=json')));return v;}
+async function catCheck(){if(CATJ.checking)return;if(!navigator.onLine){toast('Checking needs reception.');return;}CATJ.checking=true;catRefresh();const st=S.prefs.cat||(S.prefs.cat={});let ups=0,news=0,fails=0;
+  for(const id of Object.keys(st)){const e=catGet(id),s=st[id];if(!e)continue;
+    try{if(e.kind==='osm'){s.up=Date.now()-s.at>30*864e5?1:0;}else{const v=await catRemoteVer(e);s.up=v&&s.v&&v>s.v?v:0;}if(s.up)ups++;}catch(err){fails++;}}
+  try{const j=await catJSON(AGO+'?f=json'),names=(j.services||[]).filter(x=>x.type==='FeatureServer').map(x=>x.name),first=!S.prefs.catSeen,seen=new Set(S.prefs.catSeen||[]);
+    S.prefs.catDoc=names;S.prefs.catNew=first?[]:names.filter(n=>!seen.has(n)&&!CAT_USED.has(n));news=S.prefs.catNew.length;S.prefs.catSeen=[...new Set([...seen,...names])];}catch(err){fails++;}
+  S.prefs.catAt=Date.now();save();CATJ.checking=false;catRefresh();
+  toast(ups||news?[ups?`${ups} update${ups===1?'':'s'} available`:'',news?`${news} new DOC dataset${news===1?'':'s'}`:''].filter(Boolean).join(' and ')+'.':fails?"Couldn't reach every source. Try again later.":'Everything is up to date.',null,null,null,5000);}
+
+/* ---- the list ---- */
+const catSize=kb=>kb<1024?`${Math.max(1,Math.round(kb))} KB`:`${(kb/1024).toFixed(1)} MB`;
+function catLegend(e){const ps=(e.parts||[]).filter(p=>p.label&&p.c);if(ps.length<2)return '';const u=new Map(ps.map(p=>[p.label,p.c]));return `<div class="catleg">${[...u].map(([l,c])=>`<span><i style="background:${c}"></i>${esc(l)}</span>`).join('')}</div>`;}
+function catItem(e,isNew){const s=catState(e.id),busy=CATJ.busy===e.id,on=s&&(e.kind==='over'?!!S.prefs.layers[e.k]:s.on!==false);
+  const meta=[e.src,e.lic&&e.lic!=='see source'?e.lic:'licence: see More info',s?(s.v?`version ${fDateY(s.v)}`:`downloaded ${fDateY(s.at)}`):'',s&&s.n?`${nf(s.n)} features`:'',s&&s.kb?catSize(s.kb):''].filter(Boolean).join(' · ');
+  const again=s&&(s.up||e.kind==='osm'||!s.v);
+  return `<li class="catit${s?' inst':''}"><div class="cattop">${s?`<label class="sw2"><input type="checkbox" data-catshow="${esc(e.id)}"${on?' checked':''} aria-label="Show ${esc(e.name)} on the map"><i></i></label>`:''}<b>${esc(e.name)}</b>${isNew?'<span class="catnew">New</span>':''}${s&&s.up?'<span class="catup">Update available</span>':''}</div>
+   <p class="catd">${esc(e.desc)}</p>${catLegend(e)}<p class="catm">${esc(meta)}</p>
+   ${busy?`<p class="catprog"><span data-catprog="${esc(e.id)}">Downloading… ${esc(CATJ.prog)}</span><button type="button" class="btn small ghost" data-catcancel>Cancel</button></p>`
+     :`<div class="catbtns">${s?`${again?`<button type="button" class="btn small primary" data-catget="${esc(e.id)}"${CATJ.busy?' disabled':''}>${s.up?'Update':'Download again'}</button>`:''}<button type="button" class="btn small ghost danger" data-catdel="${esc(e.id)}">Delete</button>`
+       :`<button type="button" class="btn small primary" data-catget="${esc(e.id)}"${CATJ.busy?' disabled':''}>Install</button>`}<a class="btn small ghost" href="${esc(e.info)}" target="_blank" rel="noopener">More info</a></div>`}</li>`;}
+function catRefresh(){if($('#catWrap'))catOpen(true);}
+function catOpen(keep){const sc=keep?$('.panel').scrollTop:0,st=S.prefs.cat||{},newSet=new Set(S.prefs.catNew||[]),all=CATJ.view==='all';
+  const main=CAT.filter(e=>all||st[e.id]),docs=all?(S.prefs.catDoc||[]).filter(n=>!CAT_USED.has(n)).map(docEntry):Object.keys(st).filter(k=>k.startsWith('doc:')).map(k=>docEntry(k.slice(4)));
+  for(const k of Object.keys(st))if(k.startsWith('doc:')&&all&&!docs.some(d=>d.id===k))docs.push(docEntry(k.slice(4)));
+  docs.sort((a,b)=>(newSet.has(b.id.slice(4))-newSet.has(a.id.slice(4)))||a.name.localeCompare(b.name));
+  const ups=Object.values(st).filter(s=>s.up).length,q=CATJ.q.trim().toLowerCase();
+  sheet('Data downloads',`<div id="catWrap"><div class="catbar"><div class="seg" id="catSeg" role="group" aria-label="Which datasets"><button type="button" data-v="all">Show all</button><button type="button" data-v="inst">Installed only</button></div><button type="button" class="btn small primary" id="catChk"${CATJ.checking?' disabled':''}>${CATJ.checking?'Checking…':'Update'}</button></div>
+   <p class="hint" style="margin:8px 0 0">${S.prefs.catAt?`Last checked ${fDate(S.prefs.catAt)}, ${fTime(S.prefs.catAt)}${ups?`: ${ups} update${ups===1?'':'s'} available`:''}. `:''}Downloads are saved on this phone and work anywhere without reception. Update checks for newer versions and new datasets.</p>
+   <ul class="catlist">${main.map(e=>catItem(e,false)).join('')||'<li class="empty">Nothing installed yet.</li>'}</ul>
+   ${docs.length?`<details class="catmore" id="catMore"${CATJ.more||!all?' open':''}><summary>${all?'More DOC open data':'Other DOC downloads'} (${docs.length})${newSet.size&&all?`, ${newSet.size} new`:''}</summary>${all?`<input id="catQ" type="search" placeholder="Filter by name" value="${esc(CATJ.q)}" autocomplete="off">`:''}<ul class="catlist">${docs.map(e=>catItem(e,newSet.has(e.id.slice(4))).replace('<li class="catit',`<li${q&&!e.name.toLowerCase().includes(q)?' hidden':''} class="catit`)).join('')}</ul></details>`
+     :all?'<p class="hint">Tap Update to also list everything else DOC publishes as open data.</p>':''}
+   <p class="hint">Not included: airspace (needs an OpenAIP account), council hunting blocks such as Greater Wellington's (no open map service found), and the NZ memorials register.</p></div>`);
+  segSet('#catSeg',CATJ.view);if(sc)$('.panel').scrollTop=sc;
+  const w=$('#catWrap');
+  w.addEventListener('click',ev=>{const t=ev.target,g=t.closest('[data-catget]'),d=t.closest('[data-catdel]');
+    if(t.closest('[data-catcancel]')){CATJ.cancel=true;catProg({id:CATJ.busy},'stopping…');return;}
+    if(g){const e=catGet(g.dataset.catget);if(e)catInstall(e);return;}
+    if(d){const e=catGet(d.dataset.catdel);if(!e)return;confirmSheet(`Delete ${e.name}?`,e.kind==='over'?`This removes ${e.name} from this phone, including from your saved offline areas. It loads from DOC again when you have reception.`:`This removes ${e.name} from this phone. You can install it again later.`,'Delete',async()=>{await catDelete(e);toast(`${e.name} deleted`);catOpen();});}});
+  w.addEventListener('change',ev=>{const s=ev.target.closest('[data-catshow]');if(!s)return;const e=catGet(s.dataset.catshow),x=catState(s.dataset.catshow);if(!e||!x)return;
+    if(e.kind==='over')S.prefs.layers[e.k]=s.checked;else{x.on=s.checked;if(!s.checked){xlReset(e.id);XL.cache.delete(e.id);}}save();applyLayers();});
+  $('#catSeg').onclick=ev=>{const b=ev.target.closest('button[data-v]');if(!b)return;CATJ.view=b.dataset.v;catOpen();};
+  $('#catChk').onclick=catCheck;
+  const qi=$('#catQ');if(qi)qi.oninput=()=>{CATJ.q=qi.value;const v=qi.value.trim().toLowerCase();$$('#catMore .catit').forEach(li=>{li.hidden=!!v&&!li.querySelector('b').textContent.toLowerCase().includes(v);});};
+  const md=$('#catMore');if(md)md.addEventListener('toggle',()=>{CATJ.more=md.open;});}
+/* rows for the Layers sheet */
+function catLayerRows(){const st=S.prefs.cat||{};return Object.keys(st).map(catGet).filter(e=>e&&e.kind!=='over').map(e=>{const s=st[e.id],c=e.c||((e.parts||[]).find(p=>p.c)||{}).c||'#2b7bb9';
+  return `<div class="lrow"><span class="lic" style="--c:${c}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h11"/></svg></span><span class="ltx"><b>${esc(e.name)}</b><small>${nf(s.n)} features, ${s.v?'version '+fDateY(s.v):'downloaded '+fDateY(s.at)}</small></span><label class="sw2"><input type="checkbox" data-xl="${esc(e.id)}"${s.on!==false?' checked':''} aria-label="${esc(e.name)}"><i></i></label></div>`;}).join('');}
+
+/* ---- drawing the downloads that aren't DOC's built-in layers ---- */
+const XL={cache:new Map(),grp:new Map(),busy:new Set(),drawn:new Map(),ren:null,renL:null,t:null};
+function xlPanes(){if(XL.ren||!map)return;const rp=map._rotatePane;
+  const a=map.createPane('xlArea',rp||undefined);a.style.zIndex=355;a.style.pointerEvents='none';const l=map.createPane('xlLine',rp||undefined);l.style.zIndex=396;
+  XL.ren=L.canvas({pane:'xlArea',padding:.3});XL.renL=L.canvas({pane:'xlLine',padding:.3,tolerance:8});
+  map.on('moveend',()=>{clearTimeout(XL.t);XL.t=setTimeout(xlRedrawAll,120);});}
+async function xlLoad(id){const m=await idb.kvGet('xlm:'+id);if(!m)return null;for(const lr of m.layers)lr.feats=(await idb.kvGet('xl:'+lr.key))||[];XL.cache.set(id,m);return m;}
+function xlApply(){if(!map)return;xlPanes();const st=S.prefs.cat||{};
+  for(const id of Object.keys(st)){const e=catGet(id);if(!e||e.kind==='over')continue;let g=XL.grp.get(id);
+    if(st[id].on===false){if(g&&map.hasLayer(g))map.removeLayer(g);continue;}
+    if(!g){const at=e.kind==='osm'?'© OpenStreetMap contributors':e.src&&e.src!=='DOC'?esc(e.src):'';g=L.layerGroup([],at?{attribution:at}:{});XL.grp.set(id,g);}if(!map.hasLayer(g))g.addTo(map);
+    if(XL.cache.has(id))xlDraw(id);else if(!XL.busy.has(id)){XL.busy.add(id);xlLoad(id).then(()=>xlDraw(id)).catch(()=>{}).finally(()=>XL.busy.delete(id));}}
+  for(const id of [...XL.grp.keys()])if(!st[id])xlReset(id);}
+function xlReset(id){const g=XL.grp.get(id);if(g){g.clearLayers();if(map&&map.hasLayer(g))map.removeLayer(g);}XL.grp.delete(id);XL.drawn.delete(id);}
+function xlRedrawAll(){for(const [id,g] of XL.grp)if(map&&map.hasLayer(g))xlDraw(id);}
+function xlCol(e,lr,f){const r=lr.ren;if(r){if(r.f){const u=r.map[String(f.a[r.f])];if(u)return u.c;if(r.def)return r.def;}else if(r.c)return r.c;}return lr.c||e.c||'#e8590c';}
+function xlMake(e,lr,f){const c=xlCol(e,lr,f),tap=ev=>{L.DomEvent.stopPropagation(ev);if(!modeTap(ev))xlInfo(e,lr,f);};
+  if(lr.g==='pt')return L.circleMarker(f.g,{radius:6,color:'#fff',weight:2,fillColor:c,fillOpacity:1,renderer:XL.renL}).on('click',tap);
+  if(lr.g==='line')return L.polyline(f.g,{color:c,weight:e.w||2.8,opacity:.95,dashArray:e.dash||null,lineCap:'round',renderer:XL.renL}).on('click',tap);
+  return L.polygon(f.g,{color:c,weight:1.5,opacity:.9,fillColor:c,fillOpacity:e.fo!=null?e.fo:.14,interactive:false,renderer:XL.ren});}
+/* only what's on screen is drawn, and only from a sensible zoom */
+function xlDraw(id){const m=XL.cache.get(id),g=XL.grp.get(id),e=catGet(id);if(!m||!g||!e||!map)return;const z=map.getZoom(),bb=map.getBounds().pad(.3),S0=bb.getSouth(),W0=bb.getWest(),N0=bb.getNorth(),E0=bb.getEast();
+  let D=XL.drawn.get(id);if(!D)XL.drawn.set(id,D=new Map());const want=new Set();let n=0;
+  m.layers.forEach((lr,li)=>{if(z<(lr.g==='pt'?9:lr.g==='line'?8:5))return;
+    for(let fi=0;fi<lr.feats.length&&n<6000;fi++){const f=lr.feats[fi],b=f.b;if(b[0]>N0||b[2]<S0||b[1]>E0||b[3]<W0)continue;n++;const key=li+':'+fi;want.add(key);
+      if(!D.has(key)){const ly=xlMake(e,lr,f);if(ly){g.addLayer(ly);D.set(key,ly);}}}});
+  for(const [key,ly] of D)if(!want.has(key)){g.removeLayer(ly);D.delete(key);}}
+function xlVal(fl,v){if(fl.cv&&fl.cv[v]!=null)v=fl.cv[v];if(fl.d&&isFinite(+v)&&+v>0)return fDate(+v);return String(v);}
+function xlTitle(lr,f){const d=lr.disp&&f.a[lr.disp];return d!=null&&d!==''?String(d):String(f.a.name||f.a.Name||f.a.NAME||'');}
+function xlRows(lr,f){return lr.fields.filter(fl=>f.a[fl.n]!=null&&fl.n!==lr.disp).map(fl=>{const v=xlVal(fl,f.a[fl.n]);return `<dt>${esc(fl.a)}</dt><dd>${/^https?:\/\/\S+$/i.test(v)?`<a href="${esc(v)}" target="_blank" rel="noopener">Open link</a>`:esc(v)}</dd>`;}).join('');}
+function xlInfo(e,lr,f){const t=xlTitle(lr,f),s=catState(e.id)||{};
+  sheet(e.name,`<p class="htitle">${esc(t||lr.label||e.name)}</p>${lr.label&&lr.label!==e.name&&lr.label!==t?`<p class="hint" style="margin-top:0">${esc(lr.label)}</p>`:''}<dl class="cond">${xlRows(lr,f)}</dl>
+   <p class="hint">From ${esc(e.src)}${e.lic&&e.lic!=='see source'?` (${esc(e.lic)})`:''}, ${s.v?'version '+fDateY(s.v):'downloaded '+fDateY(s.at||Date.now())}. Check with the source before relying on it.</p>`);}
+/* areas under a tapped spot, for the spot card */
+function xlHits(p){const out=[];for(const [id,m] of XL.cache){const g=XL.grp.get(id),e=catGet(id);if(!g||!e||!map||!map.hasLayer(g))continue;
+  for(const lr of m.layers){if(lr.g!=='poly')continue;for(const f of lr.feats){const b=f.b;if(p.lat<b[0]||p.lat>b[2]||p.lng<b[1]||p.lng>b[3])continue;if(ptInLL(f.g,p.lat,p.lng))out.push({e,lr,f});}}}
+  return out;}
+function xlSpotTags(p){const hs=xlHits(p);if(!hs.length)return;const d=$('#spDoc');
+  d.insertAdjacentHTML('beforeend',hs.slice(0,4).map(({e,lr,f})=>`<span class="sptag" style="--c:${xlCol(e,lr,f)}">${esc([lr.label&&lr.label!==e.name?lr.label:e.name,xlTitle(lr,f)].filter(Boolean).join(': ').slice(0,70))}</span>`).join(''));d.hidden=false;}
+function xlSpotBlocks(p){return xlHits(p).map(({e,lr,f})=>`<p class="dsec">${esc(lr.label&&lr.label!==e.name?`${e.name}: ${lr.label}`:e.name)}</p>${xlTitle(lr,f)?`<p class="htitle" style="font-size:16px;margin:0 0 4px">${esc(xlTitle(lr,f))}</p>`:''}<dl class="cond">${xlRows(lr,f)}</dl>`).join('');}
+
+/* ---- full-screen map: hides the bars so the map fills the screen ---- */
+const FS_OUT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>',FS_IN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M15 20v-5h5M9 20v-5H4"/></svg>';
+function setFull(on){S.full=!!on;document.body.classList.toggle('fullmap',S.full);const b=$('#fullBtn');
+  if(b){b.setAttribute('aria-pressed',String(S.full));b.setAttribute('aria-label',S.full?'Show the bars again':'Full-screen map');b.innerHTML=S.full?FS_IN:FS_OUT;}
+  layout();setTimeout(layout,80);}
 function bind(){
   $$('.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.go));
   addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==S.tab)go(h);});
@@ -2813,7 +3232,7 @@ function bind(){
   $('#mapHint').addEventListener('click',e=>{if(e.target.closest('#cancelPlace')){S.placing=null;renderMapUI();}});
   $('#layersBtn').onclick=()=>openLayers();$('#offBtn').onclick=openOffline;$('#matesBtn').onclick=openMates;$('#compassBtn').onclick=northUp;
   {const b=$('#baseBtn');let lp=null,long=false;b.addEventListener('pointerdown',()=>{long=false;clearTimeout(lp);lp=setTimeout(()=>{long=true;openLayers();},550);});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>clearTimeout(lp)));b.addEventListener('click',()=>{if(long){long=false;return;}flipBase();});b.addEventListener('contextmenu',e=>e.preventDefault());}
-  $('#recBtn').onclick=recStart;$('#rcPause').onclick=recPause;$('#rcStop').onclick=recStop;$('#rcWake').onclick=toggleWake;$('#rcPocket').onclick=pocketOn;bindPocket();
+  $('#recBtn').onclick=recStart;$('#rcPause').onclick=recPause;$('#rcStop').onclick=recStop;$('#rcWake').onclick=toggleWake;$('#rcPocket').onclick=pocketOn;bindPocket();bindHpv();$('#fullBtn').onclick=()=>setFull(!S.full);
   $('#spClose').onclick=hideSpot;$('#spMore').onclick=spotDetails;$('#spPin').onclick=()=>{const p=S.spot;if(p){hideSpot();openPin(null,{lat:p.lat,lng:p.lng});}};
   $('#spMeas').onclick=()=>{const p=S.spot;if(!p)return;hideSpot();S.mapMode='measure';S.meas=[];if(gps.fix)S.meas.push({lat:+gps.fix.lat.toFixed(6),lng:+gps.fix.lng.toFixed(6)});S.meas.push({lat:p.lat,lng:p.lng});renderMapUI();if(!gps.fix)toast('Turn on GPS to measure from you, or tap more points.');};
   $('#mAdd').onclick=()=>{if(map)measAdd(map.getCenter());};$('#mMe').onclick=measFromMe;$('#mUndo').onclick=()=>{S.meas.pop();renderMeas();};$('#mClear').onclick=()=>{S.meas=[];renderMeas();};$('#mSave').onclick=measSave;$('#mDone').onclick=()=>{S.mapMode='view';S.meas=[];renderMapUI();};
@@ -2874,7 +3293,7 @@ function start(){
   load();
   $('#aspect').innerHTML=ASPECTS.map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
   applyPlanControls();bind();renderSpecies();renderLog();renderDiary();renderPlanner();renderStatus();layout();
-  setTimeout(()=>refreshDiaryWx(),1500);
+  setTimeout(()=>refreshDiaryWx(),1500);setTimeout(hpGC,8000);
   mateStart();
   {const m=location.hash.match(/^#at=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)(?:,(.*))?$/);if(m){const la=+m[1],ln=+m[2];if(Math.abs(la)<=90&&Math.abs(ln)<=180){let n='Mate';try{n=decodeURIComponent(m[3]||'Mate').slice(0,30)||'Mate';}catch(e){}(S.prefs.mateSeen||(S.prefs.mateSeen={}))['txt-'+newId()]={n,c:'#5c940d',lat:la,lng:ln,acc:0,t:Date.now(),src:'text'};S.prefs.layers.mates=true;save();history.replaceState(null,'','#map');setTimeout(()=>{flyTo(la,ln,15);toast(`${n}'s position from the link`);},400);}}}
   go(location.hash.slice(1)||'log');

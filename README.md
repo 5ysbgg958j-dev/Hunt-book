@@ -3,7 +3,7 @@
 A personal hunting app for New Zealand that runs in your phone's browser and can be added to your Home Screen. It was called Hunt book before version 1.3.
 
 - **Log:** your hunts and results, pulled from the diary, with season totals. Quick buttons for a sighting, sign, kill or blank day in the field; anything logged while a diary hunt is on is added to that hunt, with the place and wind filled in.
-- **Diary:** a hunting diary with dropdowns for every field. Moon phase, wind, temperature, visibility, weather and season fill in automatically from the place and dates. You can import an existing diary from Notes, copy entries back out as text, and see patterns across your hunts.
+- **Diary:** a hunting diary with dropdowns for every field. Moon phase, wind, temperature, visibility, weather and season fill in automatically from the place and dates. You can import an existing diary from Notes, copy entries back out as text, and see patterns across your hunts. Add photos to each hunt, such as the deer you shot, with captions and a full-screen viewer.
 - **Map:**
   - NZ Topo50 (with or without grid) and aerial maps from LINZ, switched with the round button on the map.
   - Two-finger rotation, with a compass button that puts north back up.
@@ -16,9 +16,11 @@ A personal hunting app for New Zealand that runs in your phone's browser and can
   - Wind arrows bent by the terrain, deer zones, sun and shade, slope angle and hillshade.
   - Route recording that keeps the screen on, with a black **Pocket** screen for your pocket and dashed lines where the track has gaps.
   - A measure tool with distances, bearings, climb and a profile, and a spot card for any place you tap, showing the slope, which way it faces, and the wind and sun at the time you pick.
+  - A full-screen button (above the satellite) hides the bars so the map fills the screen.
   - Every card and window has a × in the corner to close it.
   - Your pins, hunt spots and tracks, and your mates' positions.
   - Offline areas that keep all of this on your phone.
+  - **Data downloads** (Layers → Data downloads): whole datasets saved on your phone, like NZ Topo's layer list. They include DOC huts, campsites, tracks, hunting areas and conservation land; DOC pesticide (1080) operations; deer, tahr, chamois, pig and goat ranges; WARO concessions; avalanche terrain (ATES); DOC mountain bike tracks and roads; customary fisheries areas; Fish & Game hunting and fishing access points; public access land and Te Araroa from Herenga ā Nuku; the NZ Cycle Trail; mineral permits; and OpenStreetMap 4WD tracks and off-road cycling routes. Each has Install, Update and Delete, and **Show all** or **Installed only**. **Update** checks each download against its source and lists anything new DOC has published.
 - **Stalk planner:** wind (fill it in from the forecast), thermals through the day, and first and last light.
 - **Species:** the seven NZ deer species, with rut timing and DOC's access rules, plus red deer field notes.
 - **Calls:** what each NZ deer species sounds like, including stag, hind, fawn and distress calls, with recordings you add yourself to play back in the field.
@@ -32,9 +34,34 @@ A personal hunting app for New Zealand that runs in your phone's browser and can
 
 ## Updating
 
-Upload the changed files to the repository (**Add file → Upload files**), then open the app with reception. Versions 1.4 and 1.5 change `index.html`, `sw.js` and `README.md`. (Version 1.3 added `leaflet-rotate.js` and `LEAFLET-ROTATE-LICENSE.txt` and changed the icons, so upload those too if you skipped 1.3.)
+Upload the changed files to the repository (**Add file → Upload files**), then open the app with reception. Versions 1.4 to 1.6 change `index.html`, `sw.js` and `README.md`. (Version 1.3 added `leaflet-rotate.js` and `LEAFLET-ROTATE-LICENSE.txt` and changed the icons, so upload those too if you skipped 1.3.)
 
 An app already on your Home Screen keeps its old name and icon. To get the new ones, first export a backup (**Settings → Export backup**). Then remove the app, add it to the Home Screen again, and import the backup. Removing the app can delete what it has saved on the phone. The LINZ key isn't in the backup, so paste it in again.
+
+## Bringing in pins and tracks from other apps
+
+- Open **Map → Saved (the bookmark) → Import files**. You can pick several files at once from the Files app, including iCloud Drive and Google Drive.
+- Hunt Mate reads GPX, KML and KMZ (Google Earth and Google My Maps), GeoJSON (including Google's saved places export), Garmin TCX, CSV files with latitude and longitude (or NZTM easting and northing) columns, and zip files holding any of these.
+- Waypoints and placemarks become pins, and lines and outlines become tracks. Where a GPS track has breaks, the missing parts show as dashed lines.
+- Anything already in Hunt Mate is skipped, and **Undo** removes the whole import.
+- Garmin .fit files can't be read: export them as GPX instead.
+
+## Photos in the diary
+
+- Open a hunt in the **Diary** and tap **Add photos**, or add them while editing the hunt. You can take a photo or pick several from your library.
+- Tap a photo to see it full screen. Swipe or use the arrows, add a caption, **Save or share** it, or delete it (with Undo).
+- Photos are made smaller (2048 pixels on the long side) and kept inside Hunt Mate on this phone. A photo taken with **Take Photo** from Hunt Mate isn't in your Photos library until you use **Save or share**.
+- Backups include the diary photos, so a backup file can be large.
+
+## Data downloads
+
+- Open **Map → Layers → Data downloads**. Tap **Install** to save a dataset on your phone. It then works anywhere without reception, and you can switch it on and off in the list or in Layers.
+- Each dataset downloads straight from its source: DOC's open data service, Herenga ā Nuku (the Walking Access Commission) for Fish & Game access points, public access land and Te Araroa, Ngā Haerenga for the NZ Cycle Trail, NZ Petroleum & Minerals, and OpenStreetMap through the Overpass service.
+- Tap **Update** to check each download against its source's latest version, and to list anything new DOC has published. Datasets marked **Update available** can then be updated. OpenStreetMap data doesn't have versions, so those downloads can be refreshed with **Download again**.
+- Public conservation land, public access land and the OpenStreetMap tracks are large, so download them on Wi-Fi.
+- Areas you tap show any downloaded areas they're inside, such as a 1080 operation or a deer range, on the spot card.
+- Check important things, like pesticide operations and access conditions, with the source before you go. Some sources update their data more often than others.
+- Not included: airspace (OpenAIP needs an account), council hunting blocks such as Greater Wellington's (no open map service found), and the NZ memorials register.
 
 ## Mates
 
@@ -80,6 +107,7 @@ The Calls tab describes each call and what it tells you. Hunt Mate doesn't come 
 
 - Topo and aerial maps, elevation and Topo50 map data © Toitū Te Whenua Land Information New Zealand (LINZ), CC BY 4.0.
 - Hunting areas, huts, campsites, tracks and public conservation land © Department of Conservation, CC BY 4.0, from DOC's open data services.
+- Pesticide operations, animal distribution maps, WARO concessions, avalanche terrain, mountain bike tracks, roads and customary fisheries areas in Data downloads © Department of Conservation, CC BY 4.0. Other downloads come from Herenga ā Nuku (with Fish & Game's access points), Ngā Haerenga New Zealand Cycle Trail and NZ Petroleum & Minerals under their own terms (see More info for each), and from OpenStreetMap © OpenStreetMap contributors, available under the Open Database Licence (ODbL).
 - Weather data by [Open-Meteo.com](https://open-meteo.com), CC BY 4.0 (free for non-commercial use).
 - Sun and moon calculations adapted from [SunCalc](https://github.com/mourner/suncalc) © Vladimir Agafonkin (BSD 2-Clause licence), with extra moon terms from Jean Meeus's *Astronomical Algorithms*.
 - Species facts from DOC's deer hunting pages, checked December 2026. Red deer field notes are summarised in our own words from Paul Rattray's *Secrets of the Reds: A Complete Guide to Hunting Red Deer* (3rd edition, 2022).
