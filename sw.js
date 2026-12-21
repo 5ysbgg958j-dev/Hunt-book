@@ -1,10 +1,10 @@
 /* Hunt Mate service worker: keeps the app, the areas you save for offline use, and the map tiles you've viewed available without reception. */
-const V = 'hb-v9';
+const V = 'hb-v10';
 const TILES = 'hb-tiles-v1';   // areas you save under Offline maps: kept until you delete them
 const BROWSE = 'hb-browse-v1'; // LINZ map, terrain and bush tiles you've viewed: oldest cleared first
 const FONTS = 'hb-fonts-v1';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './leaflet.js', './leaflet-rotate.js', './leaflet.css',
-  './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+  './icon-192.png', './icon-512.png', './apple-touch-icon.png', './maplibre-gl.js', './maplibre-gl.css'];
 
 self.addEventListener('install', e => {
   /* each file is cached on its own, so one missing file doesn't stop the update */

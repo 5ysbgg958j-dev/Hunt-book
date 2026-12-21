@@ -11,7 +11,7 @@ A personal hunting app for New Zealand that runs in your phone's browser and can
 - **Map:**
   - **Search** (the magnifier): any peak, saddle, river, hut or place by name, without reception, or coordinates in any form.
   - **Go here** on any spot, pin or search result: an arrow, distance and bearing that point the way, also on the Pocket screen.
-  - **What can I see from here**: shades the ground you could see from a spot, for picking glassing spots.
+  - **What can I see from here**: shades the ground you could see from a spot, for picking glassing spots, and can allow for bush and trees.
   - **Recovery**: **Mark shot** on the GPS card marks the shot spot, then one tap marks each spot of blood, hair or sign as you follow up.
   - NZ Topo50 (with or without grid) and aerial maps from LINZ, switched with the round button on the map.
   - Two-finger rotation, with a compass button that puts north back up.
@@ -23,6 +23,9 @@ A personal hunting app for New Zealand that runs in your phone's browser and can
   - Your recorded and imported tracks all look the same, and so do your pins, each with a symbol for its type. Change the colour, line, width and symbols in **Colours and styles**, or give one track, pin or area its own.
   - Streams and water: perennial streams, intermittent streams, and lakes, tarns, ponds, swamps, springs and waterfalls, each as a layer you can switch on and off.
   - Wind arrows bent by the terrain, deer zones, sun and shade, slope angle and hillshade.
+  - **Bush height**: open ground, scrub and bush from LINZ's LiDAR surface model, with the survey and its years on the spot card.
+  - **Deer feed and slips**: what grows where and how good it is for feed, with slips and the years they came down, from the national land cover map.
+  - **Fly in 3D**: replay a saved track over the terrain, and save it as a video.
   - Route recording that keeps the screen on, with a black **Pocket** screen for your pocket and dashed lines where the track has gaps.
   - **Draw** lines and areas from known points: put each point with the crosshair, type in coordinates, or use your GPS position. Points snap onto nearby pins, huts, tracks and corners. Lines show their length, bearings, climb and a profile; areas show their size and the distance around.
   - A crosshair for placing anything (pins, drawing, moving a pin, where an animal stood), and a spot card for any place you tap, showing the slope, which way it faces, and the wind and sun at the time you pick.
@@ -40,12 +43,12 @@ A personal hunting app for New Zealand that runs in your phone's browser and can
 
 1. Turn on GitHub Pages for this repository: **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: main, / (root) → Save**. After a minute or two the app is live at `https://YOUR-USERNAME.github.io/REPOSITORY-NAME/`.
 2. Open that address in Safari on your iPhone, then tap **Share → Add to Home Screen**.
-3. In the app, open **Settings** (the gear) and paste a LINZ key. Get one at [basemaps.linz.govt.nz](https://basemaps.linz.govt.nz): open the menu and copy an API link, which contains your key after `api=`. Standard keys last 90 days; you can ask LINZ for a developer key that doesn't expire by emailing basemaps@linz.govt.nz.
+3. In the app, open **Settings** (the gear) and paste a LINZ key. Get one at [basemaps.linz.govt.nz](https://basemaps.linz.govt.nz): open the menu and copy an API link, which contains your key after `api=`. A developer key is best: it doesn't expire and has no request limit. Ask for one at basemaps@linz.govt.nz. The key stays on your phone: it isn't in backups, shared links or this repository.
 4. On the Map tab, tap the GPS button and allow location (and motion, for the compass) when asked.
 
 ## Updating
 
-Upload the changed files to the repository (**Add file → Upload files**), then open the app with reception. Versions 1.4 to 1.8 change `index.html`, `sw.js` and `README.md`. (Version 1.3 added `leaflet-rotate.js` and `LEAFLET-ROTATE-LICENSE.txt` and changed the icons, so upload those too if you skipped 1.3.)
+Upload the changed files to the repository (**Add file → Upload files**), then open the app with reception. Versions 1.4 to 1.9 change `index.html`, `sw.js` and `README.md`. Version 1.9 also adds `maplibre-gl.js`, `maplibre-gl.css` and `MAPLIBRE-LICENSE.txt`, which Fly in 3D needs. (Version 1.3 added `leaflet-rotate.js` and `LEAFLET-ROTATE-LICENSE.txt` and changed the icons, so upload those too if you skipped 1.3.)
 
 An app already on your Home Screen keeps its old name and icon. To get the new ones, first export a backup (**Settings → Export backup**). Then remove the app, add it to the Home Screen again, and import the backup. Removing the app can delete what it has saved on the phone. The LINZ key isn't in the backup, so paste it in again.
 
@@ -101,8 +104,31 @@ An app already on your Home Screen keeps its old name and icon. To get the new o
 ## What can I see from here
 
 - Tap a spot on the map, then **What can I see**. Pick how far to look (1 to 5 km), whether you're standing, sitting or lying down, and whether you're looking for a deer or the bare ground.
-- Yellow is in sight and dark is hidden. It's worked out on your phone from the LINZ elevation model, allowing for the curve of the earth. Bush, scrub and buildings aren't in the model, so in the bush you'll see less than it shows.
-- It needs the LINZ key, and reception or an offline area saved with terrain.
+- Yellow is in sight and dark is hidden. It's worked out on your phone from the LINZ elevation model, allowing for the curve of the earth.
+- Tick **Allow for bush and trees** to use LINZ's surface model too, which is the top of the bush, trees and buildings from LiDAR. Bush more than 20 m from you then blocks the view, and the deer is taken to be on the ground, so one in the bush counts as hidden. The card says whether it allowed for bush everywhere, only partly (where LINZ hasn't flown LiDAR), or not at all. Without it, bush and scrub aren't allowed for, so in the bush you'll see less than it shows.
+- It needs the LINZ key, and reception or an offline area saved with terrain (and with **Bush height and trees** ticked, to allow for bush offline).
+
+## Bush height
+
+- Turn on **Bush height** in **Layers → Terrain and hunting aids** and zoom in until it shows (Hunt Mate tells you if you need to zoom in further). Yellow is open ground (grass, tussock, slips, scree), light green low scrub under 3 m, green tall scrub 3 to 10 m, and dark green bush and forest over 10 m.
+- It's the LINZ surface model (the top of the vegetation, from LiDAR) minus the bare-earth model, so it shows what's growing there rather than a guess. Tap a spot to see the height and which LiDAR survey it came from, with its years. With the aerial map on, the spot card gives the year of the photo too.
+- It's blank where LINZ has no LiDAR surface model. A survey can be several years old, so newer slips, windfall and scrub clearing won't show, and narrow gaps and single trees blur together.
+- New open ground in bush, such as a recent slip or windfall, is worth a look: the young growth that follows is good feed.
+
+## Deer feed and slips
+
+- Turn on **Deer feed and slips** in **Layers → Terrain and hunting aids** and zoom in until it shows. Each patch is coloured by what grows there and how deer use it: **open feed** (tussock, grass, herbfield, cut-over), **browse** (broadleaf, shrubland and fern), **scrub cover** (mānuka, kānuka, gorse), **bush and pine** (cover with little feed) and **farmland** (private land: ask before you go).
+- Slips are red if they're new since summer 2012/13, orange if older, and purple once they're growing over. Zoom in closer and each slip is labelled with when it came down: **2013–2019** means it wasn't on the map made in summer 2012/13 and was on the one made in summer 2018/19. Tap a slip or any patch for details, such as **Old slip (1997–2002), now fernland**. **About feed and slips** in Layers explains it all.
+- It comes from the New Zealand Land Cover Database (LCDB) version 5.0 by Manaaki Whenua – Landcare Research, mapped from satellite images taken in summer 1996/97, 2001/02, 2008/09, 2012/13 and 2018/19. It maps blocks of about a hectare and up, so small slips and clearings aren't in it.
+- The newest images are from 2018/19, so slips since then, including those from Cyclone Gabrielle in 2023, aren't shown. Look for them with **Bush height** (newer LiDAR surveys show them as open ground in the bush) and on the aerial photos, whose dates are on the spot card. A newer version, LCDB 6.0, has been published, but it needs an account to download; Hunt Mate uses the open copy of version 5.0.
+- The feed ratings are rules of thumb. Tick **Deer feed and slips** when you save an offline area to have it without reception.
+
+## Fly in 3D
+
+- Tap one of your saved tracks on the map, or open it under **Saved → Tracks**, and tap **Fly in 3D**. The track is drawn over the terrain, with your log entries and pins along it as coloured dots.
+- Tap **Play**. The first time, Hunt Mate steps along the track loading the map so the run is smooth; tap **Skip** to start straight away. Pick the speed (½× to 4×) and **Topo** or **Aerial**, or drag the slider to jump. As you pass a kill, sighting or pin, the line under the map says what it was. Where a hill would block the view, the camera rises over it.
+- **Save video** plays the track from the start and records it, then opens the share sheet (or downloads it) at the end. If your phone's browser can't record it, use the phone's own screen recording instead.
+- It needs the LINZ key, and works best with reception. Offline it uses the map and terrain saved on your phone, and anything missing shows blank or less detailed.
 
 ## Recovery
 
@@ -161,6 +187,12 @@ The Calls tab describes each call and what it tells you. Hunt Mate doesn't come 
 - Recordings are kept on your phone and play without reception. They aren't in the backup file.
 - Calling can bring in other hunters as well as deer. Wear blaze orange, keep cover behind you, and identify every target beyond doubt. Check your permit conditions before using a phone or electronic caller.
 
+## LINZ tiles: pacing and saving
+
+- LINZ asks apps not to fetch more than about 10 of its tiles a second, or 250,000 a day for one person. The tiles Hunt Mate fetches itself (offline saves, the 3D view, and the elevation data for profiles, streams, bush height and What can I see) are paced at no more than 10 a second, with offline saves waiting behind everything else. The map you're looking at loads as you move it, like any map, and counts toward the day's total, which **Settings** shows. Hunt Mate won't start an offline save that would take the day over 250,000.
+- Saving an offline area takes a while at that pace, so Hunt Mate shows how long it should take and keeps the screen on while it saves. Keep it open until it's done.
+- LINZ doesn't usually allow its tiles to be kept on a device, but agreed to it for this personal app in December 2026. If you use this code for your own app, ask LINZ first.
+
 ## Good to know
 
 - Your log, diary, pins, photos, tracks and areas are stored only on your phone. Use **Settings → Export backup** now and then.
@@ -176,7 +208,9 @@ The Calls tab describes each call and what it tells you. Hunt Mate doesn't come 
 
 ## Credits
 
-- Topo and aerial maps, elevation and Topo50 map data © Toitū Te Whenua Land Information New Zealand (LINZ), CC BY 4.0.
+- Topo and aerial maps, elevation and surface models (LiDAR) and Topo50 map data © Toitū Te Whenua Land Information New Zealand (LINZ), CC BY 4.0.
+- Land cover and slips: Landcare Research New Zealand Ltd (2020), *LCDB v5.0 – Land Cover Database version 5.0, Mainland, New Zealand*, CC BY 4.0, [doi:10.26060/W5B4-WK93](https://doi.org/10.26060/W5B4-WK93), through GNS Science's map server.
+- 3D maps drawn with [MapLibre GL JS](https://maplibre.org) 5.24.2 (BSD 3-Clause licence, see `MAPLIBRE-LICENSE.txt`).
 - Hunting areas, huts, campsites, tracks and public conservation land © Department of Conservation, CC BY 4.0, from DOC's open data services.
 - Pesticide operations, animal distribution maps, WARO concessions, avalanche terrain, mountain bike tracks, roads and customary fisheries areas in Data downloads © Department of Conservation, CC BY 4.0. Other downloads come from Herenga ā Nuku (with Fish & Game's access points), Ngā Haerenga New Zealand Cycle Trail and NZ Petroleum & Minerals under their own terms (see More info for each), and from OpenStreetMap © OpenStreetMap contributors, available under the Open Database Licence (ODbL).
 - Weather data by [Open-Meteo.com](https://open-meteo.com), CC BY 4.0 (free for non-commercial use).
