@@ -20,17 +20,19 @@ A personal hunting app for New Zealand that runs in your phone's browser and can
   - A satellite button for GPS: tap it to turn GPS on or off. Grey is off, flashing amber is searching, green is a good fix (within 20 m), amber is fair (20 to 50 m) and red is weak or blocked. The number under it is the accuracy in metres.
   - DOC huts, campsites, tracks, hunting areas (shaded by permit status) and conservation land from DOC's open data. A key at the top shows how many hunting areas are in view; tap it for the list.
   - Tap a DOC track or one of your tracks for its elevation and distance profile, with your GPS position on the slope.
+  - Your recorded and imported tracks all look the same, and so do your pins, each with a symbol for its type. Change the colour, line, width and symbols in **Colours and styles**, or give one track, pin or area its own.
   - Streams and water: perennial streams, intermittent streams, and lakes, tarns, ponds, swamps, springs and waterfalls, each as a layer you can switch on and off.
   - Wind arrows bent by the terrain, deer zones, sun and shade, slope angle and hillshade.
   - Route recording that keeps the screen on, with a black **Pocket** screen for your pocket and dashed lines where the track has gaps.
-  - A measure tool with distances, bearings, climb and a profile, and a spot card for any place you tap, showing the slope, which way it faces, and the wind and sun at the time you pick.
+  - **Draw** lines and areas from known points: put each point with the crosshair, type in coordinates, or use your GPS position. Points snap onto nearby pins, huts, tracks and corners. Lines show their length, bearings, climb and a profile; areas show their size and the distance around.
+  - A crosshair for placing anything (pins, drawing, moving a pin, where an animal stood), and a spot card for any place you tap, showing the slope, which way it faces, and the wind and sun at the time you pick.
   - A full-screen button (above the satellite) hides the bars so the map fills the screen.
   - Every card and window has a × in the corner to close it.
-  - Your pins, hunt spots and tracks, and your mates' positions.
+  - Your pins, hunt spots, tracks and areas, and your mates' positions.
   - Offline areas that keep all of this on your phone.
   - **Data downloads** (Layers → Data downloads): whole datasets saved on your phone, like NZ Topo's layer list. They include DOC huts, campsites, tracks, hunting areas and conservation land; DOC pesticide (1080) operations; deer, tahr, chamois, pig and goat ranges; WARO concessions; avalanche terrain (ATES); DOC mountain bike tracks and roads; customary fisheries areas; Fish & Game hunting and fishing access points; public access land and Te Araroa from Herenga ā Nuku; the NZ Cycle Trail; mineral permits; and OpenStreetMap 4WD tracks and off-road cycling routes. Each has Install, Update and Delete, and **Show all** or **Installed only**. **Update** checks each download against its source and lists anything new DOC has published.
 - **Stalk planner:** wind (fill it in from the forecast), thermals through the day, and first and last light. A **range card** for your rifle and load, and a **shot range** for any spot you tap on the map, corrected for shooting up or down a slope.
-- **Share** pins, tracks and hunts with mates as a link or a file that opens in their Hunt Mate.
+- **Share** pins, tracks, areas and hunts with mates as a link or a file that opens in their Hunt Mate.
 - **Species:** the seven NZ deer species, with rut timing and DOC's access rules, plus red deer field notes.
 - **Calls:** what each NZ deer species sounds like, including stag, hind, fawn and distress calls, with recordings you add yourself to play back in the field.
 
@@ -43,7 +45,7 @@ A personal hunting app for New Zealand that runs in your phone's browser and can
 
 ## Updating
 
-Upload the changed files to the repository (**Add file → Upload files**), then open the app with reception. Versions 1.4 to 1.7 change `index.html`, `sw.js` and `README.md`. (Version 1.3 added `leaflet-rotate.js` and `LEAFLET-ROTATE-LICENSE.txt` and changed the icons, so upload those too if you skipped 1.3.)
+Upload the changed files to the repository (**Add file → Upload files**), then open the app with reception. Versions 1.4 to 1.8 change `index.html`, `sw.js` and `README.md`. (Version 1.3 added `leaflet-rotate.js` and `LEAFLET-ROTATE-LICENSE.txt` and changed the icons, so upload those too if you skipped 1.3.)
 
 An app already on your Home Screen keeps its old name and icon. To get the new ones, first export a backup (**Settings → Export backup**). Then remove the app, add it to the Home Screen again, and import the backup. Removing the app can delete what it has saved on the phone. The LINZ key isn't in the backup, so paste it in again.
 
@@ -51,9 +53,26 @@ An app already on your Home Screen keeps its old name and icon. To get the new o
 
 - Open **Map → Saved (the bookmark) → Import files**. You can pick several files at once from the Files app, including iCloud Drive and Google Drive.
 - Hunt Mate reads GPX, KML and KMZ (Google Earth and Google My Maps), GeoJSON (including Google's saved places export), Garmin TCX, CSV files with latitude and longitude (or NZTM easting and northing) columns, and zip files holding any of these.
-- Waypoints and placemarks become pins, and lines and outlines become tracks. Where a GPS track has breaks, the missing parts show as dashed lines.
+- Waypoints and placemarks become pins, lines become tracks, and shapes (polygons) become areas. Where a GPS track has breaks, the missing parts show as dashed lines.
 - Anything already in Hunt Mate is skipped, and **Undo** removes the whole import.
 - Garmin .fit files can't be read: export them as GPX instead.
+
+## Adding points with the crosshair
+
+- In **Pin**, **Draw** and **Scent**, and whenever you move something (a pin, a hunt's spot, where an animal stood), a crosshair marks the spot in the middle of the part of the map you can see.
+- Tap the map and that spot slides under the crosshair; drag to fine-tune it. Then tap the green button (**Add a pin here**, **Add point**, **Move the pin here** and so on). The readout above the crosshair gives its NZTM coordinates and height, and when drawing, the distance and direction from the last point.
+- Near one of your pins, a DOC hut or campsite, a track (yours, DOC's or a download), the start or end of a track, or a corner or edge of one of your areas, the crosshair turns orange and the point snaps exactly onto it. The readout says what it snaps to. The magnet button next to the green button turns snapping off and on.
+- Prefer tapping to place points straight away? Turn on **Settings → Map → Tapping the map adds points straight away**. Snapping still works.
+
+## Drawing lines and areas
+
+- Tap **Draw** on the map, then **Line** or **Area**.
+- Add points in order with the crosshair, with **My position** (your GPS fix), or with **Type points**: one point a line, as NZTM easting and northing, a grid reference, or latitude and longitude, typed or pasted as a list. Each line is checked as you type, and anything it can't read or that's outside New Zealand is left out and says why. A grid reference is taken as the one nearest the point before it, and it marks a square, so Hunt Mate uses the middle of it.
+- Tap a point to pick it: move the map to where it should go and tap **Move point here**, or **Delete point**.
+- Lines show their length, the last leg's distance and bearing (true and magnetic) and the climb. **Save line** keeps it under **Saved → Tracks**.
+- Areas show their size (m², hectares or km²) and the distance around, and warn you if two sides cross. Snap to point 1 to close the area, or tap **Save area**. Saved areas are under **Saved → Areas** and on the map as **Your areas** (Layers → My layers), with their name when labels are on.
+- Tap the edge of an area for its sheet: rename it, add notes, give it its own colour, line and fill, **Edit shape**, **Share**, **Export KML** (opens in Google Earth and most map apps) or **Delete**. Tapping a spot inside an area shows its name on the spot card.
+- Lengths and areas are worked out on the GRS80 ellipsoid through NZTM, allowing for NZTM's scale factor (lengths on the grid differ from those on the ground by up to about 0.3%, depending on how far east or west you are). Checked against PROJ around New Zealand, lengths from 50 m to 50 km came within 2 mm per km and areas within 0.001%. Typed and snapped points are exact; a point you line up by eye is as good as your aim, about half a metre at the closest zoom. Other distances in the app, such as GPS tracks and Go here, use a simpler round-earth sum that can be up to about 0.3% out.
 
 ## Photos in the diary
 
@@ -88,7 +107,7 @@ An app already on your Home Screen keeps its old name and icon. To get the new o
 ## Recovery
 
 - After a shot, tap **Mark shot** on the GPS card. Your GPS position becomes the shot spot.
-- **Where it stood**: tap where the animal was on the map, or point the phone at it and pick the distance.
+- **Where it stood**: put the crosshair where the animal was and tap **Animal was here**, or point the phone at it and pick the distance.
 - As you follow up, tap **Blood**, **Hair**, **Sign** or **Lost trail** to mark where you're standing. The marks are joined into a line from the shot spot. With GPS off they go at the map centre.
 - **Back to shot** and **To last blood** use Go here to take you back. **Found** finishes, and can open a kill entry with the place and time filled in.
 - Recoveries are kept under **Saved → Recoveries**, and show on the map as **Recovery trails** (Layers → My layers).
@@ -110,7 +129,7 @@ An app already on your Home Screen keeps its old name and icon. To get the new o
 
 ## Sharing with mates
 
-- Tap **Share** on a pin, a saved track or a hunt in the Diary (a hunt brings its tracks along). **Send a link** opens the phone's share sheet; **Send as a file** sends a `.huntmate` file; **GPX for other apps** suits other map apps.
+- Tap **Share** on a pin, a saved track, an area or a hunt in the Diary (a hunt brings its tracks along). **Send a link** opens the phone's share sheet; **Send as a file** sends a `.huntmate` file; **GPX for other apps** (or **KML** for an area) suits other map apps.
 - Everything is inside the link itself, so nothing is stored on a server, but anyone with the link can see what's in it. Photos and weather aren't included.
 - Your mate taps the link and then **Add to Hunt Mate**. On an iPhone, links open in Safari, which keeps its own copy of Hunt Mate; to add the items to the Hunt Mate on the Home Screen, copy the link, open Hunt Mate, and use **Map → Saved → Paste a shared link**. A `.huntmate` file opens with **Saved → Import files**.
 - A long track makes a long link. If a link doesn't come through whole, send a file instead.
@@ -144,7 +163,7 @@ The Calls tab describes each call and what it tells you. Hunt Mate doesn't come 
 
 ## Good to know
 
-- Your log, diary, pins, photos and tracks are stored only on your phone. Use **Settings → Export backup** now and then.
+- Your log, diary, pins, photos, tracks and areas are stored only on your phone. Use **Settings → Export backup** now and then.
 - Weather fills in whenever you open the app with reception; web apps can't fetch in the background. Open it before you leave so the forecast for your hunt is saved.
 - Save the areas you hunt under **Offline maps** before you go. The DOC layers, streams and terrain data are saved with them, so stream sorting and track profiles work offline too. Areas you've only browsed are kept too, but older map tiles are cleared to save space.
 - Web apps can't use GPS while the phone is locked, because iPhones pause them. So while you record, Hunt Mate keeps the screen on (**Keep screen on** on the recording card, on by default). On an iPhone this needs iOS 18.4 or later when Hunt Mate is opened from the Home Screen; if your screen still locks, set Auto-Lock to Never while you hunt. Tap **Pocket** before the phone goes in your pocket: the black screen stops bumps pressing buttons and, on phones with OLED screens, uses far less battery than the map. Slide to unlock.
