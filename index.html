@@ -346,6 +346,7 @@ body.flying{overflow:hidden}
 <div class="mfloat mnotes" id="mNotes">
   <div class="newtip" id="newTip" hidden><button type="button" id="newTipGo">New layout: Log, Diary, Stalk planner, Species and Calls are in the menu ☰</button><button type="button" class="cx" id="newTipX" aria-label="Hide this tip">×</button></div>
   <div class="mhint" id="mapHint" hidden></div>
+  <div class="scchip" id="scentChip" hidden><button type="button" id="scentChipGo"></button><button type="button" class="cx" id="scentChipX" aria-label="Remove the scent cone">×</button></div>
 <div class="hleg" id="huntLeg" hidden><button type="button" class="hlb" id="huntLegBtn" aria-label="Hunting areas in view"><span class="hlc"></span><span class="hlk"></span></button><button type="button" class="cx" id="huntLegX" aria-label="Hide the key">×</button></div>
   <div class="offchip" id="offChip" hidden>Offline</div>
   <div class="offchip" id="dlChip" hidden></div>
@@ -709,11 +710,16 @@ body.fullmap .mside{top:6px}
 .newtip{display:flex;align-items:center;gap:2px;background:var(--bush);color:var(--on);border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.25);padding:3px 5px 3px 0}
 #newTipGo{border:0;background:none;color:inherit;text-align:left;font-weight:600;font-size:14px;line-height:1.25;padding:6px 6px 6px 12px;min-height:40px}
 .newtip .cx{position:static;flex:none;background:transparent;color:inherit;border-color:rgba(255,255,255,.35)}
+.scchip{display:flex;align-items:center;gap:2px;background:var(--card);border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.22);padding:3px 5px 3px 0}
+#scentChipGo{border:0;background:none;color:var(--ink);text-align:left;font-weight:600;font-size:14px;line-height:1.25;padding:6px 6px 6px 12px;min-height:40px}
+#scentChipGo i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--blaze);margin-right:7px;vertical-align:0}#scentChipGo span{color:var(--blaze);font-weight:700}
+.scchip .cx{position:static;flex:none}
+
 </style>
 <script>
 {
 'use strict';
-const APP_VERSION='2.0.0';
+const APP_VERSION='2.0.1';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -901,16 +907,16 @@ function toast(msg,act,onAct,onExpire,ms){
   tT=setTimeout(()=>{el.hidden=true;if(tExpire){const f=tExpire;tExpire=null;f();}},ms||(act?6500:3200));
 }
 function sheet(title,html){$('#sheetTitle').textContent=title;$('#sheetBody').innerHTML=html;$('#sheet').hidden=false;document.body.classList.add('noscroll');$('.panel').scrollTop=0;}
-function closeSheet(){$('#sheet').hidden=true;$('#sheetBody').innerHTML='';document.body.classList.remove('noscroll');S.form=null;S.editing=null;}
+function closeSheet(){S.sheetMenuReturn=false;$('#sheet').hidden=true;$('#sheetBody').innerHTML='';document.body.classList.remove('noscroll');S.form=null;S.editing=null;}
 function confirmSheet(title,body,okLabel,onOk,danger){sheet(title,`<p>${esc(body)}</p><div class="foot"><button type="button" class="btn ghost" data-close>Cancel</button><button type="button" class="btn ${danger===false?'primary':'danger-fill'}" id="cfOk">${esc(okLabel)}</button></div>`);$('#cfOk').onclick=()=>{closeSheet();onOk();};}
 const opt=(arr,sel)=>arr.map(v=>`<option${v===sel?' selected':''}>${esc(v)}</option>`).join('');
 const segSet=(sel,v)=>$$(sel+' button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));
 function layout(){const onPage=S.tab&&S.tab!=='map',t=onPage?$('#top').getBoundingClientRect().bottom:0;document.documentElement.style.setProperty('--top',Math.max(0,Math.round(t))+'px');document.documentElement.style.setProperty('--bot','0px');if(map)map.invalidateSize();layoutSide();}
 
-function go(t){const prevTab=S.tab;closeMenu();
+function go(t){const prevTab=S.tab,fromMenu=!!S.navFromMenu;S.navFromMenu=false;closeMenu();
   if(!['log','diary','map','stalk','species','calls'].includes(t))t='map';if(t!=='map'&&S.full)setFull(false);
   if(t!=='calls'&&typeof callStop==='function'){callStop();if(callRec&&callRec.mr.state!=='inactive')callRec.mr.stop();}
-  S.tab=t;$$('.tab').forEach(s=>s.hidden=s.dataset.tab!==t);{const pt=$('#pgTitle');if(pt)pt.textContent=PAGES[t]||'Hunt Mate';}
+  S.tab=t;$$('.tab').forEach(s=>s.hidden=s.dataset.tab!==t);{const pt=$('#pgTitle');if(pt)pt.textContent=PAGES[t]||'Hunt Mate';}let backToMenu=false;if(t!=='map')S.menuReturn=fromMenu||(!!S.menuReturn&&prevTab!=='map');else{backToMenu=!!(prevTab&&prevTab!=='map'&&S.menuReturn&&!fromMenu);S.menuReturn=false;}{const bb=$('#pgBack');if(bb){bb.querySelector('span').textContent=S.menuReturn?'Menu':'Map';bb.setAttribute('aria-label',S.menuReturn?'Back to the menu':'Back to the map');}}if(backToMenu)setTimeout(openMenu,60);
   $$('.tabs button').forEach(b=>b.dataset.go===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   document.body.classList.toggle('onmap',t==='map');$('#status').hidden=t==='map'||!$('#status').innerHTML;
   if(t==='map'){window.scrollTo(0,0);layout();initMap();if(map)setTimeout(()=>map.invalidateSize(),60);renderMapUI();renderZoneCard();renderHuntLegend();renderMatesBtn();}
@@ -1099,7 +1105,7 @@ function initMap(){
   map.on('click',onMapClick);map.on('moveend',()=>{clearTimeout(LC.t);LC.t=setTimeout(lcUpdate,150);});map.on('dblclick zoomstart movestart',()=>clearTimeout(clickT));
   map.on('moveend',()=>{const c=map.getCenter();S.prefs.view={lat:+c.lat.toFixed(5),lng:+c.lng.toFixed(5),z:map.getZoom(),b:Math.round(bearingNow())};save();});
   map.on('dragstart',()=>{if(gps.follow){gps.follow=false;renderGps();}});
-  map.on('zoomend moveend',()=>{renderZoneCard();if(S.prefs.layers.zones||S.prefs.layers.wind||S.mapMode==='scent')ensureZoneWx();dvSchedule();renderBaseBtn();measXhair();renderHuntLegend();});
+  map.on('zoomend moveend',()=>{renderZoneCard();if(S.prefs.layers.zones||S.prefs.layers.wind||S.mapMode==='scent'||S.scentKeep)ensureZoneWx();dvSchedule();renderBaseBtn();measXhair();renderHuntLegend();});
   map.on('move',()=>{if(xhOn())xhMove();else if(gridXhOn())renderGridRead();});map.on('movestart',()=>{if(xhOn()){XH.hSeq++;return;}if(gridXhOn()){gridHSeq++;renderGridRead('');}});map.on('moveend',()=>{if(xhOn())xhEnd();else gridReadHeight();});
   map.on('rotate',()=>{renderCompass();renderGps();dvSchedule();clearTimeout(rotT);rotT=setTimeout(()=>{if(!map)return;S.prefs.view={...(S.prefs.view||{}),b:Math.round(bearingNow())};save();},400);});
   renderMapData();renderCompass();renderBaseBtn();renderMateMarkers();dvSchedule();renderQuick();renderMatesBtn();
@@ -1124,7 +1130,7 @@ function applyLayers(){
   for(const k in AIDS){if(!aidLayers[k])continue;aidLayers[k].setOpacity(op[k]??1);tog(aidLayers[k],!!L1[k]&&!!S.prefs.linzKey);}
   if(aidLayers.wind){aidLayers.wind.setOpacity(op.wind??1);tog(aidLayers.wind,!!L1.wind);}
   [['pins',pinLayer],['entries',entryLayer],['track',trackLine],['track',trackGaps],['saved',savedLayer],['hunts',huntLayer],['areas',areaLayer]].forEach(([k,ly])=>tog(ly,!!L1[k]));
-  rvDraw();heatDraw();polyDraw();lcUpdate();if(LC.grp)lcRestyle();renderMateMarkers();renderZoneCard();if(L1.zones||L1.wind||S.mapMode==='scent')ensureZoneWx();applyWater();applyGrid();renderQuick();renderHuntLegend();
+  rvDraw();heatDraw();polyDraw();lcUpdate();if(LC.grp)lcRestyle();renderMateMarkers();renderZoneCard();if(L1.zones||L1.wind||S.mapMode==='scent'||S.scentKeep)ensureZoneWx();applyWater();applyGrid();renderQuick();renderHuntLegend();
 }
 /* in Measure or Scent mode, or while placing something, tapping a marker or line counts as tapping the map there */
 function modeTap(ev){if(S.placing||S.mapMode==='measure'||S.mapMode==='scent'||(S.mapMode==='pin'&&!S.prefs.xhTap)){if(ev&&ev.latlng)onMapClick({latlng:ev.latlng});return true;}return false;}
@@ -1155,7 +1161,7 @@ function renderMapUI(){
   else if(S.mapMode==='pin'){h.hidden=false;h.className='mhint';h.innerHTML=esc(S.prefs.xhTap?'Tap the map to drop a pin.':'Put the crosshair where the pin goes.')+' <button type="button" class="linkbtn" id="modeDone">Done</button>';}
   else if(S.mapMode==='scent'&&!S.scent){h.hidden=false;h.className='mhint';h.innerHTML=esc(`${tw} where you'll stand, or use your GPS position.`)+' <button type="button" class="linkbtn" id="modeDone">Done</button>';}
   else h.hidden=true;
-  $('#scentCard').hidden=S.mapMode!=='scent'||!!S.placing;
+  $('#scentCard').hidden=S.mapMode!=='scent'||!!S.placing;scentChipRender();
   if(S.mapMode!=='view'||S.placing)hideSpot();
   renderCone();renderRec();rvRender();renderGps();renderZoneCard();renderMeas();renderHuntLegend();
 }
@@ -1188,7 +1194,7 @@ function jsonp(url){return new Promise((res,rej)=>{const cb='hbcb'+Date.now()+Ma
 async function arcgis(url){try{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),10000);const r=await fetch(url,{signal:ctl.signal});clearTimeout(t);if(!r.ok)throw new Error('http');return await r.json();}catch(e){return await jsonp(url);}}
 /* scent cone */
 function cone(){
-  if(!S.scent||S.mapMode!=='scent')return null;const w=windNow(),r=scentLocal(S.scent,w),sp=r?r.spd:+w.kmh;
+  if(!S.scent||(S.mapMode!=='scent'&&!S.scentKeep)||S.placing)return null;const w=windNow(),r=scentLocal(S.scent,w),sp=r?r.spd:+w.kmh;
   return{at:S.scent,a:r?r.to:norm(+w.from+180),half:r&&r.kind==='eddy'?60:r&&r.kind==='therm'?40:sp<=6?35:sp<=15?25:18,L:S.prefs.coneM,w,r};
 }
 function scentHits(){
@@ -2091,9 +2097,9 @@ function makeAidLayers(){
   aidLayers.slope=o('slope',3,15);aidLayers.shade=o('shade',3,ZMAX);aidLayers.zones=o('zones',4,ZMAX);makeBushLayer();}
 function zoneWhen(){const zt=S.zt||{},now=new Date(),base=zt.d?pYmd(zt.d):now,mins=zt.m!=null?zt.m:now.getHours()*60+now.getMinutes();return new Date(base.getFullYear(),base.getMonth(),base.getDate(),Math.floor(mins/60),mins%60);}
 function zoneWindNow(){const w=zoneWx;if(!w||!w.h)return null;const when=zoneWhen();if(w.day!==dayKey(when))return null;const i=when.getHours(),h=w.h,from=h.wd?h.wd[i]:null,kmh=h.ws?h.ws[i]:null;if(from==null||kmh==null)return null;return{from,kmh,gust:h.wg?h.wg[i]:null,fz:h.fz?h.fz[i]:null,cc:h.cc?h.cc[i]:null,code:h.c?h.c[i]:null};}
-async function ensureZoneWx(){if(!map||!(S.prefs.layers.zones||S.prefs.layers.wind||S.mapMode==='scent'))return;const c=map.getCenter(),day=dayKey(zoneWhen());
+async function ensureZoneWx(){if(!map||!(S.prefs.layers.zones||S.prefs.layers.wind||S.mapMode==='scent'||S.scentKeep))return;const c=map.getCenter(),day=dayKey(zoneWhen());
   if(zoneWx&&zoneWx.day===day&&dist(zoneWx,{lat:c.lat,lng:c.lng})<15000)return;if(zoneWxBusy||!navigator.onLine)return;zoneWxBusy=true;
-  try{const h=await getAreaWx(c.lat,c.lng,day);if(h){zoneWx={lat:c.lat,lng:c.lng,day,h};renderZoneCard();redrawAids();if(S.mapMode==='scent'&&S.scent)renderMapData();}}finally{zoneWxBusy=false;}}
+  try{const h=await getAreaWx(c.lat,c.lng,day);if(h){zoneWx={lat:c.lat,lng:c.lng,day,h};renderZoneCard();redrawAids();if(S.scent&&(S.mapMode==='scent'||S.scentKeep))renderMapData();}}finally{zoneWxBusy=false;}}
 function redrawAids(which){clearTimeout(zoneRedrawT);zoneRedrawT=setTimeout(()=>{zoneNoVeg=false;for(const k in aidLayers)if((!which||which===k)&&k!=='slope'&&k!=='bush'&&map&&map.hasLayer(aidLayers[k]))aidLayers[k].redraw();},150);}
 const PH_LABEL={night:'at night',dawn:'around first light',day:'through the middle of the day',dusk:'around last light'};
 function zoneStory(ph,season,rut,full){
@@ -4762,7 +4768,7 @@ function scentLocal(at,w){if(!map||!S.prefs.linzKey||!at||!w||!isFinite(+w.from)
   if(SCL.key===key)return SCL.r;if(SCL.busy===key)return null;SCL.busy=key;
   const n=2**z,xf=(+at.lng+180)/360*n,la=+at.lat*RAD,yf=(1-Math.log(Math.tan(la)+1/Math.cos(la))/Math.PI)/2*n,x=Math.floor(xf),y=Math.floor(yf);
   windTerrain({x,y,z},when).then(T=>T?T((xf-x)*256,(yf-y)*256,w):null,()=>null).then(r=>{if(SCL.busy!==key)return;SCL.busy='';SCL.key=key;SCL.r=r;
-    if(S.mapMode==='scent'&&S.scent)renderMapData();});
+    if(S.scent&&(S.mapMode==='scent'||S.scentKeep))renderMapData();});
   return null;}
 function scentWindText(c){const w=c?c.w:windNow();if(!w||!isFinite(+w.from))return '';
   const src=w.src==='hand'?'as you set it in the Stalk planner':w.src==='forecast'?`forecast for ${fTime(zoneWhen())}`:'from the Stalk planner, as there’s no forecast';
@@ -4784,14 +4790,14 @@ function openMenu(){const m=$('#menu');if(!m)return;m.hidden=false;newTipDone();
   const v=$('#mpVer');if(v)v.textContent='Version '+APP_VERSION;const f=m.querySelector('[data-go]');if(f)setTimeout(()=>{try{f.focus({preventScroll:true});}catch(e){}},30);}
 function closeMenu(){const m=$('#menu');if(m)m.hidden=true;}
 function goMap(){if(history.state&&history.state.hmPage&&S.tab!=='map'){history.back();setTimeout(()=>{if(S.tab!=='map')go('map');},350);}else go('map');}
-function menuAct(a){closeMenu();const f={layers:()=>openLayers(),saved:()=>openSaved('places'),offline:()=>openOffline(),downloads:()=>catOpen(),mates:()=>openMates(),search:()=>sqOpen()}[a];if(!f)return;
+function menuAct(a){closeMenu();S.menuReturn=false;const f0={layers:()=>openLayers(),saved:()=>openSaved('places'),offline:()=>openOffline(),downloads:()=>catOpen(),mates:()=>openMates(),search:()=>sqOpen()}[a];if(!f0)return;const f=()=>{const mark=()=>{if(!$('#sheet').hidden)S.sheetMenuReturn=true;},r=f0();if(r&&typeof r.then==='function')r.then(mark,mark);else mark();};
   if(S.tab!=='map'){goMap();setTimeout(f,400);}else f();}
 function newTipDone(){if(!S.prefs.seen20){S.prefs.seen20=1;save();}const nt=$('#newTip');if(nt)nt.hidden=true;}
 function bindMenu(){$('#menuBtn').onclick=openMenu;$('#pgMenu').onclick=openMenu;$('#pgBack').onclick=goMap;
   {const nt=$('#newTip');if(nt){nt.hidden=!!S.prefs.seen20;$('#newTipGo').onclick=()=>{newTipDone();openMenu();};$('#newTipX').onclick=newTipDone;}}
   $('#menu').addEventListener('click',e=>{if(e.target.closest('[data-mclose]')){closeMenu();return;}
-    const g=e.target.closest('[data-go]');if(g){closeMenu();if(g.dataset.go==='map')goMap();else go(g.dataset.go);return;}
-    const a=e.target.closest('[data-mact]');if(a){menuAct(a.dataset.mact);return;}if(e.target.closest('#settingsBtn'))closeMenu();});
+    const g=e.target.closest('[data-go]');if(g){closeMenu();S.navFromMenu=true;if(g.dataset.go==='map')goMap();else go(g.dataset.go);return;}
+    const a=e.target.closest('[data-mact]');if(a){menuAct(a.dataset.mact);return;}if(e.target.closest('#settingsBtn')){closeMenu();S.sheetMenuReturn=true;}});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#menu').hidden)closeMenu();});
   if(window.ResizeObserver){const ro=new ResizeObserver(()=>layoutSide());const mb=$('.mbottom');if(mb)ro.observe(mb);}
   addEventListener('resize',()=>layoutSide());}
@@ -4803,7 +4809,18 @@ function layoutSide(){const sd=$('#mSide'),mb=$('.mbottom'),tm=$('#tab-map');if(
   const avail=Math.max(100,Math.floor(low-top-10));sd.classList.remove('squeeze','squeeze2');sd.style.maxHeight='none';
   if(sd.scrollHeight>avail){sd.classList.add('squeeze');if(sd.scrollHeight>avail)sd.classList.add('squeeze2');}sd.style.maxHeight=avail+'px';}
 
-function bind(){
+
+/* ======================= 2.0.1 ======================= */
+function dismissSheet(){const back=!!S.sheetMenuReturn;closeSheet();if(back)openMenu();}
+/* the chip that stands in for the scent card while the cone stays on the map */
+function scentChipRender(){const ch=$('#scentChip');if(!ch)return;const on=!!(S.scentKeep&&S.scent&&S.mapMode!=='scent'&&!S.placing&&S.tab==='map');ch.hidden=!on;if(!on)return;
+  let n=0;try{n=scentHits().size;}catch(e){}
+  $('#scentChipGo').innerHTML=`<i></i>Scent cone · ${n?`${n} mark${n>1?'s':''} downwind`:'nothing marked downwind'} <span>›</span>`;
+  $('#scentChipGo').setAttribute('aria-label','Scent cone: show its details');}
+function bindScentChip(){$('#scentChipGo').onclick=()=>{S.scentKeep=false;S.mapMode='scent';ensureZoneWx();renderMapData();renderMapUI();};
+  $('#scentChipX').onclick=()=>{S.scentKeep=false;S.scent=null;renderMapData();renderMapUI();};}
+
+function bind(){bindScentChip();
   bindMenu();
   addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==S.tab)go(h);});
   $('#settingsBtn').onclick=openSettings;
@@ -4814,10 +4831,10 @@ function bind(){
   $('#q').addEventListener('input',e=>{S.q=e.target.value;renderLog();});
   $('#period').onchange=e=>{S.prefs.period=e.target.value;save();renderLog();};
   $('#copyCsv').onclick=async()=>{const t=csv();try{await navigator.clipboard.writeText(t);toast('Copied. Paste it into a spreadsheet.');}catch(e){sheet('Copy as CSV',`<textarea class="csvbox" readonly rows="10">${esc(t)}</textarea><p class="hint">Select all of it and copy.</p>`);}};
-  $('#sheet').addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeSheet();});
-  addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet();});
-  $('#mapModes').addEventListener('click',e=>{const b=e.target.closest('button[data-mode]');if(!b)return;const wp=!!S.placing;S.placing=null;const was=S.mapMode;S.mapMode=!wp&&b.dataset.mode===was?'view':b.dataset.mode;if(was==='measure'&&S.mapMode!=='measure')drawLeave();if(S.mapMode==='measure'&&was!=='measure'){S.drawSel=null;S.drawEdit=null;}if(S.mapMode!=='scent')S.scent=null;else ensureZoneWx();if(S.mapMode!=='measure')S.meas=[];renderMapData();renderMapUI();});
-  $('#mapHint').addEventListener('click',e=>{if(e.target.closest('#cancelPlace')){S.placing=null;renderMapUI();}if(e.target.closest('#modeDone')){S.mapMode='view';S.scent=null;renderMapData();renderMapUI();}});
+  $('#sheet').addEventListener('click',e=>{if(e.target.closest('[data-close]'))dismissSheet();});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)dismissSheet();});
+  $('#mapModes').addEventListener('click',e=>{const b=e.target.closest('button[data-mode]');if(!b)return;const wp=!!S.placing;S.placing=null;const was=S.mapMode;S.mapMode=!wp&&b.dataset.mode===was?'view':b.dataset.mode;if(was==='measure'&&S.mapMode!=='measure')drawLeave();if(S.mapMode==='measure'&&was!=='measure'){S.drawSel=null;S.drawEdit=null;}if(S.mapMode==='scent'){S.scentKeep=false;ensureZoneWx();}else if(was==='scent'||!S.scentKeep){S.scent=null;S.scentKeep=false;}if(S.mapMode!=='measure')S.meas=[];renderMapData();renderMapUI();});
+  $('#mapHint').addEventListener('click',e=>{if(e.target.closest('#cancelPlace')){S.placing=null;renderMapUI();}if(e.target.closest('#modeDone')){S.mapMode='view';S.scent=null;S.scentKeep=false;renderMapData();renderMapUI();}});
   $('#layersBtn').onclick=()=>openLayers();$('#offBtn').onclick=openOffline;$('#matesBtn').onclick=openMates;$('#compassBtn').onclick=northUp;
   {const b=$('#baseBtn');let lp=null,long=false;b.addEventListener('pointerdown',()=>{long=false;clearTimeout(lp);lp=setTimeout(()=>{long=true;openLayers();},550);});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>clearTimeout(lp)));b.addEventListener('click',()=>{if(long){long=false;return;}flipBase();});b.addEventListener('contextmenu',e=>e.preventDefault());}
   $('#recBtn').onclick=recStart;$('#rcPause').onclick=recPause;$('#rcStop').onclick=recStop;$('#rcWake').onclick=toggleWake;$('#rcPocket').onclick=pocketOn;bindPocket();bindHpv();$('#fullBtn').onclick=()=>setFull(!S.full);
@@ -4833,7 +4850,7 @@ function bind(){
   $('#rcX').onclick=()=>{rec.cardHidden=true;renderRec();if(rec.on)toast(rec.paused?'Tap the record button to see this again.':'Still recording. Tap the record button to see it again.',null,null,null,2600);};
   $('#measX').onclick=()=>{drawLeave();S.mapMode='view';S.meas=[];renderMapUI();};
   $('#zX').onclick=()=>{zoneCardHidden=true;renderZoneCard();};
-  $('#scX').onclick=()=>{S.mapMode='view';S.scent=null;renderMapData();renderMapUI();};
+  $('#scX').onclick=()=>{if(S.scent){S.scentKeep=true;S.mapMode='view';}else{S.mapMode='view';S.scentKeep=false;}renderMapData();renderMapUI();};
   $('#gX').onclick=()=>{gps.cardHidden=true;renderGps();};
   $('#pfX').onclick=()=>closeProfile();$('#pfRev').onclick=()=>pfReverse();$('#pfSave').onclick=pfSaveRoute;$('#pfInfo').onclick=()=>{if(PF&&PF.o.info)PF.o.info();};$('#pfFly').onclick=()=>{if(PF&&PF.o.id){const id=PF.o.id;closeProfile();flyOpen(id);}};
   {const c=$('#pfChart');let down=false;c.addEventListener('pointerdown',e=>{down=true;try{c.setPointerCapture(e.pointerId);}catch(x){}pfScrub(e);});c.addEventListener('pointermove',e=>{if(down)pfScrub(e);});['pointerup','pointercancel','lostpointercapture'].forEach(t=>c.addEventListener(t,()=>{down=false;}));}

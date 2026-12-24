@@ -5,7 +5,7 @@ A personal hunting app for New Zealand that runs in your phone's browser and can
 ## Getting around
 
 - **The map is the home screen.** It fills the screen, with a search bar at the top.
-- **The menu** (☰, top left) has the other sections: **Log**, **Diary**, **Stalk planner**, **Species** and **Calls**. It also has the map tools (Layers, Saved, Offline maps, Data downloads, Mates, Search) and **Settings**. Each section opens as a page; tap **‹ Map** at the top, or your phone's Back button, to return to the map.
+- **The menu** (☰, top left) has the other sections: **Log**, **Diary**, **Stalk planner**, **Species** and **Calls**. It also has the map tools (Layers, Saved, Offline maps, Data downloads, Mates, Search) and **Settings**. Each section opens as a page. Anything you open from the menu (a page, or Layers, Saved, Settings and so on) closes back to the menu: a page's back button says **‹ Menu**, and your phone's Back button does the same. Tap **Map** in the menu, or pick something to see on the map (a search result or a saved pin), to go straight to the map.
 - **The tools** run down the left side of the map, in groups: **Layers** and the base map; **Pin**, **Draw** and **Scent**; **Saved**, **Offline** and **Mates**; and **Full** (full screen). Tap a tool again, or **Done**, to turn it off. On a small screen, when a card is open, Saved, Offline and Mates step aside to make room; they're in the menu too.
 - **GPS** and **Record** are at the bottom left, above any card that's open.
 
@@ -58,7 +58,7 @@ A personal hunting app for New Zealand that runs in your phone's browser and can
 
 ## Updating
 
-Upload the changed files to the repository (**Add file → Upload files**), then open the app with reception. Versions 1.4 to 2.0 change `index.html`, `sw.js` and `README.md`. Version 1.9 also adds `maplibre-gl.js`, `maplibre-gl.css` and `MAPLIBRE-LICENSE.txt`, which Fly in 3D needs. (Version 1.3 added `leaflet-rotate.js` and `LEAFLET-ROTATE-LICENSE.txt` and changed the icons, so upload those too if you skipped 1.3.)
+Upload the changed files to the repository (**Add file → Upload files**), then open the app with reception. Versions 1.4 to 2.0.1 change `index.html`, `sw.js` and `README.md`. Version 1.9 also adds `maplibre-gl.js`, `maplibre-gl.css` and `MAPLIBRE-LICENSE.txt`, which Fly in 3D needs. (Version 1.3 added `leaflet-rotate.js` and `LEAFLET-ROTATE-LICENSE.txt` and changed the icons, so upload those too if you skipped 1.3.)
 
 An app already on your Home Screen keeps its old name and icon. To get the new ones, first export a backup (**Settings → Export backup**). Then remove the app, add it to the Home Screen again, and import the backup. Removing the app can delete what it has saved on the phone. The LINZ key isn't in the backup, so paste it in again.
 
@@ -142,7 +142,7 @@ An app already on your Home Screen keeps its old name and icon. To get the new o
 
 ## Wind and the scent check
 
-- Tap **Scent** on the map, then tap where you'll stand (or **From my position**). The orange cone shows where your scent drifts: downwind, away from where the wind comes from, so a north-westerly carries it to the south-east. Pins and log entries inside the cone are listed.
+- Tap **Scent** on the map, then tap where you'll stand (or **From my position**). The orange cone shows where your scent drifts: downwind, away from where the wind comes from, so a north-westerly carries it to the south-east. Pins and log entries inside the cone are listed. Close the scent card with **×** and the cone stays on the map while you carry on: a chip at the top says what it reaches. Tap the chip to bring the card back, or its **×** to remove the cone. Tapping **Scent** again, or **Done**, turns the scent check off.
 - The wind arrows, deer zones, the scent check and the shot range all use the same wind: the forecast for the time the map is set to. If you set the wind by hand in the Stalk planner (say, the wind you can feel), the map uses that instead for the next 3 hours, as long as the map shows the present. **Fill in the wind from the forecast** goes back to the forecast. With no forecast (no reception), the map uses the Stalk planner's wind.
 - Zoomed in with the LINZ key, the cone follows the air at the spot where you'll stand, the same as the arrows there: turned along valleys, carried by thermals when the wind is light, and wider where an eddy is likely behind a ridge.
 - Before version 1.9.1 the scent check always used the Stalk planner's wind while the arrows used the forecast, so the cone could point the opposite way to the arrows.
