@@ -27,6 +27,7 @@ A personal hunting app for New Zealand that runs in your phone's browser and can
   - Quick switches at the top of **Layers** turn hunting areas, huts and tracks, streams, wind, deer zones, sun and shade, and the grid on and off.
   - A blue NZTM grid like NZ Topo's, labelled and spaced to suit the zoom (100 m to 100 km), on any base map. A crosshair in the middle shows its grid coordinates and height.
   - A satellite button for GPS: tap it to turn GPS on or off. Grey is off, flashing amber is searching, green is a good fix (within 20 m), amber is fair (20 to 50 m) and red is weak or blocked. The number under it is the accuracy in metres.
+  - The blue arrow on your position shows which way the phone is pointing, from its compass, turned to true north on the map. It follows the phone as you turn, whether it's flat or held up in front of you. With no compass (or if motion access is refused) it shows the way you're walking instead. If the GPS card says the compass is unsure, wave the phone in a figure of eight.
   - DOC huts, campsites, tracks, hunting areas (shaded by permit status) and conservation land from DOC's open data. A key at the top shows how many hunting areas are in view; tap it for the list.
   - Tap a DOC track or one of your tracks for its elevation and distance profile, with your GPS position on the slope.
   - Your recorded and imported tracks all look the same, and so do your pins, each with a symbol for its type. Change the colour, line, width and symbols in **Colours and styles**, or give one track, pin or area its own.
@@ -58,7 +59,7 @@ A personal hunting app for New Zealand that runs in your phone's browser and can
 
 ## Updating
 
-Upload the changed files to the repository (**Add file → Upload files**), then open the app with reception. Versions 1.4 to 2.0.1 change `index.html`, `sw.js` and `README.md`. Version 1.9 also adds `maplibre-gl.js`, `maplibre-gl.css` and `MAPLIBRE-LICENSE.txt`, which Fly in 3D needs. (Version 1.3 added `leaflet-rotate.js` and `LEAFLET-ROTATE-LICENSE.txt` and changed the icons, so upload those too if you skipped 1.3.)
+Upload the changed files to the repository (**Add file → Upload files**), then open the app with reception. Versions 1.4 to 2.0.2 change `index.html`, `sw.js` and `README.md`. Version 1.9 also adds `maplibre-gl.js`, `maplibre-gl.css` and `MAPLIBRE-LICENSE.txt`, which Fly in 3D needs. (Version 1.3 added `leaflet-rotate.js` and `LEAFLET-ROTATE-LICENSE.txt` and changed the icons, so upload those too if you skipped 1.3.)
 
 An app already on your Home Screen keeps its old name and icon. To get the new ones, first export a backup (**Settings → Export backup**). Then remove the app, add it to the Home Screen again, and import the backup. Removing the app can delete what it has saved on the phone. The LINZ key isn't in the backup, so paste it in again.
 

@@ -290,7 +290,7 @@ body.flying{overflow:hidden}
 .pinicon{background:none;border:0}.pinicon i{display:block;width:18px;height:18px;margin:2px;border-radius:50%;background:var(--c);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.55)}
 .pinicon span{position:absolute;left:24px;top:2px;white-space:nowrap;font:600 13px/1.1 Barlow,sans-serif;color:#111;background:rgba(255,255,255,.9);padding:2px 6px;border-radius:6px;pointer-events:none}
 .pinicon.hot i{outline:3px solid #ff5a1f;outline-offset:2px}
-.meicon{background:none;border:0}.meicon svg{width:44px;height:44px;overflow:visible}.meicon .dir{fill:#2b7bb9;opacity:.9;transform-origin:22px 22px;transition:transform .2s}.meicon circle{fill:#2b7bb9;stroke:#fff;stroke-width:3}
+.meicon{background:none;border:0}.meicon svg{width:44px;height:44px;overflow:visible}.meicon .dir{fill:#2b7bb9;opacity:.9;transform-origin:22px 22px;will-change:transform}.meicon circle{fill:#2b7bb9;stroke:#fff;stroke-width:3}
 .leaflet-container{font:14px Barlow,system-ui,sans-serif}.leaflet-control-attribution{font-size:11px}
 .leaflet-control-scale{margin-bottom:28px!important}
 .plist li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.plist li:last-child{border:0}.plist i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--c)}
@@ -719,7 +719,7 @@ body.fullmap .mside{top:6px}
 <script>
 {
 'use strict';
-const APP_VERSION='2.0.1';
+const APP_VERSION='2.0.2';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -1275,12 +1275,12 @@ function gpsStart(){
   gps.on=true;gps.err='';gps.follow=true;gps.cardHidden=false;
   gps.watch=navigator.geolocation.watchPosition(onFix,onFixErr,{enableHighAccuracy:true,maximumAge:3000,timeout:30000});
   clearInterval(gps.qt);gps.qt=setInterval(()=>{if(gps.on)renderSat();},5000);
-  try{const D=window.DeviceOrientationEvent;if(D&&typeof D.requestPermission==='function')D.requestPermission().then(s=>{if(s==='granted')addCompass();}).catch(()=>{});else addCompass();}catch(e){}
+  compassAsk();
   renderGps();
 }
 function gpsStop(){clearInterval(gps.qt);clearTimeout(gps.kickT);if(rec.on&&!rec.paused){recPause();toast('Recording paused because GPS is off.');}if(gps.watch!=null)navigator.geolocation.clearWatch(gps.watch);gps.watch=null;gps.on=false;if(meMarker){meMarker.remove();meMarker=null;}if(accCircle){accCircle.remove();accCircle=null;}renderGps();}
 let hdT=0;
-function addCompass(){if(gps.compassOn)return;gps.compassOn=true;const h=e=>{let hd=null;if(typeof e.webkitCompassHeading==='number'&&!isNaN(e.webkitCompassHeading))hd=e.webkitCompassHeading;else if(e.absolute&&typeof e.alpha==='number')hd=360-e.alpha;if(hd==null||!gps.on)return;const so=(screen.orientation&&screen.orientation.angle)||0;gps.compass=norm(hd+so+decl(gps.fix&&gps.fix.lat));gps.compassAt=Date.now();const now=performance.now();if(now-hdT>250){hdT=now;renderGps();}};addEventListener('deviceorientationabsolute',h,true);addEventListener('deviceorientation',h,true);}
+function addCompass(){if(gps.compassOn)return;gps.compassOn=true;const h=e=>{if(!gps.on)return;if(e.type==='deviceorientationabsolute')HD.abs=true;else if(HD.abs&&typeof e.webkitCompassHeading!=='number')return;const hd=hdFromEvent(e);if(hd==null)return;const so=(screen.orientation&&screen.orientation.angle)||(typeof window.orientation==='number'?window.orientation:0)||0;gps.compass=norm(hd+so+decl(gps.fix&&gps.fix.lat));gps.compassAt=Date.now();HD.raw=gps.compass;if(!HD.raf)HD.raf=requestAnimationFrame(hdTick);const now=performance.now();if(now-hdT>500){hdT=now;renderGps();}};addEventListener('deviceorientationabsolute',h,true);addEventListener('deviceorientation',h,true);}
 function onFix(p){
   const c=p.coords,f={lat:c.latitude,lng:c.longitude,acc:c.accuracy,alt:c.altitude,speed:c.speed,heading:c.heading,t:p.timestamp||Date.now()};
   gps.err='';gps.fix=f;{const now=Date.now();if(rec.on&&!rec.paused&&gps.fixAt&&now-gps.fixAt>45000)rec.gapNext=true;gps.fixAt=now;}
@@ -1297,7 +1297,7 @@ function onFix(p){
 function fixToMap(f){if(!map)return;const ll=[f.lat,f.lng];
     if(!meMarker)meMarker=L.marker(ll,{icon:L.divIcon({className:'meicon',html:'<svg viewBox="0 0 44 44"><path class="dir" d="M22 2 L30 18 L22 14 L14 18 Z"/><circle cx="22" cy="22" r="8"/></svg>',iconSize:[44,44],iconAnchor:[22,22]}),interactive:false,zIndexOffset:1000}).addTo(map);else meMarker.setLatLng(ll);
     if(!accCircle)accCircle=L.circle(ll,{radius:f.acc,color:'#2b7bb9',weight:1,fillColor:'#2b7bb9',fillOpacity:.12,interactive:false}).addTo(map);else{accCircle.setLatLng(ll);accCircle.setRadius(f.acc);}
-    if(gps.follow)map.setView(ll,Math.max(map.getZoom(),14),{animate:true});}
+    if(gps.follow)map.setView(ll,Math.max(map.getZoom(),14),{animate:true});meArrow();}
 function onFixErr(e){
   if(e.code===1){gps.err="Location is blocked for Hunt Mate. Allow it in your phone's settings (on iPhone: Settings > Privacy & Security > Location Services > Safari Websites), then tap GPS again.";gpsStop();toast('GPS permission was refused.');}
   else if(e.code===2)gps.err="Can't get a GPS fix yet. Try somewhere with a clearer view of the sky.";
@@ -1306,7 +1306,7 @@ function onFixErr(e){
 }
 const fixWaiters=[];
 function getFix(){if(gps.fix&&Date.now()-gps.fix.t<60000)return Promise.resolve(gps.fix);gpsStart();return new Promise(res=>{fixWaiters.push(res);setTimeout(()=>{const i=fixWaiters.indexOf(res);if(i>=0){fixWaiters.splice(i,1);res(null);toast("Couldn't get a GPS fix in time.");}},30000);});}
-function direction(){const now=Date.now();if(gps.course!=null&&now-gps.courseAt<20000)return{deg:gps.course,src:'Walking'};if(gps.compass!=null&&now-gps.compassAt<4000)return{deg:gps.compass,src:'Facing'};return null;}
+function direction(){const now=Date.now();if(gps.compass!=null&&now-gps.compassAt<2500)return{deg:HD.sm!=null?HD.sm:gps.compass,src:'Facing'};if(gps.course!=null&&now-gps.courseAt<20000)return{deg:gps.course,src:'Walking'};return null;}
 function windRel(d){const w=S.prefs.plan;if(!d||+w.speed<1)return '';const rel=norm(w.wind-d.deg);
   if(rel<=45||rel>=315)return 'Wind in your face: your scent goes behind you.';if(rel>=135&&rel<=225)return 'Wind at your back: your scent goes ahead of you.';
   return rel<180?'Crosswind from your right: your scent drifts left.':'Crosswind from your left: your scent drifts right.';}
@@ -1320,11 +1320,9 @@ function renderGps(){
   renderSat();navRender();
   $('#centreBtn').hidden=!gps.on;
   const card=$('#gpsCard');card.hidden=(!gps.on&&!gps.err)||(!!gps.cardHidden&&!gps.err)||(!gps.err&&!!rvCur()&&!rvMin&&!S.placing)||(!gps.err&&xhOn());renderMatesBtn();
-  if(card.hidden)return;
+  meArrow();if(card.hidden)return;
   const f=gps.fix,d=direction();
-  $('#gArrow').style.transform=d?`rotate(${d.deg}deg)`:'';$('#gArrow').style.opacity=d?1:.35;
-  if(meMarker){const el=meMarker.getElement(),dir=el&&el.querySelector('.dir');if(dir){dir.style.transform=d?`rotate(${d.deg+bearingNow()}deg)`:'';dir.style.opacity=d?.9:0;}}
-  $('#gDir').textContent=!gps.on?'GPS is off':!f?(gps.err||'Waiting for GPS…'):d?`${d.src} ${dirOf(d.deg)} · ${Math.round(d.deg)}°`:'Start walking to see your direction';
+  $('#gDir').textContent=!gps.on?'GPS is off':!f?(gps.err||'Waiting for GPS…'):d?`${d.src} ${dirOf(d.deg)} · ${Math.round(d.deg)}°${d.src==='Facing'&&HD.acc!=null&&(HD.acc<0||HD.acc>25)?' (compass unsure: wave the phone in a figure of eight)':''}`:gps.compassNo?'Compass access was refused. Close Hunt Mate, reopen it, tap GPS and allow motion and orientation.':'Start walking to see your direction';
   $('#gSpd').textContent=[f&&f.speed!=null&&f.speed>=0?`${(f.speed*3.6).toFixed(1)} km/h`:'',rec.on&&gps.dist?`${fmtDist(gps.dist)} recorded`:''].filter(Boolean).join(' · ');
   if(f){const [E,N]=nztm(f.lat,f.lng),q=gpsQual();$('#gCo').textContent=`${q.k==='good'?'Good fix':q.k==='fair'?'Fair fix':q.k==='poor'?'Weak fix':'Signal lost'} · E ${Math.round(E)} N ${Math.round(N)} · grid ref ${gridRef(E,N)} · ±${Math.round(f.acc)} m${f.alt!=null?` · ${Math.round(f.alt)} m high`:''}`;}else $('#gCo').textContent=gps.err&&!gps.on?gps.err:'';
   $('#gWind').textContent=windRel(d);
@@ -4819,6 +4817,39 @@ function scentChipRender(){const ch=$('#scentChip');if(!ch)return;const on=!!(S.
   $('#scentChipGo').setAttribute('aria-label','Scent cone: show its details');}
 function bindScentChip(){$('#scentChipGo').onclick=()=>{S.scentKeep=false;S.mapMode='scent';ensureZoneWx();renderMapData();renderMapUI();};
   $('#scentChipX').onclick=()=>{S.scentKeep=false;S.scent=null;renderMapData();renderMapUI();};}
+
+
+/* ======================= 2.0.2: a position arrow that follows the phone ======================= */
+/* Before 2.0.2 the arrow showed the walking direction whenever you'd walked in the last 20 seconds (worked out every 12 m),
+   was redrawn only four times a second, and stopped moving altogether while the GPS card was closed. Now it follows the
+   compass at the screen's frame rate, smoothed over about a tenth of a second, and falls back to the walking direction
+   only when there's no compass. */
+const HD={raw:null,sm:null,acc:null,raf:0,tick:0,abs:false,armed:false,rot:false};
+/* magnetic heading of where the phone points, from one reading. iPhone gives it (tilt-compensated). On Android it's worked
+   out from the phone's attitude: the way the top edge points while the phone is flat or tilted up to 50°, the way the back
+   points once it's held up past 75° (where the top edge points at the sky), blended in between */
+function hdFromEvent(e){
+  if(typeof e.webkitCompassHeading==='number'&&!isNaN(e.webkitCompassHeading)){HD.acc=typeof e.webkitCompassAccuracy==='number'?e.webkitCompassAccuracy:null;return e.webkitCompassHeading;}
+  if(!e.absolute||typeof e.alpha!=='number'||isNaN(e.alpha))return null;HD.acc=null;
+  const r=Math.PI/180,bt=+e.beta||0,a=e.alpha*r,b=bt*r,g=(+e.gamma||0)*r,cA=Math.cos(a),sA=Math.sin(a),sB=Math.sin(b),cG=Math.cos(g),sG=Math.sin(g);
+  const kE=-cA*sG-sA*sB*cG,kN=-sA*sG+cA*sB*cG,kl=Math.hypot(kE,kN),x=Math.min(1,Math.max(0,(bt-50)/25)),w=x*x*(3-2*x);
+  let E=-sA*(1-w),N=cA*(1-w);if(w>0&&kl>1e-3){E+=kE/kl*w;N+=kN/kl*w;}
+  return Math.hypot(E,N)<1e-3?null:norm(Math.atan2(E,N)/r);}
+/* smooth towards the latest reading, the short way round */
+function hdTick(now){HD.raf=0;if(HD.raw==null)return;const dt=HD.tick?Math.min(.1,Math.max(0,(now-HD.tick)/1000)):.1;HD.tick=now;
+  if(HD.sm==null)HD.sm=HD.raw;else{const d=((HD.raw-HD.sm)%360+540)%360-180;HD.sm=norm(HD.sm+d*(1-Math.exp(-dt/.09)));if(Math.abs(d)>.4)HD.raf=requestAnimationFrame(hdTick);}
+  meArrow();}
+function meArrow(){if(map&&!HD.rot&&map.on){HD.rot=true;map.on('rotate',meArrow);}
+  const d=gps.on?direction():null;
+  if(meMarker){const el=meMarker.getElement(),dir=el&&el.querySelector('.dir');if(dir){if(d)dir.style.transform=`rotate(${(d.deg+bearingNow()).toFixed(1)}deg)`;dir.style.opacity=d?.9:0;}}
+  const ga=$('#gArrow');if(ga&&!$('#gpsCard').hidden){if(d)ga.style.transform=`rotate(${d.deg.toFixed(1)}deg)`;ga.style.opacity=d?1:.35;}}
+/* iPhone only lets a page use the compass after asking during a tap. If GPS started some other way, ask again at the next tap */
+function compassAsk(){if(gps.compassOn)return;const D=window.DeviceOrientationEvent;if(!D)return;
+  if(typeof D.requestPermission!=='function'){addCompass();return;}
+  let p;try{p=D.requestPermission();}catch(e){p=Promise.reject(e);}
+  Promise.resolve(p).then(st=>{if(st==='granted'){gps.compassNo=false;addCompass();}else{gps.compassNo=true;renderGps();}}).catch(()=>{if(HD.armed)return;HD.armed=true;
+    const again=()=>{HD.armed=false;removeEventListener('click',again,true);removeEventListener('touchend',again,true);if(gps.on&&!gps.compassOn)compassAsk();};
+    addEventListener('click',again,true);addEventListener('touchend',again,true);});}
 
 function bind(){bindScentChip();
   bindMenu();
