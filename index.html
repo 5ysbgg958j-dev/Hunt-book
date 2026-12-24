@@ -159,8 +159,9 @@ body.flying{overflow:hidden}
 .status{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:15px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 </style>
 <header class="top" id="top">
-  <h1><svg class="logo" viewBox="70 50 372 400" aria-hidden="true"><g fill="none" stroke="#fff" stroke-linecap="round"><path d="M223.2 217.4C189.7 174.5 132.8 151.1 145.2 80.9" stroke-width="23"/><path d="M205.7 198L155.8 193.4" stroke-width="19"/><path d="M173.3 166.4L182.6 104" stroke-width="20"/><path d="M146.1 121.1L172.6 72.8" stroke-width="19"/><path d="M288.8 217.4C322.3 174.5 379.2 151.1 366.8 80.9" stroke-width="23"/><path d="M306.3 198L356.2 193.4" stroke-width="19"/><path d="M338.7 166.4L329.4 104" stroke-width="20"/><path d="M365.9 121.1L339.4 72.8" stroke-width="19"/></g><path d="M256 440L186.9 308.2A78 78 0 1 1 325.1 308.2Z" fill="#ff5a1f"/><circle cx="256" cy="272" r="31.2" fill="#1b3828"/></svg><span>Hunt Mate</span></h1>
-  <button class="iconbtn" id="settingsBtn" type="button" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  <button type="button" class="pgback" id="pgBack" aria-label="Back to the map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Map</span></button>
+  <h1 id="pgTitle">Hunt Mate</h1>
+  <div class="tright"><button type="button" class="iconbtn" id="pgMenu" aria-label="Menu" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 </header>
 
 <main>
@@ -320,37 +321,46 @@ body.flying{overflow:hidden}
 #zTitle{font-size:19px}#zStory{font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 </style>
 <div id="map" role="application" aria-label="Map"></div>
-<div class="mfloat mmodes">
-  <div class="seg" id="mapModes" role="group" aria-label="Map mode"><button type="button" data-mode="view" aria-pressed="true">View</button><button type="button" data-mode="pin">Pin</button><button type="button" data-mode="measure">Draw</button><button type="button" data-mode="scent">Scent</button></div>
-  <div class="mhint" id="mapHint" hidden></div>
-  <div class="mleft">
-    <button type="button" class="mtool compass" id="compassBtn" aria-label="North is up"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="n" d="M12 2.5l3.8 9.5H8.2z"/><path class="s" d="M12 21.5l-3.8-9.5h7.6z"/></svg></button>
+<div class="mfloat mtopbar" id="mTopBar">
+  <button type="button" class="mtb" id="menuBtn" aria-label="Menu" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <button type="button" class="msearch" id="searchBtn" aria-label="Search for a place, pin or coordinates"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>Search places, pins or grid refs</span></button>
+</div>
+<div class="mfloat mside" id="mSide">
+  <div class="mgrp">
+    <button type="button" class="mtool" id="layersBtn" aria-label="Map layers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><span>Layers</span></button>
     <button type="button" class="basebtn" id="baseBtn" aria-label="Switch base map"><img alt="" crossorigin="anonymous" hidden><span>Aerial</span></button>
-    <div class="qtog" id="qTog" role="group" aria-label="Quick layers"></div>
   </div>
+  <div class="mgrp" id="mapModes" role="group" aria-label="Map tools">
+    <button type="button" class="mtool" data-mode="pin" aria-pressed="false" aria-label="Add a pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.4-6-10a6 6 0 0 1 12 0c0 4.6-6 10-6 10z"/><path d="M12 8v5.5M9.25 10.75h5.5"/></svg><span>Pin</span></button>
+    <button type="button" class="mtool" data-mode="measure" aria-pressed="false" aria-label="Draw lines and areas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18.5l4.5-7 4 3.5 5.5-9"/><circle cx="5" cy="18.5" r="1.7"/><circle cx="9.5" cy="11.5" r="1.7"/><circle cx="13.5" cy="15" r="1.7"/><circle cx="19" cy="6" r="1.7"/></svg><span>Draw</span></button>
+    <button type="button" class="mtool" data-mode="scent" aria-pressed="false" aria-label="Scent check"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.2"/><path d="M7.5 10.8L20 5.5M7.5 13.2L20 18.5"/><path d="M13 9.5c1 1.6 1 3.4 0 5M16.5 8c1.5 2.6 1.5 5.4 0 8"/></svg><span>Scent</span></button>
+  </div>
+  <div class="mgrp mmore">
+    <button type="button" class="mtool" id="savedBtn" aria-label="Saved pins, tracks and areas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Saved</span></button>
+    <button type="button" class="mtool" id="offBtn" aria-label="Offline maps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Offline</span></button>
+    <button type="button" class="mtool" id="matesBtn" aria-label="Mates"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.8 14.1c2.3.2 4.1 1.7 4.7 4.5"/></svg><span>Mates</span></button>
+  </div>
+  <div class="mgrp mgfs"><button type="button" class="mtool fsbtn" id="fullBtn" aria-label="Full-screen map" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>Full</span></button></div>
 </div>
-<div class="mfloat mtools">
-  <button type="button" class="mtool" id="searchBtn" aria-label="Search for a place or coordinates"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
-  <button type="button" class="mtool" id="layersBtn" aria-label="Map layers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>
-  <button type="button" class="mtool" id="savedBtn" aria-label="Saved pins and tracks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
-  <button type="button" class="mtool" id="offBtn" aria-label="Offline maps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button>
-  <button type="button" class="mtool" id="matesBtn" aria-label="Mates"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.8 14.1c2.3.2 4.1 1.7 4.7 4.5"/></svg></button>
+<button type="button" class="mfloat mtool compass" id="compassBtn" aria-label="North is up" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="n" d="M12 2.5l3.8 9.5H8.2z"/><path class="s" d="M12 21.5l-3.8-9.5h7.6z"/></svg></button>
+<div class="mfloat mnotes" id="mNotes">
+  <div class="newtip" id="newTip" hidden><button type="button" id="newTipGo">New layout: Log, Diary, Stalk planner, Species and Calls are in the menu ☰</button><button type="button" class="cx" id="newTipX" aria-label="Hide this tip">×</button></div>
+  <div class="mhint" id="mapHint" hidden></div>
+<div class="hleg" id="huntLeg" hidden><button type="button" class="hlb" id="huntLegBtn" aria-label="Hunting areas in view"><span class="hlc"></span><span class="hlk"></span></button><button type="button" class="cx" id="huntLegX" aria-label="Hide the key">×</button></div>
+  <div class="offchip" id="offChip" hidden>Offline</div>
+  <div class="offchip" id="dlChip" hidden></div>
 </div>
-<div class="mfloat hleg" id="huntLeg" hidden><button type="button" class="hlb" id="huntLegBtn" aria-label="Hunting areas in view"><span class="hlc"></span><span class="hlk"></span></button><button type="button" class="cx" id="huntLegX" aria-label="Hide the key">×</button></div>
 <div class="gridread" id="gridRead" hidden></div>
 <div class="xhair" id="xhair" hidden><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 4v13M22 27v13M4 22h13M27 22h13"/><circle cx="22" cy="22" r="2.5"/></svg></div>
-<div class="mfloat offchip" id="offChip" hidden>Offline</div>
-<div class="mfloat offchip" id="dlChip" hidden></div>
 <div class="mfloat mbottom">
   <div class="mrow xhrow" id="xhRow" hidden>
     <button type="button" class="xhadd" id="xhAdd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span id="xhAddTx">Add here</span></button>
     <button type="button" class="mtool xhsnap" id="xhSnap" aria-pressed="true" aria-label="Snap to nearby pins, huts, tracks and corners"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v8.5a6 6 0 0 0 12 0V3.5h-4V12a2 2 0 0 1-4 0V3.5z"/><path d="M6 7.5h4M14 7.5h4"/></svg></button>
   </div>
-  <div class="mrow">
-    <button type="button" class="mtool fsbtn" id="fullBtn" aria-label="Full-screen map" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
-    <button type="button" class="mtool rec" id="recBtn" aria-label="Record your route"><i></i></button>
-    <button type="button" class="mtool" id="centreBtn" aria-label="Centre on me" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+  <div class="mrow mbtns">
     <button type="button" class="mtool satbtn sat-off" id="gpsBtn" aria-label="GPS is off. Tap to turn it on." aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(45 14.5 9.5)"><rect x="12.5" y="7" width="4" height="5" rx="1"/><rect x="6.4" y="8" width="4.6" height="3" rx=".6"/><rect x="18" y="8" width="4.6" height="3" rx=".6"/><path d="M11 9.5h1.5M16.5 9.5H18"/></g><path class="sw1" d="M6.2 13.6a4.3 4.3 0 0 0 4.3 4.3"/><path class="sw2" d="M2.6 13.6a7.9 7.9 0 0 0 7.9 7.9"/><path class="sx" d="M3.5 3.5l17 17"/></svg><b class="sacc"></b></button>
+    <button type="button" class="mtool" id="centreBtn" aria-label="Centre on me" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><b class="rlab">Centre</b></button>
+    <button type="button" class="mtool rec" id="recBtn" aria-label="Record your route"><i></i><b class="rlab">Record</b></button>
   </div>
   <div class="mcard navcard" id="navCard" hidden>
     <button type="button" class="cx" id="navX" aria-label="Stop going there">×</button>
@@ -453,7 +463,7 @@ body.flying{overflow:hidden}
   <div class="dialwrap"><svg id="dial" viewBox="-122 -122 244 244" role="img" aria-label="Wind dial. Tap the outer ring to set the wind direction."></svg></div>
   <div class="verdict"><p class="kicker" id="vWind">Wind from the north-west · 8 km/h</p><h3 id="vMain">Come in from the south-east, walking into the wind.</h3><p id="vScent">Your scent drifts to the south-east.</p><p class="thermnow" id="vTherm">Thermals now: rising</p></div>
 </div>
-<p class="hint">Tap the outer ring to set where the wind is coming from. Green is where to approach the deer from. The map's scent check uses this wind too.</p>
+<p class="hint">Tap the outer ring to set where the wind is coming from. Green is where to approach the deer from. For 3 hours after you set it, the map's wind arrows, scent check and shot range use this wind too; after that they go back to the forecast.</p>
 <div class="card controls">
   <div><button type="button" class="btn small ghost" id="fcBtn">Fill in the wind from the forecast</button><p class="hint" id="fcLine" style="margin:6px 0 0"></p></div>
   <label><span class="lv">Wind speed <span id="spdVal">8 km/h</span></span><input type="range" id="spd" min="0" max="60" step="1" value="8"></label>
@@ -598,14 +608,13 @@ body.fullmap .fsbtn{background:var(--bush);color:var(--on)}
 .cmeta{font-size:14px;color:var(--mute)}.cfind{font-size:14.5px;margin:0 0 6px}.cbtns .btn:disabled{opacity:.4}
 @media (max-height:720px){.qbtn{width:36px;height:36px;border-radius:11px}.qbtn svg{width:20px;height:20px}.qtog{gap:5px}}
 </style>
-<nav class="tabs" id="nav" aria-label="Sections">
-  <button type="button" data-go="log" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6z"/><path d="M6 3v18M10 8h6M10 12h6M10 16h4"/></svg>Log</button>
-  <button type="button" data-go="diary"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h3M8 17h6"/></svg>Diary</button>
-  <button type="button" data-go="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.4-6-10a6 6 0 0 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>Map</button>
-  <button type="button" data-go="stalk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Stalk</button>
-  <button type="button" data-go="species"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-7M12 14c-3 0-5-2-5-5V4M7 8L4 6M12 14c3 0 5-2 5-5V4M17 8l3-2M9.3 11.6L6.5 13M14.7 11.6l2.8 1.4"/></svg>Species</button>
-  <button type="button" data-go="calls"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>Calls</button>
-</nav>
+<div id="menu" class="menu" hidden><div class="mscrim" data-mclose></div><nav class="mpanel" aria-label="Menu">
+  <div class="mphead"><span class="mplogo"><svg class="logo2" viewBox="70 50 372 400" aria-hidden="true"><g fill="none" stroke="#fff" stroke-linecap="round"><path d="M223.2 217.4C189.7 174.5 132.8 151.1 145.2 80.9" stroke-width="23"/><path d="M205.7 198L155.8 193.4" stroke-width="19"/><path d="M173.3 166.4L182.6 104" stroke-width="20"/><path d="M146.1 121.1L172.6 72.8" stroke-width="19"/><path d="M288.8 217.4C322.3 174.5 379.2 151.1 366.8 80.9" stroke-width="23"/><path d="M306.3 198L356.2 193.4" stroke-width="19"/><path d="M338.7 166.4L329.4 104" stroke-width="20"/><path d="M365.9 121.1L339.4 72.8" stroke-width="19"/></g><path d="M256 440L186.9 308.2A78 78 0 1 1 325.1 308.2Z" fill="#ff5a1f"/><circle cx="256" cy="272" r="31.2" fill="#1b3828"/></svg></span><b>Hunt Mate</b><button type="button" class="cx" data-mclose aria-label="Close the menu">×</button></div>
+  <div class="mgridm"><button type="button" data-go="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.4-6-10a6 6 0 0 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg><span>Map</span></button><button type="button" data-go="log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6z"/><path d="M6 3v18M10 8h6M10 12h6M10 16h4"/></svg><span>Log</span></button><button type="button" data-go="diary"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h3M8 17h6"/></svg><span>Diary</span></button><button type="button" data-go="stalk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Stalk planner</span></button><button type="button" data-go="species"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-7M12 14c-3 0-5-2-5-5V4M7 8L4 6M12 14c3 0 5-2 5-5V4M17 8l3-2M9.3 11.6L6.5 13M14.7 11.6l2.8 1.4"/></svg><span>Species</span></button><button type="button" data-go="calls"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Calls</span></button></div>
+  <p class="mplab">Map tools</p>
+  <div class="mgridm"><button type="button" data-mact="layers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><span>Layers</span></button><button type="button" data-mact="saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Saved</span></button><button type="button" data-mact="offline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Offline maps</span></button><button type="button" data-mact="downloads"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg><span>Data downloads</span></button><button type="button" data-mact="mates"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.8 14.1c2.3.2 4.1 1.7 4.7 4.5"/></svg><span>Mates</span></button><button type="button" data-mact="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>Search</span></button></div>
+  <button type="button" class="mpset" id="settingsBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Settings</span><small id="mpVer"></small></button>
+</nav></div>
 <div id="sheet" class="sheet" hidden><div class="scrim" data-close></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><div class="phead"><h3 id="sheetTitle"></h3><button type="button" class="x" data-close aria-label="Close">×</button></div><div id="sheetBody"></div></div></div>
 <div id="pocket" class="pocket" hidden role="dialog" aria-modal="true" aria-label="Pocket screen">
  <div class="pkbox" id="pkBox"><div class="pkclock" id="pkClock"></div><div class="pkrec"><span class="pkdot"></span><span id="pkTitle">Recording</span></div><div class="pkstats" id="pkStats"></div><div class="pknote" id="pkNote"></div><div class="pknav" id="pkNav" hidden><svg viewBox="0 0 48 48" id="pkNavAr" aria-hidden="true"><path d="M24 3l14 39-14-9-14 9z"/></svg><span id="pkNavTx"></span></div></div>
@@ -629,10 +638,82 @@ body.fullmap .fsbtn{background:var(--bush);color:var(--on)}
 
 <script src="leaflet.js"></script>
 <script src="leaflet-rotate.js"></script>
+<style>
+/* ======================= 2.0: map-first layout ======================= */
+:root{--ctl:46px}
+main{padding:6px 16px calc(40px + env(safe-area-inset-bottom))}
+.top{gap:4px;padding:6px 8px;min-height:56px;background:var(--card);color:var(--ink);border-bottom:1px solid var(--line)}
+.top h1{flex:1;display:block;font-size:22px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0}
+.pgback,.tright{flex:0 0 84px}
+.pgback{display:flex;align-items:center;gap:0;min-height:44px;padding:0 6px 0 0;border:0;border-radius:12px;background:none;color:var(--blaze);font-weight:600;font-size:17px}
+.pgback svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tright{display:flex;justify-content:flex-end}
+.top .iconbtn{border:1px solid var(--line);background:var(--card);color:var(--ink)}
+body.onmap #top{display:none}
+.tab>.pagetitle,.dhead>h2{display:none}.dhead{justify-content:flex-end}
+/* map: top bar */
+.mtopbar{left:10px;right:10px;top:10px;display:flex;gap:8px;pointer-events:none}.mtopbar>*{pointer-events:auto}
+.mtb{width:var(--ctl);height:var(--ctl);flex:none;border-radius:14px;border:0;background:var(--card);color:var(--ink);display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.22)}
+.mtb svg,.msearch svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.msearch{flex:1;height:var(--ctl);display:flex;align-items:center;gap:10px;padding:0 14px;border:0;border-radius:14px;background:var(--card);color:var(--mute);font-size:16px;text-align:left;box-shadow:0 2px 10px rgba(0,0,0,.22)}
+.msearch svg{color:var(--ink)}.msearch span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* map: one column of grouped tools down the left */
+.mside{left:4px;top:62px;display:flex;flex-direction:column;gap:10px;padding:4px 10px 10px 6px;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;pointer-events:none}.mside::-webkit-scrollbar{display:none}
+.mgrp{flex:none;display:flex;flex-direction:column;background:var(--card);border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.22);overflow:hidden;pointer-events:auto}
+.mside .mtool,.mside .basebtn{position:relative;width:var(--ctl);height:var(--ctl);flex:none;border:0;border-radius:0;box-shadow:none;background:none;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:2px 0 0}
+.mside .mgrp>*+*{border-top:1px solid var(--line)}
+.mside .mtool svg{width:21px;height:21px}
+.mside .mtool span{font:600 10px/1.15 Barlow,sans-serif;color:var(--mute)}
+.mside .mtool[aria-pressed=true]{background:var(--blaze);color:#fff}.mside .mtool[aria-pressed=true] span{color:#fff}
+.mside .basebtn{overflow:hidden;background:linear-gradient(135deg,#cfd8c4,#8fa48a);padding:0}
+.mside .basebtn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mside .basebtn span{position:absolute;left:0;right:0;bottom:0;font:700 10px/1.45 Barlow,sans-serif;background:rgba(0,0,0,.58);color:#fff;text-align:center}
+.mside .fsbtn{position:relative;right:auto;bottom:auto}
+.mside.squeeze .mmore,.mside.squeeze2 .mgfs{display:none}
+@media(min-width:700px){.msearch{flex:0 1 460px}}
+/* map: hints and chips beside the tools; the compass top right when the map is turned */
+.mnotes{top:66px;left:70px;right:64px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;pointer-events:none}
+.mnotes>*{pointer-events:auto;position:static!important;max-width:100%}
+.mnotes .hleg{top:auto;left:auto}
+.mnotes .offchip{left:auto;bottom:auto}
+#compassBtn{top:66px;right:10px;width:44px;height:44px;border-radius:50%;z-index:1001}
+/* map: GPS, centre and record bottom left, above any card */
+.mrow.mbtns{justify-content:flex-start}
+.mbtns .mtool{width:var(--ctl);height:var(--ctl);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:2px 0 0}
+.mbtns .mtool svg{width:22px;height:22px}.mbtns .rlab{font:600 10px/1.1 Barlow,sans-serif;color:var(--mute)}.mbtns .sacc{font:700 10px/1.1 Barlow,sans-serif;margin:0}.mbtns .mtool.rec i{width:16px;height:16px;margin:2px 0 1px}
+.leaflet-bottom.leaflet-right .leaflet-control-scale{margin:0 10px 4px 0!important}
+body.fullmap .mtopbar,body.fullmap .mside .mgrp:not(.mgfs),body.fullmap .mnotes,body.fullmap #compassBtn{display:none!important}
+body.fullmap .mside{top:6px}
+/* the menu */
+.menu{position:fixed;inset:0;z-index:2600}
+.mscrim{position:absolute;inset:0;background:rgba(10,16,12,.4)}
+.mpanel{position:absolute;left:10px;right:10px;top:10px;max-width:520px;margin:0 auto;max-height:calc(100% - 20px);overflow:auto;background:var(--card);color:var(--ink);border-radius:20px;padding:12px 14px 14px;box-shadow:0 12px 40px rgba(0,0,0,.35);animation:mdrop .16s ease-out}
+@keyframes mdrop{from{transform:translateY(-10px);opacity:0}to{transform:none;opacity:1}}
+.mphead{position:relative;display:flex;align-items:center;gap:10px;margin:0 0 12px;padding-right:44px;min-height:40px}
+.mphead b{font:700 25px/1 "Barlow Condensed",sans-serif}
+.mplogo{width:38px;height:38px;flex:none;border-radius:11px;background:var(--bush);display:grid;place-items:center}.mplogo svg{width:26px;height:28px}
+.mphead .cx{top:3px;right:0}
+.mgridm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mgridm button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:76px;padding:10px 4px 8px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font-weight:600;font-size:14px;line-height:1.15;text-align:center}
+.mgridm svg{width:26px;height:26px;fill:none;stroke:var(--blaze);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.mgridm button[aria-current=page]{border-color:var(--blaze);box-shadow:inset 0 0 0 1px var(--blaze)}
+.mplab{font:700 12.5px/1.2 Barlow,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:16px 2px 8px}
+.mpset{display:flex;align-items:center;gap:10px;width:100%;margin-top:14px;min-height:50px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font-weight:600;font-size:16px}
+.mpset svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mpset small{margin-left:auto;color:var(--mute);font-weight:500;font-size:13px}
+/* quick layers at the top of the Layers sheet */
+.qgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 4px}
+.qgrid .qbtn{width:auto;height:auto;min-height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 2px 6px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);box-shadow:none;font-size:12.5px;font-weight:600;line-height:1.1;text-align:center}
+.qgrid .qbtn svg{width:22px;height:22px}
+.qgrid .qbtn[aria-pressed=true]{background:var(--blaze);border-color:var(--blaze);color:#fff}
+.newtip{display:flex;align-items:center;gap:2px;background:var(--bush);color:var(--on);border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.25);padding:3px 5px 3px 0}
+#newTipGo{border:0;background:none;color:inherit;text-align:left;font-weight:600;font-size:14px;line-height:1.25;padding:6px 6px 6px 12px;min-height:40px}
+.newtip .cx{position:static;flex:none;background:transparent;color:inherit;border-color:rgba(255,255,255,.35)}
+</style>
 <script>
 {
 'use strict';
-const APP_VERSION='1.9.0';
+const APP_VERSION='2.0.0';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -824,12 +905,12 @@ function closeSheet(){$('#sheet').hidden=true;$('#sheetBody').innerHTML='';docum
 function confirmSheet(title,body,okLabel,onOk,danger){sheet(title,`<p>${esc(body)}</p><div class="foot"><button type="button" class="btn ghost" data-close>Cancel</button><button type="button" class="btn ${danger===false?'primary':'danger-fill'}" id="cfOk">${esc(okLabel)}</button></div>`);$('#cfOk').onclick=()=>{closeSheet();onOk();};}
 const opt=(arr,sel)=>arr.map(v=>`<option${v===sel?' selected':''}>${esc(v)}</option>`).join('');
 const segSet=(sel,v)=>$$(sel+' button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));
-function layout(){const t=$('#top').getBoundingClientRect().bottom,b=$('#nav').offsetHeight;document.documentElement.style.setProperty('--top',Math.max(0,Math.round(t))+'px');document.documentElement.style.setProperty('--bot',b+'px');if(map)map.invalidateSize();}
+function layout(){const onPage=S.tab&&S.tab!=='map',t=onPage?$('#top').getBoundingClientRect().bottom:0;document.documentElement.style.setProperty('--top',Math.max(0,Math.round(t))+'px');document.documentElement.style.setProperty('--bot','0px');if(map)map.invalidateSize();layoutSide();}
 
-function go(t){
-  if(!['log','diary','map','stalk','species','calls'].includes(t))t='log';if(t!=='map'&&S.full)setFull(false);
+function go(t){const prevTab=S.tab;closeMenu();
+  if(!['log','diary','map','stalk','species','calls'].includes(t))t='map';if(t!=='map'&&S.full)setFull(false);
   if(t!=='calls'&&typeof callStop==='function'){callStop();if(callRec&&callRec.mr.state!=='inactive')callRec.mr.stop();}
-  S.tab=t;$$('.tab').forEach(s=>s.hidden=s.dataset.tab!==t);
+  S.tab=t;$$('.tab').forEach(s=>s.hidden=s.dataset.tab!==t);{const pt=$('#pgTitle');if(pt)pt.textContent=PAGES[t]||'Hunt Mate';}
   $$('.tabs button').forEach(b=>b.dataset.go===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   document.body.classList.toggle('onmap',t==='map');$('#status').hidden=t==='map'||!$('#status').innerHTML;
   if(t==='map'){window.scrollTo(0,0);layout();initMap();if(map)setTimeout(()=>map.invalidateSize(),60);renderMapUI();renderZoneCard();renderHuntLegend();renderMatesBtn();}
@@ -839,7 +920,7 @@ function go(t){
   else window.scrollTo(0,0);
   if(t==='stalk'){if(!S.when)$('#when').value=toLocalInput(new Date());renderPlanner();rcRender();}
   if(t==='map'){navRender();rvRender();vsCard();}
-  if(location.hash.slice(1)!==t)history.replaceState(null,'','#'+t);
+  if(location.hash.slice(1)!==t){if(t!=='map'&&prevTab==='map')history.pushState({hmPage:1},'','#'+t);else history.replaceState(t!=='map'?history.state:null,'','#'+t);}if(t!=='map')window.scrollTo(0,0);
   renderRec();
 }
 
@@ -1009,7 +1090,7 @@ function initMap(){
   map=L.map('map',{zoomControl:false,minZoom:5,maxZoom:18,tap:true,...(rot?{rotate:true,bearing:v.b||0,touchRotate:!S.prefs.noRotate,rotateControl:false,shiftKeyRotate:true,pitchDrag:false,touchPitch:false,compassBearing:false,rotateThreshold:12}:{})}).setView([v.lat,v.lng],v.z);
   map.attributionControl.setPrefix(false);
   {const rp=map._rotatePane;for(const [n,zi] of [['docAreas',350],['water',380],['grid',390]]){const pn=map.createPane(n,rp||undefined);pn.style.zIndex=zi;pn.style.pointerEvents='none';}}
-  L.control.scale({imperial:false,position:'bottomleft',maxWidth:110}).addTo(map);
+  L.control.scale({imperial:false,position:'bottomright',maxWidth:110}).addTo(map);
   DV.canvas=L.canvas({padding:.5,tolerance:8});DV.canvasArea=L.canvas({pane:'docAreas',padding:.5});for(const k in OVER)DV.grp[k]=L.layerGroup([],{attribution:'DOC (CC BY 4.0)'});
   makeAidLayers();makeWindLayer();makeWaterLayer();makeGridLayer();
   pinLayer=L.layerGroup();entryLayer=L.layerGroup();savedLayer=L.layerGroup();huntLayer=L.layerGroup();areaLayer=L.layerGroup();coneLayer=L.layerGroup().addTo(map);
@@ -1018,7 +1099,7 @@ function initMap(){
   map.on('click',onMapClick);map.on('moveend',()=>{clearTimeout(LC.t);LC.t=setTimeout(lcUpdate,150);});map.on('dblclick zoomstart movestart',()=>clearTimeout(clickT));
   map.on('moveend',()=>{const c=map.getCenter();S.prefs.view={lat:+c.lat.toFixed(5),lng:+c.lng.toFixed(5),z:map.getZoom(),b:Math.round(bearingNow())};save();});
   map.on('dragstart',()=>{if(gps.follow){gps.follow=false;renderGps();}});
-  map.on('zoomend moveend',()=>{renderZoneCard();if(S.prefs.layers.zones||S.prefs.layers.wind)ensureZoneWx();dvSchedule();renderBaseBtn();measXhair();renderHuntLegend();});
+  map.on('zoomend moveend',()=>{renderZoneCard();if(S.prefs.layers.zones||S.prefs.layers.wind||S.mapMode==='scent')ensureZoneWx();dvSchedule();renderBaseBtn();measXhair();renderHuntLegend();});
   map.on('move',()=>{if(xhOn())xhMove();else if(gridXhOn())renderGridRead();});map.on('movestart',()=>{if(xhOn()){XH.hSeq++;return;}if(gridXhOn()){gridHSeq++;renderGridRead('');}});map.on('moveend',()=>{if(xhOn())xhEnd();else gridReadHeight();});
   map.on('rotate',()=>{renderCompass();renderGps();dvSchedule();clearTimeout(rotT);rotT=setTimeout(()=>{if(!map)return;S.prefs.view={...(S.prefs.view||{}),b:Math.round(bearingNow())};save();},400);});
   renderMapData();renderCompass();renderBaseBtn();renderMateMarkers();dvSchedule();renderQuick();renderMatesBtn();
@@ -1043,7 +1124,7 @@ function applyLayers(){
   for(const k in AIDS){if(!aidLayers[k])continue;aidLayers[k].setOpacity(op[k]??1);tog(aidLayers[k],!!L1[k]&&!!S.prefs.linzKey);}
   if(aidLayers.wind){aidLayers.wind.setOpacity(op.wind??1);tog(aidLayers.wind,!!L1.wind);}
   [['pins',pinLayer],['entries',entryLayer],['track',trackLine],['track',trackGaps],['saved',savedLayer],['hunts',huntLayer],['areas',areaLayer]].forEach(([k,ly])=>tog(ly,!!L1[k]));
-  rvDraw();heatDraw();polyDraw();lcUpdate();if(LC.grp)lcRestyle();renderMateMarkers();renderZoneCard();if(L1.zones||L1.wind)ensureZoneWx();applyWater();applyGrid();renderQuick();renderHuntLegend();
+  rvDraw();heatDraw();polyDraw();lcUpdate();if(LC.grp)lcRestyle();renderMateMarkers();renderZoneCard();if(L1.zones||L1.wind||S.mapMode==='scent')ensureZoneWx();applyWater();applyGrid();renderQuick();renderHuntLegend();
 }
 /* in Measure or Scent mode, or while placing something, tapping a marker or line counts as tapping the map there */
 function modeTap(ev){if(S.placing||S.mapMode==='measure'||S.mapMode==='scent'||(S.mapMode==='pin'&&!S.prefs.xhTap)){if(ev&&ev.latlng)onMapClick({latlng:ev.latlng});return true;}return false;}
@@ -1071,8 +1152,8 @@ function renderMapUI(){
   const h=$('#mapHint');
   const tw=S.prefs.xhTap?'Tap the map':'Put the crosshair';
   if(S.placing){h.hidden=false;h.className='mhint place';h.innerHTML=`${tw} where ${S.placing.kind==='rvani'?'the animal was standing':S.placing.kind==='entry'?'it was':'it goes'}. <button type="button" class="linkbtn" id="cancelPlace">Cancel</button>`;}
-  else if(S.mapMode==='pin'){h.hidden=false;h.className='mhint';h.textContent=S.prefs.xhTap?'Tap the map to drop a pin.':'Put the crosshair where the pin goes.';}
-  else if(S.mapMode==='scent'&&!S.scent){h.hidden=false;h.className='mhint';h.textContent=`${tw} where you'll stand, or use your GPS position.`;}
+  else if(S.mapMode==='pin'){h.hidden=false;h.className='mhint';h.innerHTML=esc(S.prefs.xhTap?'Tap the map to drop a pin.':'Put the crosshair where the pin goes.')+' <button type="button" class="linkbtn" id="modeDone">Done</button>';}
+  else if(S.mapMode==='scent'&&!S.scent){h.hidden=false;h.className='mhint';h.innerHTML=esc(`${tw} where you'll stand, or use your GPS position.`)+' <button type="button" class="linkbtn" id="modeDone">Done</button>';}
   else h.hidden=true;
   $('#scentCard').hidden=S.mapMode!=='scent'||!!S.placing;
   if(S.mapMode!=='view'||S.placing)hideSpot();
@@ -1107,8 +1188,8 @@ function jsonp(url){return new Promise((res,rej)=>{const cb='hbcb'+Date.now()+Ma
 async function arcgis(url){try{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),10000);const r=await fetch(url,{signal:ctl.signal});clearTimeout(t);if(!r.ok)throw new Error('http');return await r.json();}catch(e){return await jsonp(url);}}
 /* scent cone */
 function cone(){
-  if(!S.scent||S.mapMode!=='scent')return null;const pl=S.prefs.plan,sp=+pl.speed;
-  return{at:S.scent,a:norm(pl.wind+180),half:sp<=6?35:sp<=15?25:18,L:S.prefs.coneM};
+  if(!S.scent||S.mapMode!=='scent')return null;const w=windNow(),r=scentLocal(S.scent,w),sp=r?r.spd:+w.kmh;
+  return{at:S.scent,a:r?r.to:norm(+w.from+180),half:r&&r.kind==='eddy'?60:r&&r.kind==='therm'?40:sp<=6?35:sp<=15?25:18,L:S.prefs.coneM,w,r};
 }
 function scentHits(){
   const c=cone(),set=new Set();if(!c)return set;
@@ -1117,16 +1198,15 @@ function scentHits(){
 }
 function renderCone(hot){
   if(!coneLayer)return;coneLayer.clearLayers();
-  const pl=S.prefs.plan;$('#scentWind').textContent=+pl.speed<1?'Calm air set on the Stalk tab: thermals decide where scent goes.':`Wind from the ${DNAME[dirOf(pl.wind)]} at ${pl.speed} km/h, set on the Stalk tab.`;
   $('#coneVal').textContent=fmtDist(S.prefs.coneM);$('#coneLen').value=S.prefs.coneM;
-  const c=cone();
+  const c=cone();$('#scentWind').textContent=scentWindText(c);
   if(!c){$('#scentTxt').textContent="Tap where you'll be standing.";return;}
   const ptsA=[[c.at.lat,c.at.lng]];for(let i=0;i<=16;i++){const q=dest(c.at,c.a-c.half+i*(2*c.half/16),c.L);ptsA.push([q.lat,q.lng]);}
   L.polygon(ptsA,{color:'#ff5a1f',weight:2,fillColor:'#ff5a1f',fillOpacity:.25,interactive:false}).addTo(coneLayer);
   L.circleMarker([c.at.lat,c.at.lng],{radius:7,color:'#16231a',weight:3,fillColor:'#fff',fillOpacity:1,interactive:false}).addTo(coneLayer);
   hot=hot||scentHits();
   const names=[...S.pins.filter(p=>hot.has(p.id)).map(p=>p.name||(PIN_TYPES[p.type]||PIN_TYPES.other).label),...S.entries.filter(e=>hot.has(e.id)).map(entryShort)];
-  $('#scentTxt').textContent=names.length?`Your scent would reach: ${names.join(', ')}.`:+pl.speed<1?'No wind set, so the cone is only a guide.':"Nothing you've marked sits in your scent cone.";
+  $('#scentTxt').textContent=names.length?`Your scent would reach: ${names.join(', ')}.`:"Nothing you've marked sits in your scent cone.";
 }
 /* pins */
 function openPin(p,at){
@@ -1154,7 +1234,7 @@ function openLayers(keepScroll){
   const thumb=set=>S.prefs.linzKey?`<img src="${esc(linzUrl(set).replace('{z}',12).replace('{x}',tx).replace('{y}',ty))}" crossorigin="anonymous" alt="">`:'<span class="ph"></span>';
   const SUB={bush:'Open ground, scrub and bush from LINZ\'s LiDAR surface model. Zoom in to see it.',feed:'What grows where and how good it is for feed, with slips and their dates, from the national land cover map. Tap the map for details.',polys:'Areas you drew or brought in. Tap the edge of one for its size.',recs:'Shot spots and the blood trail you marked',heat:'Your sightings and kills, grouped. Bigger circles, more deer',hunting:'Hunting blocks and their rules. Tap inside one for details.',pcl:'Land managed by DOC',tracks:'DOC tracks and routes. Tap one for its name.',huts:'DOC huts and bivvies. Tap one for details.',campsites:'DOC campsites. Tap one for details.',wind:'Arrows for the time on the map card, bent by the terrain when zoomed in',grid:'Blue NZTM grid with labels: 100 m to 100 km lines depending on zoom, on any base map',perennial:S.prefs.linzKey?'Streams likely to flow all year (estimated from catchment size). Tap one for details.':'Needs your LINZ key (Settings)',intermittent:S.prefs.linzKey?'Small streams that may dry up in summer (estimate)':'Needs your LINZ key (Settings)',water:S.prefs.linzKey?'Lakes, tarns, ponds, swamps, springs and waterfalls':'Needs your LINZ key (Settings)',mates:'Your hunting mates, when they share their position',hill:'Shaded relief from LINZ elevation data',slope:'Ground steeper than 25°',zones:'Rule-of-thumb guide. Pick the time on the map card.',shade:'Ground in shade at the time you pick',pins:'',entries:'Sightings, sign and kills with a location',hunts:'Places from your hunting diary',track:'The route you are recording',saved:'Tracks you have saved or imported',areas:'Outlines of areas saved for offline use'};
   const LEG=(items)=>`<div class="lop legend">${items.map(([t,col])=>`<span><i style="background:${col}"></i>${t}</span>`).join('')}</div>`;
-  sheet('Map layers',`<p class="lhd">Base map</p><div class="bases" id="baseSeg">${Object.entries(BASES).map(([k,b])=>`<button type="button" class="bcard" data-v="${k}" aria-pressed="${k===bk}">${thumb(b.set)}<span>${{topo:'Topo + grid',topoclean:'Topo',aerial:'Aerial'}[k]}</span></button>`).join('')}</div>${S.prefs.linzKey?'':'<p class="hint">Add your LINZ key in Settings to show these.</p>'}
+  sheet('Map layers',`<p class="lhd">Quick</p><div class="qgrid" id="qTog" role="group" aria-label="Quick layers"></div><p class="lhd">Base map</p><div class="bases" id="baseSeg">${Object.entries(BASES).map(([k,b])=>`<button type="button" class="bcard" data-v="${k}" aria-pressed="${k===bk}">${thumb(b.set)}<span>${{topo:'Topo + grid',topoclean:'Topo',aerial:'Aerial'}[k]}</span></button>`).join('')}</div>${S.prefs.linzKey?'':'<p class="hint">Add your LINZ key in Settings to show these.</p>'}
    <p class="lhd">Grid</p><div class="lgrp">${lrow('grid',{label:'NZTM grid',c:'#0062cc'},L1.grid,SUB.grid)}${L1.grid?`<div class="lop"><label class="check" style="margin:0"><input type="checkbox" id="gxChk"${S.prefs.gridXhair!==false?' checked':''}> Crosshair showing grid coordinates and height</label></div>`+(S.prefs.base==='topo'?'<p class="hint">The Topo + grid base map also has the printed Topo50 grid. Pick Topo for the blue grid on its own.</p>':''):''}</div>
    <p class="lhd">DOC layers</p><div class="lgrp">${Object.entries(OVER).map(([k,o])=>lrow(k,o,L1[k],SUB[k]+((S.prefs.cat||{})[k]?' Downloaded for offline use.':''),o.op)+(k==='hunting'&&L1.hunting?LEG([['Open to hunting','#e8590c'],['Roar block','#9c36b5'],['Gamebird','#4263eb'],['Restricted','#f08c00'],['Closed','#c92a2a']])+`<div class="lop"><label class="check" style="margin:0"><input type="checkbox" id="legChk"${S.prefs.huntLegend!==false?' checked':''}> Show the count and key on the map</label></div>`:k==='tracks'&&L1.tracks?LEG([['Track','#c2255c'],['Route: dashed','#c2255c']]):'')).join('')}</div>
    <p class="lhd">Streams and water</p><div class="lgrp">${lrow('perennial',WATER.perennial,L1.perennial,SUB.perennial)}${lrow('intermittent',WATER.intermittent,L1.intermittent,SUB.intermittent)}${L1.perennial||L1.intermittent?LEG([['Likely flows all year','#1864ab'],['May dry up: dashed','#228be6']])+`<div class="lop"><span>Dashed below</span><select id="flowHa" aria-label="Catchment size below which streams are drawn dashed">${FLOW_HA.map(v=>`<option value="${v}"${v===flowHa()?' selected':''}>${v} ha catchment</option>`).join('')}</select></div>`:''}${lrow('water',WATER.water,L1.water,SUB.water)}<div class="lrow"><button type="button" class="btn small ghost" id="waterInfo">How streams are sorted</button></div></div>
@@ -1163,7 +1243,7 @@ function openLayers(keepScroll){
    <p class="lhd">Downloaded data</p><div class="lgrp">${catLayerRows()}<div class="lrow"><span class="ltx"><b>Data downloads</b><small>Huts, tracks, hunting areas, 1080 drops, deer ranges, access points and more, saved for use without reception</small></span><button type="button" class="btn small ghost" id="catOpenBtn">Open</button></div></div>
    <p class="lhd">Offline maps</p><div class="lgrp"><div class="lrow"><span class="ltx"><b>${S.areas.length?`${S.areas.length} saved area${S.areas.length===1?'':'s'}`:'No saved areas yet'}</b><small>Save the areas you hunt so everything works without reception</small></span><button type="button" class="btn small ghost" id="offOpen">Manage</button></div></div>
    <p class="lhd">Go to an area</p><select id="goto"><option value="">Choose an area…</option>${PLACES.map(([nm],i)=>`<option value="${i}">${esc(nm)}</option>`).join('')}</select>`);
-  if(sc)$('.panel').scrollTop=sc;
+  renderQuick();if(sc)$('.panel').scrollTop=sc;
   $('#baseSeg').onclick=ev=>{const b=ev.target.closest('button[data-v]');if(!b)return;S.prefs.base=b.dataset.v;$$('#baseSeg .bcard').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));save();setBase();};
   $$('#sheetBody [data-l]').forEach(ch=>ch.onchange=()=>{S.prefs.layers[ch.dataset.l]=ch.checked;if(ch.checked&&['zones','shade','wind'].includes(ch.dataset.l))zoneCardHidden=false;save();applyLayers();if(ch.checked&&['perennial','intermittent','water'].includes(ch.dataset.l)&&!S.prefs.linzKey)toast('Streams and water need your LINZ key (Settings).');if(['zones','shade','slope'].includes(ch.dataset.l)&&ch.checked&&map&&map.getZoom()<ZMIN)toast('Zoom in closer to see this layer.');if(ch.dataset.l==='bush'&&ch.checked&&map&&map.getZoom()<13)toast('Zoom in closer to see bush height.');if(ch.dataset.l==='feed'&&ch.checked&&map&&map.getZoom()<11)toast('Zoom in closer to see Deer feed.');openLayers(true);});
   $$('#sheetBody [data-op]').forEach(r=>r.oninput=()=>{S.prefs.op[r.dataset.op]=+r.value/100;applyLayers();save();});
@@ -1229,7 +1309,7 @@ function gpsQual(){if(!gps.on)return gps.err?{k:'err',t:'GPS is off: '+gps.err}:
   if(!f||Date.now()-f.t>30000)return{k:'wait',t:f?'GPS signal lost, searching for satellites':'Searching for satellites'};
   const a=f.acc||9999;return a<=20?{k:'good',t:`Good GPS fix, within about ${Math.round(a)} m`}:a<=50?{k:'fair',t:`Fair GPS fix, within about ${Math.round(a)} m`}:{k:'poor',t:`Weak fix, within about ${Math.round(a)} m. The phone may not have satellites yet`};}
 function renderSat(){const b=$('#gpsBtn');if(!b)return;const q=gpsQual();b.className=`mtool satbtn sat-${q.k}`;b.setAttribute('aria-pressed',String(gps.on));b.setAttribute('aria-label',`${q.t}. Tap to turn GPS ${gps.on?'off':'on'}.`);b.title=q.t;
-  b.querySelector('.sacc').textContent=gps.on&&gps.fix&&q.k!=='wait'?`±${Math.round(gps.fix.acc)}`:'';}
+  b.querySelector('.sacc').textContent=gps.on&&gps.fix&&q.k!=='wait'?`±${Math.round(gps.fix.acc)}`:'GPS';}
 function renderGps(){
   renderSat();navRender();
   $('#centreBtn').hidden=!gps.on;
@@ -1361,7 +1441,7 @@ async function plannerForecast(){
   if(day>addD(todayYmd(),15)){toast('The forecast only goes about 16 days ahead.');return;}
   b.classList.add('busy');const h=await getAreaWx(ll.lat,ll.lng,day);b.classList.remove('busy');
   const i=when.getHours();if(!h||!h.wd||h.wd[i]==null||!h.ws){toast("Couldn't get the forecast for that time.");return;}
-  const p=S.prefs.plan;p.wind=norm(Math.round(h.wd[i]/22.5)*22.5);p.speed=Math.max(0,Math.min(60,Math.round(h.ws[i]||0)));if(h.cc&&h.cc[i]!=null)p.sky=h.cc[i]>=70?'cloud':'sun';save();applyPlanControls();renderPlanner();renderMapData();renderGps();
+  const p=S.prefs.plan;p.windBy='forecast';p.wind=norm(Math.round(h.wd[i]/22.5)*22.5);p.speed=Math.max(0,Math.min(60,Math.round(h.ws[i]||0)));if(h.cc&&h.cc[i]!=null)p.sky=h.cc[i]>=70?'cloud':'sun';save();applyPlanControls();renderPlanner();renderMapData();renderGps();renderZoneCard();redrawAids();
   const bits=[`wind from the ${DNAME[dirOf(h.wd[i])]} at ${Math.round(h.ws[i])} km/h${h.wg&&h.wg[i]!=null?`, gusts ${Math.round(h.wg[i])}`:''}`,h.t&&h.t[i]!=null?`${Math.round(h.t[i])}°C`:'',h.pp&&h.pp[i]!=null?`${h.pp[i]}% chance of rain`:'',h.v&&h.v[i]!=null?`visibility ${Math.max(1,Math.round(h.v[i]/1000))} km`:''].filter(Boolean);
   $('#fcLine').textContent=`Forecast for ${fTime(new Date(when.getFullYear(),when.getMonth(),when.getDate(),i))}: ${bits.join(', ')}. Open-Meteo model data.`;
 }
@@ -1932,7 +2012,7 @@ function nb(z,x,y){const n=2**z,a=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=
 function zoneData(z,x,y,needVec){const T=nb(z,x,y),n=2**z,ok=t=>t[2]>=0&&t[2]<n;
   return Promise.all([Promise.all(T.map(t=>ok(t)?getDem(...t):null)),needVec?Promise.all(T.map(t=>ok(t)?getVec(...t):null)):Array(9).fill(null)]).then(([d,v])=>({d,v}));}
 function zoneJob(kind,c,cv){return zoneData(c.z,c.x,c.y,kind==='zones').then(({d,v})=>new Promise(res=>{zq=zq.then(async()=>{
-  try{if(cv.parentNode&&d[4]){if(kind==='zones'&&!v[4])zoneNoVeg=true;else{const r=zoneCompute(c.z,c.x,c.y,d,v,kind,zoneWhen(),zoneWindNow(),null);cv.getContext('2d').putImageData(new ImageData(r.img,ZN,ZN),0,0);}}}catch(e){}
+  try{if(cv.parentNode&&d[4]){if(kind==='zones'&&!v[4])zoneNoVeg=true;else{const r=zoneCompute(c.z,c.x,c.y,d,v,kind,zoneWhen(),windHand()||zoneWindNow(),null);cv.getContext('2d').putImageData(new ImageData(r.img,ZN,ZN),0,0);}}}catch(e){}
   res();await new Promise(r2=>setTimeout(r2,0));});}));}
 /* distance (in grid cells) from every cell to the nearest cell whose mask equals val: two-pass chamfer */
 function dtx(mask,M,val){const INF=1e9,d=new Float32Array(M*M),D=1.4142;
@@ -2011,9 +2091,9 @@ function makeAidLayers(){
   aidLayers.slope=o('slope',3,15);aidLayers.shade=o('shade',3,ZMAX);aidLayers.zones=o('zones',4,ZMAX);makeBushLayer();}
 function zoneWhen(){const zt=S.zt||{},now=new Date(),base=zt.d?pYmd(zt.d):now,mins=zt.m!=null?zt.m:now.getHours()*60+now.getMinutes();return new Date(base.getFullYear(),base.getMonth(),base.getDate(),Math.floor(mins/60),mins%60);}
 function zoneWindNow(){const w=zoneWx;if(!w||!w.h)return null;const when=zoneWhen();if(w.day!==dayKey(when))return null;const i=when.getHours(),h=w.h,from=h.wd?h.wd[i]:null,kmh=h.ws?h.ws[i]:null;if(from==null||kmh==null)return null;return{from,kmh,gust:h.wg?h.wg[i]:null,fz:h.fz?h.fz[i]:null,cc:h.cc?h.cc[i]:null,code:h.c?h.c[i]:null};}
-async function ensureZoneWx(){if(!map||!(S.prefs.layers.zones||S.prefs.layers.wind))return;const c=map.getCenter(),day=dayKey(zoneWhen());
+async function ensureZoneWx(){if(!map||!(S.prefs.layers.zones||S.prefs.layers.wind||S.mapMode==='scent'))return;const c=map.getCenter(),day=dayKey(zoneWhen());
   if(zoneWx&&zoneWx.day===day&&dist(zoneWx,{lat:c.lat,lng:c.lng})<15000)return;if(zoneWxBusy||!navigator.onLine)return;zoneWxBusy=true;
-  try{const h=await getAreaWx(c.lat,c.lng,day);if(h){zoneWx={lat:c.lat,lng:c.lng,day,h};renderZoneCard();redrawAids();}}finally{zoneWxBusy=false;}}
+  try{const h=await getAreaWx(c.lat,c.lng,day);if(h){zoneWx={lat:c.lat,lng:c.lng,day,h};renderZoneCard();redrawAids();if(S.mapMode==='scent'&&S.scent)renderMapData();}}finally{zoneWxBusy=false;}}
 function redrawAids(which){clearTimeout(zoneRedrawT);zoneRedrawT=setTimeout(()=>{zoneNoVeg=false;for(const k in aidLayers)if((!which||which===k)&&k!=='slope'&&k!=='bush'&&map&&map.hasLayer(aidLayers[k]))aidLayers[k].redraw();},150);}
 const PH_LABEL={night:'at night',dawn:'around first light',day:'through the middle of the day',dusk:'around last light'};
 function zoneStory(ph,season,rut,full){
@@ -2031,14 +2111,14 @@ function renderZoneCard(){
   else if(map.getZoom()<ZMIN)story='Zoom in closer to see this layer (until the scale bar shows about 1 km).';
   else if(!S.prefs.linzKey)story='Add your LINZ key in Settings. This layer uses LINZ terrain and map data.';
   else{story=L1.zones?zoneStory(ph.phase,season,zRut(when),Math.abs(moonDay(when).phase-.5)<.085):sp.alt<=0?'The sun is down.':`Sun ${Math.round(sp.alt)}° up in the ${DNAME[dirOf(sp.az)]}. Darker ground is in shade.`;
-    const w=zoneWindNow();if(L1.zones&&w)story+=` Wind from the ${DNAME[dirOf(w.from)]} at ${Math.round(w.kmh)} km/h (forecast).`;
+    const w=windHand()||zoneWindNow();if(L1.zones&&w)story+=` Wind from the ${DNAME[dirOf(w.from)]} at ${Math.round(w.kmh)} km/h (${w.src==='hand'?'as you set it':'forecast'}).`;
     if(L1.zones&&L1.shade)story+=' Darker ground is in shade.';if(L1.zones&&zoneNoVeg)story+=' Bush data didn’t load for part of the map, so that part is blank.';if(L1.wind&&!L1.zones)story+=' '+windStory();}
   $('#zStory').textContent=story;}
 async function explainAt(ll){
   const L1=S.prefs.layers;if(!map||!(L1.zones||L1.shade||L1.slope)||map.getZoom()<ZMIN||!S.prefs.linzKey)return '';
   const z=Math.min(ZMAX,Math.max(ZMIN,map.getZoom())),n=2**z,fx=(ll.lng+180)/360*n,r=ll.lat*RAD,fy=(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n,x=Math.floor(fx),y=Math.floor(fy);
   const i=Math.min(ZN-1,Math.floor((fx-x)*ZN)),j=Math.min(ZN-1,Math.floor((fy-y)*ZN)),{d,v}=await zoneData(z,x,y,true);if(!d[4])return '';
-  const info=zoneCompute(z,x,y,d,v,'zones',zoneWhen(),zoneWindNow(),{i,j});info.haveVeg=!!v[4];return zoneExplainHTML(info);}
+  const info=zoneCompute(z,x,y,d,v,'zones',zoneWhen(),windHand()||zoneWindNow(),{i,j});info.haveVeg=!!v[4];return zoneExplainHTML(info);}
 function zoneExplainHTML(x){const f=x.f,m=x.m,c=x.ctx,L1=S.prefs.layers,tm=fTime(c.when);
   const ground=f.sea?'Sea, or outside the elevation data':!x.haveVeg?'Unknown (map data didn’t load)':f.v&8?'Water':f.v&1?`In bush or forest, ${fmtDist(f.dEdge)} from the edge`:f.v&2?`In scrub, ${fmtDist(f.dEdge)} from open ground`:f.v&4?'Scree, shingle or rock':f.v&16?'Swamp or wetland':`Open ground (grass, tussock or farmland)${f.dEdge<5000?`, ${fmtDist(f.dEdge)} from bush or scrub`:''}`;
   const slope=f.slope<4?'Flat ground':`${D8NAME[D8[Math.round(f.aspect/45)%8]]}-facing slope, ${Math.round(f.slope)}°`,terr=[f.bench?'a bench':'',f.tpi>6?'spur or ridge':f.tpi<-6?'gully or basin':''].filter(Boolean).join(', ');
@@ -2062,7 +2142,7 @@ function openZoneInfo(){sheet('How the hunting aids work',`<div class="setsec"><
   <li>Red deer habits summarised from Paul Rattray's book Secrets of the Reds: deer keep out of direct sun and feed on shaded faces, favour grassy gully heads ringed by bush, are seen less by day around the full moon and more in dull drizzly weather, shelter on lee faces near the tops in a gale, and roaring stags keep thick cover behind them facing open ground.</li></ul>
   <p>It can't see deer, local feed or hunting pressure, so use it to choose where to glass rather than as a promise. Tap the map in View mode to see why a spot scores the way it does.</p></div>
   <div class="setsec"><h4>Sun and shade</h4><p style="margin-top:0">Shows which ground is in shade at the time you pick (darker), including shadows cast by ridges. Handy for finding cool bedding faces in summer and warm faces in winter.</p></div>
-  <div class="setsec"><h4>Wind arrows</h4><p style="margin-top:0">Arrows point where the air is moving at the time you pick, from the Open-Meteo forecast for the area (or the wind on the Stalk tab when there's no forecast). Zoomed in, they're bent by the terrain from LINZ's elevation model:</p><ul class="advice">
+  <div class="setsec"><h4>Wind arrows</h4><p style="margin-top:0">Arrows point where the air is moving at the time you pick, from the Open-Meteo forecast for the area (or the wind in the Stalk planner when there's no forecast). Zoomed in, they're bent by the terrain from LINZ's elevation model:</p><ul class="advice">
   <li>Slower in gullies and on faces sheltered from the wind, faster on spurs and ridges.</li>
   <li>Turned along valleys and gullies.</li>
   <li>Purple swirls: likely eddies on steep lee faces just below a ridge in a fresh wind, where your scent can swirl back uphill.</li>
@@ -2325,7 +2405,7 @@ function measSave(){const P=S.meas;if(P.length<2)return;const def=`Route ${new D
 
 /* ---------- compass, rotation and base map button ---------- */
 const bearingNow=()=>map&&map.getBearing?map.getBearing():0;
-function renderCompass(){const b=bearingNow(),el=$('#compassBtn');if(!el)return;el.querySelector('svg').style.transform=`rotate(${b}deg)`;el.classList.toggle('turned',Math.abs(((b+180)%360+360)%360-180)>.5);el.setAttribute('aria-label',Math.abs(b)>.5?`Map turned ${Math.round(b)}°. Tap for north up.`:'North is up');}
+function renderCompass(){const b=bearingNow(),el=$('#compassBtn');if(!el)return;el.querySelector('svg').style.transform=`rotate(${b}deg)`;el.classList.toggle('turned',Math.abs(((b+180)%360+360)%360-180)>.5);el.hidden=!el.classList.contains('turned');el.setAttribute('aria-label',Math.abs(b)>.5?`Map turned ${Math.round(b)}°. Tap for north up.`:'North is up');}
 function northUp(){if(!map)return;if(!map.setBearing){toast('Map rotation needs the leaflet-rotate.js file. Upload it with the other files.');return;}const b=bearingNow();if(Math.abs(((b+180)%360+360)%360-180)<=.5){toast(S.prefs.noRotate?'North is up. Turn on map rotation in Settings to twist the map with two fingers.':'North is up. Twist two fingers on the map to turn it.');return;}map.setBearing(0,{animate:true,duration:.35});}
 const BASE_ORDER=['topo','aerial','topoclean'];
 const nextBase=()=>BASE_ORDER[(BASE_ORDER.indexOf(S.prefs.base)+1)%BASE_ORDER.length];
@@ -2367,7 +2447,7 @@ function openSaveTrack(){
     const t={id,name:$('#tsName').value.trim()||def,created:st,ended:gps.track[gps.track.length-1].t||Date.now(),pts:gps.track.map(p=>[p.lat,p.lng]),dist:Math.round(gps.dist),dur:recDur(),up:Math.round(rec.up),down:Math.round(rec.down),show:true,src:'rec'};{const gi=gapIdx(gps.track);if(gi.length)t.gaps=gi;}
     if(h&&hk&&hk.checked)t.hunt=h.id;S.tracks.push(t);S.prefs.layers.saved=true;closeSheet();recDiscard();save();applyLayers();renderMapData();toast('Track saved','Show',()=>openTrackItem(id));};}
 function renderRec(){renderPocket();const card=$('#recCard'),btn=$('#recBtn');if(!card)return;const show=rec.on&&(gps.track.length>0||!rec.paused);
-  btn.classList.toggle('on',rec.on&&!rec.paused);btn.classList.toggle('paused',rec.on&&rec.paused);btn.setAttribute('aria-label',rec.on?'Stop and save your track':'Record your route');
+  btn.classList.toggle('on',rec.on&&!rec.paused);btn.classList.toggle('paused',rec.on&&rec.paused);btn.setAttribute('aria-label',rec.on?'Stop and save your track':'Record your route');{const l=btn.querySelector('.rlab');if(l)l.textContent=rec.on?'Stop':'Record';}
   card.hidden=!show||S.tab!=='map'||!!rec.cardHidden||xhOn();clearInterval(rec.tick);rec.tick=null;if(card.hidden)return;
   $('#rcTitle').textContent=rec.paused?(rec.legacy?'Unsaved track from before':rec.resumeAsk?'Recording stopped when Hunt Mate closed':'Recording paused'):'Recording';$('#rcTitle').classList.toggle('live',!rec.paused);
   const upd=()=>{$('#rcStats').textContent=`${fmtDur(recDur())} · ${fmtDist(gps.dist)} · ↑ ${Math.round(rec.up)} m ↓ ${Math.round(rec.down)} m`;$('#rcNote').textContent=recNote();};upd();if(!rec.paused)rec.tick=setInterval(upd,15000);
@@ -2377,7 +2457,7 @@ function renderRec(){renderPocket();const card=$('#recCard'),btn=$('#recBtn');if
 /* ---------- wind arrows ---------- */
 /* Arrows show where the air is moving to at the time picked on the map card. Zoomed in (with a LINZ key) they're bent by the terrain:
    slowed in gullies and on lee faces, turned along valleys, and with thermal drift on slopes when the wind is light. A rule of thumb, not a measurement. */
-function windNow(){const w=zoneWindNow();if(w)return{...w,src:'forecast'};const p=S.prefs.plan;return{from:+p.wind,kmh:+p.speed,gust:null,src:'stalk'};}
+function windNow(){const hw=windHand();if(hw)return hw;const w=zoneWindNow();if(w)return{...w,src:'forecast'};const p=S.prefs.plan;return{from:+p.wind,kmh:+p.speed,gust:null,src:'stalk'};}
 function makeWindLayer(){const G=L.GridLayer.extend({createTile(c,done){const cv=document.createElement('canvas'),dpr=Math.min(2,window.devicePixelRatio||1);cv.width=cv.height=Math.round(256*dpr);cv.style.width=cv.style.height='256px';
     windTile(c,cv,dpr).then(()=>done(null,cv),()=>done(null,cv));return cv;}});
   aidLayers.wind=new G({minZoom:6,maxZoom:18,zIndex:6,updateWhenIdle:true,keepBuffer:1,className:'aid-wind'});}
@@ -2414,7 +2494,7 @@ function drawArrow(ctx,x,y,a,step){const s=Math.max(0,a.spd||0);ctx.save();ctx.t
   ctx.strokeStyle='rgba(20,28,24,.62)';ctx.lineWidth=5.6;ctx.beginPath();ctx.moveTo(0,Lh/2);ctx.lineTo(0,-Lh/2+6);ctx.stroke();ctx.lineWidth=3;ctx.stroke(head);
   ctx.strokeStyle=col;ctx.lineWidth=2.8;ctx.beginPath();ctx.moveTo(0,Lh/2);ctx.lineTo(0,-Lh/2+6);ctx.stroke();ctx.fillStyle=col;ctx.fill(head);ctx.restore();}
 function windStory(){const w=windNow(),z=map?map.getZoom():0;if(!w||!isFinite(w.from))return '';
-  let s=w.src==='forecast'?`${dirOf(w.from)} ${Math.round(w.kmh)} km/h${w.gust!=null&&w.gust>=w.kmh+10?`, gusts ${Math.round(w.gust)}`:''} (forecast).`:`No forecast, so arrows use the Stalk tab wind: ${dirOf(w.from)} ${Math.round(w.kmh)} km/h.`;
+  let s=w.src==='forecast'?`${dirOf(w.from)} ${Math.round(w.kmh)} km/h${w.gust!=null&&w.gust>=w.kmh+10?`, gusts ${Math.round(w.gust)}`:''} (forecast).`:w.src==='hand'?`Arrows use the wind you set in the Stalk planner: ${dirOf(w.from)} ${Math.round(w.kmh)} km/h.`:`No forecast, so arrows use the Stalk planner's wind: ${dirOf(w.from)} ${Math.round(w.kmh)} km/h.`;
   s+=z>=12&&S.prefs.linzKey?' Arrows bend with the terrain. Orange: thermal drift. Purple: likely eddy.':' Zoom in to see the wind bent by the terrain.';return s;}
 
 /* ---------- mates: see where your hunting mates are ---------- */
@@ -2773,17 +2853,17 @@ async function pfWholeDoc(f,seq){const nm=String(f.a.TechObjectName||'').trim();
   if(L1>PF.L+30){for(const id of used)r.used.add(id);openProfile(r.pts,{...PF.o,f:null,used:r.used});}}
 function pfDocTap(f,ll){const r=docTrackPts(f,ll);openProfile(r.pts,{name:f.a.TechObjectName||'DOC track',src:'doc',f,used:r.used,info:()=>openDocFeature('tracks',f,ll)});}
 function pfSavedTap(t){openProfile(t.pts,{name:t.name||'Track',src:'saved',id:t.id,col:tsOf(t).c,info:()=>openTrackItem(t.id)});}
-/* ---------- quick layer toggles down the left side of the map ---------- */
+/* ---------- quick layer switches at the top of the Layers sheet ---------- */
 const QUICK=[
-  {k:'hunting',label:'DOC hunting areas',ls:['hunting'],ic:'hunting'},
-  {k:'doc',label:'Tracks, huts and campsites',ls:['tracks','huts','campsites'],ic:'huts'},
-  {k:'water',label:'Streams and water',ls:['perennial','intermittent','water'],ic:'perennial'},
-  {k:'wind',label:'Wind arrows',ls:['wind'],ic:'wind'},
-  {k:'zones',label:'Likely deer zones',ls:['zones'],ic:'zones'},
-  {k:'shade',label:'Sun and shade',ls:['shade'],ic:'shade'},
-  {k:'grid',label:'NZTM grid',ls:['grid'],ic:'grid'}];
+  {k:'hunting',label:'DOC hunting areas',short:'Hunting areas',ls:['hunting'],ic:'hunting'},
+  {k:'doc',label:'Tracks, huts and campsites',short:'Huts and tracks',ls:['tracks','huts','campsites'],ic:'huts'},
+  {k:'water',label:'Streams and water',short:'Streams',ls:['perennial','intermittent','water'],ic:'perennial'},
+  {k:'wind',label:'Wind arrows',short:'Wind',ls:['wind'],ic:'wind'},
+  {k:'zones',label:'Likely deer zones',short:'Deer zones',ls:['zones'],ic:'zones'},
+  {k:'shade',label:'Sun and shade',short:'Sun and shade',ls:['shade'],ic:'shade'},
+  {k:'grid',label:'NZTM grid',short:'Grid',ls:['grid'],ic:'grid'}];
 function renderQuick(){const box=$('#qTog');if(!box)return;const L1=S.prefs.layers;
-  if(!box.childElementCount)box.innerHTML=QUICK.map(q=>`<button type="button" class="qbtn" data-q="${q.k}" aria-pressed="false" aria-label="${esc(q.label)}" title="${esc(q.label)}"><svg viewBox="0 0 24 24" aria-hidden="true">${LICON[q.ic]||''}</svg></button>`).join('');
+  if(!box.childElementCount)box.innerHTML=QUICK.map(q=>`<button type="button" class="qbtn" data-q="${q.k}" aria-pressed="false" aria-label="${esc(q.label)}"><svg viewBox="0 0 24 24" aria-hidden="true">${LICON[q.ic]||''}</svg><span>${esc(q.short||q.label)}</span></button>`).join('');
   for(const q of QUICK){const b=box.querySelector(`[data-q="${q.k}"]`);if(b)b.setAttribute('aria-pressed',String(q.ls.some(k=>L1[k])));}}
 function quickTap(k){const q=QUICK.find(x=>x.k===k);if(!q)return;const L1=S.prefs.layers,on=!q.ls.some(x=>L1[x]);for(const x of q.ls)L1[x]=on;
   if(on&&['zones','shade','wind'].includes(k))zoneCardHidden=false;save();applyLayers();
@@ -3415,7 +3495,7 @@ function xlSpotBlocks(p){return xlHits(p).map(({e,lr,f})=>`<p class="dsec">${esc
 /* ---- full-screen map: hides the bars so the map fills the screen ---- */
 const FS_OUT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>',FS_IN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M15 20v-5h5M9 20v-5H4"/></svg>';
 function setFull(on){S.full=!!on;document.body.classList.toggle('fullmap',S.full);const b=$('#fullBtn');
-  if(b){b.setAttribute('aria-pressed',String(S.full));b.setAttribute('aria-label',S.full?'Show the bars again':'Full-screen map');b.innerHTML=S.full?FS_IN:FS_OUT;}
+  if(b){b.setAttribute('aria-pressed',String(S.full));b.setAttribute('aria-label',S.full?'Show the bars again':'Full-screen map');b.innerHTML=(S.full?FS_IN:FS_OUT)+(S.full?'<span>Exit</span>':'<span>Full</span>');}
   layout();setTimeout(layout,80);}
 /* ======================= 1.7: Search and Go To ======================= */
 /* Search finds places by name without reception: the Place names download (OpenStreetMap), DOC huts, campsites, tracks,
@@ -3569,7 +3649,7 @@ function navHere(f){if(!f||navEl.p&&dist(navEl.p,f)<40&&Date.now()-navEl.at<6000
   elevAt(f).then(h=>{if(h!=null){navEl.h=h;navRender();}}).catch(()=>{});}
 function navRender(){const c=$('#navCard');if(!c)return;const i=navInfo();c.hidden=!i||xhOn();if(!i){pkNav(null);return;}
   $('#navName').textContent=i.n.name;const ar=$('#navArrow');
-  if(i.wait){$('#navDist').textContent=gps.on?'Waiting for GPS…':'GPS is off';$('#navSub').textContent='';$('#navHow').textContent=gps.on?'':'Tap the satellite button to turn GPS on.';ar.style.opacity=.3;ar.style.transform='';pkNav(i);return;}
+  if(i.wait){$('#navDist').textContent=gps.on?'Waiting for GPS…':'GPS is off';$('#navSub').textContent='';$('#navHow').textContent=gps.on?'':'Tap the GPS button, bottom left, to turn it on.';ar.style.opacity=.3;ar.style.transform='';pkNav(i);return;}
   const here=i.d<=Math.max(15,Math.min(40,i.f.acc||15)),rot=i.hd!=null?i.b-i.hd:i.b+bearingNow();
   ar.style.opacity=here?.3:1;ar.style.transform=`rotate(${Math.round(rot)}deg)`;
   $('#navDist').textContent=here?"You're there":fmtDist(i.d);
@@ -3793,11 +3873,11 @@ async function rcShot(p){const r=rcRifle();if(!r){go('stalk');setTimeout(()=>{rc
   const f=gps.fix&&Date.now()-gps.fix.t<6e5?gps.fix:null;sheet('Shot range',`<div id="rsBody"><p class="hint">Working it out…</p></div>`);
   let horiz=f?dist(f,p):200,ang=0,src=f?'map':'',bShot=f?bearing(f,p):null;
   if(f){try{const [hs,hm]=await Promise.all([elevAt(p),elevAt(f)]);if(hs!=null&&hm!=null){ang=Math.atan2(hs-hm,horiz)/RAD;src='dem';}}catch(e){}}
-  if(!$('#rsBody'))return;const w=S.prefs.plan,cw=bShot!=null&&+w.speed>0?+w.speed*Math.sin((norm(w.wind+180-bShot))*RAD):0;
+  if(!$('#rsBody'))return;const w0=windNow(),w={wind:norm(+w0.from),speed:Math.round(+w0.kmh),src:w0.src},cw=bShot!=null&&+w.speed>0?+w.speed*Math.sin((norm(w.wind+180-bShot))*RAD):0;
   $('#rsBody').innerHTML=`<p class="hint" style="margin-top:0">${f?`From where you are to the spot: ${fmtDist(horiz)} on the map${src==='dem'?', with the angle from the LINZ elevation model':''}. Change anything that's off.`:"GPS isn't on, so put in the distance and angle yourself."}</p>
    <div class="row2"><label>Distance on the flat (m)<input id="rsD" type="number" inputmode="numeric" value="${Math.round(horiz)}"></label><label>Angle (° , + uphill)<input id="rsA" type="number" inputmode="decimal" step="any" value="${(Math.round(ang*10)/10)}"></label></div>
    <label>Crosswind (km/h, + from the left)<input id="rsW" type="number" inputmode="decimal" step="any" value="${Math.round(cw)}"></label>
-   ${bShot!=null&&+w.speed>0?`<p class="hint" style="margin-top:4px">From the Stalk planner wind: ${DNAME[dirOf(w.wind)]||dirOf(w.wind)} at ${w.speed} km/h, shooting ${dirOf(bShot)}.</p>`:''}
+   ${bShot!=null&&+w.speed>0?`<p class="hint" style="margin-top:4px">${w.src==='forecast'?'From the forecast wind':w.src==='hand'?'From the wind you set in the Stalk planner':'From the Stalk planner wind'}: ${DNAME[dirOf(w.wind)]||dirOf(w.wind)} at ${w.speed} km/h, shooting ${dirOf(bShot)}.</p>`:''}
    <div id="rsOut" class="rsout"></div><p class="hint">For ${esc(r.name||'your rifle')}, air at ${nf(rcAirNow().alt)} m and ${rcAirNow().t}°C. A model, not a promise: check your drops at known distances before relying on them.</p>`;
   const calc=()=>{const d=parseFloat($('#rsD').value),a=parseFloat($('#rsA').value)||0,wk=parseFloat($('#rsW').value)||0,o=$('#rsOut');if(!o)return;
     if(!(d>=10&&d<=1200)||Math.abs(a)>60){o.innerHTML='<p>Put in a distance of 10 to 1200 m and an angle under 60°.</p>';return;}
@@ -4204,7 +4284,7 @@ const xhSig=()=>S.meas.map(p=>`${p.lat},${p.lng}`).join(';');
 /* the crosshair sits in the middle of the map you can see: below the buttons along the top, above the buttons and cards at
    the bottom, with room for its readout above it */
 function xhPt(){const m=map.getContainer().getBoundingClientRect(),W=m.width,Hh=m.height;let top=0,bot=Hh;
-  for(const sel of ['#mapModes','#mapHint']){const el=$(sel);if(!el||el.hidden||!el.offsetParent)continue;const r=el.getBoundingClientRect();if(r.height&&r.bottom>m.top&&r.bottom<m.top+Hh*.55)top=Math.max(top,r.bottom-m.top);}
+  for(const sel of ['#mTopBar','#mapHint']){const el=$(sel);if(!el||el.hidden||!el.offsetParent)continue;const r=el.getBoundingClientRect();if(r.height&&r.bottom>m.top&&r.bottom<m.top+Hh*.55)top=Math.max(top,r.bottom-m.top);}
   for(const mr of $$('.mbottom .mrow')){if(mr.hidden||!mr.offsetParent)continue;const r=mr.getBoundingClientRect();if(r.height&&r.top>m.top+Hh*.3)bot=Math.min(bot,r.top-m.top);}
   let y=(top+bot)/2;if(bot-top>=120)y=Math.min(Math.max(y,top+92),bot-28);
   return L.point(Math.round(W/2),Math.round(y));}
@@ -4663,8 +4743,68 @@ function bindFly(){$('#flyX').onclick=flyClose;$('#flyPlay').onclick=()=>FLY.pla
   const r=$('#flyPos');r.addEventListener('input',()=>{if(!FLY.ready)return;FLY.drag=true;FLY.s=FLY.L*(+r.value/1000);FLY.dt=1;flyPose();});r.addEventListener('change',()=>{FLY.drag=false;});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#fly').hidden)flyClose();});}
 
+/* ======================= 1.9.1: one wind for the map, and a scent cone that follows the air where you stand ======================= */
+/* The wind arrows, deer zones and the scent check all use the same wind. While the map shows the present, that's the wind you
+   set by hand on the Stalk tab, for 3 hours after you set it; otherwise the forecast for the map's time; otherwise the Stalk
+   tab's wind. (Before 1.9.1 the scent cone always used the Stalk tab's wind while the arrows used the forecast, so when the
+   two differed the cone could point the opposite way to the arrows.) */
+const WIND_HAND_MS=3*36e5;
+function windHand(){const p=S.prefs.plan;if(p.windBy!=='hand'||!p.windNowish||!(Date.now()-(p.windT||0)<WIND_HAND_MS))return null;
+  if(Math.abs(zoneWhen().getTime()-Date.now())>90*6e4)return null;const f=zoneWindNow();return{...(f||{}),from:+p.wind,kmh:+p.speed,gust:null,src:'hand'};}
+function windSetByHand(){const p=S.prefs.plan;p.windBy='hand';p.windT=Date.now();p.windNowish=Math.abs(planDate().getTime()-Date.now())<90*6e4;}
+const angDiff=(a,b)=>{const d=Math.abs(norm(a-b));return d>180?360-d:d;};
+/* the air at the spot you'll stand, from the same terrain model as the wind arrows (so only from zoom 12, with the LINZ key):
+   bent along valleys, slowed on lee faces, with thermal drift when the wind is light, or a likely eddy */
+const SCL={key:'',r:null,busy:''};
+function scentLocal(at,w){if(!map||!S.prefs.linzKey||!at||!w||!isFinite(+w.from)||map.getZoom()<ZMIN)return null;
+  const when=zoneWhen(),z=Math.min(ZMAX,Math.max(ZMIN,Math.round(map.getZoom())));
+  const key=`${(+at.lat).toFixed(5)},${(+at.lng).toFixed(5)}|${Math.round(+w.from)}|${Math.round(+w.kmh)}|${Math.floor(when.getTime()/9e5)}|${z}`;
+  if(SCL.key===key)return SCL.r;if(SCL.busy===key)return null;SCL.busy=key;
+  const n=2**z,xf=(+at.lng+180)/360*n,la=+at.lat*RAD,yf=(1-Math.log(Math.tan(la)+1/Math.cos(la))/Math.PI)/2*n,x=Math.floor(xf),y=Math.floor(yf);
+  windTerrain({x,y,z},when).then(T=>T?T((xf-x)*256,(yf-y)*256,w):null,()=>null).then(r=>{if(SCL.busy!==key)return;SCL.busy='';SCL.key=key;SCL.r=r;
+    if(S.mapMode==='scent'&&S.scent)renderMapData();});
+  return null;}
+function scentWindText(c){const w=c?c.w:windNow();if(!w||!isFinite(+w.from))return '';
+  const src=w.src==='hand'?'as you set it in the Stalk planner':w.src==='forecast'?`forecast for ${fTime(zoneWhen())}`:'from the Stalk planner, as there’s no forecast';
+  let s=+w.kmh<1?`Calm (${src}).`:`Wind from the ${DNAME[dirOf(+w.from)]} at ${Math.round(+w.kmh)} km/h (${src}).`;
+  if(!c)return s+(+w.kmh<1?' Thermals decide where scent goes.':` Scent drifts downwind, towards the ${DNAME[dirOf(norm(+w.from+180))]}.`);
+  const r=c.r,to=DNAME[dirOf(c.a)];
+  if(r&&r.kind==='eddy')s+=' Likely eddy here, in the lee of the ridge: scent swirls and can go any way, so the cone is wide.';
+  else if(r&&r.kind==='therm')s+=` The wind is light here, so thermals carry your scent towards the ${to}.`;
+  else if(r&&angDiff(c.a,norm(+w.from+180))>20)s+=` The terrain turns it here, so your scent drifts towards the ${to}.`;
+  else if(+w.kmh<1)s+=' With no wind, thermals decide where scent goes, so the cone is only a guide.';
+  else s+=` Your scent drifts downwind, towards the ${to}.`;
+  return s;}
+
+
+/* ======================= 2.0: the map is home; everything else is in the menu ======================= */
+const PAGES={log:'Hunting log',diary:'Hunting diary',stalk:'Stalk planner',species:'NZ deer',calls:'Deer calls'};
+function openMenu(){const m=$('#menu');if(!m)return;m.hidden=false;newTipDone();
+  $$('#menu [data-go]').forEach(b=>b.dataset.go===S.tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  const v=$('#mpVer');if(v)v.textContent='Version '+APP_VERSION;const f=m.querySelector('[data-go]');if(f)setTimeout(()=>{try{f.focus({preventScroll:true});}catch(e){}},30);}
+function closeMenu(){const m=$('#menu');if(m)m.hidden=true;}
+function goMap(){if(history.state&&history.state.hmPage&&S.tab!=='map'){history.back();setTimeout(()=>{if(S.tab!=='map')go('map');},350);}else go('map');}
+function menuAct(a){closeMenu();const f={layers:()=>openLayers(),saved:()=>openSaved('places'),offline:()=>openOffline(),downloads:()=>catOpen(),mates:()=>openMates(),search:()=>sqOpen()}[a];if(!f)return;
+  if(S.tab!=='map'){goMap();setTimeout(f,400);}else f();}
+function newTipDone(){if(!S.prefs.seen20){S.prefs.seen20=1;save();}const nt=$('#newTip');if(nt)nt.hidden=true;}
+function bindMenu(){$('#menuBtn').onclick=openMenu;$('#pgMenu').onclick=openMenu;$('#pgBack').onclick=goMap;
+  {const nt=$('#newTip');if(nt){nt.hidden=!!S.prefs.seen20;$('#newTipGo').onclick=()=>{newTipDone();openMenu();};$('#newTipX').onclick=newTipDone;}}
+  $('#menu').addEventListener('click',e=>{if(e.target.closest('[data-mclose]')){closeMenu();return;}
+    const g=e.target.closest('[data-go]');if(g){closeMenu();if(g.dataset.go==='map')goMap();else go(g.dataset.go);return;}
+    const a=e.target.closest('[data-mact]');if(a){menuAct(a.dataset.mact);return;}if(e.target.closest('#settingsBtn'))closeMenu();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#menu').hidden)closeMenu();});
+  if(window.ResizeObserver){const ro=new ResizeObserver(()=>layoutSide());const mb=$('.mbottom');if(mb)ro.observe(mb);}
+  addEventListener('resize',()=>layoutSide());}
+/* the side tools fit between the top bar and whatever is open at the bottom; on a short screen the less-used group
+   (Saved, Offline, Mates, Full) steps aside, as it's in the menu too */
+function layoutSide(){const sd=$('#mSide'),mb=$('.mbottom'),tm=$('#tab-map');if(!sd||!mb||!tm||S.tab!=='map'||tm.hidden)return;
+  const T=tm.getBoundingClientRect();if(!T.height)return;const top=sd.getBoundingClientRect().top-T.top;let low=T.height-24;
+  for(const el of mb.children){if(el.hidden||!el.offsetParent)continue;const r=el.getBoundingClientRect();if(r.height)low=Math.min(low,r.top-T.top);}
+  const avail=Math.max(100,Math.floor(low-top-10));sd.classList.remove('squeeze','squeeze2');sd.style.maxHeight='none';
+  if(sd.scrollHeight>avail){sd.classList.add('squeeze');if(sd.scrollHeight>avail)sd.classList.add('squeeze2');}sd.style.maxHeight=avail+'px';}
+
 function bind(){
-  $$('.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.go));
+  bindMenu();
   addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==S.tab)go(h);});
   $('#settingsBtn').onclick=openSettings;
   $('#status').addEventListener('click',e=>{if(e.target.closest('#hideInstall')){S.prefs.installHidden=true;save();renderStatus();}});
@@ -4676,8 +4816,8 @@ function bind(){
   $('#copyCsv').onclick=async()=>{const t=csv();try{await navigator.clipboard.writeText(t);toast('Copied. Paste it into a spreadsheet.');}catch(e){sheet('Copy as CSV',`<textarea class="csvbox" readonly rows="10">${esc(t)}</textarea><p class="hint">Select all of it and copy.</p>`);}};
   $('#sheet').addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeSheet();});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet();});
-  $('#mapModes').addEventListener('click',e=>{const b=e.target.closest('button[data-mode]');if(!b)return;S.placing=null;const was=S.mapMode;S.mapMode=b.dataset.mode;if(was==='measure'&&S.mapMode!=='measure')drawLeave();if(S.mapMode==='measure'&&was!=='measure'){S.drawSel=null;S.drawEdit=null;}if(S.mapMode!=='scent')S.scent=null;if(S.mapMode!=='measure')S.meas=[];renderMapData();renderMapUI();});
-  $('#mapHint').addEventListener('click',e=>{if(e.target.closest('#cancelPlace')){S.placing=null;renderMapUI();}});
+  $('#mapModes').addEventListener('click',e=>{const b=e.target.closest('button[data-mode]');if(!b)return;const wp=!!S.placing;S.placing=null;const was=S.mapMode;S.mapMode=!wp&&b.dataset.mode===was?'view':b.dataset.mode;if(was==='measure'&&S.mapMode!=='measure')drawLeave();if(S.mapMode==='measure'&&was!=='measure'){S.drawSel=null;S.drawEdit=null;}if(S.mapMode!=='scent')S.scent=null;else ensureZoneWx();if(S.mapMode!=='measure')S.meas=[];renderMapData();renderMapUI();});
+  $('#mapHint').addEventListener('click',e=>{if(e.target.closest('#cancelPlace')){S.placing=null;renderMapUI();}if(e.target.closest('#modeDone')){S.mapMode='view';S.scent=null;renderMapData();renderMapUI();}});
   $('#layersBtn').onclick=()=>openLayers();$('#offBtn').onclick=openOffline;$('#matesBtn').onclick=openMates;$('#compassBtn').onclick=northUp;
   {const b=$('#baseBtn');let lp=null,long=false;b.addEventListener('pointerdown',()=>{long=false;clearTimeout(lp);lp=setTimeout(()=>{long=true;openLayers();},550);});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>clearTimeout(lp)));b.addEventListener('click',()=>{if(long){long=false;return;}flipBase();});b.addEventListener('contextmenu',e=>e.preventDefault());}
   $('#recBtn').onclick=recStart;$('#rcPause').onclick=recPause;$('#rcStop').onclick=recStop;$('#rcWake').onclick=toggleWake;$('#rcPocket').onclick=pocketOn;bindPocket();bindHpv();$('#fullBtn').onclick=()=>setFull(!S.full);
@@ -4687,7 +4827,7 @@ function bind(){
   $('#mUndo').onclick=()=>{S.drawSel=null;S.meas.pop();renderMeas();};$('#mClear').onclick=()=>{const keep=S.meas.slice();S.meas=[];S.drawSel=null;renderMeas();if(keep.length>1)toast('Cleared','Undo',()=>{S.meas=keep;renderMeas();});};$('#mSave').onclick=()=>{if(S.drawKind==='area')polySave();else measSave();};$('#mDone').onclick=()=>{drawLeave();S.mapMode='view';S.meas=[];renderMapUI();};
   $('#gText').onclick=textMyPos;
   bindCalls();
-  $('#qTog').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)quickTap(b.dataset.q);});
+  document.addEventListener('click',e=>{const b=e.target.closest('.qgrid [data-q]');if(b){quickTap(b.dataset.q);if(!$('#sheet').hidden&&$('#qTog'))openLayers(true);}});
   $('#huntLegBtn').onclick=openHuntList;$('#huntLegX').onclick=()=>{S.prefs.huntLegend=false;save();renderHuntLegend();toast('Key hidden. Turn it back on under Map layers.',null,null,null,3000);};
   $('#keyX').onclick=()=>{S.prefs.keyCardHidden=true;save();$('#keyCard').hidden=true;};
   $('#rcX').onclick=()=>{rec.cardHidden=true;renderRec();if(rec.on)toast(rec.paused?'Tap the record button to see this again.':'Still recording. Tap the record button to see it again.',null,null,null,2600);};
@@ -4723,8 +4863,8 @@ function bind(){
   $('#coneLen').addEventListener('input',e=>{S.prefs.coneM=+e.target.value;save();renderMapData();});
   $('#scentMe').onclick=async()=>{const f=await getFix();if(f){S.scent={lat:f.lat,lng:f.lng};renderMapData();renderMapUI();}};
   $('#scentWindBtn').onclick=()=>go('stalk');
-  $('#dial').addEventListener('click',e=>{const w=e.target.closest('[data-b]');if(!w)return;S.prefs.plan.wind=+w.dataset.b;save();renderPlanner();renderMapData();renderGps();});
-  $('#spd').addEventListener('input',e=>{S.prefs.plan.speed=+e.target.value;save();renderPlanner();});
+  $('#dial').addEventListener('click',e=>{const w=e.target.closest('[data-b]');if(!w)return;S.prefs.plan.wind=+w.dataset.b;windSetByHand();save();renderPlanner();renderMapData();renderGps();renderZoneCard();redrawAids();});
+  $('#spd').addEventListener('input',e=>{S.prefs.plan.speed=+e.target.value;save();renderPlanner();if(windHand()){clearTimeout(S.spdT);S.spdT=setTimeout(()=>{renderMapData();renderZoneCard();redrawAids();},250);}});
   $('#when').addEventListener('input',e=>{S.when=e.target.value;renderPlanner();});
   $('#nowBtn').onclick=()=>{S.when='';$('#when').value=toLocalInput(new Date());renderPlanner();};
   $('#aspect').onchange=e=>{S.prefs.plan.aspect=e.target.value;save();renderPlanner();};
@@ -4748,7 +4888,7 @@ function start(){
   {const m=location.hash.match(/^#at=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)(?:,(.*))?$/);if(m){const la=+m[1],ln=+m[2];if(Math.abs(la)<=90&&Math.abs(ln)<=180){let n='Mate';try{n=decodeURIComponent(m[3]||'Mate').slice(0,30)||'Mate';}catch(e){}(S.prefs.mateSeen||(S.prefs.mateSeen={}))['txt-'+newId()]={n,c:'#5c940d',lat:la,lng:ln,acc:0,t:Date.now(),src:'text'};S.prefs.layers.mates=true;save();history.replaceState(null,'','#map');setTimeout(()=>{flyTo(la,ln,15);toast(`${n}'s position from the link`);},400);}}}
   if(/^#share=/.test(location.hash)){const code=location.hash,raw=location.origin+location.pathname+code;history.replaceState(null,'','#map');setTimeout(()=>shDecode(code).then(j=>shReceive(j,raw)).catch(e=>toast(e&&e.message==='nodeflate'?"This browser can't unpack the link. Ask your mate to send it as a file.":"That share link didn't come through whole. Ask for it again, or as a file.",null,null,null,7000)),500);}
   rcRender();
-  go(location.hash.slice(1)||'log');
+  go(location.hash.slice(1)||'map');
   if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){try{navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}}
 }
 /* test hook, only when served from this computer */

@@ -2,6 +2,15 @@
 
 A personal hunting app for New Zealand that runs in your phone's browser and can be added to your Home Screen. It was called Hunt book before version 1.3.
 
+## Getting around
+
+- **The map is the home screen.** It fills the screen, with a search bar at the top.
+- **The menu** (☰, top left) has the other sections: **Log**, **Diary**, **Stalk planner**, **Species** and **Calls**. It also has the map tools (Layers, Saved, Offline maps, Data downloads, Mates, Search) and **Settings**. Each section opens as a page; tap **‹ Map** at the top, or your phone's Back button, to return to the map.
+- **The tools** run down the left side of the map, in groups: **Layers** and the base map; **Pin**, **Draw** and **Scent**; **Saved**, **Offline** and **Mates**; and **Full** (full screen). Tap a tool again, or **Done**, to turn it off. On a small screen, when a card is open, Saved, Offline and Mates step aside to make room; they're in the menu too.
+- **GPS** and **Record** are at the bottom left, above any card that's open.
+
+## What's in it
+
 - **Log:** your hunts and results, pulled from the diary, with season totals. Quick buttons for a sighting, sign, kill or blank day in the field; anything logged while a diary hunt is on is added to that hunt, with the place and wind filled in.
 - **Diary:** a hunting diary with dropdowns for every field. Moon phase, wind, temperature, visibility, weather and season fill in automatically from the place and dates. You can import an existing diary from Notes, copy entries back out as text, and see patterns across your hunts. Add photos to each hunt, such as the deer you shot, with captions and a full-screen viewer.
   - **Trip intentions** for each hunt, sent as a text or email to someone at home, with a calendar reminder for your back-out time and an **I'm out safe** button.
@@ -9,13 +18,13 @@ A personal hunting app for New Zealand that runs in your phone's browser and can
   - **Permits and licence** with their expiry dates: Hunt Mate warns you a month before, and can add calendar reminders.
   - **Insights**: how often you've seen deer by wind, moon, season, month and place, when in the day you see them, and a map of where.
 - **Map:**
-  - **Search** (the magnifier): any peak, saddle, river, hut or place by name, without reception, or coordinates in any form.
+  - **Search** (the bar at the top): any peak, saddle, river, hut or place by name, without reception, or coordinates in any form.
   - **Go here** on any spot, pin or search result: an arrow, distance and bearing that point the way, also on the Pocket screen.
   - **What can I see from here**: shades the ground you could see from a spot, for picking glassing spots, and can allow for bush and trees.
   - **Recovery**: **Mark shot** on the GPS card marks the shot spot, then one tap marks each spot of blood, hair or sign as you follow up.
   - NZ Topo50 (with or without grid) and aerial maps from LINZ, switched with the round button on the map.
-  - Two-finger rotation, with a compass button that puts north back up.
-  - Quick buttons down the left side to switch hunting areas, tracks and huts, streams and water, wind, deer zones, sun and shade, and the grid on and off.
+  - Two-finger rotation. While the map is turned, a compass shows at the top right; tap it to put north back up.
+  - Quick switches at the top of **Layers** turn hunting areas, huts and tracks, streams, wind, deer zones, sun and shade, and the grid on and off.
   - A blue NZTM grid like NZ Topo's, labelled and spaced to suit the zoom (100 m to 100 km), on any base map. A crosshair in the middle shows its grid coordinates and height.
   - A satellite button for GPS: tap it to turn GPS on or off. Grey is off, flashing amber is searching, green is a good fix (within 20 m), amber is fair (20 to 50 m) and red is weak or blocked. The number under it is the accuracy in metres.
   - DOC huts, campsites, tracks, hunting areas (shaded by permit status) and conservation land from DOC's open data. A key at the top shows how many hunting areas are in view; tap it for the list.
@@ -23,13 +32,14 @@ A personal hunting app for New Zealand that runs in your phone's browser and can
   - Your recorded and imported tracks all look the same, and so do your pins, each with a symbol for its type. Change the colour, line, width and symbols in **Colours and styles**, or give one track, pin or area its own.
   - Streams and water: perennial streams, intermittent streams, and lakes, tarns, ponds, swamps, springs and waterfalls, each as a layer you can switch on and off.
   - Wind arrows bent by the terrain, deer zones, sun and shade, slope angle and hillshade.
+  - **Scent** check: tap where you'll stand to see where your scent drifts, with the same wind as the wind arrows.
   - **Bush height**: open ground, scrub and bush from LINZ's LiDAR surface model, with the survey and its years on the spot card.
   - **Deer feed and slips**: what grows where and how good it is for feed, with slips and the years they came down, from the national land cover map.
   - **Fly in 3D**: replay a saved track over the terrain, and save it as a video.
   - Route recording that keeps the screen on, with a black **Pocket** screen for your pocket and dashed lines where the track has gaps.
   - **Draw** lines and areas from known points: put each point with the crosshair, type in coordinates, or use your GPS position. Points snap onto nearby pins, huts, tracks and corners. Lines show their length, bearings, climb and a profile; areas show their size and the distance around.
   - A crosshair for placing anything (pins, drawing, moving a pin, where an animal stood), and a spot card for any place you tap, showing the slope, which way it faces, and the wind and sun at the time you pick.
-  - A full-screen button (above the satellite) hides the bars so the map fills the screen.
+  - **Full** (at the bottom of the tools) hides the search bar and tools so only the map shows; **Exit** brings them back.
   - Every card and window has a × in the corner to close it.
   - Your pins, hunt spots, tracks and areas, and your mates' positions.
   - Offline areas that keep all of this on your phone.
@@ -43,18 +53,18 @@ A personal hunting app for New Zealand that runs in your phone's browser and can
 
 1. Turn on GitHub Pages for this repository: **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: main, / (root) → Save**. After a minute or two the app is live at `https://YOUR-USERNAME.github.io/REPOSITORY-NAME/`.
 2. Open that address in Safari on your iPhone, then tap **Share → Add to Home Screen**.
-3. In the app, open **Settings** (the gear) and paste a LINZ key. Get one at [basemaps.linz.govt.nz](https://basemaps.linz.govt.nz): open the menu and copy an API link, which contains your key after `api=`. A developer key is best: it doesn't expire and has no request limit. Ask for one at basemaps@linz.govt.nz. The key stays on your phone: it isn't in backups, shared links or this repository.
-4. On the Map tab, tap the GPS button and allow location (and motion, for the compass) when asked.
+3. In the app, open the menu, tap **Settings** and paste a LINZ key. Get one at [basemaps.linz.govt.nz](https://basemaps.linz.govt.nz): open the menu and copy an API link, which contains your key after `api=`. A developer key is best: it doesn't expire and has no request limit. Ask for one at basemaps@linz.govt.nz. The key stays on your phone: it isn't in backups, shared links or this repository.
+4. On the map, tap the GPS button (bottom left) and allow location (and motion, for the compass) when asked.
 
 ## Updating
 
-Upload the changed files to the repository (**Add file → Upload files**), then open the app with reception. Versions 1.4 to 1.9 change `index.html`, `sw.js` and `README.md`. Version 1.9 also adds `maplibre-gl.js`, `maplibre-gl.css` and `MAPLIBRE-LICENSE.txt`, which Fly in 3D needs. (Version 1.3 added `leaflet-rotate.js` and `LEAFLET-ROTATE-LICENSE.txt` and changed the icons, so upload those too if you skipped 1.3.)
+Upload the changed files to the repository (**Add file → Upload files**), then open the app with reception. Versions 1.4 to 2.0 change `index.html`, `sw.js` and `README.md`. Version 1.9 also adds `maplibre-gl.js`, `maplibre-gl.css` and `MAPLIBRE-LICENSE.txt`, which Fly in 3D needs. (Version 1.3 added `leaflet-rotate.js` and `LEAFLET-ROTATE-LICENSE.txt` and changed the icons, so upload those too if you skipped 1.3.)
 
 An app already on your Home Screen keeps its old name and icon. To get the new ones, first export a backup (**Settings → Export backup**). Then remove the app, add it to the Home Screen again, and import the backup. Removing the app can delete what it has saved on the phone. The LINZ key isn't in the backup, so paste it in again.
 
 ## Bringing in pins and tracks from other apps
 
-- Open **Map → Saved (the bookmark) → Import files**. You can pick several files at once from the Files app, including iCloud Drive and Google Drive.
+- Tap **Saved** (in the tools or the menu), then **Import files**. You can pick several files at once from the Files app, including iCloud Drive and Google Drive.
 - Hunt Mate reads GPX, KML and KMZ (Google Earth and Google My Maps), GeoJSON (including Google's saved places export), Garmin TCX, CSV files with latitude and longitude (or NZTM easting and northing) columns, and zip files holding any of these.
 - Waypoints and placemarks become pins, lines become tracks, and shapes (polygons) become areas. Where a GPS track has breaks, the missing parts show as dashed lines.
 - Anything already in Hunt Mate is skipped, and **Undo** removes the whole import.
@@ -86,7 +96,7 @@ An app already on your Home Screen keeps its old name and icon. To get the new o
 
 ## Data downloads
 
-- Open **Map → Layers → Data downloads**. Tap **Install** to save a dataset on your phone. It then works anywhere without reception, and you can switch it on and off in the list or in Layers.
+- Open the menu and tap **Data downloads** (it's also in Layers). Tap **Install** to save a dataset on your phone. It then works anywhere without reception, and you can switch it on and off in the list or in Layers.
 - Each dataset downloads straight from its source: DOC's open data service, Herenga ā Nuku (the Walking Access Commission) for Fish & Game access points, public access land and Te Araroa, Ngā Haerenga for the NZ Cycle Trail, NZ Petroleum & Minerals, and OpenStreetMap through the Overpass service.
 - Tap **Update** to check each download against its source's latest version, and to list anything new DOC has published. Datasets marked **Update available** can then be updated. OpenStreetMap data doesn't have versions, so those downloads can be refreshed with **Download again**.
 - Public conservation land, public access land and the OpenStreetMap tracks are large, so download them on Wi-Fi.
@@ -96,7 +106,7 @@ An app already on your Home Screen keeps its old name and icon. To get the new o
 
 ## Search and Go here
 
-- Tap the magnifier on the map and type a name: peaks, saddles, ridges, rivers, streams, lakes, huts, campsites, places, DOC tracks and hunting areas, and your own pins, hunt spots and tracks. Spelling with or without macrons both work, and **Mt** finds **Mount**.
+- Tap the search bar at the top of the map and type a name: peaks, saddles, ridges, rivers, streams, lakes, huts, campsites, places, DOC tracks and hunting areas, and your own pins, hunt spots and tracks. Spelling with or without macrons both work, and **Mt** finds **Mount**.
 - For names anywhere in New Zealand without reception, install **Place names for Search** in **Data downloads** (on Wi-Fi). It comes from OpenStreetMap and isn't drawn on the map; the topo map already shows names.
 - Coordinates work too: NZTM easting and northing (E 1891300 N 5646300), a grid reference like 913 463 (or 9130 4635), decimal degrees (−39.28, 176.38) or degrees and minutes (39°17′S 176°22′E). A grid reference repeats every 100 km, so Hunt Mate picks the one nearest you, or the map centre if GPS is off.
 - **Go here** shows a card with an arrow, the distance, the true and magnetic bearing, and the climb, and draws a dashed line on the map. With the compass, the arrow points the way when you hold the phone flat; while you walk it goes by your direction of travel; otherwise it shows the way on the map. It's a straight line, not a route, so watch for bluffs and rivers. Tap × to stop.
@@ -130,6 +140,13 @@ An app already on your Home Screen keeps its old name and icon. To get the new o
 - **Save video** plays the track from the start and records it, then opens the share sheet (or downloads it) at the end. If your phone's browser can't record it, use the phone's own screen recording instead.
 - It needs the LINZ key, and works best with reception. Offline it uses the map and terrain saved on your phone, and anything missing shows blank or less detailed.
 
+## Wind and the scent check
+
+- Tap **Scent** on the map, then tap where you'll stand (or **From my position**). The orange cone shows where your scent drifts: downwind, away from where the wind comes from, so a north-westerly carries it to the south-east. Pins and log entries inside the cone are listed.
+- The wind arrows, deer zones, the scent check and the shot range all use the same wind: the forecast for the time the map is set to. If you set the wind by hand in the Stalk planner (say, the wind you can feel), the map uses that instead for the next 3 hours, as long as the map shows the present. **Fill in the wind from the forecast** goes back to the forecast. With no forecast (no reception), the map uses the Stalk planner's wind.
+- Zoomed in with the LINZ key, the cone follows the air at the spot where you'll stand, the same as the arrows there: turned along valleys, carried by thermals when the wind is light, and wider where an eddy is likely behind a ridge.
+- Before version 1.9.1 the scent check always used the Stalk planner's wind while the arrows used the forecast, so the cone could point the opposite way to the arrows.
+
 ## Recovery
 
 - After a shot, tap **Mark shot** on the GPS card. Your GPS position becomes the shot spot.
@@ -140,9 +157,9 @@ An app already on your Home Screen keeps its old name and icon. To get the new o
 
 ## Range card
 
-- On the **Stalk** tab, tap **Add your rifle** and fill in the bullet weight, its ballistic coefficient (BC) and whether it's G1 or G7, the muzzle velocity, the zero distance and the scope height. The box or the bullet maker gives the BC; a chronograph gives your real velocity.
+- In the **Stalk planner**, tap **Add your rifle** and fill in the bullet weight, its ballistic coefficient (BC) and whether it's G1 or G7, the muzzle velocity, the zero distance and the scope height. The box or the bullet maker gives the BC; a chronograph gives your real velocity.
 - The card shows where the bullet lands against your aim from 50 to 500 m, how far to dial (in MOA or mil, with clicks), the drift in a 10 km/h crosswind, and the energy. Set the height and temperature you hunt at, as thinner or warmer air changes the drop a little.
-- **Shot range** (on the spot card) works out a shot from where you are to the spot you tapped: the distance from the map, the angle up or down from the elevation model, and the crosswind from the Stalk planner's wind. On a slope the bullet drops less against your line of sight, and the card shows by how much.
+- **Shot range** (on the spot card) works out a shot from where you are to the spot you tapped: the distance from the map, the angle up or down from the elevation model, and the crosswind from the same wind as the map's wind arrows (see Wind and the scent check). On a slope the bullet drops less against your line of sight, and the card shows by how much.
 - It's a point-mass model with the standard G1 and G7 drag functions. Checked against Hornady's published table for a 150 grain .308 factory load, it agreed to within about 3 mm of drop out to 500 yards, but your rifle will differ: check your drops at known distances on paper before you rely on them.
 
 ## Trip intentions, checklists and permits
@@ -162,7 +179,7 @@ An app already on your Home Screen keeps its old name and icon. To get the new o
 
 ## Mates
 
-- Open **Map → Mates**. One person taps **Start a group** and sends the code to the others, who tap **Join with a code**.
+- Tap **Mates** (in the tools or the menu). One person taps **Start a group** and sends the code to the others, who tap **Join with a code**.
 - Everyone who shares can see the others on the map, with how long ago each position was sent.
 - Positions are encrypted on the phone with a key made from the group code. They then go through [ntfy.sh](https://ntfy.sh), a free public relay, so the relay only sees scrambled text.
 - Sharing needs mobile data on both phones and works while Hunt Mate is open.
@@ -179,7 +196,7 @@ LINZ's Topo50 data shows where streams are, but New Zealand's national map data 
 
 ## Calls
 
-The Calls tab describes each call and what it tells you. Hunt Mate doesn't come with recordings: most deer recordings online are copyrighted, so you add your own.
+The Calls page describes each call and what it tells you. Hunt Mate doesn't come with recordings: most deer recordings online are copyrighted, so you add your own.
 
 - **Add file** takes an audio file from your phone (MP3, M4A or WAV work best on iPhone).
 - **Record** records with the phone's microphone, for up to 2 minutes.
