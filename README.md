@@ -59,7 +59,7 @@ A personal hunting app for New Zealand that runs in your phone's browser and can
 
 ## Updating
 
-Upload the changed files to the repository (**Add file → Upload files**), then open the app with reception. Versions 1.4 to 2.0.2 change `index.html`, `sw.js` and `README.md`. Version 1.9 also adds `maplibre-gl.js`, `maplibre-gl.css` and `MAPLIBRE-LICENSE.txt`, which Fly in 3D needs. (Version 1.3 added `leaflet-rotate.js` and `LEAFLET-ROTATE-LICENSE.txt` and changed the icons, so upload those too if you skipped 1.3.)
+Upload the changed files to the repository (**Add file → Upload files**), then open the app with reception. Versions 1.4 to 2.0.3 change `index.html`, `sw.js` and `README.md`. Version 1.9 also adds `maplibre-gl.js`, `maplibre-gl.css` and `MAPLIBRE-LICENSE.txt`, which Fly in 3D needs. (Version 1.3 added `leaflet-rotate.js` and `LEAFLET-ROTATE-LICENSE.txt` and changed the icons, so upload those too if you skipped 1.3.)
 
 An app already on your Home Screen keeps its old name and icon. To get the new ones, first export a backup (**Settings → Export backup**). Then remove the app, add it to the Home Screen again, and import the backup. Removing the app can delete what it has saved on the phone. The LINZ key isn't in the backup, so paste it in again.
 
@@ -175,16 +175,22 @@ An app already on your Home Screen keeps its old name and icon. To get the new o
 
 - Tap **Share** on a pin, a saved track, an area or a hunt in the Diary (a hunt brings its tracks along). **Send a link** opens the phone's share sheet; **Send as a file** sends a `.huntmate` file; **GPX for other apps** (or **KML** for an area) suits other map apps.
 - Everything is inside the link itself, so nothing is stored on a server, but anyone with the link can see what's in it. Photos and weather aren't included.
-- Your mate taps the link and then **Add to Hunt Mate**. On an iPhone, links open in Safari, which keeps its own copy of Hunt Mate; to add the items to the Hunt Mate on the Home Screen, copy the link, open Hunt Mate, and use **Map → Saved → Paste a shared link**. A `.huntmate` file opens with **Saved → Import files**.
+- Your mate taps the link and then **Add to Hunt Mate**. On an iPhone, links open in Safari, which keeps its own copy of Hunt Mate; to add the items to the Hunt Mate on the Home Screen, copy the link, open Hunt Mate, and use **Saved → Paste a shared link**. A `.huntmate` file opens with **Saved → Import files**.
 - A long track makes a long link. If a link doesn't come through whole, send a file instead.
 
 ## Mates
 
-- Tap **Mates** (in the tools or the menu). One person taps **Start a group** and sends the code to the others, who tap **Join with a code**.
-- Everyone who shares can see the others on the map, with how long ago each position was sent.
-- Positions are encrypted on the phone with a key made from the group code. They then go through [ntfy.sh](https://ntfy.sh), a free public relay, so the relay only sees scrambled text.
-- Sharing needs mobile data on both phones and works while Hunt Mate is open.
-- With no data, **Text my position** writes a text with your NZTM grid reference and latitude and longitude. A mate can paste it into **Add a position from a text** to put you on their map.
+- Tap **Mates** (in the tools or the menu). One person taps **Start a group**, then **Invite mates**, which sends a message with a link and the group code.
+- Mates tap the link, or open Hunt Mate and use **Menu › Mates › Join with a code**. **Paste from a message** finds the code in a copied message, and Hunt Mate checks the code before joining. Codes are 16 letters and numbers and never use I, O, 0 or 1.
+- On an iPhone, a link opens in Safari, which keeps its own copy of Hunt Mate. A mate who uses Hunt Mate from the Home Screen should copy the message and join from inside that app.
+- While you're in a group with sharing on, GPS turns on by itself whenever Hunt Mate is open, so mates can see you without you having to remember. A message says so, with **Stop**. If you haven't shared for 3 days, it asks first. Turning GPS off with the satellite button pauses sharing until you turn it back on.
+- Everyone who shares shows on the map with how long ago their position was sent, and a dotted trail of where they've been over the last 12 hours. Tap a mate for the time, the grid reference, which way they were heading, **Show on map** and **Measure to them**. A mate who has joined but whose position hasn't come through yet shows in the list as "no position yet". When a mate stops sharing or leaves, their last position stays on your map, greyed and marked "stopped".
+- **Send my position now** is handy before you drop out of reception.
+- Phones pause web apps in the background and when they're locked, so Hunt Mate shares while it's open on screen. To keep sharing as you walk, start **Record** (it keeps the screen on) and tap **Pocket** to black the screen out.
+- **With no reception**, the map keeps showing where each mate was last seen and how long ago. When reception comes back, Hunt Mate picks up the positions it missed; the relay keeps them for 12 hours.
+- **With no data at all**, **Text my position** writes a text with your NZTM grid reference, latitude and longitude, the time and a Hunt Mate link. It works wherever a text gets through, including satellite texting on phones and networks that support it. Your mate copies the text and uses **Add a mate's text** and **Paste**, and your name and the time come through with it.
+- Positions are encrypted on the phone with a key made from the group code. They then go through [ntfy.sh](https://ntfy.sh), a free public relay, so the relay only sees scrambled text. Like any website, it can see your phone's internet address.
+- To stay inside the relay's free limits, Hunt Mate sends your position about every 2 minutes while you're moving and every 6 while you're still, and slows down after 150 in a day (220 at most). If the relay asks it to wait, the Mates page says when it will try again and the Mates button turns orange.
 
 ## Streams: perennial or intermittent?
 

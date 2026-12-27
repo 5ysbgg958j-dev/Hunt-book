@@ -715,11 +715,14 @@ body.fullmap .mside{top:6px}
 #scentChipGo i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--blaze);margin-right:7px;vertical-align:0}#scentChipGo span{color:var(--blaze);font-weight:700}
 .scchip .cx{position:static;flex:none}
 
+.mtool.warn{position:relative}.mtool.warn::after{content:"";position:absolute;top:5px;right:5px;width:11px;height:11px;border-radius:50%;background:var(--warn);border:2px solid var(--card)}
+#mtStat.warn{color:var(--warn);font-weight:600}
+.warnbox{background:rgba(217,154,34,.15);border-radius:10px;padding:8px 10px;color:var(--ink)}
 </style>
 <script>
 {
 'use strict';
-const APP_VERSION='2.0.2';
+const APP_VERSION='2.0.3';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -1269,10 +1272,10 @@ function saveOffline(){openOfflineNew();}
 
 /* ---------- GPS ---------- */
 const gps={on:false,watch:null,fix:null,compass:null,compassAt:0,course:null,courseAt:0,lastC:null,follow:true,err:'',track:[],dist:0,compassOn:false};
-function gpsStart(){
+function gpsStart(q){
   if(!('geolocation' in navigator)){toast("This browser can't use GPS.");return;}
   if(gps.on)return;
-  gps.on=true;gps.err='';gps.follow=true;gps.cardHidden=false;
+  if(q!=='quiet'){gps.userOff=false;gps.blocked=false;}if(!q)gps.forMates=false;gps.on=true;gps.err='';gps.follow=!q;gps.cardHidden=!!q;
   gps.watch=navigator.geolocation.watchPosition(onFix,onFixErr,{enableHighAccuracy:true,maximumAge:3000,timeout:30000});
   clearInterval(gps.qt);gps.qt=setInterval(()=>{if(gps.on)renderSat();},5000);
   compassAsk();
@@ -1299,7 +1302,7 @@ function fixToMap(f){if(!map)return;const ll=[f.lat,f.lng];
     if(!accCircle)accCircle=L.circle(ll,{radius:f.acc,color:'#2b7bb9',weight:1,fillColor:'#2b7bb9',fillOpacity:.12,interactive:false}).addTo(map);else{accCircle.setLatLng(ll);accCircle.setRadius(f.acc);}
     if(gps.follow)map.setView(ll,Math.max(map.getZoom(),14),{animate:true});meArrow();}
 function onFixErr(e){
-  if(e.code===1){gps.err="Location is blocked for Hunt Mate. Allow it in your phone's settings (on iPhone: Settings > Privacy & Security > Location Services > Safari Websites), then tap GPS again.";gpsStop();toast('GPS permission was refused.');}
+  if(e.code===1){gps.blocked=true;gps.err="Location is blocked for Hunt Mate. Allow it in your phone's settings (on iPhone: Settings > Privacy & Security > Location Services > Safari Websites), then tap GPS again.";gpsStop();toast('GPS permission was refused.');}
   else if(e.code===2)gps.err="Can't get a GPS fix yet. Try somewhere with a clearer view of the sky.";
   else gps.err='Still looking for a GPS fix…';
   renderGps();fixWaiters.splice(0).forEach(fn=>fn(null));
@@ -2505,7 +2508,7 @@ function windStory(){const w=windNow(),z=map?map.getZoom():0;if(!w||!isFinite(w.
 /* Positions go through ntfy.sh, a free public relay, encrypted on the phone with a key made from your group code, so the relay only sees scrambled text.
    It needs mobile data at both ends; with no reception, mates see your last position and how old it is. */
 const MATE_RELAY='https://ntfy.sh/',MATE_ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',MATE_COLS=['#e8590c','#1c7ed6','#2f9e44','#ae3ec9','#f08c00','#0c8599','#c2255c','#5c940d'];
-const mates={keys:null,code:'',since:null,last:{t:0,lat:0,lng:0},busy:false,day:'',sent:0,err:'',okAt:0,timer:null};
+const mates={keys:null,code:'',since:null,last:{t:0,lat:0,lng:0},busy:false,pubBusy:false,err:'',pubErr:'',okAt:0,sentAt:0,pollAt:0,hold:0,slow:0,retry:false,full:false,asked:false,listH:'',timer:null};
 let mateLayer=null;
 const tenc=new TextEncoder(),tdec=new TextDecoder();
 const b64u=u8=>{let s='';for(const b of u8)s+=String.fromCharCode(b);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');};
@@ -2520,33 +2523,121 @@ async function mateKeys(){const m=S.prefs.mate||{},code=mateNorm(m.code);if(!cod
 async function mateEnc(key,obj){const iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,tenc.encode(JSON.stringify(obj))));return 'HM1.'+b64u(iv)+'.'+b64u(ct);}
 async function mateDec(key,s){if(typeof s!=='string'||!s.startsWith('HM1.'))return null;const p=s.split('.');if(p.length!==3)return null;try{return JSON.parse(tdec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64u(p[1])},key,unb64u(p[2]))));}catch(e){return null;}}
 const mateOn=()=>!!(S.prefs.mate&&mateNorm(S.prefs.mate.code));
-/* send your position: at most every 30 s, and only after you've moved 40 m or 3 minutes have passed */
-async function matePublish(force){const m=S.prefs.mate;if(!mateOn()||!m.share||!gps.fix||!navigator.onLine||!window.crypto||!crypto.subtle)return;
-  const f=gps.fix,now=Date.now(),L0=mates.last;if(!force){if(now-L0.t<30000)return;if(L0.t&&dist(L0,f)<40&&now-L0.t<180000)return;}
-  const day=todayYmd();if(mates.day!==day){mates.day=day;mates.sent=0;}if(mates.sent>=220&&!force)return;
+/* 2.0.3: a request that gives up after 15 s, so one stuck request in patchy coverage doesn't hold up the rest */
+async function mateFetch(url,opt){const ac=typeof AbortController==='function'?new AbortController():null,tm=ac?setTimeout(()=>ac.abort(),15000):0;
+  try{return await fetch(url,Object.assign({cache:'no-store'},opt||{},ac?{signal:ac.signal}:{}));}finally{clearTimeout(tm);}}
+/* the relay can ask for a pause (HTTP 429): wait as long as it says, or longer each time */
+function mateSlow(r){let ra=NaN;try{ra=parseInt(r.headers.get('Retry-After'),10);}catch(e){}mates.slow=Math.min(Math.max(60,(mates.slow||30)*2),900);mates.hold=Date.now()+(ra>0?Math.min(ra,1800):mates.slow)*1000;}
+function mateErrText(e,pub){const msg=(e&&e.message)||'';
+  if(msg==='slow')return `The relay is busy and asked Hunt Mate to wait. It tries again at ${fTime(mates.hold)}.`;
+  if(/^http /.test(msg))return `The relay isn't answering properly (error ${msg.slice(5)}). Hunt Mate keeps trying.`;
+  return pub?"Couldn't send your position: no reception, or the relay can't be reached. It tries again shortly.":"No reception, or the relay can't be reached. The map shows where mates were last seen.";}
+const MATE_DAY=220;
+function mateDayCount(){const d=todayYmd(),D=S.prefs.mateDay;return D&&D.d===d?D:(S.prefs.mateDay={d,n:0});}
+/* send your position: about every 2 minutes while you're moving and every 6 while you're still, slower after 150 in a day,
+   to stay inside the free relay's daily limits. Each GPS fix checks, and so does the 30-second timer */
+async function matePublish(force){const m=S.prefs.mate;if(!mateOn()||!m||!m.share||!gps.on||!gps.fix||mates.pubBusy||!window.crypto||!crypto.subtle)return false;
+  const f=gps.fix,now=Date.now();if(now-(gps.fixAt||0)>120000||now<(mates.hold||0))return false;   /* fresh: arrived in the last 2 minutes */
+  const D=mateDayCount(),L0=mates.last;
+  if(!force){const slow=D.n>=150,moved=!L0.t||dist(L0,f)>=50,gap=mates.retry?20000:moved?(slow?300000:120000):(slow?900000:360000);if(L0.t&&now-L0.t<gap)return false;}
+  if(D.n>=MATE_DAY+(force?25:0)){mates.full=true;renderMatesSheet();renderMatesBtn();return false;}
   mates.last={t:now,lat:f.lat,lng:f.lng};
-  try{const K=await mateKeys();const body=await mateEnc(K.key,{v:1,id:S.prefs.devId,n:(m.name||'Mate').slice(0,30),c:m.colour||MATE_COLS[0],lat:+f.lat.toFixed(6),lng:+f.lng.toFixed(6),acc:Math.round(f.acc||0),t:f.t||now});
-    const r=await fetch(MATE_RELAY+K.topic,{method:'POST',body});if(!r.ok)throw new Error('relay '+r.status);mates.sent++;mates.err='';mates.okAt=now;}
-  catch(e){mates.last.t=0;mates.err="Couldn't send your position. It tries again when you have reception.";}
-  renderMatesSheet();}
-async function matePoll(){if(!mateOn()||!navigator.onLine||mates.busy||!window.crypto||!crypto.subtle)return;mates.busy=true;
-  try{const K=await mateKeys(),since=mates.since||'12h',r=await fetch(`${MATE_RELAY}${K.topic}/json?poll=1&since=${encodeURIComponent(since)}`);if(!r.ok)throw new Error('relay '+r.status);
-    const seen=S.prefs.mateSeen||(S.prefs.mateSeen={});let changed=false;
-    for(const line of (await r.text()).split('\n')){if(!line.trim())continue;let ev;try{ev=JSON.parse(line);}catch(e){continue;}if(ev.event!=='message')continue;if(ev.id)mates.since=ev.id;
-      const o=await mateDec(K.key,ev.message);if(!o||!o.id||o.id===S.prefs.devId||!isFinite(o.lat)||!isFinite(o.lng))continue;const old=seen[o.id];
-      if(!old||(old.t||0)<=(o.t||0)){seen[o.id]={n:String(o.n||'Mate').slice(0,30),c:/^#[0-9a-f]{6}$/i.test(o.c||'')?o.c:MATE_COLS[0],lat:+o.lat,lng:+o.lng,acc:+o.acc||0,t:+o.t||Date.now(),src:'live'};changed=true;}}
-    mates.err='';mates.okAt=Date.now();if(changed){save();renderMateMarkers();}}
-  catch(e){mates.err="Can't reach the relay right now. Mates' last known positions still show.";}
-  finally{mates.busy=false;}renderMatesSheet();}
-function mateTick(){if(document.hidden||!mateOn())return;matePublish();if(S.tab==='map'||$('#sheetBody [data-mates]'))matePoll();}
-function mateStart(){clearInterval(mates.timer);mates.timer=null;if(!mateOn())return;mates.timer=setInterval(mateTick,20000);setTimeout(mateTick,500);}
+  if(navigator.onLine===false){mates.retry=true;mates.pubErr="No reception. Your position goes out when you're back in coverage.";renderMatesSheet();renderMatesBtn();return false;}
+  mates.pubBusy=true;let ok=false;
+  try{const K=await mateKeys();const body=await mateEnc(K.key,{v:1,id:S.prefs.devId,n:(m.name||'Mate').slice(0,30),c:m.colour||MATE_COLS[0],lat:+f.lat.toFixed(6),lng:+f.lng.toFixed(6),acc:Math.round(f.acc||0),t:Math.abs((f.t||0)-now)<6e5?f.t:now});
+    const r=await mateFetch(MATE_RELAY+K.topic,{method:'POST',body});if(r.status===429){mateSlow(r);throw new Error('slow');}if(!r.ok)throw new Error('http '+r.status);
+    D.n++;mates.sentAt=m.at=Date.now();mates.pubErr='';mates.retry=false;mates.full=false;mates.slow=0;ok=true;save();}
+  catch(e){mates.retry=true;mates.pubErr=mateErrText(e,true);}
+  finally{mates.pubBusy=false;}
+  renderMatesSheet();renderMatesBtn();return ok;}
+/* a short note to the group with no position: 'hi' when you join or start sharing, 'off' when you stop or leave */
+async function mateSay(kind,K){const m=S.prefs.mate;if(!m||!window.crypto||!crypto.subtle||navigator.onLine===false)return;
+  try{K=K||await mateKeys();if(!K)return;const body=await mateEnc(K.key,{v:1,id:S.prefs.devId,n:(m.name||'Mate').slice(0,30),c:m.colour||MATE_COLS[0],[kind]:1,t:Date.now()});
+    const r=await mateFetch(MATE_RELAY+K.topic,{method:'POST',body});if(r.ok){mateDayCount().n++;save();}}catch(e){}}
+/* what one message from a mate changes; true if the map needs redrawing. Each mate keeps a trail of up to 60 points over 12 hours */
+function mateTake(seen,o){const x=seen[o.id],t=+o.t||Date.now(),n=String(o.n||(x&&x.n)||'Mate').slice(0,30),c=/^#[0-9a-f]{6}$/i.test(o.c||'')?o.c:(x&&x.c)||MATE_COLS[0];
+  /* 'off' and 'hi' go by the order the relay delivers them, not the phones' clocks, which can disagree */
+  if(o.off){if(x&&x.src!=='text'&&!x.off){x.off=t;x.n=n;return true;}return false;}
+  if(o.hi){if(!x||x.src==='text'){seen[o.id]={n,c,t,src:'live',hi:1};return true;}if(x.n!==n||x.off){x.n=n;delete x.off;return true;}return false;}
+  if(!isFinite(o.lat)||!isFinite(o.lng)||Math.abs(o.lat)>90||Math.abs(o.lng)>180)return false;
+  if(x&&x.src!=='text'&&isFinite(x.lat)&&(x.t||0)>t)return false;   /* an older position than the one shown; a 'hi' with no position doesn't count */
+  const lat=+(+o.lat).toFixed(6),lng=+(+o.lng).toFixed(6);if(x&&x.t===t&&x.lat===lat&&x.lng===lng&&!x.off)return false;
+  const tr=x&&x.src!=='text'&&Array.isArray(x.tr)?x.tr:[],q=tr[tr.length-1];
+  if(!q||(t-q[2]>=15000&&dist({lat:q[0],lng:q[1]},{lat,lng})>=8))tr.push([lat,lng,t]);else tr[tr.length-1]=[lat,lng,t];
+  while(tr.length>60||(tr.length&&t-tr[0][2]>12*36e5))tr.shift();
+  seen[o.id]={n,c,lat,lng,acc:+o.acc||0,t,src:'live',tr};return true;}
+async function matePoll(){if(!mateOn()||mates.busy||!window.crypto||!crypto.subtle)return;
+  if(navigator.onLine===false){mates.err="No reception. The map shows where mates were last seen.";renderMatesSheet();return;}
+  if(Date.now()<(mates.hold||0)){mates.err=mateErrText({message:'slow'});renderMatesSheet();return;}
+  mates.busy=true;mates.pollAt=Date.now();
+  try{const K=await mateKeys();let since=mates.since;
+    /* after a restart, carry on from the last message seen (by the relay's clock) instead of fetching 12 hours again */
+    if(!since){const ms=S.prefs.mateSync;since=ms&&ms.k===K.topic&&Date.now()/1000-ms.t<11.5*3600?String(Math.floor(ms.t)-1):'12h';}
+    const r=await mateFetch(`${MATE_RELAY}${K.topic}/json?poll=1&since=${encodeURIComponent(since)}`);if(r.status===429){mateSlow(r);throw new Error('slow');}if(!r.ok)throw new Error('http '+r.status);
+    const seen=S.prefs.mateSeen||(S.prefs.mateSeen={});let changed=false,maxT=0;
+    for(const line of (await r.text()).split('\n')){if(!line.trim())continue;let ev;try{ev=JSON.parse(line);}catch(e){continue;}if(ev.event!=='message')continue;if(ev.id)mates.since=ev.id;if(+ev.time>maxT)maxT=+ev.time;
+      const o=await mateDec(K.key,ev.message);if(!o||!o.id||o.id===S.prefs.devId)continue;if(mateTake(seen,o))changed=true;}
+    if(maxT)S.prefs.mateSync={k:K.topic,t:maxT};
+    mates.err='';mates.okAt=Date.now();mates.slow=0;if(changed){save();renderMateMarkers();}else if(maxT)save();}
+  catch(e){mates.err=mateErrText(e,false);}
+  finally{mates.busy=false;}renderMatesSheet();renderMatesBtn();}
+/* GPS for sharing turns on by itself when Hunt Mate opens, unless you turned GPS off, it's blocked, or you haven't shared for 3 days (then it asks) */
+function mateGps(user){const m=S.prefs.mate;if(!mateOn()||!m||!m.share||gps.on||document.hidden||!('geolocation' in navigator))return;
+  if(!user){if(gps.userOff||gps.blocked)return;
+    if(Date.now()-(m.at||0)>3*864e5){if(!mates.asked){mates.asked=true;toast("You're in a Hunt Mate group. Share your position with your mates?",'Share',()=>{m.at=Date.now();save();mateGps(true);renderMatesSheet();},null,9000);}return;}}
+  else{m.at=Date.now();save();}
+  gpsStart(user?'mates':'quiet');gps.forMates=true;renderMatesBtn();
+  if(!user)toast('Sharing your position with your mates','Stop',mateShareOff,null,5000);}
+function mateShareOff(){const m=S.prefs.mate;if(!m)return;m.share=false;save();mateSay('off');
+  if(gps.forMates&&gps.on&&!rec.on&&!(S.prefs.nav&&!S.prefs.nav.done)){gps.forMates=false;gpsStop();}
+  const sw=$('#mtShare');if(sw)sw.checked=false;renderMatesSheet();renderMatesBtn();}
+function mateTick(){if(document.hidden||!mateOn())return;mateGps();matePublish();
+  if(S.tab==='map'||$('#sheetBody [data-mates]')||Date.now()-(mates.pollAt||0)>90000)matePoll();else renderMatesSheet();}
+function mateStart(){clearInterval(mates.timer);mates.timer=null;if(!mateOn())return;mates.timer=setInterval(mateTick,30000);setTimeout(mateTick,600);}
+/* group codes: 16 letters and numbers, without I, O, 0 or 1. Takes a pasted invitation, a link, lower case or spaces */
+const mateCodeOk=c=>/^[A-HJ-NP-Z2-9]{16}$/.test(mateNorm(c));
+const mateCodeFmt=c=>mateCodeOk(c)?mateNorm(c).match(/.{4}/g).join('-'):String(c||'');
+function mateCodeFrom(txt){const t=String(txt||'').toUpperCase(),j=t.match(/#JOIN=([A-Z0-9-]{12,40})/),src=j?j[1]:t;
+  const g=src.match(/(?:^|[^A-Z0-9])([A-HJ-NP-Z2-9]{4})[- ]?([A-HJ-NP-Z2-9]{4})[- ]?([A-HJ-NP-Z2-9]{4})[- ]?([A-HJ-NP-Z2-9]{4})(?![A-Z0-9])/);if(g)return g.slice(1,5).join('-');
+  return mateCodeOk(src)?mateCodeFmt(src):'';}
+function mateInvite(code){const u=location.origin+location.pathname;return `Join my Hunt Mate group so we can see each other on the map. Tap this link: ${u}#join=${code}\nOr in Hunt Mate, tap Menu › Mates › Join with a code, and enter ${code}`;}
+function mateJoinSheet(pre){const m=S.prefs.mate||(S.prefs.mate={code:'',name:'',share:false,colour:MATE_COLS[Math.floor(Math.random()*MATE_COLS.length)]});
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),home=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+  sheet('Join a group',`<form id="mjf" class="form" novalidate><label>Group code<input id="mjCode" value="${esc(mateCodeFrom(pre)||pre||'')}" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><p class="hint" id="mjMsg" style="margin:-2px 0 8px"></p>
+   <div class="row" style="margin:0 0 8px"><button type="button" class="btn small ghost" id="mjPaste">Paste from a message</button></div>
+   <label>Your name<input id="mjName" value="${esc(m.name||'')}" placeholder="How mates see you" autocomplete="off" maxlength="30"></label>
+   ${ios&&!home?'<p class="hint">On iPhone, the Hunt Mate on your Home Screen keeps its own data, apart from Safari. If you use that one, join in there: copy the code, open Hunt Mate, then Menu › Mates › Join with a code.</p>':''}
+   <div class="foot"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn primary" type="submit">Join</button></div></form>`);
+  const box=$('#mjCode'),msg=$('#mjMsg'),chk=()=>{const v=box.value.trim(),c=mateCodeFrom(v),n=mateNorm(v);
+    msg.textContent=!v?'Paste or type the code your mate sent.':c?"That's a Hunt Mate group code.":/[IO01]/.test(n)&&n.length<=16?"Codes don't use the letters I or O, or the numbers 0 or 1. Check it with your mate.":"That doesn't look like a Hunt Mate code. It's 16 letters and numbers, like ABCD-EFGH-JKLM-NPQR.";return c;};
+  box.addEventListener('input',chk);chk();
+  $('#mjPaste').onclick=()=>{const no=()=>{box.focus();toast('Press and hold in the code box, then Paste.');};if(!navigator.clipboard||!navigator.clipboard.readText){no();return;}
+    navigator.clipboard.readText().then(t=>{const c=mateCodeFrom(t);if(c){box.value=c;chk();}else toast("There's no Hunt Mate code in what you copied.");}).catch(no);};
+  $('#mjf').onsubmit=ev=>{ev.preventDefault();const c=chk();if(!c){box.focus();return;}const nm=$('#mjName').value.trim().slice(0,30);
+    const join=()=>{const same=mateNorm(m.code)===mateNorm(c);if(nm)m.name=nm;m.code=c;m.share=true;m.at=Date.now();if(!same){mates.keys=null;mates.since=null;S.prefs.mateSync=null;}mates.last={t:0,lat:0,lng:0};mates.full=false;
+      S.prefs.layers.mates=true;save();applyLayers();mateStart();mateGps(true);mateSay('hi');openMates();
+      toast(same?"You're in this group.":'Joined. Mates show on your map once they open Hunt Mate with GPS on and reception.',null,null,null,5000);};
+    if(mateOn()&&mateNorm(m.code)!==mateNorm(c))confirmSheet('Switch groups?',"You're in another group. Joining this one stops sharing with the old group.",'Join',()=>{mateKeys().then(K=>{if(K)mateSay('off',K);}).catch(()=>{});setTimeout(join,0);},false);
+    else join();};}
 function ago(t){const m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<60?`${m} min ago`:m<1440?`${Math.round(m/60)} h ago`:`${Math.round(m/1440)} d ago`;}
 function renderMateMarkers(){if(!map)return;if(!mateLayer)mateLayer=L.layerGroup();const on=!!S.prefs.layers.mates;if(on&&!map.hasLayer(mateLayer))mateLayer.addTo(map);if(!on&&map.hasLayer(mateLayer))map.removeLayer(mateLayer);mateLayer.clearLayers();
-  for(const [id,m] of Object.entries(S.prefs.mateSeen||{})){if(!isFinite(m.lat))continue;const old=Date.now()-m.t>2*36e5,ini=esc((m.n||'?').trim().charAt(0).toUpperCase()||'?');
-    L.marker([m.lat,m.lng],{icon:L.divIcon({className:'mateicon'+(old?' old':''),html:`<i style="--c:${m.c||'#e8590c'}">${ini}</i><span>${esc(m.n)} · ${esc(ago(m.t))}</span>`,iconSize:[30,30],iconAnchor:[15,15]}),title:`${m.n}, ${ago(m.t)}`,zIndexOffset:800})
+  const now=Date.now();
+  for(const [id,m] of Object.entries(S.prefs.mateSeen||{})){if(!isFinite(m.lat)||!isFinite(m.lng))continue;const old=!!m.off||now-m.t>2*36e5,ini=esc((m.n||'?').trim().charAt(0).toUpperCase()||'?'),c=/^#[0-9a-f]{6}$/i.test(m.c||'')?m.c:'#e8590c';
+    /* a dotted trail of where they've been in the last 12 hours */
+    const pts=Array.isArray(m.tr)?m.tr.filter(p=>now-p[2]<12*36e5).map(p=>[p[0],p[1]]):[];
+    if(pts.length>1)L.polyline(pts,{color:c,weight:3.5,opacity:old?.4:.8,dashArray:'1 7',lineCap:'round',interactive:false}).addTo(mateLayer);
+    const lab=m.off?`stopped ${ago(m.off)}`:ago(m.t);
+    L.marker([m.lat,m.lng],{icon:L.divIcon({className:'mateicon'+(old?' old':''),html:`<i style="--c:${c}">${ini}</i><span>${esc(m.n)} · ${esc(lab)}</span>`,iconSize:[30,30],iconAnchor:[15,15]}),title:`${m.n}, ${lab}`,zIndexOffset:800})
       .on('click',ev=>{if(!modeTap(ev))openMate(id);}).addTo(mateLayer);}}
-function openMate(id){const m=(S.prefs.mateSeen||{})[id];if(!m)return;const ll={lat:m.lat,lng:m.lng};
-  sheet(m.n||'Mate',`<p class="hint" style="margin-top:0">${m.src==='text'?'Position from a text':'Shared position'}, ${esc(ago(m.t))} (${esc(fDate(m.t))}, ${esc(fTime(m.t))})${m.acc?` · ±${Math.round(m.acc)} m`:''}</p>${spotHTML(ll)}
+/* which way a mate was heading, from their trail over the 20 minutes before their last position */
+function mateHeading(m){const tr=Array.isArray(m.tr)?m.tr:[];if(tr.length<2)return null;const last=tr[tr.length-1],p0=tr.find(p=>last[2]-p[2]<=20*60000);if(!p0||p0===last)return null;
+  const a={lat:p0[0],lng:p0[1]},b={lat:last[0],lng:last[1]},d=dist(a,b);if(d<40)return null;return{d,b:bearing(a,b),mins:Math.max(1,Math.round((last[2]-p0[2])/60000))};}
+function openMate(id){const m=(S.prefs.mateSeen||{})[id];if(!m)return;
+  if(!isFinite(m.lat)||!isFinite(m.lng)){sheet(m.n||'Mate',`<p class="hint" style="margin-top:0">Joined the group ${esc(ago(m.t))}, but no position has come through yet. Their phone needs Hunt Mate open, GPS on and reception.</p><div class="row"><button type="button" class="btn small ghost danger" id="mtDel">Remove</button></div>`);
+    $('#mtDel').onclick=()=>{delete S.prefs.mateSeen[id];save();closeSheet();toast(`${m.n} removed`);};return;}
+  const ll={lat:m.lat,lng:m.lng},hd=m.src==='text'?null:mateHeading(m);
+  sheet(m.n||'Mate',`<p class="hint" style="margin-top:0">${m.src==='text'?'Position from a text':'Shared position'}, ${esc(ago(m.t))} (${esc(fDate(m.t))}, ${esc(fTime(m.t))})${m.acc?` · ±${Math.round(m.acc)} m`:''}</p>
+   ${m.off?`<p class="hint">Stopped sharing at ${esc(fTime(m.off))}. This is the last position they sent.</p>`:''}${hd?`<p class="hint">Heading ${esc(DNAME[dirOf(hd.b)]||dirOf(hd.b))}: about ${esc(fmtDist(hd.d))} in the ${hd.mins} min before this position.</p>`:''}${spotHTML(ll)}
    <div class="row" style="margin-top:10px"><button type="button" class="btn small primary" id="mtGo">Show on map</button><button type="button" class="btn small ghost" id="mtMeas">Measure to them</button><button type="button" class="btn small ghost danger" id="mtDel">Remove</button></div>`);
   spotFill(ll);$('#mtGo').onclick=()=>{closeSheet();flyTo(m.lat,m.lng,15);};
   $('#mtMeas').onclick=()=>{closeSheet();go('map');S.drawKind='line';S.drawSel=null;S.drawEdit=null;S.mapMode='measure';S.meas=[];if(gps.fix)S.meas.push({lat:+gps.fix.lat.toFixed(6),lng:+gps.fix.lng.toFixed(6)});S.meas.push({lat:m.lat,lng:m.lng});renderMapUI();renderMeas();if(!gps.fix)toast('Turn on GPS to measure from you.');};
@@ -2564,41 +2655,79 @@ function nztmInv(E,N){const a=6378137,f=1/298.257222101,k0=.9996,e2=f*(2-f),ep2=
   const s=Math.sin(p1),c=Math.cos(p1),t=Math.tan(p1),N1=a/Math.sqrt(1-e2*s*s),R1=a*(1-e2)/Math.pow(1-e2*s*s,1.5),T1=t*t,C1=ep2*c*c,D=x/N1;
   const lat=p1-(N1*t/R1)*(D*D/2-(5+3*T1+10*C1-4*C1*C1-9*ep2)*D**4/24+(61+90*T1+298*C1+45*T1*T1-252*ep2-3*C1*C1)*D**6/720);
   const lng=173*RAD+(D-(1+2*T1+C1)*D**3/6+(5-2*C1+28*T1-3*C1*C1+8*ep2+24*T1*T1)*D**5/120)/c;const out={lat:lat/RAD,lng:lng/RAD};return isFinite(out.lat)&&isFinite(out.lng)?out:null;}
-function posText(){const f=gps.fix;if(!f)return '';const [E,N]=nztm(f.lat,f.lng),nm=(S.prefs.mate&&S.prefs.mate.name)||'';
-  return `${nm?nm+"'s":'My'} position at ${fTime(f.t||Date.now())}: E${Math.round(E)} N${Math.round(N)} (${f.lat.toFixed(5)}, ${f.lng.toFixed(5)}) ±${Math.round(f.acc||0)} m. Hunt Mate: ${location.origin+location.pathname}#at=${f.lat.toFixed(5)},${f.lng.toFixed(5)}${nm?','+encodeURIComponent(nm):''}`;}
+function posText(){const f=gps.fix;if(!f)return '';const [E,N]=nztm(f.lat,f.lng),nm=(S.prefs.mate&&S.prefs.mate.name)||'',t=f.t||Date.now();
+  return `${nm?nm+"'s":'My'} position at ${fTime(t)}: E${Math.round(E)} N${Math.round(N)} (${f.lat.toFixed(5)}, ${f.lng.toFixed(5)}) ±${Math.round(f.acc||0)} m. Hunt Mate: ${location.origin+location.pathname}#at=${f.lat.toFixed(5)},${f.lng.toFixed(5)},${encodeURIComponent(nm)},${Math.round(t/1000)}`;}
+/* who, when and how accurate, from a texted position: the Hunt Mate link carries the name and time; otherwise "Sam's position at 3:05 pm" */
+function posMeta(tx){tx=String(tx||'');const o={n:'',t:0,acc:0},a=tx.match(/#at=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)(?:,([^,\s]*))?(?:,(\d{9,11}))?/);
+  if(a){if(a[3]){try{o.n=decodeURIComponent(a[3]).trim().slice(0,30);}catch(e){}}if(a[4])o.t=+a[4]*1000;}
+  if(!o.n){const m=tx.match(/^\s*(.{1,30}?)['’]s position/);if(m&&m[1]!=='My')o.n=m[1].trim();}
+  if(!o.t){const m=tx.match(/position at (\d{1,2}):(\d{2})(?:\s*([ap])\.?\s*m\b)?/i);if(m){let h=+m[1];if(m[3])h=h%12+(/p/i.test(m[3])?12:0);if(h<24){const d=new Date();d.setHours(h,+m[2],0,0);let t=d.getTime();if(t>Date.now()+5*60000)t-=864e5;o.t=t;}}}
+  const ac=tx.match(/±\s*(\d{1,5})\s*m\b/);if(ac)o.acc=+ac[1];
+  if(o.t&&(o.t>Date.now()+10*60000||Date.now()-o.t>7*864e5))o.t=0;return o;}
 async function textMyPos(){const f=await getFix();if(!f)return;const t=posText();
   sheet('Text my position',`<p class="hint" style="margin-top:0">Works wherever a text gets through, including satellite texting on phones and networks that support it.</p><textarea class="csvbox" readonly rows="4">${esc(t)}</textarea>
    <div class="row" style="margin-top:10px"><a class="btn primary" id="tpSms" href="sms:&body=${encodeURIComponent(t)}">Open Messages</a>${navigator.share?'<button type="button" class="btn ghost" id="tpShare">Share…</button>':''}<button type="button" class="btn ghost" id="tpCopy">Copy</button></div>`);
   const sh=$('#tpShare');if(sh)sh.onclick=()=>navigator.share({text:t}).catch(()=>{});$('#tpCopy').onclick=()=>copyOut(t,'Copy','Copied.');}
-function addPosFromText(pre){sheet('Add a position from a text',`<form id="apf" class="form" novalidate><label>Paste the text<textarea id="apTxt" rows="4" placeholder="E1892795 N5649166, or -39.2885, 176.3309">${esc(pre||'')}</textarea></label><label>Whose position<input id="apName" placeholder="Name" autocomplete="off"></label><p class="hint" id="apMsg" style="margin:0"></p>
+function addPosFromText(pre){sheet("Add a mate's text",`<form id="apf" class="form" novalidate><label>Paste the text<textarea id="apTxt" rows="4" placeholder="E1892795 N5649166, or -39.2885, 176.3309">${esc(pre||'')}</textarea></label><p class="hint" id="apMsg" style="margin:-2px 0 8px"></p>
+   <div class="row" style="margin:0 0 8px"><button type="button" class="btn small ghost" id="apPaste">Paste</button></div>
+   <label>Whose position<input id="apName" placeholder="Name" autocomplete="off" maxlength="30"></label>
    <div class="foot"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn primary" type="submit">Add to map</button></div></form>`);
-  const chk=()=>{const tx=$('#apTxt').value,ll=parsePos(tx),nm2=tx.match(/^\s*(.{1,30}?)'s position/);if(nm2&&!$('#apName').value.trim()&&nm2[1]!=='My')$('#apName').value=nm2[1];$('#apMsg').textContent=ll?(()=>{const [E,N]=nztm(ll.lat,ll.lng);return `Found E ${Math.round(E)} N ${Math.round(N)}.`;})():'Paste text with NZTM coordinates or latitude and longitude.';return ll;};
-  $('#apTxt').addEventListener('input',chk);chk();const nm=String(pre||'').match(/^(.{1,30}?)'s position/);if(nm)$('#apName').value=nm[1];
-  $('#apf').onsubmit=ev=>{ev.preventDefault();const ll=chk();if(!ll)return;const id='txt-'+newId(),n=$('#apName').value.trim()||'Mate';(S.prefs.mateSeen||(S.prefs.mateSeen={}))[id]={n,c:'#5c940d',lat:+ll.lat.toFixed(6),lng:+ll.lng.toFixed(6),acc:0,t:Date.now(),src:'text'};
+  let auto='';const nmEl=$('#apName');
+  const chk=()=>{const tx=$('#apTxt').value,ll=parsePos(tx),P=posMeta(tx);if(P.n&&(!nmEl.value.trim()||nmEl.value===auto)){nmEl.value=P.n;auto=P.n;}
+    $('#apMsg').textContent=ll?(()=>{const [E,N]=nztm(ll.lat,ll.lng);return `Found E ${Math.round(E)} N ${Math.round(N)}${P.t?`, sent ${ago(P.t)}`:''}.`;})():'Paste text with NZTM coordinates or latitude and longitude.';return ll;};
+  $('#apTxt').addEventListener('input',chk);chk();
+  $('#apPaste').onclick=()=>{const no=()=>{$('#apTxt').focus();toast('Press and hold in the box, then Paste.');};if(!navigator.clipboard||!navigator.clipboard.readText){no();return;}
+    navigator.clipboard.readText().then(t=>{$('#apTxt').value=t;if(!chk())toast("There's no position in what you copied.");}).catch(no);};
+  $('#apf').onsubmit=ev=>{ev.preventDefault();const ll=chk();if(!ll)return;const P=posMeta($('#apTxt').value),id='txt-'+newId(),n=nmEl.value.trim().slice(0,30)||'Mate';
+    (S.prefs.mateSeen||(S.prefs.mateSeen={}))[id]={n,c:'#5c940d',lat:+ll.lat.toFixed(6),lng:+ll.lng.toFixed(6),acc:P.acc||0,t:P.t||Date.now(),src:'text'};
     S.prefs.layers.mates=true;save();closeSheet();applyLayers();renderMateMarkers();flyTo(ll.lat,ll.lng,15);toast(`${n} added to the map`);};}
 function openMates(){
-  const m=S.prefs.mate||(S.prefs.mate={code:'',name:'',share:false,colour:MATE_COLS[Math.floor(Math.random()*MATE_COLS.length)]}),seen=Object.entries(S.prefs.mateSeen||{}).sort((a,b)=>b[1].t-a[1].t);
-  const list=seen.length?`<ul class="slist">${seen.map(([id,x])=>{const mi=meInfo(x);return `<li><i class="dot" style="--c:${x.c}"></i><button type="button" class="go" data-mate="${esc(id)}"><b>${esc(x.n)}</b><small>${esc([ago(x.t),x.src==='text'?'from a text':'',mi?`${fmtDist(mi.d)} ${dirOf(mi.b)} of you`:''].filter(Boolean).join(' · '))}</small></button></li>`;}).join('')}</ul>`:'<p class="muted" style="margin:6px 0">No mates on the map yet.</p>';
+  const m=S.prefs.mate||(S.prefs.mate={code:'',name:'',share:false,colour:MATE_COLS[Math.floor(Math.random()*MATE_COLS.length)]}),on=mateOn();mates.listH='';
   sheet('Mates',`<div data-mates hidden></div>
-   ${mateOn()?`<div class="lgrp"><div class="lrow"><span class="ltx"><b>Share my position</b><small id="mtStat"></small></span><label class="sw2"><input type="checkbox" id="mtShare"${m.share?' checked':''} aria-label="Share my position"><i></i></label></div>
-     <div class="lrow"><span class="ltx"><b>Group code</b><small><span class="code">${esc(m.code)}</span></small></span><button type="button" class="btn small ghost" id="mtSend">Send to mates</button></div></div>`:
-   `<p style="margin-top:0">Start a group and send the code to your mates. Everyone who enters the code sees the others on their map while they have reception.</p><div class="row"><button type="button" class="btn primary" id="mtNew">Start a group</button><button type="button" class="btn ghost" id="mtJoin">Join with a code</button></div>`}
+   ${on?`<div class="lgrp"><div class="lrow"><span class="ltx"><b>Share my position</b><small id="mtStat"></small></span><label class="sw2"><input type="checkbox" id="mtShare"${m.share?' checked':''} aria-label="Share my position"><i></i></label></div>
+     <div class="lrow" id="mtGpsRow" hidden><span class="ltx"><b>GPS is off</b><small>Mates can't see you until it's on.</small></span><button type="button" class="btn small primary" id="mtGpsOn">Turn on</button></div>
+     <div class="lrow" id="mtNowRow" hidden><span class="ltx"><b>Send my position now</b><small>Handy before you drop out of reception.</small></span><button type="button" class="btn small ghost" id="mtNow">Send</button></div>
+     <div class="lrow"><span class="ltx"><b>Group code</b><small><span class="code">${esc(mateCodeFmt(m.code))}</span></small></span><button type="button" class="btn small primary" id="mtSend">Invite mates</button></div></div>
+     ${mateCodeOk(m.code)?'':'<p class="hint warnbox">This group code doesn\'t look like a Hunt Mate code, so you may be in a group on your own. Ask your mate to send the code again, then leave this group and join with the new code.</p>'}`:
+   `<p style="margin-top:0">Start a group and send the code to your mates. Everyone with the code sees the others on their map.</p><div class="row"><button type="button" class="btn primary" id="mtNew">Start a group</button><button type="button" class="btn ghost" id="mtJoin">Join with a code</button></div>`}
    <label style="margin-top:12px">Your name<input id="mtName" value="${esc(m.name)}" placeholder="How mates see you" autocomplete="off" maxlength="30"></label>
-   <p class="lhd" style="margin-top:16px">On the map</p>${list}
-   <p class="lhd" style="margin-top:16px">No data reception?</p><div class="row"><button type="button" class="btn ghost" id="mtText">Text my position</button><button type="button" class="btn ghost" id="mtAdd">Add a position from a text</button></div>
-   <p class="hint">Positions are encrypted on your phone with the group code before they go through ntfy.sh, a free public relay, so only phones with the code can read them. Sharing works while Hunt Mate is open and both phones have mobile data. ${mateOn()?'<button type="button" class="linkbtn" id="mtLeave">Leave this group</button>':''}</p>`);
-  const nm=$('#mtName');nm.addEventListener('change',()=>{m.name=nm.value.trim().slice(0,30);save();if(m.share)matePublish(true);});
-  if(mateOn()){$('#mtShare').onchange=e=>{m.share=e.target.checked;save();if(m.share){if(!m.name){toast('Add your name so mates know who you are.');nm.focus();}gpsStart();matePublish(true);}renderMatesSheet();};
-    $('#mtSend').onclick=()=>{const t=`Join my Hunt Mate group so we can see each other on the map. Open Hunt Mate › Map › Mates › Join with a code, and enter: ${m.code}`;if(navigator.share)navigator.share({text:t}).catch(()=>{});else copyOut(t,'Send to mates','Copied. Paste it in a message to your mates.');};
-    $('#mtLeave').onclick=()=>confirmSheet('Leave this group?',"You'll stop sharing your position and stop seeing the group's positions.",'Leave',()=>{m.code='';m.share=false;mates.keys=null;for(const [id,x] of Object.entries(S.prefs.mateSeen||{}))if(x.src!=='text')delete S.prefs.mateSeen[id];save();mateStart();renderMateMarkers();toast('You left the group');});}
-  else{$('#mtNew').onclick=()=>{m.code=newMateCode();m.share=true;if(!m.name&&nm.value.trim())m.name=nm.value.trim();save();S.prefs.layers.mates=true;mateStart();gpsStart();openMates();};
-    $('#mtJoin').onclick=()=>{sheet('Join a group',`<form id="mjf" class="form" novalidate><label>Group code<input id="mjCode" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><div class="foot"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn primary" type="submit">Join</button></div></form>`);
-      $('#mjf').onsubmit=ev=>{ev.preventDefault();const c=mateNorm($('#mjCode').value);if(c.length<12){toast('That code looks too short. Check it with your mate.');return;}m.code=c.match(/.{1,4}/g).join('-');m.share=true;save();S.prefs.layers.mates=true;mateStart();gpsStart();openMates();toast('Joined. Mates show up once they share from a spot with reception.');};};}
+   <p class="lhd" style="margin-top:16px">On the map</p><p class="hint" id="mtNet" style="margin:0 0 4px"></p>
+   <p class="hint" id="mtHidden" hidden style="margin:0 0 4px">Mates are hidden on your map. <button type="button" class="linkbtn" id="mtShow">Show them</button></p>
+   <div id="mtList"></div>
+   <p class="lhd" style="margin-top:16px">No data reception?</p><div class="row"><button type="button" class="btn ghost" id="mtText">Text my position</button><button type="button" class="btn ghost" id="mtAdd">Add a mate's text</button></div>
+   <p class="hint">Phones pause web apps in the background and when they're locked, so Hunt Mate shares while it's open on screen. To keep sharing as you walk, start Record, which keeps the screen on, and tap Pocket to black it out. With no reception, the map shows where each mate was last seen and how long ago.</p>
+   <p class="hint">Positions are encrypted on your phone with the group code before they go through ntfy.sh, a free public relay, so only phones with the code can read them.${on?' <button type="button" class="linkbtn" id="mtLeave">Leave this group</button>':''}</p>`);
+  const nm=$('#mtName');nm.addEventListener('change',()=>{m.name=nm.value.trim().slice(0,30);save();if(mateOn()&&m.share){mates.last={t:0,lat:0,lng:0};matePublish();}});
+  if(on){$('#mtShare').onchange=e=>{if(e.target.checked){m.share=true;m.at=Date.now();mates.last={t:0,lat:0,lng:0};mates.full=false;save();if(!m.name){toast('Add your name so mates know who you are.');nm.focus();}mateGps(true);mateSay('hi');matePublish();}else mateShareOff();renderMatesSheet();renderMatesBtn();};
+    $('#mtGpsOn').onclick=()=>{mateGps(true);renderMatesSheet();};
+    $('#mtNow').onclick=async()=>{const b=$('#mtNow');b.disabled=true;b.textContent='Sending…';const f=await getFix();let ok=false;if(f){mates.last={t:0,lat:0,lng:0};ok=await matePublish(true);}
+      if(b.isConnected){b.disabled=false;b.textContent='Send';}toast(ok?'Position sent to your mates':f?(mates.pubErr||"Couldn't send your position."):'No GPS fix yet, so nothing was sent.');};
+    $('#mtSend').onclick=()=>{const t=mateInvite(mateCodeFmt(m.code));if(navigator.share)navigator.share({text:t}).catch(()=>{});else copyOut(t,'Invite mates','Copied. Paste it in a message to your mates.');};
+    $('#mtLeave').onclick=()=>confirmSheet('Leave this group?',"You'll stop sharing your position and stop seeing the group's positions.",'Leave',()=>{mateKeys().then(K=>{if(K)mateSay('off',K);}).catch(()=>{});
+      m.code='';m.share=false;mates.keys=null;mates.since=null;mates.err='';mates.pubErr='';S.prefs.mateSync=null;for(const [id,x] of Object.entries(S.prefs.mateSeen||{}))if(x.src!=='text')delete S.prefs.mateSeen[id];
+      if(gps.forMates&&gps.on&&!rec.on&&!(S.prefs.nav&&!S.prefs.nav.done)){gps.forMates=false;gpsStop();}save();mateStart();renderMateMarkers();renderMatesBtn();toast('You left the group');});}
+  else{$('#mtNew').onclick=()=>{m.code=newMateCode();m.share=true;m.at=Date.now();if(nm.value.trim())m.name=nm.value.trim().slice(0,30);mates.keys=null;mates.since=null;S.prefs.mateSync=null;mates.last={t:0,lat:0,lng:0};mates.full=false;
+      S.prefs.layers.mates=true;save();applyLayers();mateStart();mateGps(true);openMates();toast('Group started. Tap Invite mates to send them the code.',null,null,null,4500);};
+    $('#mtJoin').onclick=()=>mateJoinSheet('');}
+  $('#mtShow').onclick=()=>{S.prefs.layers.mates=true;save();applyLayers();renderQuick();renderMatesSheet();};
   $('#mtText').onclick=textMyPos;$('#mtAdd').onclick=()=>addPosFromText('');
-  $('#sheetBody').querySelectorAll('[data-mate]').forEach(b=>b.onclick=()=>openMate(b.dataset.mate));
-  renderMatesSheet();if(mateOn())matePoll();}
-function renderMatesSheet(){const st=$('#mtStat');if(!st)return;const m=S.prefs.mate||{};
-  st.textContent=!m.share?'Off. Mates still show on your map.':!gps.on?'Turns on GPS to share.':mates.err?mates.err:mates.okAt?`On · last update ${ago(mates.okAt)}`:'On';}
+  $('#mtList').onclick=e=>{const b=e.target.closest('[data-mate]');if(b){openMate(b.dataset.mate);return;}
+    if(e.target.closest('#mtClear')){const cut=Date.now()-864e5;let n=0;for(const [id,x] of Object.entries(S.prefs.mateSeen||{}))if((x.off||x.t||0)<cut){delete S.prefs.mateSeen[id];n++;}save();renderMateMarkers();renderMatesSheet();toast(`Cleared ${n} old position${n===1?'':'s'}`);}};
+  renderMatesSheet();if(on)matePoll();}
+function mateListHTML(){const now=Date.now(),seen=Object.entries(S.prefs.mateSeen||{}).sort((a,b)=>(b[1].t||0)-(a[1].t||0));
+  if(!seen.length)return `<p class="muted" style="margin:6px 0">No mates on the map yet.${mateOn()?' Mates show up once they join with your code and open Hunt Mate with GPS on and reception.':''}</p>`;
+  const oldN=seen.filter(([,x])=>now-(x.off||x.t||0)>864e5).length;
+  return `<ul class="slist">${seen.map(([id,x])=>{const has=isFinite(x.lat)&&isFinite(x.lng),mi=has?meInfo(x):null;
+    const bits=[!has?`joined ${ago(x.t)}, no position yet`:x.off?`stopped sharing ${ago(x.off)}`:ago(x.t),x.src==='text'?'from a text':'',mi?`${fmtDist(mi.d)} ${dirOf(mi.b)} of you`:''].filter(Boolean).join(' · ');
+    return `<li><i class="dot" style="--c:${esc(x.c||'#e8590c')}"></i><button type="button" class="go" data-mate="${esc(id)}"><b>${esc(x.n)}</b><small>${esc(bits)}</small></button></li>`;}).join('')}</ul>${oldN?`<button type="button" class="linkbtn" id="mtClear">Clear ${oldN} position${oldN===1?'':'s'} older than a day</button>`:''}`;}
+function renderMatesSheet(){if(!$('#sheetBody [data-mates]'))return;const m=S.prefs.mate||{},now=Date.now(),st=$('#mtStat');
+  if(st){const hold=now<(mates.hold||0),fixOld=!gps.fix||now-(gps.fixAt||0)>120000;
+    st.textContent=!m.share?'Off. You still see mates who share.':gps.blocked?"Location is blocked for Hunt Mate in your phone's settings.":!gps.on?'Paused: GPS is off.':hold?mateErrText({message:'slow'}):mates.full?"Today's limit is used up, to stay inside the relay's free use. Sharing starts again tomorrow.":fixOld?'Waiting for a GPS fix…':mates.pubErr||(mates.sentAt?`On · last sent ${ago(mates.sentAt)}`:'On · sending…');
+    st.classList.toggle('warn',!!m.share&&(!!gps.blocked||!gps.on||hold||mates.full||!!mates.pubErr));}
+  const gr=$('#mtGpsRow');if(gr)gr.hidden=!(m.share&&!gps.on);const nr=$('#mtNowRow');if(nr)nr.hidden=!(m.share&&gps.on);
+  const nt=$('#mtNet');if(nt)nt.textContent=!mateOn()?'':mates.err?mates.err:mates.okAt?`Checked for mates ${ago(mates.okAt)}.`:'Checking for mates…';
+  const hd=$('#mtHidden');if(hd)hd.hidden=!!S.prefs.layers.mates||!Object.keys(S.prefs.mateSeen||{}).length;
+  const ls=$('#mtList');if(ls){const h=mateListHTML();if(h!==mates.listH){mates.listH=h;ls.innerHTML=h;}}}
 
 /* ---------- events ---------- */
 /* ---------- streams and water: LINZ Topo50 water features, with an estimate of which streams may dry up ---------- */
@@ -2907,7 +3036,9 @@ async function spotIntel(p){const when=zoneWhen(),own=!(S.zt&&(S.zt.m!=null||S.z
   return parts.length?`${own?'Now':fTime(when)}: ${parts.join(' · ')}`:'';}
 /* ---------- map cards: one close button each ---------- */
 let zoneCardHidden=false;
-function renderMatesBtn(){const b=$('#matesBtn');if(!b)return;const on=mateOn(),live=on&&S.prefs.mate&&S.prefs.mate.share&&gps.on;b.classList.toggle('live',!!live);b.classList.toggle('idle',on&&!live);b.setAttribute('aria-label',live?'Mates: sharing your position':on?'Mates: not sharing your position':'Mates');}
+function renderMatesBtn(){const b=$('#matesBtn');if(!b)return;const on=mateOn(),m=S.prefs.mate||{},live=on&&m.share&&gps.on,warn=live&&(!!mates.pubErr||Date.now()<(mates.hold||0)||mates.full);
+  b.classList.toggle('live',!!live&&!warn);b.classList.toggle('warn',!!warn);b.classList.toggle('idle',on&&!live);
+  b.setAttribute('aria-label',warn?"Mates: sharing, but your position isn't getting through":live?'Mates: sharing your position':on?'Mates: not sharing your position':'Mates');}
 /* ---------- NZTM grid: blue lines with labels, like the grid in the NZ Topo app, over any base map ---------- */
 const GRID_STEPS=[100,1000,10000,100000];
 let gridLayer=null,gridSig='',gridHSeq=0;
@@ -4853,7 +4984,7 @@ function compassAsk(){if(gps.compassOn)return;const D=window.DeviceOrientationEv
 
 function bind(){bindScentChip();
   bindMenu();
-  addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==S.tab)go(h);});
+  addEventListener('hashchange',()=>{if(linkHash())return;const h=location.hash.slice(1);if(h&&h!==S.tab)go(h);});
   $('#settingsBtn').onclick=openSettings;
   $('#status').addEventListener('click',e=>{if(e.target.closest('#hideInstall')){S.prefs.installHidden=true;save();renderStatus();}});
   $$('[data-new]').forEach(b=>b.onclick=()=>openEntry(b.dataset.new));
@@ -4901,9 +5032,9 @@ function bind(){bindScentChip();
   $('#zNow').onclick=()=>{S.zt=null;renderZoneCard();redrawAids();ensureZoneWx();};
   $('#zInfo').onclick=openZoneInfo;
   $('#zHide').onclick=()=>{S.prefs.layers.zones=false;S.prefs.layers.shade=false;S.prefs.layers.wind=false;save();applyLayers();};
-  $('#gpsBtn').onclick=()=>{if(!gps.on){gpsStart();return;}if(rec.on&&!rec.paused&&Date.now()-(gps.offArm||0)>4000){gps.offArm=Date.now();toast('You are recording. Tap the satellite again to turn GPS off and pause the recording.',null,null,null,4000);return;}gps.offArm=0;gpsStop();toast('GPS off',null,null,null,1600);};
+  $('#gpsBtn').onclick=()=>{if(!gps.on){gpsStart();return;}if(rec.on&&!rec.paused&&Date.now()-(gps.offArm||0)>4000){gps.offArm=Date.now();toast('You are recording. Tap the satellite again to turn GPS off and pause the recording.',null,null,null,4000);return;}gps.offArm=0;gps.userOff=true;gpsStop();const shr=mateOn()&&S.prefs.mate.share;toast(shr?"GPS off. Mates can't see where you are until it's back on.":'GPS off',null,null,null,shr?3500:1600);};
   $('#centreBtn').onclick=()=>{gps.cardHidden=false;if(gps.fix&&map){gps.follow=true;map.setView([gps.fix.lat,gps.fix.lng],Math.max(map.getZoom(),15));}else toast('Still waiting for a GPS fix.',null,null,null,2000);renderGps();};
-  $('#gStop').onclick=gpsStop;$('#savedBtn').onclick=()=>openSaved('places');
+  $('#gStop').onclick=()=>{gps.userOff=true;gpsStop();};$('#savedBtn').onclick=()=>openSaved('places');
   $('#gFollow').onclick=()=>{gps.follow=!gps.follow;if(gps.follow&&gps.fix&&map)map.setView([gps.fix.lat,gps.fix.lng]);renderGps();};
   $('#gLog').onclick=()=>{if(!gps.fix)return;const f=gps.fix;openEntry('sighting',null,{gps:{lat:+f.lat.toFixed(6),lng:+f.lng.toFixed(6),acc:Math.round(f.acc)}});};
   $('#gPin').onclick=()=>{if(!gps.fix)return;openPin(null,{lat:+gps.fix.lat.toFixed(6),lng:+gps.fix.lng.toFixed(6)});};
@@ -4927,13 +5058,21 @@ function bind(){bindScentChip();
   addEventListener('pagehide',()=>{saveNow();saveTrackNow();});document.addEventListener('visibilitychange',()=>{if(document.hidden){saveNow();saveTrackNow();}else{if(rec.wakeWant&&rec.on&&!rec.paused)wakeOn();gpsKick();mateTick();renderRec();}});
 }
 
+/* links that open Hunt Mate: #at= puts a mate's texted position on the map; #join= opens Join a group with the code filled in */
+function linkHash(){const h=location.hash;let m=h.match(/^#at=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)(?:,([^,]*))?(?:,(\d{9,11}))?$/);
+  if(m){history.replaceState(null,'','#map');const la=+m[1],ln=+m[2];
+    if(Math.abs(la)<=90&&Math.abs(ln)<=180){let n='Mate',t=m[4]?+m[4]*1000:Date.now();try{n=decodeURIComponent(m[3]||'').trim().slice(0,30)||'Mate';}catch(e){}if(t>Date.now()+6e5||Date.now()-t>7*864e5)t=Date.now();
+      (S.prefs.mateSeen||(S.prefs.mateSeen={}))['txt-'+newId()]={n,c:'#5c940d',lat:la,lng:ln,acc:0,t,src:'text'};S.prefs.layers.mates=true;save();applyLayers();renderMateMarkers();
+      setTimeout(()=>{flyTo(la,ln,15);toast(`${n}'s position from the link, ${ago(t)}`);},400);}return true;}
+  m=h.match(/^#join=([A-Za-z0-9-]{12,40})$/);if(m){history.replaceState(null,'','#map');setTimeout(()=>{if(S.tab!=='map')go('map');mateJoinSheet(m[1]);},500);return true;}
+  return false;}
 function start(){
   load();
   $('#aspect').innerHTML=ASPECTS.map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
   applyPlanControls();bind();renderSpecies();renderLog();renderDiary();renderPlanner();renderStatus();layout();
   setTimeout(()=>refreshDiaryWx(),1500);setTimeout(hpGC,8000);
   mateStart();
-  {const m=location.hash.match(/^#at=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)(?:,(.*))?$/);if(m){const la=+m[1],ln=+m[2];if(Math.abs(la)<=90&&Math.abs(ln)<=180){let n='Mate';try{n=decodeURIComponent(m[3]||'Mate').slice(0,30)||'Mate';}catch(e){}(S.prefs.mateSeen||(S.prefs.mateSeen={}))['txt-'+newId()]={n,c:'#5c940d',lat:la,lng:ln,acc:0,t:Date.now(),src:'text'};S.prefs.layers.mates=true;save();history.replaceState(null,'','#map');setTimeout(()=>{flyTo(la,ln,15);toast(`${n}'s position from the link`);},400);}}}
+  linkHash();
   if(/^#share=/.test(location.hash)){const code=location.hash,raw=location.origin+location.pathname+code;history.replaceState(null,'','#map');setTimeout(()=>shDecode(code).then(j=>shReceive(j,raw)).catch(e=>toast(e&&e.message==='nodeflate'?"This browser can't unpack the link. Ask your mate to send it as a file.":"That share link didn't come through whole. Ask for it again, or as a file.",null,null,null,7000)),500);}
   rcRender();
   go(location.hash.slice(1)||'map');
