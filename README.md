@@ -59,7 +59,7 @@ A personal hunting app for New Zealand that runs in your phone's browser and can
 
 ## Updating
 
-Upload the changed files to the repository (**Add file → Upload files**), then open the app with reception. Versions 1.4 to 2.1.0 change `index.html`, `sw.js` and `README.md`. Version 1.9 also adds `maplibre-gl.js`, `maplibre-gl.css` and `MAPLIBRE-LICENSE.txt`, which Fly in 3D needs. (Version 1.3 added `leaflet-rotate.js` and `LEAFLET-ROTATE-LICENSE.txt` and changed the icons, so upload those too if you skipped 1.3.)
+Upload the changed files to the repository (**Add file → Upload files**), then open the app with reception. Versions 1.4 to 2.1.1 change `index.html`, `sw.js` and `README.md`. Version 1.9 also adds `maplibre-gl.js`, `maplibre-gl.css` and `MAPLIBRE-LICENSE.txt`, which Fly in 3D needs. (Version 1.3 added `leaflet-rotate.js` and `LEAFLET-ROTATE-LICENSE.txt` and changed the icons, so upload those too if you skipped 1.3.)
 
 An app already on your Home Screen keeps its old name and icon. To get the new ones, first export a backup (**Settings → Export backup**). Then remove the app, add it to the Home Screen again, and import the backup. Removing the app can delete what it has saved on the phone. The LINZ key isn't in the backup, so paste it in again.
 
@@ -205,7 +205,14 @@ Any other MQTT broker that takes secure WebSocket connections works too: paste i
 ### Groups and sharing
 
 - One person taps **Start a group**, then **Invite mates**. The invite is a link with the group code **and the relay's address and login**, so send it only to your mates. Anyone with the invite can use your relay, though they can't read positions without the code.
-- Mates tap the link. On an iPhone, a link opens in Safari, which keeps its own copy of Hunt Mate. A mate who uses Hunt Mate from the Home Screen copies the whole message, then uses **Menu › Mates › Join with a code › Paste from a message**. Typing just the code joins the group, but without the relay details you'd have to set the relay up by hand.
+- Mates tap the link. On an iPhone the link opens in Safari, and the Hunt Mate on the Home Screen keeps its own data, apart from Safari. So the join page offers to hand the invite over:
+  1. Tap **Copy invite**.
+  2. Open Hunt Mate from the Home Screen. No icon yet? Tap Share, then **Add to Home Screen** first.
+  3. Tap **Join from copied invite** at the top of the map (it's on the Mates page too), then **Join**.
+
+  Or join right there in Safari. On Android, the browser and the installed app share their data, so there's nothing to hand over.
+- Already joined in Safari? **Mates › Use the Home Screen app instead › Copy invite** copies the invite for the Home Screen app and takes the Safari copy off your mates' maps, so you don't show up twice.
+- Typing just the code joins the group, but without the relay details you'd have to set the relay up by hand. Copying the whole invite message and tapping **Mates › Join from copied invite** brings both.
 - **Share my position** has three choices: **1 hour**, **End of day** (midnight) or **Until I stop**. When the time's up, Hunt Mate stops sharing and tells you, with **Share again**. Mates' phones stop showing you as live at that time too, even if your phone is off.
 - While you share, GPS turns on by itself whenever Hunt Mate is open. A message says so, with **Stop**. If you haven't shared for 3 days, it asks first. Turning GPS off with the satellite button pauses sharing.
 - Your position goes out every 30 seconds while you're moving and every 5 minutes while you're still. GPS wandering indoors doesn't count as moving. **Send my position now** is handy before you drop out of reception.

@@ -345,6 +345,7 @@ body.flying{overflow:hidden}
 <button type="button" class="mfloat mtool compass" id="compassBtn" aria-label="North is up" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="n" d="M12 2.5l3.8 9.5H8.2z"/><path class="s" d="M12 21.5l-3.8-9.5h7.6z"/></svg></button>
 <div class="mfloat mnotes" id="mNotes">
   <div class="newtip" id="newTip" hidden><button type="button" id="newTipGo">New layout: Log, Diary, Stalk planner, Species and Calls are in the menu ☰</button><button type="button" class="cx" id="newTipX" aria-label="Hide this tip">×</button></div>
+  <div class="newtip" id="joinTip" hidden><button type="button" id="joinTipGo">Join from copied invite: copy your mate's invite, then tap here</button><button type="button" class="cx" id="joinTipX" aria-label="Hide this">×</button></div>
   <div class="mhint" id="mapHint" hidden></div>
   <div class="scchip" id="scentChip" hidden><button type="button" id="scentChipGo"></button><button type="button" class="cx" id="scentChipX" aria-label="Remove the scent cone">×</button></div>
 <div class="hleg" id="huntLeg" hidden><button type="button" class="hlb" id="huntLegBtn" aria-label="Hunting areas in view"><span class="hlc"></span><span class="hlk"></span></button><button type="button" class="cx" id="huntLegX" aria-label="Hide the key">×</button></div>
@@ -725,11 +726,13 @@ body.fullmap .mside{top:6px}
 .malerticon svg{width:15px;height:15px;fill:none;stroke:#e8590c;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .rlshow{display:flex;align-items:center;gap:8px;font-weight:400}.rlshow input{width:auto;min-height:auto}
 .rlhow{margin:4px 0 12px;font-size:14px;color:var(--mute)}.rlhow summary{font-weight:700;color:var(--ink);cursor:pointer;padding:6px 0}.rlhow ol{margin:6px 0;padding-left:20px}.rlhow li{margin:4px 0}.rlhow p{margin:6px 0}
+#joinTipGo{border:0;background:none;color:inherit;text-align:left;font-weight:600;font-size:14px;line-height:1.25;padding:6px 6px 6px 12px;min-height:40px}
+.handoff{background:var(--on);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 4px}.handoff p,.handoff ol{margin:6px 0}.handoff ol{padding-left:20px}.handoff li{margin:3px 0}.handoff .btn{margin-top:4px}
 </style>
 <script>
 {
 'use strict';
-const APP_VERSION='2.1.0';
+const APP_VERSION='2.1.1';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -2664,6 +2667,7 @@ function mateSelf(o,part){if(part[0]==='x')return;const m=S.prefs.mate||{};
 /* what one message from a mate changes; true if the map needs redrawing */
 function mateTake(seen,o){const x=seen[o.id],t=+o.t||Date.now(),n=String(o.n||(x&&x.n)||'Mate').slice(0,30),c=/^#[0-9a-f]{6}$/i.test(o.c||'')?o.c:(x&&x.c)||MATE_COLS[0];
   /* 'off' and 'hi' go by the order the relay delivers them, not the phones' clocks, which can disagree */
+  if(o.gone){if(x&&x.src!=='text'){delete seen[o.id];return true;}return false;}   /* moved to their Home Screen app, which shows up on its own */
   if(o.off){if(x&&x.src!=='text'&&!x.off){x.off=t;x.n=n;return true;}return false;}
   if(o.hi){if(!x||x.src==='text'){seen[o.id]={n,c,t,src:'live',hi:1};return true;}if(x.n!==n||x.off){x.n=n;delete x.off;return true;}return false;}
   if(!isFinite(o.lat)||!isFinite(o.lng)||Math.abs(o.lat)>90||Math.abs(o.lng)>180)return false;
@@ -2730,12 +2734,12 @@ async function mateTrailPub(force){const m=S.prefs.mate,T=S.prefs.mateTrail,K=ma
   catch(e){mates.trailN+=n0;mates.trailAt=now-9*60000;}}   /* try again in a minute */
 /* once connected: send what's waiting */
 function mateFlush(){const m=S.prefs.mate;if(!m||!m.share)return;if(mates.retry||!mates.sentAt)matePublish(true);else mateTrailPub();}
-/* a note kept on the relay in place of your position: 'hi' when you join, until your first position, and 'off' when you stop sharing or leave.
-   'off' also empties your trail on the relay, so mates who open Hunt Mate later don't see where you went */
+/* a note kept on the relay in place of your position: 'hi' when you join, until your first position, 'off' when you stop sharing or leave,
+   and 'gone' when this copy hands over to the Home Screen app. 'off' and 'gone' also empty your trail on the relay */
 async function mateSay(kind){const m=S.prefs.mate;if(!m||!mateOn()||!relayCfg())return false;const late=()=>kind==='hi'&&(mates.sentAt||mates.pubBusy||!m.share);if(late())return false;
   if(!mqUp()){mqEnsure();await mqUpSoon(6000);if(!mqUp()||late())return false;}
   try{const K=await mateKeys();await mqPub(K,'',{v:2,id:S.prefs.devId,n:(m.name||'Mate').slice(0,30),c:m.colour||MATE_COLS[0],[kind]:1,t:Date.now()},{retain:true,qos:1});
-    if(kind==='off'){await mqPub(K,'t',null,{retain:true,qos:1});S.prefs.mateTrail=null;mates.trailN=0;save();}return true;}
+    if(kind==='off'||kind==='gone'){await mqPub(K,'t',null,{retain:true,qos:1});S.prefs.mateTrail=null;mates.trailN=0;save();}return true;}
   catch(e){return false;}}
 /* before leaving a group: put the stop-sharing note in place, giving up after 4 seconds (with no reception, the next connection to that group does it) */
 async function mateBye(){try{await Promise.race([mateSay('off'),new Promise(r=>setTimeout(r,4000))]);}catch(e){}}
@@ -2759,7 +2763,7 @@ function mateShareOff(why){const m=S.prefs.mate;if(!m)return;const was=m.share;m
   const sw=$('#mtShare');if(sw)sw.checked=false;renderMatesSheet();renderMatesBtn();}
 function mateShareOn(){const m=S.prefs.mate;if(!m)return;m.share=true;m.until=mateUntil(m.dur||'on');m.at=Date.now();mates.last={t:0,lat:0,lng:0};save();mateGps(true);mateSay('hi');matePublish();}
 function mateTick(){if(document.hidden||!mateOn())return;if(mateExpired())mateShareOff('time');mateGps();mqEnsure();matePublish();mateTrailPub();renderMatesSheet();renderMatesBtn();}
-function mateStart(){clearInterval(mates.timer);mates.timer=null;mqStop();Object.assign(MQ,{fails:0,next:0,err:'',why:'',kind:''});
+function mateStart(){joinTipRender();clearInterval(mates.timer);mates.timer=null;mqStop();Object.assign(MQ,{fails:0,next:0,err:'',why:'',kind:''});
   for(const k of ['mateVia','mateSync','mateDay'])delete S.prefs[k];   /* left over from the old relay */
   if(!mateOn())return;
   /* carry on from the last position sent, so reopening Hunt Mate doesn't send again straight away */
@@ -2813,14 +2817,29 @@ function mateCodeFrom(txt){const t=String(txt||'').toUpperCase(),j=t.match(/#JOI
   return mateCodeOk(src)?mateCodeFmt(src):'';}
 /* an invite carries the group code and the relay's address and login, so a mate needs nothing else */
 function mateInviteLink(code){const R=relayCfg();return `${location.origin+location.pathname}#join=${code}${R?'&r='+relayPack(R):''}`;}
-function mateInvite(code){return `Join my Hunt Mate group so we can see each other on the map. Tap this link: ${mateInviteLink(code)}\nIt holds the group code and the relay login, so only send it to your mates. If the link doesn't open in Hunt Mate, copy this whole message, then in Hunt Mate tap Menu › Mates › Join with a code › Paste from a message.`;}
-function mateJoinSheet(pre,rel){const m=S.prefs.mate||(S.prefs.mate={code:'',name:'',share:false,colour:MATE_COLS[Math.floor(Math.random()*MATE_COLS.length)]});
-  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),home=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+function mateInvite(code){return `Join my Hunt Mate group so we can see each other on the map. Tap this link: ${mateInviteLink(code)}\nIt holds the group code and the relay login, so only send it to your mates. On an iPhone, if you use Hunt Mate from your Home Screen, the link shows you how to bring the invite across. Or copy this whole message, then in Hunt Mate tap Menu › Mates › Join from copied invite.`;}
+/* on an iPhone, the Hunt Mate on the Home Screen keeps its own data, apart from Safari (Android shares it), so an invite opened in Safari is brought across by copying it */
+const hmIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const hmHome=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+function mateJoinFromClipboard(){const no=()=>{mateJoinSheet('');toast('Press and hold in the code box, then Paste.',null,null,null,5000);};
+  if(!navigator.clipboard||!navigator.clipboard.readText){no();return;}
+  navigator.clipboard.readText().then(t=>{const c=mateCodeFrom(t);if(!c){toast(hmIOS()?"There's no Hunt Mate invite in what you copied. Open the invite link in Safari and tap Copy invite, then come back.":"There's no Hunt Mate invite in what you copied. Copy the whole invite message, then try again.",null,null,null,8000);return;}
+    mateJoinSheet(c,relayFrom(t));}).catch(no);}
+/* Safari to Home Screen when you've already joined in Safari: copy the invite for the Home Screen app, and take this copy off mates' maps so you don't show up twice */
+function mateMoveOut(){const m=S.prefs.mate;if(!mateOn())return;const link=mateInviteLink(mateCodeFmt(m.code));
+  const stop=()=>{m.share=false;m.until=0;save();mateSay('gone');if(gps.forMates&&gps.on&&!rec.on&&!(S.prefs.nav&&!S.prefs.nav.done)){gps.forMates=false;gpsStop();}const sw=$('#mtShare');if(sw)sw.checked=false;renderMatesSheet();renderMatesBtn();};
+  (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(link):Promise.reject()).then(()=>{stop();
+      toast("Copied. Now open Hunt Mate from your Home Screen and tap Join from copied invite. Safari has stopped sharing, so you won't show up twice.",null,null,null,10000);})
+    .catch(()=>{stop();copyOut(link,'Copy the invite','Copy this, then open Hunt Mate from your Home Screen and tap Join from copied invite.');});}
+function mateJoinSheet(pre,rel,fromLink){const m=S.prefs.mate||(S.prefs.mate={code:'',name:'',share:false,colour:MATE_COLS[Math.floor(Math.random()*MATE_COLS.length)]});
+  const ios=hmIOS(),home=hmHome(),hand=ios&&!home&&!!fromLink;
   let relay=rel||relayFrom(pre);
-  sheet('Join a group',`<form id="mjf" class="form" novalidate><label>Group code<input id="mjCode" value="${esc(mateCodeFrom(pre)||pre||'')}" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><p class="hint" id="mjMsg" style="margin:-2px 0 8px"></p>
+  sheet('Join a group',`<form id="mjf" class="form" novalidate>${hand?`<div class="handoff"><b>Use Hunt Mate from your Home Screen?</b><p>It keeps its own data, apart from Safari, so the invite has to go in there:</p>
+     <ol><li>Tap <b>Copy invite</b>.</li><li>Open Hunt Mate from your Home Screen. No icon yet? First tap Share, then <b>Add to Home Screen</b>, then open it.</li><li>Tap <b>Join from copied invite</b> at the top of the map.</li></ol>
+     <button type="button" class="btn primary" id="mjCopy">Copy invite</button></div><p class="lhd" style="margin:14px 0 6px">Or join here in Safari</p>`:''}<label>Group code<input id="mjCode" value="${esc(mateCodeFrom(pre)||pre||'')}" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><p class="hint" id="mjMsg" style="margin:-2px 0 8px"></p>
    <div class="row" style="margin:0 0 8px"><button type="button" class="btn small ghost" id="mjPaste">Paste from a message</button></div><p class="hint" id="mjRelay"></p>
    <label>Your name<input id="mjName" value="${esc(m.name||'')}" placeholder="How mates see you" autocomplete="off" maxlength="30"></label>
-   ${ios&&!home?'<p class="hint">On iPhone, the Hunt Mate on your Home Screen keeps its own data, apart from Safari. If you use that one, join in there: copy the whole invite message, open Hunt Mate, then Menu › Mates › Join with a code › Paste from a message.</p>':''}
+   ${ios&&!home&&!hand?'<p class="hint">On iPhone, the Hunt Mate on your Home Screen keeps its own data, apart from Safari. If you use that one, join in there: copy the whole invite message, open Hunt Mate from your Home Screen, then tap Join from copied invite.</p>':''}
    <div class="foot"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn primary" type="submit">Join</button></div></form>`);
   const box=$('#mjCode'),msg=$('#mjMsg'),rl=$('#mjRelay'),chk=()=>{const v=box.value.trim(),c=mateCodeFrom(v),n=mateNorm(v);relay=relayFrom(v)||relay;
     msg.textContent=!v?'Paste or type the code your mate sent.':c?"That's a Hunt Mate group code.":/[IO01]/.test(n)&&n.length<=16?"Codes don't use the letters I or O, or the numbers 0 or 1. Check it with your mate.":"That doesn't look like a Hunt Mate code. It's 16 letters and numbers, like ABCD-EFGH-JKLM-NPQR.";
@@ -2828,6 +2847,10 @@ function mateJoinSheet(pre,rel){const m=S.prefs.mate||(S.prefs.mate={code:'',nam
       :cur?`Relay: ${relayHost(cur)}, your relay setting.`:"This code has no relay details, so you won't see your mates yet. Ask your mate to send the invite link, or set up the relay under Mates › Relay.";
     rl.classList.toggle('warnbox',!relay&&!cur);if(c&&v!==c&&relayFrom(v))box.value=c;return c;};
   box.addEventListener('input',chk);chk();
+  const cp=$('#mjCopy');if(cp)cp.onclick=()=>{const c=chk();if(!c){toast('Paste or type the code first.');box.focus();return;}
+    const link=`${location.origin+location.pathname}#join=${c}${relay?'&r='+relayPack(relay):''}`;
+    (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(link):Promise.reject()).then(()=>{cp.textContent='Copied';toast('Copied. Now open Hunt Mate from your Home Screen and tap Join from copied invite.',null,null,null,9000);})
+      .catch(()=>copyOut(link,'Copy the invite','Copy this, then open Hunt Mate from your Home Screen and tap Join from copied invite.'));};
   $('#mjPaste').onclick=()=>{const no=()=>{box.focus();toast('Press and hold in the code box, then Paste.');};if(!navigator.clipboard||!navigator.clipboard.readText){no();return;}
     navigator.clipboard.readText().then(t=>{const c=mateCodeFrom(t);if(c){relay=relayFrom(t)||relay;box.value=c;chk();}else toast("There's no Hunt Mate code in what you copied.");}).catch(no);};
   $('#mjf').onsubmit=ev=>{ev.preventDefault();const c=chk();if(!c){box.focus();return;}const nm=$('#mjName').value.trim().slice(0,30);
@@ -2837,6 +2860,9 @@ function mateJoinSheet(pre,rel){const m=S.prefs.mate||(S.prefs.mate={code:'',nam
       toast(same?"You're in this group.":relayCfg()?'Joined. Mates show on your map once they open Hunt Mate with GPS on and reception.':'Joined. Set up the relay to see your mates.',null,null,null,5000);};
     if(mateOn()&&mateNorm(m.code)!==mateNorm(c))confirmSheet('Switch groups?',"You're in another group. Joining this one stops sharing with the old group.",'Join',()=>{mateBye().finally(join);},false);
     else join();};}
+/* the Home Screen app on an iPhone, not in a group yet: a chip on the map to join from an invite copied in Safari (the 2.0 layout tip waits) */
+function joinTipRender(){const t=$('#joinTip');if(!t)return;const show=hmIOS()&&hmHome()&&!mateOn()&&!S.prefs.joinTipOff;t.hidden=!show;const nt=$('#newTip');if(nt)nt.hidden=show||!!S.prefs.seen20;
+  $('#joinTipGo').onclick=mateJoinFromClipboard;$('#joinTipX').onclick=()=>{S.prefs.joinTipOff=1;save();joinTipRender();toast('You can still join from Menu › Mates.');};}
 function ago(t){const m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<60?`${m} min ago`:m<1440?`${Math.round(m/60)} h ago`:`${Math.round(m/1440)} d ago`;}
 function renderMateMarkers(){if(!map)return;if(!mateLayer)mateLayer=L.layerGroup();const on=!!S.prefs.layers.mates;if(on&&!map.hasLayer(mateLayer))mateLayer.addTo(map);if(!on&&map.hasLayer(mateLayer))map.removeLayer(mateLayer);mateLayer.clearLayers();
   const now=Date.now();
@@ -2953,11 +2979,12 @@ function openMates(){
      <div class="lrow" id="mtDurRow"><div class="seg mtdur" id="mtDur" role="group" aria-label="Share for">${Object.entries(MATE_DUR).map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${v===(m.dur||'on')}">${t}</button>`).join('')}</div></div>
      <div class="lrow" id="mtGpsRow" hidden><span class="ltx"><b>GPS is off</b><small>Mates can't see you until it's on.</small></span><button type="button" class="btn small primary" id="mtGpsOn">Turn on</button></div>
      <div class="lrow" id="mtNowRow" hidden><span class="ltx"><b>Send my position now</b><small>Handy before you drop out of reception.</small></span><button type="button" class="btn small ghost" id="mtNow">Send</button></div>
-     <div class="lrow"><span class="ltx"><b>Group code</b><small><span class="code">${esc(mateCodeFmt(m.code))}</span></small></span><button type="button" class="btn small primary" id="mtSend">Invite mates</button></div>${relayRow}</div>
+     <div class="lrow"><span class="ltx"><b>Group code</b><small><span class="code">${esc(mateCodeFmt(m.code))}</span></small></span><button type="button" class="btn small primary" id="mtSend">Invite mates</button></div>${relayRow}${hmIOS()&&!hmHome()?'<div class="lrow"><span class="ltx"><b>Use the Home Screen app instead?</b><small>Copies the invite for Hunt Mate on your Home Screen, and Safari stops sharing so you don\'t show up twice.</small></span><button type="button" class="btn small ghost" id="mtMove">Copy invite</button></div>':''}</div>
      ${mateCodeOk(m.code)?'':'<p class="hint warnbox">This group code doesn\'t look like a Hunt Mate code, so you may be in a group on your own. Ask your mate to send the code again, then leave this group and join with the new code.</p>'}`:
    `<p style="margin-top:0">Start a group and send the invite to your mates. Everyone in the group sees the others on their map.</p>
      ${R?'':'<p class="hint warnbox" style="margin-top:0">Sharing goes through a relay you own, set up once for free. If a mate sent you an invite, just join with it: the invite has the relay in it.</p>'}
-     <div class="row"><button type="button" class="btn primary" id="mtNew">Start a group</button><button type="button" class="btn ghost" id="mtJoin">Join with a code</button></div><div class="lgrp" style="margin-top:12px">${relayRow}</div>`}
+     <div class="row">${hmIOS()&&hmHome()?'<button type="button" class="btn primary" id="mtPaste">Join from copied invite</button>':''}<button type="button" class="btn ${hmIOS()&&hmHome()?'ghost':'primary'}" id="mtNew">Start a group</button><button type="button" class="btn ghost" id="mtJoin">Join with a code</button>${hmIOS()&&hmHome()?'':'<button type="button" class="btn ghost" id="mtPaste">Join from copied invite</button>'}</div>
+     ${hmIOS()&&hmHome()?'<p class="hint">Opened your invite in Safari? Tap Copy invite there first, then Join from copied invite here.</p>':''}<div class="lgrp" style="margin-top:12px">${relayRow}</div>`}
    <label style="margin-top:12px">Your name<input id="mtName" value="${esc(m.name)}" placeholder="How mates see you" autocomplete="off" maxlength="30"></label>
    <p class="lhd" style="margin-top:16px">On the map</p><p class="hint" id="mtNet" style="margin:0 0 4px"></p><p class="hint mtwhy" id="mtWhy" hidden></p>
    <div class="row" style="margin:2px 0 8px"><button type="button" class="btn small ghost" id="mtTest">Test connection</button><button type="button" class="btn small ghost" id="mtTestCopy" hidden>Copy results</button></div><pre class="testout" id="mtTestOut" hidden></pre>
@@ -2980,12 +3007,13 @@ function openMates(){
       m.code='';m.share=false;m.until=0;mates.keys=null;mates.pubErr='';mates.sentAt=0;S.prefs.mateLast=null;S.prefs.mateTrail=null;mates.last={t:0,lat:0,lng:0};for(const [id,x] of Object.entries(S.prefs.mateSeen||{}))if(x.src!=='text')delete S.prefs.mateSeen[id];
       if(S.prefs.nav&&S.prefs.nav.mate)navStop();
       if(gps.forMates&&gps.on&&!rec.on&&!(S.prefs.nav&&!S.prefs.nav.done)){gps.forMates=false;gpsStop();}save();mateStart();renderMateMarkers();renderMatesBtn();toast('You left the group');});});
+    const mv=$('#mtMove');if(mv)mv.onclick=mateMoveOut;
     const ah=$('#mtAlHere');if(ah)ah.onclick=()=>{const f=gps.fix;if(!f||Date.now()-(gps.fixAt||0)>10*60000){toast('No GPS fix yet. Turn on GPS, or tap a spot on the map instead.');return;}mateAlertSheet({lat:f.lat,lng:f.lng,name:'your position',on:'arrive'});};
     $('#mtAlerts').onclick=e=>{const b=e.target.closest('[data-al]');if(b)mateAlertOpen(b.dataset.al);};}
   else{const start=()=>{m.code=newMateCode();m.share=true;m.dur=m.dur||'on';m.until=mateUntil(m.dur);m.at=Date.now();if(nm.value.trim())m.name=nm.value.trim().slice(0,30);mates.keys=null;S.prefs.mateLast=null;S.prefs.mateTrail=null;mates.sentAt=0;mates.last={t:0,lat:0,lng:0};
       S.prefs.layers.mates=true;save();applyLayers();mateStart();mateGps(true);openMates();toast('Group started. Tap Invite mates to send them the invite.',null,null,null,4500);};
     $('#mtNew').onclick=()=>{if(!relayCfg()){openRelay(start);return;}start();};
-    $('#mtJoin').onclick=()=>mateJoinSheet('');}
+    $('#mtJoin').onclick=()=>mateJoinSheet('');$('#mtPaste').onclick=mateJoinFromClipboard;}
   $('#mtShow').onclick=()=>{S.prefs.layers.mates=true;save();applyLayers();renderQuick();renderMatesSheet();};
   $('#mtText').onclick=textMyPos;$('#mtAdd').onclick=()=>addPosFromText('');$('#mtTest').onclick=mateTest;
   $('#mtTestCopy').onclick=()=>{const t=$('#mtTestOut').textContent;(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copied. Paste it in a message.')).catch(()=>copyOut(t,'Test results','Copy the results.'));};
@@ -5380,7 +5408,7 @@ function linkHash(){const h=location.hash;let m=h.match(/^#at=(-?\d+(?:\.\d+)?),
     if(Math.abs(la)<=90&&Math.abs(ln)<=180){let n='Mate',t=m[4]?+m[4]*1000:Date.now();try{n=decodeURIComponent(m[3]||'').trim().slice(0,30)||'Mate';}catch(e){}if(t>Date.now()+6e5||Date.now()-t>7*864e5)t=Date.now();
       (S.prefs.mateSeen||(S.prefs.mateSeen={}))['txt-'+newId()]={n,c:'#5c940d',lat:la,lng:ln,acc:0,t,src:'text'};S.prefs.layers.mates=true;save();applyLayers();renderMateMarkers();
       setTimeout(()=>{flyTo(la,ln,15);toast(`${n}'s position from the link, ${ago(t)}`);},400);}return true;}
-  m=h.match(/^#join=([A-Za-z0-9-]{12,40})(?:&r=([A-Za-z0-9_-]{8,2000}))?$/);if(m){const rel=relayFrom(h);history.replaceState(null,'','#map');setTimeout(()=>{if(S.tab!=='map')go('map');mateJoinSheet(m[1],rel);},500);return true;}
+  m=h.match(/^#join=([A-Za-z0-9-]{12,40})(?:&r=([A-Za-z0-9_-]{8,2000}))?$/);if(m){const rel=relayFrom(h);history.replaceState(null,'','#map');setTimeout(()=>{if(S.tab!=='map')go('map');mateJoinSheet(m[1],rel,true);},500);return true;}
   return false;}
 function start(){
   load();
