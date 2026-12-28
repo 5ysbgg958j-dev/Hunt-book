@@ -724,7 +724,7 @@ body.fullmap .mside{top:6px}
 <script>
 {
 'use strict';
-const APP_VERSION='2.0.5';
+const APP_VERSION='2.0.6';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -2631,37 +2631,59 @@ function mateStart(){clearInterval(mates.timer);mates.timer=null;if(!mateOn())re
   /* carry on from the last position sent, so reopening Hunt Mate doesn't send again straight away */
   const L=S.prefs.mateLast;if(!mates.last.t&&L&&L.k===mateNorm(S.prefs.mate.code)){mates.last={t:L.t,lat:L.lat,lng:L.lng};mates.sentAt=mates.sentAt||L.t;}
   mates.timer=setInterval(mateTick,30000);setTimeout(mateTick,600);}
-/* Test connection: can this phone reach ntfy.sh, read its answers, send to the group and check for mates? Each step says what went wrong */
+/* Test connection: can this phone reach ntfy.sh and read its answers? Which sends get through: a plain 'test' to a brand-new topic,
+   an encrypted message to it, and a plain 'test' to your group's topic (one change at a time), then real sends as GET, POST and
+   without reading the reply? And do those arrive? The relay's cluster can take a moment to store a message, so the check waits */
 async function mateTest(){const out=$('#mtTestOut'),btn=$('#mtTest');if(!out||!btn)return;btn.disabled=true;btn.textContent='Testing…';out.hidden=false;
-  const rows=[],line=(ok,txt)=>{rows.push((ok===null?'•':ok?'✓':'✗')+' '+txt);if(out.isConnected)out.textContent=rows.join('\n');},ms=t0=>`${Date.now()-t0} ms`,why=e=>(e&&e.raw)||(e&&e.message)||'error';
-  let t0,reach=false,read=false,sent=null,got=null;
+  const rows=[],line=(ok,txt)=>{rows.push((ok===null?'•':ok?'✓':'✗')+' '+txt);if(out.isConnected)out.textContent=rows.join('\n');},ms=t0=>`${Date.now()-t0} ms`,why=e=>(e&&e.raw)||(e&&e.message)||'error',
+    sleep=n=>new Promise(r=>setTimeout(r,n)),rnd=()=>Math.random().toString(36).slice(2,8);
+  let t0,reach=false,read=false,sent=null,got=null,refused=false;const sentK={},arrived={},probe={};
   line(null,`Hunt Mate ${APP_VERSION} · ${(navigator.standalone===true||matchMedia('(display-mode: standalone)').matches)?'Home Screen app':'in the browser'} · ${navigator.onLine===false?'phone says offline':'phone says online'} · ${fTime(Date.now())}`);
   t0=Date.now();try{await mateFetch(`${MATE_RELAY}v1/health?_=${t0}`,{mode:'no-cors'});reach=true;line(true,`Reached ntfy.sh (${ms(t0)})`);}catch(e){line(false,`Can't reach ntfy.sh: ${why(e)}`);}
   if(reach){t0=Date.now();try{const r=await mateFetch(`${MATE_RELAY}v1/health?_=${t0}`);let j=null;try{j=await r.json();}catch(e){}read=true;line(r.ok,r.ok?`The relay answered (${ms(t0)})`:`The relay answered ${r.status}${j&&j.error?': '+j.error:''}`);}catch(e){line(false,`Reached ntfy.sh, but the browser blocked its answer: ${why(e)}`);}}
-  const sentK={},arrived={};let refused=false;
-  if(reach&&read&&mateOn()){const K=await mateKeys(),m=S.prefs.mate,test=async via=>{const k=Math.random().toString(36).slice(2,10),t1=Date.now();
-      try{const body=await mateEnc(K.key,{v:1,id:S.prefs.devId,n:(m.name||'Mate').slice(0,30),test:1,k,t:Date.now()});await mateSendVia(K,body,via);sentK[via]=k;mateDayCount().n++;save();
-        line(true,via==='nocors'?`Sent a test message without reading the reply (${ms(t1)})`:`Sent a test message as a ${MATE_VIA_NAME[via]} request (${ms(t1)})`);return true;}
-      catch(e){if(e&&e.http)refused=true;line(false,via==='nocors'?`Sending without reading the reply failed: ${why(e)}`:`Sending as a ${MATE_VIA_NAME[via]} request failed: ${why(e)}`);return false;}};
-    const g=await test('get');if(!refused){const p=await test('post');if(!g&&!p&&!refused)await test('nocors');}
-    sent=Object.keys(sentK).length>0;
-    t0=Date.now();try{const r=await mateFetch(`${MATE_RELAY}${K.topic}/json?poll=1&since=2m&_=${t0}`);
-      if(r.ok){const mine=new Set();let n=0;for(const ln of (await r.text()).split('\n')){let ev;try{ev=JSON.parse(ln);}catch(e){continue;}if(ev.event!=='message')continue;n++;const o=await mateDec(K.key,ev.message);if(o&&o.id===S.prefs.devId&&o.k)mine.add(o.k);}
-        got=true;line(true,`Checked for mates: ${n} message${n===1?'':'s'} in the last 2 minutes (${ms(t0)})`);
-        for(const via of Object.keys(sentK)){arrived[via]=mine.has(sentK[via]);line(arrived[via],via==='nocors'?(arrived[via]?'The test sent without reading the reply arrived at the relay':"The test sent without reading the reply didn't arrive at the relay"):(arrived[via]?`Your ${MATE_VIA_NAME[via]} test message arrived at the relay`:`Your ${MATE_VIA_NAME[via]} test message didn't arrive at the relay`));}}
-      else{const e=await mateRefused(r,'check');got=false;refused=true;line(false,`The relay refused the check: ${e.raw}`);}}catch(e){got=false;line(false,`Checking failed: ${why(e)}`);}
-    if(arrived.get){if(S.prefs.mateVia!=='get'){S.prefs.mateVia='get';save();}}else if(arrived.post){if(S.prefs.mateVia!=='post'){S.prefs.mateVia='post';save();}}}
-  else if(reach&&read)line(null,'Start or join a group to test sending.');
+  /* a GET send that reports either way; the plain 'test' matches the link you can open in Safari, so only where it comes from differs */
+  const probeGet=async(topic,msg,what)=>{const t1=Date.now();try{const r=await mateFetch(`${MATE_RELAY}${topic}/publish?message=${encodeURIComponent(msg)}`);
+      if(r.ok){line(true,`Sent ${what} (${ms(t1)})`);return true;}const e=await mateRefused(r,'send');refused=true;line(false,`The relay refused ${what}: ${e.raw}`);return false;}
+    catch(e){line(false,`Sending ${what} failed: ${why(e)}`);return false;}};
+  if(reach&&read){const tt='huntmate-check-'+rnd();probe.a=await probeGet(tt,'test',"'test' to a brand-new topic");
+    if(mateOn()&&!refused){const K=await mateKeys(),m=S.prefs.mate,enc=k=>mateEnc(K.key,{v:1,id:S.prefs.devId,n:(m.name||'Mate').slice(0,30),test:1,k:k||rnd(),t:Date.now()});
+      probe.b=await probeGet(tt,await enc(),'an encrypted message to that topic');
+      if(!refused)probe.c=await probeGet(K.topic,'test',"'test' to your group's topic");
+      const test=async via=>{const k=rnd(),t1=Date.now();
+        try{await mateSendVia(K,await enc(k),via);sentK[via]=k;mateDayCount().n++;save();
+          line(true,via==='nocors'?`Sent a group test message without reading the reply (${ms(t1)})`:`Sent a group test message as a ${MATE_VIA_NAME[via]} request (${ms(t1)})`);return true;}
+        catch(e){if(e&&e.http)refused=true;line(false,via==='nocors'?`Sending a group test message without reading the reply failed: ${why(e)}`:`Sending a group test message as a ${MATE_VIA_NAME[via]} request failed: ${why(e)}`);return false;}};
+      if(!refused){const g=await test('get');if(!refused){const p=await test('post');if(!g&&!p&&!refused)await test('nocors');}}
+      sent=Object.keys(sentK).length>0;
+      /* check for mates, and look for the test messages; if any is missing, look again a few seconds later */
+      const check=async()=>{t0=Date.now();const r=await mateFetch(`${MATE_RELAY}${K.topic}/json?poll=1&since=2m&_=${t0}`);if(!r.ok){const e=await mateRefused(r,'check');throw Object.assign(new Error(e.raw),{raw:`refused, ${e.raw}`});}
+        const mine=new Set();let n=0;for(const ln of (await r.text()).split('\n')){let ev;try{ev=JSON.parse(ln);}catch(e){continue;}if(ev.event!=='message')continue;n++;const o=await mateDec(K.key,ev.message);if(o&&o.id===S.prefs.devId&&o.k)mine.add(o.k);}
+        return{n,mine,dt:ms(t0)};};
+      try{if(sent)await sleep(3000);let c=await check();if(sent&&Object.keys(sentK).some(v=>!c.mine.has(sentK[v]))){await sleep(5000);c=await check();}
+        got=true;line(true,`Checked for mates: ${c.n} message${c.n===1?'':'s'} in the last 2 minutes (${c.dt})`);
+        for(const via of Object.keys(sentK)){arrived[via]=c.mine.has(sentK[via]);line(arrived[via],via==='nocors'?(arrived[via]?'The group test sent without reading the reply arrived at the relay':"The group test sent without reading the reply didn't arrive at the relay, even after 8 seconds"):(arrived[via]?`Your ${MATE_VIA_NAME[via]} group test arrived at the relay`:`Your ${MATE_VIA_NAME[via]} group test didn't arrive at the relay, even after 8 seconds`));}}
+      catch(e){got=false;line(false,`Checking failed: ${why(e)}`);}
+      if(arrived.get){if(S.prefs.mateVia!=='get'){S.prefs.mateVia='get';save();}}else if(arrived.post){if(S.prefs.mateVia!=='post'){S.prefs.mateVia='post';save();}}}
+    else if(!mateOn())line(null,'Start or join a group to test sending to your group.');}
   line(null,!reach?"Your phone can't reach ntfy.sh on this connection. The relay may have blocked this internet address for a while (it blocks addresses that send too many refused requests), or your network, a VPN or a content blocker is blocking it. Try Wi-Fi, or turn flight mode on and off to get a new mobile address."
     :!read?"Your phone reaches ntfy.sh, but the browser won't let Hunt Mate read its answers. If you use a content blocker or VPN, try it switched off."
-    :!mateOn()?'The relay is reachable.'
     :arrived.get&&got?"All good: Hunt Mate can send and receive. If a mate still doesn't show, check you're in the same group and their Hunt Mate is open with GPS on."
     :arrived.post&&got?'Hunt Mate can send and receive. Sending works as a POST request on this phone, so Hunt Mate sends that way.'
     :arrived.nocors&&got?"Sending only works without reading the relay's reply on this phone. Hunt Mate sends that way, but can't confirm each one."
+    :probe.a===false&&!refused?"ntfy.sh turns away sends made from Hunt Mate's page, even a plain 'test' to a brand-new topic, though it reads fine. If the same 'test' works when Safari opens it directly, the relay is refusing sends from web pages on other sites. Tap Send a test in Safari to see its answer to a real group message."
+    :probe.a&&probe.b===false&&!refused?"ntfy.sh takes plain text from Hunt Mate but turns away its encrypted messages."
+    :probe.a&&probe.b&&probe.c===false&&!refused?"ntfy.sh turns away sends to your group's topic only. Start a new group to get a new code, then invite your mates again."
     :refused?'The relay answers, but refused part of the test. The reason is in the lines above.'
+    :!mateOn()?(probe.a?'The relay is reachable and takes sends from Hunt Mate.':'The relay is reachable.')
     :!got?"Checking for mates didn't work. The reason is in the lines above."
     :"Sending doesn't get through from this phone, though checking for mates works. Use Copy results to share the details.");
-  if(sent&&got)mateNetOk();if(btn.isConnected){btn.disabled=false;btn.textContent='Test again';}const cp=$('#mtTestCopy');if(cp)cp.hidden=false;renderMatesSheet();renderMatesBtn();}
+  if(sent&&got)mateNetOk();if(btn.isConnected){btn.disabled=false;btn.textContent='Test again';}
+  const cp=$('#mtTestCopy');if(cp)cp.hidden=false;const sf=$('#mtTestSafari');if(sf)sf.hidden=!(mateOn()&&reach);renderMatesSheet();renderMatesBtn();}
+/* Send a test in Safari: a real encrypted test message to your group, opened as a page, so Safari shows the relay's own answer
+   (mates' phones ignore test messages) */
+async function mateTestSafari(){if(!mateOn())return;try{const K=await mateKeys(),m=S.prefs.mate,body=await mateEnc(K.key,{v:1,id:S.prefs.devId,n:(m.name||'Mate').slice(0,30),test:1,k:'safari',t:Date.now()});
+    mateDayCount().n++;save();window.open(`${MATE_RELAY}${K.topic}/publish?message=${encodeURIComponent(body)}`,'_blank');toast("It opens in Safari. The page shows the relay's answer: a line starting {\"id\" means it took the message.",null,null,null,6000);}
+  catch(e){toast("Couldn't prepare the test message.");}}
 /* group codes: 16 letters and numbers, without I, O, 0 or 1. Takes a pasted invitation, a link, lower case or spaces */
 const mateCodeOk=c=>/^[A-HJ-NP-Z2-9]{16}$/.test(mateNorm(c));
 const mateCodeFmt=c=>mateCodeOk(c)?mateNorm(c).match(/.{4}/g).join('-'):String(c||'');
@@ -2760,7 +2782,7 @@ function openMates(){
    `<p style="margin-top:0">Start a group and send the code to your mates. Everyone with the code sees the others on their map.</p><div class="row"><button type="button" class="btn primary" id="mtNew">Start a group</button><button type="button" class="btn ghost" id="mtJoin">Join with a code</button></div>`}
    <label style="margin-top:12px">Your name<input id="mtName" value="${esc(m.name)}" placeholder="How mates see you" autocomplete="off" maxlength="30"></label>
    <p class="lhd" style="margin-top:16px">On the map</p><p class="hint" id="mtNet" style="margin:0 0 4px"></p><p class="hint mtwhy" id="mtWhy" hidden></p>
-   <div class="row" style="margin:2px 0 8px"><button type="button" class="btn small ghost" id="mtTest">Test connection</button><button type="button" class="btn small ghost" id="mtTestCopy" hidden>Copy results</button></div><pre class="testout" id="mtTestOut" hidden></pre>
+   <div class="row" style="margin:2px 0 8px"><button type="button" class="btn small ghost" id="mtTest">Test connection</button><button type="button" class="btn small ghost" id="mtTestCopy" hidden>Copy results</button><button type="button" class="btn small ghost" id="mtTestSafari" hidden>Send a test in Safari</button></div><pre class="testout" id="mtTestOut" hidden></pre>
    <p class="hint" id="mtHidden" hidden style="margin:0 0 4px">Mates are hidden on your map. <button type="button" class="linkbtn" id="mtShow">Show them</button></p>
    <div id="mtList"></div>
    <p class="lhd" style="margin-top:16px">No data reception?</p><div class="row"><button type="button" class="btn ghost" id="mtText">Text my position</button><button type="button" class="btn ghost" id="mtAdd">Add a mate's text</button></div>
@@ -2779,7 +2801,7 @@ function openMates(){
       S.prefs.layers.mates=true;save();applyLayers();mateStart();mateGps(true);openMates();toast('Group started. Tap Invite mates to send them the code.',null,null,null,4500);};
     $('#mtJoin').onclick=()=>mateJoinSheet('');}
   $('#mtShow').onclick=()=>{S.prefs.layers.mates=true;save();applyLayers();renderQuick();renderMatesSheet();};
-  $('#mtText').onclick=textMyPos;$('#mtAdd').onclick=()=>addPosFromText('');$('#mtTest').onclick=mateTest;
+  $('#mtText').onclick=textMyPos;$('#mtAdd').onclick=()=>addPosFromText('');$('#mtTest').onclick=mateTest;$('#mtTestSafari').onclick=mateTestSafari;
   $('#mtTestCopy').onclick=()=>{const t=$('#mtTestOut').textContent;(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copied. Paste it in a message.')).catch(()=>copyOut(t,'Test results','Copy the results.'));};
   $('#mtList').onclick=e=>{const b=e.target.closest('[data-mate]');if(b){openMate(b.dataset.mate);return;}
     if(e.target.closest('#mtClear')){const cut=Date.now()-864e5;let n=0;for(const [id,x] of Object.entries(S.prefs.mateSeen||{}))if((x.off||x.t||0)<cut){delete S.prefs.mateSeen[id];n++;}save();renderMateMarkers();renderMatesSheet();toast(`Cleared ${n} old position${n===1?'':'s'}`);}};
