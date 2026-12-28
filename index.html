@@ -728,11 +728,12 @@ body.fullmap .mside{top:6px}
 .rlhow{margin:4px 0 12px;font-size:14px;color:var(--mute)}.rlhow summary{font-weight:700;color:var(--ink);cursor:pointer;padding:6px 0}.rlhow ol{margin:6px 0;padding-left:20px}.rlhow li{margin:4px 0}.rlhow p{margin:6px 0}
 #joinTipGo{border:0;background:none;color:inherit;text-align:left;font-weight:600;font-size:14px;line-height:1.25;padding:6px 6px 6px 12px;min-height:40px}
 .handoff{background:var(--on);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 4px}.handoff p,.handoff ol{margin:6px 0}.handoff ol{padding-left:20px}.handoff li{margin:3px 0}.handoff .btn{margin-top:4px}
+.pocket.sharing .pkrec{color:#4f8a5b}
 </style>
 <script>
 {
 'use strict';
-const APP_VERSION='2.1.1';
+const APP_VERSION='2.2.0';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -2627,7 +2628,7 @@ async function mqConnect(){const R=relayCfg();if(!R||MQ.c||MQ.busy)return;MQ.bus
   try{await c.connect();if(MQ.c!==c){c.close();return;}
     const g=await c.sub(base+'/#',0);if(MQ.c!==c){c.close();return;}
     if(!Array.isArray(g)||g[0]===0x80)throw mqErr('sub',"the relay won't let this login read your group's messages");
-    MQ.state='up';MQ.upAt=Date.now();MQ.err='';MQ.why='';MQ.kind='';mates.okAt=Date.now();if(mates.pubErr&&!mates.pubBusy){mates.pubErr='';mates.pubWhy='';}mqPing(c);mateFlush();}
+    MQ.state='up';MQ.upAt=Date.now();MQ.err='';MQ.why='';MQ.kind='';mates.okAt=Date.now();if(mates.pubErr&&!mates.pubBusy){mates.pubErr='';mates.pubWhy='';}mqPing(c);mateFlush();mateLiveTick();}
   catch(e){if(MQ.c===c){MQ.c=null;MQ.state='off';}c.kill('failed',true);mqFail(e);}
   renderMatesSheet();renderMatesBtn();}
 function mqFail(e){MQ.err=mqErrText(e);MQ.why=(e&&e.raw)||'';MQ.kind=(e&&e.kind)||'net';
@@ -2643,7 +2644,7 @@ function mqStop(){clearTimeout(MQ.retryT);clearTimeout(MQ.pingT);const c=MQ.c;MQ
 function mqRestart(){mqStop();MQ.fails=0;MQ.next=0;MQ.err='';MQ.why='';MQ.kind='';mqEnsure();renderMatesSheet();renderMatesBtn();}
 /* leaving Hunt Mate: close after 20 s. Coming back after a locked screen: the old connection may be dead without knowing it, so start afresh */
 function mqSleep(){mates.hiddenAt=Date.now();clearTimeout(MQ.sleepT);MQ.sleepT=setTimeout(()=>{if(document.hidden)mqStop();},20000);}
-function mqWake(){clearTimeout(MQ.sleepT);const away=mates.hiddenAt?Date.now()-mates.hiddenAt:0;mates.hiddenAt=0;
+function mqWake(){clearTimeout(MQ.sleepT);const away=mates.hiddenAt?Date.now()-mates.hiddenAt:0;mates.hiddenAt=0;if(away>120000)mateAwayTip();
   if(away>15000&&MQ.c)mqStop();if(MQ.kind!=='login'&&MQ.kind!=='sub'){MQ.next=0;MQ.fails=0;}mqEnsure();}
 function mqErrText(e){const k=e&&e.kind,raw=(e&&e.raw)||'';
   if(k==='login')return e.rc===4?'The relay turned down the username or password. Check them under Relay.':e.rc===5?"The relay says this login isn't allowed in. Check it in your relay's console.":`The relay refused the sign-in: ${raw}.`;
@@ -2656,11 +2657,13 @@ async function mqPub(K,sub,obj,opt){if(!mqUp())throw mqErr('net','not connected 
 /* ---- receiving: each mate's latest position (or a stop-sharing note) on hm/<group>/<mate>, their trail on hm/<group>/<mate>/t, and tests on hm/<group>/x/… ---- */
 async function mateRx(c,topic,payload){if(MQ.c!==c||!topic.startsWith(MQ.base+'/'))return;mates.okAt=Date.now();MQ.rx++;
   if(!payload||!payload.length)return;const K=await mateKeys();if(!K)return;
-  const part=topic.slice(MQ.base.length+1).split('/'),o=await mateDec(K.key,payload,topic);if(!o||!o.id||(part[0]!=='x'&&part[0]!==mateMid(o.id)))return;
+  const part=topic.slice(MQ.base.length+1).split('/'),o=await mateDec(K.key,payload,topic);if(!o||!o.id)return;
+  if(part[0]==='live'){if(o.id!==S.prefs.devId)mateLiveTake(o);return;}
+  if(part[0]!=='x'&&part[0]!==mateMid(o.id))return;
   if(o.id===S.prefs.devId){mateSelf(o,part);return;}
   if(part[0]==='x'||o.test)return;
   const seen=S.prefs.mateSeen||(S.prefs.mateSeen={});
-  if(part[1]==='t'?mateTakeTrail(seen,o):mateTake(seen,o)){mateAfter(o.id);save();renderMateMarkers();renderMatesSheet();}}
+  if(part[1]==='t'?mateTakeTrail(seen,o):mateTake(seen,o)){mateAfter(o.id);save();renderMateMarkers();renderMatesSheet();mateCardRefresh(o.id);}}
 /* your own messages come back too. If the relay still holds a position from you while you're not sharing (you stopped with no reception), replace it */
 function mateSelf(o,part){if(part[0]==='x')return;const m=S.prefs.mate||{};
   if(!m.share&&!o.off&&(!part[1]?isFinite(o.lat):Array.isArray(o.tr)))mateSay('off');}
@@ -2694,27 +2697,29 @@ function mateTakeTrail(seen,o){const pts=trailDec(o);if(pts.length<2)return fals
 function mateAfter(id){mateNavFollow(id);mateAlertCheck(id);}
 
 /* ---- sending ---- */
-/* your position: every 30 seconds while you're moving and every 5 minutes while you're still. Moving means more than 25 m, or one and a half
-   times the GPS accuracy, so GPS wandering indoors doesn't count. Each GPS fix checks, and so does the 30-second timer */
+/* your position: every 15 seconds while you're moving and every 2 minutes while you're still. Moving means more than 10 m, or more than
+   the GPS accuracy, so GPS wandering indoors doesn't count. While a mate is watching you (Live), every 5 seconds once you've moved 5 m,
+   and every 30 seconds while you're still. Each GPS fix checks, and so does the 30-second timer */
 async function matePublish(force){const m=S.prefs.mate;if(!mateOn()||!m||!m.share||!gps.on||!gps.fix||mates.pubBusy||!window.crypto||!crypto.subtle)return false;
   if(mateExpired()){mateShareOff('time');return false;}
   const f=gps.fix,now=Date.now();if(now-(gps.fixAt||0)>120000)return false;   /* fresh: arrived in the last 2 minutes */
-  const L0=mates.last,moved=!L0.t||dist(L0,f)>=Math.max(25,1.5*(f.acc||0));
-  if(!force){if(now-(mates.tryAt||0)<15000)return false;if(L0.t&&now-L0.t<(moved?30000:300000))return false;}
+  const L0=mates.last,live=now<(mates.liveUntil||0),moved=!L0.t||dist(L0,f)>=(live?Math.max(5,0.6*(f.acc||0)):Math.max(10,f.acc||0));
+  if(!force){if(now-(mates.tryAt||0)<(live?4000:10000))return false;if(L0.t&&now-L0.t<(live?(moved?5000:30000):(moved?15000:120000)))return false;}
   mates.tryAt=now;
   if(!relayCfg()){mates.pubErr='';renderMatesSheet();renderMatesBtn();return false;}
   if(navigator.onLine===false){mates.retry=true;mates.pubErr="No reception. Your position goes out when you're back in coverage.";mates.pubWhy='';renderMatesSheet();renderMatesBtn();return false;}
   if(!mqUp()){mates.retry=true;mqEnsure();if(force)await mqUpSoon(8000);
     if(!mqUp()){mates.pubErr=MQ.err&&MQ.state!=='connecting'?MQ.err:'';mates.pubWhy=MQ.why||'';renderMatesSheet();renderMatesBtn();return false;}}
   mates.pubBusy=true;let ok=false;
-  try{const K=await mateKeys(),t=Math.abs((f.t||0)-now)<6e5?f.t:now,lat=+f.lat.toFixed(6),lng=+f.lng.toFixed(6);
+  /* each position's time is later than the last one sent, even if the phone's GPS times jump about, so mates never take it as old */
+  try{const K=await mateKeys(),t=Math.max(Math.abs((f.t||0)-now)<6e5?f.t:now,(mates.lastT||0)+1),lat=+f.lat.toFixed(6),lng=+f.lng.toFixed(6);
     await mqPub(K,'',{v:2,id:S.prefs.devId,n:(m.name||'Mate').slice(0,30),c:m.colour||MATE_COLS[0],lat,lng,acc:Math.round(f.acc||0),t,u:m.until||0},{retain:true,qos:1});
-    mates.last={t:now,lat:f.lat,lng:f.lng};mates.sentAt=m.at=Date.now();S.prefs.mateLast={t:mates.sentAt,lat:f.lat,lng:f.lng,k:mateNorm(m.code)};
+    mates.last={t:now,lat:f.lat,lng:f.lng};mates.lastT=t;mates.sentAt=m.at=Date.now();S.prefs.mateLast={t:mates.sentAt,lat:f.lat,lng:f.lng,k:mateNorm(m.code),mt:t};
     mates.pubErr='';mates.pubWhy='';mates.retry=false;mateTrailAdd(lat,lng,t);ok=true;save();}
   catch(e){mates.retry=true;mates.pubErr=`Couldn't send your position${e&&e.raw?' ('+e.raw+')':''}. Hunt Mate tries again shortly.`;mates.pubWhy=(e&&e.raw)||'';
     if(e&&e.net&&MQ.c&&/no reply/.test(e.raw||''))MQ.c.kill('the relay stopped answering');}
   finally{mates.pubBusy=false;}
-  if(ok)mateTrailPub();renderMatesSheet();renderMatesBtn();return ok;}
+  if(ok){mateTrailPub();if(pocket.on)renderPocket();}renderMatesSheet();renderMatesBtn();return ok;}
 /* your own trail: a point every 30 m or more, kept 12 hours. Every 10 minutes while it grows, a simplified copy (150 points at most) goes to the relay */
 function mateTrailAdd(lat,lng,t){const K=mates.keys;if(!K)return;let T=S.prefs.mateTrail;if(!T||T.k!==K.topic)T=S.prefs.mateTrail={k:K.topic,pts:[]};
   const q=T.pts[T.pts.length-1];if(!q||dist({lat:q[0],lng:q[1]},{lat,lng})>=30){T.pts.push([lat,lng,t]);mates.trailN++;}
@@ -2744,6 +2749,42 @@ async function mateSay(kind){const m=S.prefs.mate;if(!m||!mateOn()||!relayCfg())
 /* before leaving a group: put the stop-sharing note in place, giving up after 4 seconds (with no reception, the next connection to that group does it) */
 async function mateBye(){try{await Promise.race([mateSay('off'),new Promise(r=>setTimeout(r,4000))]);}catch(e){}}
 
+/* ---- Live, like Find My: while you look at a mate (their card, Directions to them, or the Mates page), your phone asks the group's phones
+   to send every 5 seconds or so for the next 2 minutes, and asks again each minute while you keep looking. Only phones with Hunt Mate open on screen can answer ---- */
+function mateLiveAsk(who){if(!mqUp()||document.hidden||!mateOn())return;const now=Date.now();who=who||'*';
+  if(now-(mates.liveAskAt||0)<50000&&(mates.liveWho===who||mates.liveWho==='*'))return;mates.liveAskAt=now;mates.liveWho=who;
+  const c=MQ.c,topic=`${MQ.base}/live`;mateKeys().then(K=>mateEnc(K.key,{v:2,id:S.prefs.devId,live:1,who,until:now+120000,t:now},topic)).then(pl=>{if(MQ.c===c&&c.up)return c.pub(topic,pl,{qos:0});}).catch(()=>{});}
+function mateLiveTake(o){const who=o.who||'*';if(who!=='*'&&who!==S.prefs.devId)return;const now=Date.now(),until=Math.min(+o.until||0,now+130000);if(until<=now)return;
+  const was=now<(mates.liveUntil||0);mates.liveUntil=Math.max(mates.liveUntil||0,until);
+  /* a fresh position straight away, unless one went out in the last 10 seconds */
+  if(now-(mates.last.t||0)>10000)matePublish(true);else if(!was)matePublish();}
+function mateLiveTick(){if(document.hidden||!mqUp())return;const card=$('#sheetBody [data-matecard]'),n=S.prefs.nav;
+  if(card)mateLiveAsk(card.dataset.matecard);else if(n&&n.mate&&!n.done)mateLiveAsk(n.mate);else if($('#sheetBody [data-mates]'))mateLiveAsk('*');}
+/* a sharing mate whose position hasn't changed for 4 minutes: their phone is probably locked, Hunt Mate isn't on their screen, or there's no reception */
+const mateStale=x=>!!(x&&x.src!=='text'&&isFinite(x.lat)&&!mateStopped(x)&&Date.now()-(x.t||0)>4*60000);
+/* ---- Pocket while sharing, no Record needed: the screen stays on but black, so the phone doesn't lock and pause Hunt Mate. Slide to unlock ---- */
+const mwake={lock:null,busy:false,err:false};
+async function mateWakeOn(){if(mwake.lock||mwake.busy||document.hidden||!pocket.share||!('wakeLock' in navigator))return;mwake.busy=true;
+  try{const w=await navigator.wakeLock.request('screen');if(!pocket.on||!pocket.share)w.release().catch(()=>{});else{mwake.lock=w;mwake.err=false;w.addEventListener('release',()=>{if(mwake.lock===w)mwake.lock=null;});}}
+  catch(e){mwake.lock=null;mwake.err=true;}
+  mwake.busy=false;renderPocket();}
+function mateWakeOff(){try{if(mwake.lock)mwake.lock.release();}catch(e){}mwake.lock=null;mwake.err=false;}
+function matePocket(){const m=S.prefs.mate;if(!mateOn()||!m||!m.share){toast('Turn on Share my position first.');return;}
+  closeSheet();if(rec.on){pocketOn();return;}   /* Record keeps the screen on already */
+  if(!gps.on)mateGps(true);pocket.share=true;pocket.on=true;$('#pocket').hidden=false;mateWakeOn();renderPocket();clearInterval(pocket.t);pocket.t=setInterval(renderPocket,20000);
+  if(!('wakeLock' in navigator))toast("This phone won't let Hunt Mate keep the screen on. To keep sharing as you walk, set Auto-Lock to Never for now (Settings › Display & Brightness › Auto-Lock).",null,null,null,10000);}
+const matePkTag=()=>{const m=S.prefs.mate;return mateOn()&&m&&m.share?' · sharing':'';};
+function matePkStats(){const m=S.prefs.mate||{};if(!m.share)return 'Not sharing';
+  const live=Object.values(S.prefs.mateSeen||{}).filter(x=>x.src!=='text'&&isFinite(x.lat)&&!mateStopped(x)&&!mateStale(x)).length;
+  return `${mates.sentAt?`Last sent ${ago(mates.sentAt)}`:'Sending…'}${live?` · ${live} mate${live===1?'':'s'} live`:''}`;}
+function matePkNote(){const m=S.prefs.mate||{};if(!m.share)return 'Sharing has stopped. Slide to unlock.';
+  if(mwake.err)return "This phone won't keep the screen on. If it locks, Hunt Mate stops sharing.";
+  if(mates.pubErr)return mates.pubErr;if(!mqUp())return navigator.onLine===false?'No reception. Your position goes out when you have it.':'Connecting to the relay…';
+  return m.until?`Sharing until ${fTime(m.until)}.`:'';}
+/* back after more than 2 minutes away while sharing: once a day, say why mates couldn't see you move */
+function mateAwayTip(){const m=S.prefs.mate;if(!mateOn()||!m||!m.share||pocket.on)return;const d=new Date().toDateString();if(S.prefs.mateAwayTip===d)return;S.prefs.mateAwayTip=d;save();
+  toast("While Hunt Mate was off screen, your mates couldn't see you move. To keep sharing as you walk, use Pocket.",'Pocket',matePocket,null,10000);}
+
 /* ---- sharing for a set time: 1 hour, until the end of the day, or until you stop. Mates' phones stop showing you as live at that time too ---- */
 const MATE_DUR={'1h':'1 hour',day:'End of day',on:'Until I stop'};
 function mateUntil(d){if(d==='1h')return Date.now()+36e5;if(d==='day'){const e=new Date();e.setHours(23,59,59,999);return e.getTime();}return 0;}
@@ -2757,17 +2798,17 @@ function mateGps(user){const m=S.prefs.mate;if(!mateOn()||!m||!m.share||gps.on||
   else{m.at=Date.now();save();}
   gpsStart(user?'mates':'quiet');gps.forMates=true;renderMatesBtn();
   if(!user)toast(m.until?`Sharing your position with your mates until ${fTime(m.until)}`:'Sharing your position with your mates','Stop',mateShareOff,null,5000);}
-function mateShareOff(why){const m=S.prefs.mate;if(!m)return;const was=m.share;m.share=false;m.until=0;save();if(was)mateSay('off');
+function mateShareOff(why){const m=S.prefs.mate;if(!m)return;const was=m.share;m.share=false;m.until=0;save();if(was)mateSay('off');if(pocket.on&&pocket.share)pocketOff();
   if(gps.forMates&&gps.on&&!rec.on&&!(S.prefs.nav&&!S.prefs.nav.done)){gps.forMates=false;gpsStop();}
   if(why==='time'&&was)toast(m.dur==='day'?"It's the end of the day, so Hunt Mate stopped sharing your position.":"Your sharing time is up, so Hunt Mate stopped sharing your position.",'Share again',()=>{m.share=true;m.until=mateUntil(m.dur);m.at=Date.now();mates.last={t:0,lat:0,lng:0};save();mateGps(true);matePublish();renderMatesSheet();renderMatesBtn();},null,9000);
   const sw=$('#mtShare');if(sw)sw.checked=false;renderMatesSheet();renderMatesBtn();}
 function mateShareOn(){const m=S.prefs.mate;if(!m)return;m.share=true;m.until=mateUntil(m.dur||'on');m.at=Date.now();mates.last={t:0,lat:0,lng:0};save();mateGps(true);mateSay('hi');matePublish();}
-function mateTick(){if(document.hidden||!mateOn())return;if(mateExpired())mateShareOff('time');mateGps();mqEnsure();matePublish();mateTrailPub();renderMatesSheet();renderMatesBtn();}
+function mateTick(){if(document.hidden||!mateOn())return;if(mateExpired())mateShareOff('time');mateGps();mqEnsure();matePublish();mateTrailPub();mateLiveTick();renderMatesSheet();renderMatesBtn();}
 function mateStart(){joinTipRender();clearInterval(mates.timer);mates.timer=null;mqStop();Object.assign(MQ,{fails:0,next:0,err:'',why:'',kind:''});
   for(const k of ['mateVia','mateSync','mateDay'])delete S.prefs[k];   /* left over from the old relay */
   if(!mateOn())return;
   /* carry on from the last position sent, so reopening Hunt Mate doesn't send again straight away */
-  const L=S.prefs.mateLast;if(!mates.last.t&&L&&L.k===mateNorm(S.prefs.mate.code)){mates.last={t:L.t,lat:L.lat,lng:L.lng};mates.sentAt=mates.sentAt||L.t;}
+  const L=S.prefs.mateLast;if(!mates.last.t&&L&&L.k===mateNorm(S.prefs.mate.code)){mates.last={t:L.t,lat:L.lat,lng:L.lng};mates.sentAt=mates.sentAt||L.t;mates.lastT=Math.max(mates.lastT||0,+L.mt||0);}
   mates.timer=setInterval(mateTick,30000);setTimeout(mateTick,600);}
 
 /* ---- Test connection, and the check behind Relay › Test and save: sign in, listen to the group, send a test message and see it come back ---- */
@@ -2775,7 +2816,7 @@ async function relayProbe(R,line,K){const ms=t0=>`${Date.now()-t0} ms`,base=K?'h
   let echo=null;const got=new Promise(r=>{echo=r;}),seen=new Set(),res={ok:false,step:'connect',err:null,mates:0};
   const c=mqClient({url:R.url,user:R.user,pass:R.pass,id:('hmt'+Math.random().toString(36).slice(2,14)).slice(0,23),keep:30,onMsg:async(t,p)=>{if(!p.length||!t.startsWith(base+'/'))return;const part=t.slice(base.length+1).split('/');
     if(part[0]==='x'){if(part[1]!==tk)return;if(!K){if(tdec.decode(p)===tk)echo(true);return;}const o=await mateDec(K.key,p,t);if(o&&o.k===tk)echo(true);return;}
-    if(K&&!part[1]&&part[0]!==mateMid())seen.add(part[0]);}});
+    if(K&&!part[1]&&part[0]!=='live'&&part[0]!==mateMid())seen.add(part[0]);}});
   let t0=Date.now();
   try{await c.connect();line(true,`Reached the relay and signed in (${ms(t0)})`);
     res.step='sub';t0=Date.now();const g=await c.sub(base+'/#',0);if(!Array.isArray(g)||g[0]===0x80)throw mqErr('sub','not allowed');line(true,`${K?'Listening for your group':'Listening'} (${ms(t0)})`);
@@ -2884,16 +2925,21 @@ function openMate(id){const m=(S.prefs.mateSeen||{})[id];if(!m)return;
   if(!isFinite(m.lat)||!isFinite(m.lng)){sheet(m.n||'Mate',`<p class="hint" style="margin-top:0">Joined the group ${esc(ago(m.t))}, but no position has come through yet. Their phone needs Hunt Mate open, GPS on and reception.</p><div class="row"><button type="button" class="btn small ghost danger" id="mtDel">Remove</button></div>`);
     $('#mtDel').onclick=()=>{delete S.prefs.mateSeen[id];save();closeSheet();toast(`${m.n} removed`);};return;}
   const ll={lat:m.lat,lng:m.lng},hd=m.src==='text'?null:mateHeading(m),stop=mateStopped(m),live=m.src!=='text';
-  sheet(m.n||'Mate',`<p class="hint" style="margin-top:0">${m.src==='text'?'Position from a text':'Shared position'}, ${esc(ago(m.t))} (${esc(fDate(m.t))}, ${esc(fTime(m.t))})${m.acc?` · ±${Math.round(m.acc)} m`:''}</p>
+  sheet(m.n||'Mate',`${live?`<div data-matecard="${esc(id)}" data-lat="${m.lat}" data-lng="${m.lng}" data-at="${Date.now()}" hidden></div>`:''}<p class="hint" style="margin-top:0">${m.src==='text'?'Position from a text':'Shared position'}, <span id="mtAge">${esc(ago(m.t))} (${esc(fDate(m.t))}, ${esc(fTime(m.t))})</span>${m.acc?` · ±${Math.round(m.acc)} m`:''}</p>
+   ${mateStale(m)?`<p class="hint warnbox">Not updating: nothing new from ${esc(m.n)}'s phone since ${esc(fTime(m.t))}. Their phone may be locked, Hunt Mate may not be open on their screen, or they may be out of reception.</p>`:''}
    ${m.off?`<p class="hint">Stopped sharing at ${esc(fTime(m.off))}. This is the last position they sent.</p>`:stop?`<p class="hint">Their sharing time ran out at ${esc(fTime(m.u))}. This is the last position they sent.</p>`:m.u?`<p class="hint">Sharing until ${esc(fTime(m.u))}.</p>`:''}${hd?`<p class="hint">Heading ${esc(DNAME[dirOf(hd.b)]||dirOf(hd.b))}: about ${esc(fmtDist(hd.d))} in the ${hd.mins} min before this position.</p>`:''}${spotHTML(ll)}
    <div class="row" style="margin-top:10px"><button type="button" class="btn small primary" id="mtDir">Directions</button><button type="button" class="btn small ghost" id="mtGo">Show on map</button><button type="button" class="btn small ghost" id="mtMeas">Measure to them</button></div>
    <div class="row" style="margin-top:8px">${live&&mateOn()?'<button type="button" class="btn small ghost" id="mtAl">Alert if they move</button>':''}<button type="button" class="btn small ghost danger" id="mtDel">Remove</button></div>`);
-  spotFill(ll);$('#mtGo').onclick=()=>{closeSheet();flyTo(m.lat,m.lng,15);};$('#mtDir').onclick=()=>mateNav(id);
+  spotFill(ll);if(live)mateLiveAsk(id);$('#mtGo').onclick=()=>{closeSheet();flyTo(m.lat,m.lng,15);};$('#mtDir').onclick=()=>mateNav(id);
   $('#mtMeas').onclick=()=>{closeSheet();go('map');S.drawKind='line';S.drawSel=null;S.drawEdit=null;S.mapMode='measure';S.meas=[];if(gps.fix)S.meas.push({lat:+gps.fix.lat.toFixed(6),lng:+gps.fix.lng.toFixed(6)});S.meas.push({lat:m.lat,lng:m.lng});renderMapUI();renderMeas();if(!gps.fix)toast('Turn on GPS to measure from you.');};
   const al=$('#mtAl');if(al)al.onclick=()=>mateAlertSheet({lat:m.lat,lng:m.lng,name:`where ${m.n} was at ${fTime(m.t)}`,who:id,on:'leave'});
   $('#mtDel').onclick=()=>{delete S.prefs.mateSeen[id];save();renderMateMarkers();closeSheet();toast(`${m.n} removed from your map`);};}
 /* Directions to a mate: Go To's arrow and distance, and the target moves when they do */
-function mateNav(id){const x=(S.prefs.mateSeen||{})[id];if(!x||!isFinite(x.lat))return;closeSheet();navStart({lat:x.lat,lng:x.lng,name:x.n||'Mate'});const n=S.prefs.nav;if(n){n.mate=id;save();navRender();}}
+function mateNav(id){const x=(S.prefs.mateSeen||{})[id];if(!x||!isFinite(x.lat))return;closeSheet();navStart({lat:x.lat,lng:x.lng,name:x.n||'Mate'});const n=S.prefs.nav;if(n){n.mate=id;save();navRender();mates.liveAskAt=0;mateLiveAsk(id);}}
+/* the open card keeps up with the mate: the age every update, and the whole card once they've moved 50 m (at most every 20 seconds) */
+function mateCardRefresh(id){const card=$('#sheetBody [data-matecard]');if(!card||card.dataset.matecard!==id)return;const x=(S.prefs.mateSeen||{})[id];if(!x||!isFinite(x.lat))return;
+  if(dist({lat:+card.dataset.lat,lng:+card.dataset.lng},x)>50&&Date.now()-(+card.dataset.at||0)>20000){openMate(id);return;}
+  const a=$('#mtAge');if(a)a.textContent=`${ago(x.t)} (${fDate(x.t)}, ${fTime(x.t)})`;}
 function mateNavFollow(id){const n=S.prefs.nav,x=(S.prefs.mateSeen||{})[id];if(!n||n.mate!==id||!x||!isFinite(x.lat)||(n.lat===x.lat&&n.lng===x.lng))return;
   const far=dist(n,x);n.lat=x.lat;n.lng=x.lng;n.name=x.n||n.name;if(far>60)n.done=false;
   if(far>50){n.h=null;elevAt(n).then(h=>{if(S.prefs.nav===n&&h!=null){n.h=Math.round(h);save();navRender();}}).catch(()=>{});}
@@ -2978,6 +3024,7 @@ function openMates(){
    ${on?`<div class="lgrp"><div class="lrow"><span class="ltx"><b>Share my position</b><small id="mtStat"></small></span><label class="sw2"><input type="checkbox" id="mtShare"${m.share?' checked':''} aria-label="Share my position"><i></i></label></div>
      <div class="lrow" id="mtDurRow"><div class="seg mtdur" id="mtDur" role="group" aria-label="Share for">${Object.entries(MATE_DUR).map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${v===(m.dur||'on')}">${t}</button>`).join('')}</div></div>
      <div class="lrow" id="mtGpsRow" hidden><span class="ltx"><b>GPS is off</b><small>Mates can't see you until it's on.</small></span><button type="button" class="btn small primary" id="mtGpsOn">Turn on</button></div>
+     <div class="lrow" id="mtPkRow" hidden><span class="ltx"><b>Keep sharing as you walk</b><small>Pocket keeps the screen on but black, so your phone doesn't lock. Slide to unlock.</small></span><button type="button" class="btn small primary" id="mtPocket">Pocket</button></div>
      <div class="lrow" id="mtNowRow" hidden><span class="ltx"><b>Send my position now</b><small>Handy before you drop out of reception.</small></span><button type="button" class="btn small ghost" id="mtNow">Send</button></div>
      <div class="lrow"><span class="ltx"><b>Group code</b><small><span class="code">${esc(mateCodeFmt(m.code))}</span></small></span><button type="button" class="btn small primary" id="mtSend">Invite mates</button></div>${relayRow}${hmIOS()&&!hmHome()?'<div class="lrow"><span class="ltx"><b>Use the Home Screen app instead?</b><small>Copies the invite for Hunt Mate on your Home Screen, and Safari stops sharing so you don\'t show up twice.</small></span><button type="button" class="btn small ghost" id="mtMove">Copy invite</button></div>':''}</div>
      ${mateCodeOk(m.code)?'':'<p class="hint warnbox">This group code doesn\'t look like a Hunt Mate code, so you may be in a group on your own. Ask your mate to send the code again, then leave this group and join with the new code.</p>'}`:
@@ -2992,13 +3039,13 @@ function openMates(){
    <div id="mtList"></div>
    ${on?`<p class="lhd" style="margin-top:16px">Alerts</p><div id="mtAlerts"></div><p class="hint" style="margin:4px 0 0">To get a message when a mate reaches or leaves a spot, tap the spot on the map, then Details › Mate alert. <button type="button" class="linkbtn" id="mtAlHere">Alert at my position</button></p>`:''}
    <p class="lhd" style="margin-top:16px">No data reception?</p><div class="row"><button type="button" class="btn ghost" id="mtText">Text my position</button><button type="button" class="btn ghost" id="mtAdd">Add a mate's text</button></div>
-   <p class="hint">Phones pause web apps in the background and when they're locked, so Hunt Mate shares while it's open on screen. To keep sharing as you walk, start Record, which keeps the screen on, and tap Pocket to black it out. With no reception, the map shows where each mate was last seen and how long ago.</p>
+   <p class="hint">Phones pause web apps in the background and when they're locked, so Hunt Mate only shares while it's open on screen. To keep sharing as you walk, tap Pocket: the screen stays on but black, and you slide to unlock. While you look at a mate, Hunt Mate asks their phone to send every few seconds (Live). With no reception, the map shows where each mate was last seen and how long ago.</p>
    <p class="hint">Positions are encrypted on your phone with the group code before they go through your relay, so only phones with the code can read them.${on?' <button type="button" class="linkbtn" id="mtLeave">Leave this group</button>':''}</p>`);
   const nm=$('#mtName');nm.addEventListener('change',()=>{m.name=nm.value.trim().slice(0,30);save();if(mateOn()&&m.share){mates.last={t:0,lat:0,lng:0};matePublish();}});
   $('#mtRelayBtn').onclick=()=>openRelay(()=>openMates());
   if(on){$('#mtShare').onchange=e=>{if(e.target.checked){mateShareOn();if(!m.name){toast('Add your name so mates know who you are.');nm.focus();}}else mateShareOff();renderMatesSheet();renderMatesBtn();};
     $('#mtDur').onclick=e=>{const b=e.target.closest('button');if(!b)return;m.dur=b.dataset.v;segSet('#mtDur',m.dur);if(m.share){m.until=mateUntil(m.dur);mates.last={t:0,lat:0,lng:0};matePublish();}save();renderMatesSheet();renderMatesBtn();};
-    $('#mtGpsOn').onclick=()=>{mateGps(true);renderMatesSheet();};
+    $('#mtGpsOn').onclick=()=>{mateGps(true);renderMatesSheet();};$('#mtPocket').onclick=matePocket;
     $('#mtNow').onclick=async()=>{const b=$('#mtNow');b.disabled=true;b.textContent='Sending…';const f=await getFix();let ok=false;if(f){mates.last={t:0,lat:0,lng:0};ok=await matePublish(true);}
       if(b.isConnected){b.disabled=false;b.textContent='Send';}toast(ok?'Position sent to your mates':!f?'No GPS fix yet, so nothing was sent.':!relayCfg()?'Set up the relay first.':(mates.pubErr||MQ.err||"Couldn't send your position."));};
     $('#mtSend').onclick=()=>{if(!relayCfg()){openRelay(()=>openMates());toast('Set up the relay first: your invite passes it to your mates.');return;}const t=mateInvite(mateCodeFmt(m.code));
@@ -3019,7 +3066,7 @@ function openMates(){
   $('#mtTestCopy').onclick=()=>{const t=$('#mtTestOut').textContent;(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copied. Paste it in a message.')).catch(()=>copyOut(t,'Test results','Copy the results.'));};
   $('#mtList').onclick=e=>{const b=e.target.closest('[data-mate]');if(b){openMate(b.dataset.mate);return;}
     if(e.target.closest('#mtClear')){const cut=Date.now()-864e5;let n=0;for(const [id,x] of Object.entries(S.prefs.mateSeen||{}))if((x.off||x.t||0)<cut){delete S.prefs.mateSeen[id];n++;}save();renderMateMarkers();renderMatesSheet();toast(`Cleared ${n} old position${n===1?'':'s'}`);}};
-  renderMatesSheet();if(on){MQ.next=MQ.kind==='login'||MQ.kind==='sub'?MQ.next:0;mqEnsure();}}
+  renderMatesSheet();if(on){MQ.next=MQ.kind==='login'||MQ.kind==='sub'?MQ.next:0;mqEnsure();mateLiveAsk('*');}}
 /* Relay: where your positions go. Test and save signs in, sends a test message and checks it comes back */
 function openRelay(after){const R=relayCfg()||{url:'',user:'',pass:''};
   sheet('Relay',`<form id="rlf" class="form" novalidate><p class="hint" style="margin-top:0">Hunt Mate sends positions through a relay you own: a free EMQX Serverless deployment, or any MQTT relay that takes secure WebSocket connections. Your invites pass these details on to your mates.</p>
@@ -3053,7 +3100,7 @@ function mateListHTML(){const now=Date.now(),seen=Object.entries(S.prefs.mateSee
   if(!seen.length)return `<p class="muted" style="margin:6px 0">No mates on the map yet.${mateOn()?' Mates show up once they join with your invite and open Hunt Mate with GPS on and reception.':''}</p>`;
   const oldN=seen.filter(([,x])=>now-(x.off||x.t||0)>864e5).length;
   return `<ul class="slist">${seen.map(([id,x])=>{const has=isFinite(x.lat)&&isFinite(x.lng),mi=has?meInfo(x):null,stop=mateStopped(x);
-    const bits=[!has?`joined ${ago(x.t)}, no position yet`:stop?`stopped sharing ${ago(mateStopT(x))}`:ago(x.t),x.src==='text'?'from a text':'',!stop&&x.u?`until ${fTime(x.u)}`:'',mi?`${fmtDist(mi.d)} ${dirOf(mi.b)} of you`:''].filter(Boolean).join(' · ');
+    const bits=[!has?`joined ${ago(x.t)}, no position yet`:stop?`stopped sharing ${ago(mateStopT(x))}`:mateStale(x)?`${ago(x.t)}, not updating`:ago(x.t),x.src==='text'?'from a text':'',!stop&&x.u?`until ${fTime(x.u)}`:'',mi?`${fmtDist(mi.d)} ${dirOf(mi.b)} of you`:''].filter(Boolean).join(' · ');
     return `<li><i class="dot" style="--c:${esc(x.c||'#e8590c')}"></i><button type="button" class="go" data-mate="${esc(id)}"><b>${esc(x.n)}</b><small>${esc(bits)}</small></button></li>`;}).join('')}</ul>${oldN?`<button type="button" class="linkbtn" id="mtClear">Clear ${oldN} position${oldN===1?'':'s'} older than a day</button>`:''}`;}
 function mateAlertsHTML(){const A=S.prefs.mateAlerts||[],log=(S.prefs.mateAlertLog||[]).slice(0,3);
   return (A.length?`<ul class="slist">${A.map(a=>`<li><i class="dot" style="--c:#e8590c"></i><button type="button" class="go" data-al="${esc(a.id)}"><b>${esc(a.name)}</b><small>${esc(mateAlertText(a))}</small></button></li>`).join('')}</ul>`:'<p class="muted" style="margin:6px 0">No alerts yet.</p>')
@@ -3063,7 +3110,7 @@ function renderMatesSheet(){if(!$('#sheetBody [data-mates]'))return;const m=S.pr
     st.textContent=!m.share?'Off. You still see mates who share.':!R?'Set up the relay to share.':gps.blocked?"Location is blocked for Hunt Mate in your phone's settings.":!gps.on?'Paused: GPS is off.':fixOld?'Waiting for a GPS fix…'
       :mates.pubErr?mates.pubErr:!up?(MQ.state==='connecting'||!MQ.err?'Connecting to the relay…':MQ.err):`On${m.until?` until ${fTime(m.until)}`:''} · ${mates.sentAt?`last sent ${ago(mates.sentAt)}`:'sending…'}`;
     st.classList.toggle('warn',!!m.share&&!live&&(!R||gps.blocked||!gps.on||!!mates.pubErr||(!up&&MQ.state!=='connecting'&&!!MQ.err)));}
-  const gr=$('#mtGpsRow');if(gr)gr.hidden=!(m.share&&!gps.on);const nr=$('#mtNowRow');if(nr)nr.hidden=!(m.share&&gps.on);
+  const gr=$('#mtGpsRow');if(gr)gr.hidden=!(m.share&&!gps.on);const nr=$('#mtNowRow');if(nr)nr.hidden=!(m.share&&gps.on);const pr=$('#mtPkRow');if(pr)pr.hidden=!m.share;
   const nt=$('#mtNet');if(nt)nt.textContent=!mateOn()?'':!R?"No relay set up, so you can't see your mates yet.":up?'Live: connected to your relay.':navigator.onLine===false?"No reception. The map shows where mates were last seen, and Hunt Mate reconnects when you're back in coverage.":MQ.state==='connecting'||!MQ.err?'Connecting to your relay…'
     :`${MQ.err}${MQ.next>now&&MQ.kind==='net'?` Trying again at ${fTime(MQ.next)}.`:''} The map shows where mates were last seen.`;
   const wy=$('#mtWhy'),why=[!up&&MQ.why&&MQ.err?`relay: ${MQ.why}`:'',mates.pubErr&&mates.pubWhy?`sending: ${mates.pubWhy}`:''].filter(Boolean).join(' · ');if(wy){wy.textContent=why?`Details, ${why}`:'';wy.hidden=!why;}
@@ -3541,16 +3588,16 @@ function gpsKick(){if(!gps.on)return;const t0=Date.now();clearTimeout(gps.kickT)
     gps.watch=navigator.geolocation.watchPosition(onFix,onFixErr,{enableHighAccuracy:true,maximumAge:3000,timeout:30000});},8000);}
 
 /* the Pocket screen: black, so OLED screens light almost nothing; slide to unlock. The map isn't redrawn while it's up. */
-const pocket={on:false,t:null};
+const pocket={on:false,t:null,share:false};
 function pocketOn(){if(!rec.on)return;pocket.on=true;$('#pocket').hidden=false;if(rec.wakeWant&&!rec.paused)wakeOn();renderPocket();
   clearInterval(pocket.t);pocket.t=setInterval(renderPocket,20000);}
-function pocketOff(){if(!pocket.on)return;pocket.on=false;$('#pocket').hidden=true;clearInterval(pocket.t);pocket.t=null;
+function pocketOff(){if(!pocket.on)return;pocket.on=false;if(pocket.share){pocket.share=false;mateWakeOff();}$('#pocket').hidden=true;clearInterval(pocket.t);pocket.t=null;
   drawLiveTrack();if(gps.fix&&map)fixToMap(gps.fix);}
-function renderPocket(){if(!pocket.on)return;$('#pocket').classList.toggle('paused',!!rec.paused);
+function renderPocket(){if(!pocket.on)return;$('#pocket').classList.toggle('paused',rec.on&&!!rec.paused);$('#pocket').classList.toggle('sharing',!rec.on);
   $('#pkClock').textContent=new Date().toLocaleTimeString('en-NZ',{hour:'numeric',minute:'2-digit'});
-  $('#pkTitle').textContent=rec.paused?'Paused':'Recording';
-  $('#pkStats').textContent=`${fmtDur(recDur())} · ${fmtDist(gps.dist)}`;
-  $('#pkNote').textContent=recNote();pkNav(navInfo());
+  $('#pkTitle').textContent=!rec.on?'Sharing':rec.paused?'Paused':'Recording';
+  $('#pkStats').textContent=rec.on?`${fmtDur(recDur())} · ${fmtDist(gps.dist)}${matePkTag()}`:matePkStats();
+  $('#pkNote').textContent=rec.on?recNote():matePkNote();pkNav(navInfo());
   /* moved a little each minute so nothing sits in one place on the screen for hours */
   const m=Math.floor(Date.now()/60000);$('#pkBox').style.transform=`translate(${(m*7)%25-12}px,${(m*13)%41-20}px)`;}
 function bindPocket(){const k=$('#pkKnob'),tr=$('#pkSlide');let x0=null,dx=0,max=0;
@@ -5399,7 +5446,7 @@ function bind(){bindScentChip();
   setInterval(()=>refreshDiaryWx(),30*60000);
   addEventListener('online',()=>{renderStatus();refreshDiaryWx();dvSchedule();mqWake();mateTick();});addEventListener('offline',()=>{renderStatus();mqStop();renderMatesSheet();renderMatesBtn();});
   addEventListener('resize',layout);addEventListener('orientationchange',()=>setTimeout(layout,300));
-  addEventListener('pagehide',()=>{saveNow();saveTrackNow();});document.addEventListener('visibilitychange',()=>{if(document.hidden){saveNow();saveTrackNow();mqSleep();}else{if(rec.wakeWant&&rec.on&&!rec.paused)wakeOn();gpsKick();mqWake();mateTick();renderRec();}});
+  addEventListener('pagehide',()=>{saveNow();saveTrackNow();});document.addEventListener('visibilitychange',()=>{if(document.hidden){saveNow();saveTrackNow();mqSleep();}else{if(rec.wakeWant&&rec.on&&!rec.paused)wakeOn();if(pocket.on&&pocket.share)mateWakeOn();gpsKick();mqWake();mateTick();renderRec();}});
 }
 
 /* links that open Hunt Mate: #at= puts a mate's texted position on the map; #join= opens Join a group with the code (and the relay) filled in */
