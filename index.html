@@ -720,11 +720,16 @@ body.fullmap .mside{top:6px}
 .warnbox{background:rgba(217,154,34,.15);border-radius:10px;padding:8px 10px;color:var(--ink)}
 .mtwhy{font-size:12px;margin:0 0 4px;word-break:break-word;opacity:.85}
 .testout{white-space:pre-wrap;word-break:break-word;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(127,127,127,.13);border-radius:10px;padding:8px 10px;margin:0 0 8px;color:var(--ink)}
+.mtdur{flex:1}.mtdur button{flex:1;min-height:36px;padding:0 6px;font-size:14px;white-space:nowrap}
+.malerticon i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--card);border:2px solid #e8590c;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.malerticon svg{width:15px;height:15px;fill:none;stroke:#e8590c;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.rlshow{display:flex;align-items:center;gap:8px;font-weight:400}.rlshow input{width:auto;min-height:auto}
+.rlhow{margin:4px 0 12px;font-size:14px;color:var(--mute)}.rlhow summary{font-weight:700;color:var(--ink);cursor:pointer;padding:6px 0}.rlhow ol{margin:6px 0;padding-left:20px}.rlhow li{margin:4px 0}.rlhow p{margin:6px 0}
 </style>
 <script>
 {
 'use strict';
-const APP_VERSION='2.0.6';
+const APP_VERSION='2.1.0';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -1227,11 +1232,11 @@ function openPin(p,at){
   <label>Notes<textarea id="pfNotes" rows="2">${esc(x.notes)}</textarea></label>
   <p class="hint">${esc(`E ${Math.round(nztm(x.lat,x.lng)[0])} N ${Math.round(nztm(x.lat,x.lng)[1])} · grid ref ${gridRef(...nztm(x.lat,x.lng))}`)}<br><span id="pfWhere"></span></p>
   ${psEditor(x)}
-  <div class="foot">${p?'<button type="button" class="btn ghost danger" id="pfDel">Delete</button><button type="button" class="btn ghost" id="pfMove">Move</button><button type="button" class="btn ghost" id="pfShare">Share</button><button type="button" class="btn ghost" id="pfGo">Go here</button>':''}<button class="btn primary" type="submit">Save pin</button></div></form>`);
+  <div class="foot">${p?'<button type="button" class="btn ghost danger" id="pfDel">Delete</button><button type="button" class="btn ghost" id="pfMove">Move</button><button type="button" class="btn ghost" id="pfShare">Share</button><button type="button" class="btn ghost" id="pfGo">Go here</button>':''}${p&&mateOn()?'<button type="button" class="btn ghost" id="pfAlert">Mate alert</button>':''}<button class="btn primary" type="submit">Save pin</button></div></form>`);
   const psDraw=psBind(x,()=>openPin(p?S.pins.find(z=>z.id===p.id)||p:null,at));pinWhere(x);
   $('.pintypes').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;x.type=b.dataset.k;$$('.pintypes button').forEach(z=>z.setAttribute('aria-pressed',String(z===b)));psDraw();};
   $('#pf').onsubmit=ev=>{ev.preventDefault();x.name=$('#pfName').value.trim();x.notes=$('#pfNotes').value.trim();closeSheet();upsert('pins',x);renderMapData();toast('Pin saved');};
-  if(p){$('#pfGo').onclick=()=>{closeSheet();navStart({lat:p.lat,lng:p.lng,name:p.name||(PIN_TYPES[p.type]||PIN_TYPES.other).label});};$('#pfShare').onclick=()=>shOpen({pins:[p]},p.name||(PIN_TYPES[p.type]||PIN_TYPES.other).label);$('#pfDel').onclick=()=>{closeSheet();removeItem('pins',p.id);renderMapData();toast('Pin deleted','Undo',()=>{upsert('pins',p);renderMapData();});};$('#pfMove').onclick=()=>{closeSheet();startPlacing('pin',p.id);};}
+  if(p){{const pa=$('#pfAlert');if(pa)pa.onclick=()=>mateAlertSheet({lat:p.lat,lng:p.lng,name:p.name||(PIN_TYPES[p.type]||PIN_TYPES.other).label});}$('#pfGo').onclick=()=>{closeSheet();navStart({lat:p.lat,lng:p.lng,name:p.name||(PIN_TYPES[p.type]||PIN_TYPES.other).label});};$('#pfShare').onclick=()=>shOpen({pins:[p]},p.name||(PIN_TYPES[p.type]||PIN_TYPES.other).label);$('#pfDel').onclick=()=>{closeSheet();removeItem('pins',p.id);renderMapData();toast('Pin deleted','Undo',()=>{upsert('pins',p);renderMapData();});};$('#pfMove').onclick=()=>{closeSheet();startPlacing('pin',p.id);};}
 }
 /* ---------- layers sheet ---------- */
 const LICON={bush:'<path d="M7 20v-4M17 20v-7"/><path d="M7 16c-2.6 0-4-1.7-4-3.8S4.6 8.5 7 8.5s4 1.6 4 3.7S9.6 16 7 16z"/><path d="M17 13c-2.4 0-3.6-1.9-3.6-4.4S15 3.5 17 3.5s3.6 2.6 3.6 5.1S19.4 13 17 13z"/>',feed:'<path d="M5 20c0-6 2-10 7-13"/><path d="M12 7c0 5-3 8-7 8"/><path d="M12 7c3.5-1 6.5.5 7.5 4-3.8.8-6.5-.5-7.5-4z"/><path d="M4 20h16"/>',polys:'<path d="M5 8.5L11 4l8 3.5-1.6 9.2L9.5 20 4 14.5z"/><circle cx="5" cy="8.5" r="1.3"/><circle cx="19" cy="7.5" r="1.3"/><circle cx="9.5" cy="20" r="1.3"/>',wind:'<path d="M3 8h10a3 3 0 1 0-3-3"/><path d="M3 12h14a3 3 0 1 1-3 3"/><path d="M3 16h6"/>',mates:'<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.8 14.1c2.3.2 4.1 1.7 4.7 4.5"/>',hunting:'<circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/>',pcl:'<path d="M12 3l5 8h-3l4 6H6l4-6H7z"/><path d="M12 17v4"/>',tracks:'<path d="M4 20c4-1 3-6 7-7s5-5 9-8" stroke-dasharray="3 3"/>',huts:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',campsites:'<path d="M12 4L3 20h18z"/><path d="M12 4v16"/>',hill:'<path d="M2 20l7-11 4 6 3-4 6 9z"/>',slope:'<path d="M3 20h18L3 6z"/>',zones:'<path d="M10.6 3.5C7.8 5.6 7 9.6 8.1 13.4c.5 1.7 2.7 1.6 2.6-.4z"/><path d="M13.4 3.5c2.8 2.1 3.6 6.1 2.5 9.9-.5 1.7-2.7 1.6-2.6-.4z"/><circle cx="8.6" cy="18.6" r="1.3"/><circle cx="15.4" cy="18.6" r="1.3"/>',shade:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',pins:'<path d="M12 21s-6-5.4-6-10a6 6 0 0 1 12 0c0 4.6-6 10-6 10z"/>',entries:'<circle cx="12" cy="12" r="5"/>',hunts:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',track:'<path d="M4 18c3-6 6 2 9-4s5-6 7-8"/>',saved:'<path d="M6 3h12v18l-6-4-6 4z"/>',areas:'<rect x="4" y="4" width="16" height="16" rx="1" stroke-dasharray="3 2"/>',labels:'<path d="M4 7h16M4 12h10M4 17h13"/>'};
@@ -1488,7 +1493,7 @@ async function openSettings(){
   <div class="setsec"><h4>Backup</h4><p class="hint" style="margin-top:0">Your log, diary, pins and photos are saved on this phone only. Export a backup now and then, and keep it somewhere safe.</p><div class="row"><button type="button" class="btn ghost" id="expBtn">Export backup</button><label class="btn ghost">Import backup<input type="file" id="impFile" accept="application/json,.json" hidden></label></div></div>
   <div class="setsec"><h4>Offline maps</h4><p class="hint" style="margin-top:0">${esc(est||'Saved map tiles are kept on this phone.')}</p><div class="row"><button type="button" class="btn ghost" id="offMgr">Offline maps</button><button type="button" class="btn ghost" id="clrTiles">Delete all saved map tiles</button></div></div>
   <div class="setsec"><h4>Start again</h4><button type="button" class="btn ghost danger" id="wipe">Delete all my data</button></div>
-  <div class="setsec"><h4>About</h4><p class="hint" style="margin-top:0">Hunt Mate ${APP_VERSION}. Topo and aerial maps © Toitū Te Whenua LINZ, CC BY 4.0. Elevation and Topo50 map data © Toitū Te Whenua LINZ, CC BY 4.0. Hunting areas, huts, campsites, tracks and conservation land © Department of Conservation, CC BY 4.0, from DOC's open data. Weather data by Open-Meteo.com, CC BY 4.0. Place names for Search © OpenStreetMap contributors (ODbL). The range card uses the standard G1 and G7 drag functions from the US Army Ballistic Research Laboratory (public domain). Map rotation uses leaflet-rotate by Raruto and contributors (GNU GPL v3; see LEAFLET-ROTATE-LICENSE.txt). Stream catchments are worked out with the Priority-Flood method (Barnes, Lehman and Mulla, 2014); which streams may dry up is an estimate, not survey data. Mates' positions are encrypted on your phone and passed on by ntfy.sh, a free public relay. Sun and moon calculations adapted from SunCalc by Vladimir Agafonkin (BSD licence). Species facts from DOC's deer hunting pages, checked December 2026; red deer field notes summarised from Paul Rattray's Secrets of the Reds. Wind, thermal, deer-zone and compass guidance is approximate.</p></div>`);
+  <div class="setsec"><h4>About</h4><p class="hint" style="margin-top:0">Hunt Mate ${APP_VERSION}. Topo and aerial maps © Toitū Te Whenua LINZ, CC BY 4.0. Elevation and Topo50 map data © Toitū Te Whenua LINZ, CC BY 4.0. Hunting areas, huts, campsites, tracks and conservation land © Department of Conservation, CC BY 4.0, from DOC's open data. Weather data by Open-Meteo.com, CC BY 4.0. Place names for Search © OpenStreetMap contributors (ODbL). The range card uses the standard G1 and G7 drag functions from the US Army Ballistic Research Laboratory (public domain). Map rotation uses leaflet-rotate by Raruto and contributors (GNU GPL v3; see LEAFLET-ROTATE-LICENSE.txt). Stream catchments are worked out with the Priority-Flood method (Barnes, Lehman and Mulla, 2014); which streams may dry up is an estimate, not survey data. Mates' positions are encrypted on your phone and passed on by a relay you set up (an MQTT broker, such as EMQX Serverless). Sun and moon calculations adapted from SunCalc by Vladimir Agafonkin (BSD licence). Species facts from DOC's deer hunting pages, checked December 2026; red deer field notes summarised from Paul Rattray's Secrets of the Reds. Wind, thermal, deer-zone and compass guidance is approximate.</p></div>`);
   $('#setKeySave').onclick=async()=>{if(await storeKey($('#setKey').value))closeSheet();};
   $('#expBtn').onclick=exportBackup;$('#offMgr').onclick=openOffline;
   $('#setXhTap').onchange=e=>{S.prefs.xhTap=e.target.checked;save();if(map)renderMapUI();};$('#setRot').onchange=e=>{S.prefs.noRotate=!e.target.checked;save();if(map&&map.touchRotate){if(S.prefs.noRotate){map.touchRotate.disable();map.setBearing(0);}else map.touchRotate.enable();}renderCompass();};
@@ -1499,7 +1504,7 @@ async function openSettings(){
 async function exportBackup(){
   const photos={};
   for(const id of [...S.entries.map(e=>e.photo),...S.hunts.flatMap(hpIds)]){if(!id)continue;try{const b=await idb.get(id);if(b)photos[id]=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(b);});}catch(err){}}
-  const data={app:'hunt-book',version:1,exported:new Date().toISOString(),entries:S.entries,pins:S.pins,tracks:S.tracks,hunts:S.hunts,places:S.places,recs:S.recs,polys:S.polys,prefs:{...S.prefs,linzKey:undefined,nav:undefined,recOn:undefined},track:{pts:gps.track,dist:gps.dist},photos};
+  const data={app:'hunt-book',version:1,exported:new Date().toISOString(),entries:S.entries,pins:S.pins,tracks:S.tracks,hunts:S.hunts,places:S.places,recs:S.recs,polys:S.polys,prefs:{...S.prefs,linzKey:undefined,nav:undefined,recOn:undefined,mateRelay:undefined,mateTrail:undefined},track:{pts:gps.track,dist:gps.dist},photos};
   const blob=new Blob([JSON.stringify(data)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=u;a.download=`hunt-mate-backup-${dayKey(Date.now())}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);
   toast('Backup exported');
@@ -2367,8 +2372,8 @@ function hideSpot(){spotSeq++;S.spot=null;const c=$('#spotCard');if(c)c.hidden=t
 function spotDetails(){const p=S.spot;if(!p)return;const hits=dvHits(p),L1=S.prefs.layers;
   sheet('This spot',`${spotHTML(p)}<div id="sdMore"></div>${p.pre||''}${hits.map(({k,f})=>docBlock(k,f)).join('')}${xlSpotBlocks(p)}${hits.length?`<p class="hint">From DOC's open data. Boundaries are approximate, so check your permit conditions.</p>`:L1.hunting&&map&&map.getZoom()>=OVER.hunting.min?'<p class="hint">No DOC hunting area here, going by the DOC data on this phone.</p>':''}
    <div class="row" style="margin-top:10px"><button type="button" class="btn small primary" id="sdGo">Go here</button><button type="button" class="btn small ghost" id="sdSee">What can I see from here</button><button type="button" class="btn small ghost" id="sdShot">Shot range</button></div>
-   <div class="row" style="margin-top:8px"><button type="button" class="btn small ghost" id="sdPin">Pin here</button><button type="button" class="btn small ghost" id="sdCopy">Copy coordinates</button></div>`);
-  $('#sdGo').onclick=()=>{closeSheet();navStart({lat:p.lat,lng:p.lng,name:p.name||'This spot'});};$('#sdSee').onclick=()=>vsAsk(p);$('#sdShot').onclick=()=>rcShot(p);
+   <div class="row" style="margin-top:8px"><button type="button" class="btn small ghost" id="sdPin">Pin here</button><button type="button" class="btn small ghost" id="sdCopy">Copy coordinates</button>${mateOn()?'<button type="button" class="btn small ghost" id="sdAlert">Mate alert</button>':''}</div>`);
+  $('#sdGo').onclick=()=>{closeSheet();navStart({lat:p.lat,lng:p.lng,name:p.name||'This spot'});};{const al=$('#sdAlert');if(al)al.onclick=()=>mateAlertSheet({lat:p.lat,lng:p.lng,name:p.name||'this spot'});}$('#sdSee').onclick=()=>vsAsk(p);$('#sdShot').onclick=()=>rcShot(p);
   spotFill(p);$('#sdPin').onclick=()=>{closeSheet();openPin(null,{lat:p.lat,lng:p.lng});};
   Promise.all([spotIntel(p).catch(()=>''),waterAt(p).catch(()=>null)]).then(([t,w])=>{const el=$('#sdMore');if(!el)return;el.innerHTML=(t?`<p class="gwind" style="margin:4px 0 8px">${esc(t)}</p>`:'')+(w?`<p class="hint" style="margin:0 0 8px">Water: ${esc(waterText(w))}.${w.k==='stream'&&w.cl!=='u'?' <button type="button" class="linkbtn" id="sdWater">How this is worked out</button>':''}</p>`:'');const b=$('#sdWater');if(b)b.onclick=openWaterInfo;});
   $('#sdCopy').onclick=()=>{const [E,N]=nztm(p.lat,p.lng);copyOut(`E${Math.round(E)} N${Math.round(N)} (${p.lat.toFixed(5)}, ${p.lng.toFixed(5)})`,'Copy coordinates','Coordinates copied.');};}
@@ -2507,10 +2512,12 @@ function windStory(){const w=windNow(),z=map?map.getZoom():0;if(!w||!isFinite(w.
   s+=z>=12&&S.prefs.linzKey?' Arrows bend with the terrain. Orange: thermal drift. Purple: likely eddy.':' Zoom in to see the wind bent by the terrain.';return s;}
 
 /* ---------- mates: see where your hunting mates are ---------- */
-/* Positions go through ntfy.sh, a free public relay, encrypted on the phone with a key made from your group code, so the relay only sees scrambled text.
+/* 2.1: positions go through your own relay: an MQTT broker reached over secure WebSocket, such as a free EMQX Serverless deployment.
+   Each phone keeps its latest position on the relay as a retained message, so a mate who opens Hunt Mate later sees it at once.
+   Everything is encrypted on the phone with a key made from your group code, so the relay only holds scrambled bytes.
    It needs mobile data at both ends; with no reception, mates see your last position and how old it is. */
-const MATE_RELAY='https://ntfy.sh/',MATE_ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',MATE_COLS=['#e8590c','#1c7ed6','#2f9e44','#ae3ec9','#f08c00','#0c8599','#c2255c','#5c940d'];
-const mates={keys:null,code:'',since:null,last:{t:0,lat:0,lng:0},busy:false,pubBusy:false,err:'',pubErr:'',okAt:0,sentAt:0,pollAt:0,hold:0,pubHold:0,pollHold:0,netHold:0,netFails:0,slow:0,retry:false,full:false,asked:false,listH:'',pubWhy:'',errWhy:'',unconf:null,timer:null};
+const MATE_ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',MATE_COLS=['#e8590c','#1c7ed6','#2f9e44','#ae3ec9','#f08c00','#0c8599','#c2255c','#5c940d'];
+const mates={keys:null,code:'',last:{t:0,lat:0,lng:0},tryAt:0,pubBusy:false,pubErr:'',pubWhy:'',okAt:0,sentAt:0,retry:false,asked:false,listH:'',netHold:0,trailAt:0,trailN:0,hiddenAt:0,alertAt:0,alertTxt:'',timer:null};
 let mateLayer=null;
 const tenc=new TextEncoder(),tdec=new TextDecoder();
 const b64u=u8=>{let s='';for(const b of u8)s+=String.fromCharCode(b);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');};
@@ -2521,202 +2528,327 @@ async function mateKeys(){const m=S.prefs.mate||{},code=mateNorm(m.code);if(!cod
   const h=new Uint8Array(await crypto.subtle.digest('SHA-256',tenc.encode('huntmate-topic:'+code))),topic='hm'+[...h.slice(0,12)].map(b=>b.toString(16).padStart(2,'0')).join('');
   const base=await crypto.subtle.importKey('raw',tenc.encode(code),'PBKDF2',false,['deriveKey']);
   const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:tenc.encode('huntmate-v1'),iterations:150000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
-  mates.keys={topic,key};mates.code=code;mates.since=null;return mates.keys;}
-async function mateEnc(key,obj){const iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,tenc.encode(JSON.stringify(obj))));return 'HM1.'+b64u(iv)+'.'+b64u(ct);}
-async function mateDec(key,s){if(typeof s!=='string'||!s.startsWith('HM1.'))return null;const p=s.split('.');if(p.length!==3)return null;try{return JSON.parse(tdec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64u(p[1])},key,unb64u(p[2]))));}catch(e){return null;}}
+  mates.keys={topic,key};mates.code=code;return mates.keys;}
+/* a message is a version byte, a 12-byte IV and the AES-GCM text. The topic it goes to is bound in as extra data,
+   so a message can't be moved to another topic and read as someone else's */
+async function mateEnc(key,obj,topic){const iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:tenc.encode(topic)},key,tenc.encode(JSON.stringify(obj))));
+  const u=new Uint8Array(13+ct.length);u[0]=2;u.set(iv,1);u.set(ct,13);return u;}
+async function mateDec(key,u,topic){if(!(u instanceof Uint8Array)||u.length<30||u[0]!==2)return null;
+  try{const o=JSON.parse(tdec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(1,13),additionalData:tenc.encode(topic)},key,u.slice(13))));return o&&typeof o==='object'?o:null;}catch(e){return null;}}
 const mateOn=()=>!!(S.prefs.mate&&mateNorm(S.prefs.mate.code));
-/* 2.0.4: plain requests only (no extra headers, no cache option), so Safari doesn't first ask the relay's permission
-   and double every request. Gives up after 15 s, so one stuck request in patchy coverage doesn't hold up the rest */
-async function mateFetch(url,opt){const ac=typeof AbortController==='function'?new AbortController():null,tm=ac?setTimeout(()=>ac.abort(),15000):0;
-  try{return await fetch(url,Object.assign({},opt||{},ac?{signal:ac.signal}:{}));}
-  catch(e){const nm=(e&&e.name)||'Error',err=new Error(nm==='AbortError'?'no answer within 15 seconds':((e&&e.message)||'network error'));err.net=true;err.raw=nm==='AbortError'?'no answer within 15 s':`${nm}: ${(e&&e.message)||''}`;throw err;}
-  finally{clearTimeout(tm);}}
-/* the relay's own reason for a refusal, e.g. 429 with ntfy code 42908, 'limit reached: daily message quota reached' */
-async function mateRefused(r,kind){let j=null;try{j=JSON.parse(await r.text());}catch(e){}
-  const err=new Error('http '+r.status);err.http=r.status;err.code=+(j&&j.code)||0;err.text=String((j&&j.error)||'').slice(0,140);err.raw=`${r.status}${err.code?' · '+err.code:''}${err.text?' · '+err.text:''}`;
-  if(r.status===429){mateSlow(r,err.code,kind);err.message=err.code===42908||err.code===42905?'daily':'slow';}return err;}
-/* 2.0.5: three ways to send. On an iPhone running Hunt Mate from the Home Screen, Safari can fail a POST to the relay while
-   GET requests work, so Hunt Mate sends as a GET first (ntfy takes /topic/publish?message=), then as a POST, and last as a
-   POST whose reply it can't read ('no reply'). It remembers GET or POST, whichever worked; if the relay itself refuses, it stops there */
-const MATE_VIA=['get','post','nocors'],MATE_VIA_NAME={get:'GET',post:'POST',nocors:'no-reply'};
-async function mateSendVia(K,body,via){
-  if(via==='get'){const r=await mateFetch(`${MATE_RELAY}${K.topic}/publish?message=${encodeURIComponent(body)}&_=${Date.now()}`);if(!r.ok)throw await mateRefused(r,'send');return true;}
-  if(via==='post'){const r=await mateFetch(MATE_RELAY+K.topic,{method:'POST',body});if(!r.ok)throw await mateRefused(r,'send');return true;}
-  await mateFetch(MATE_RELAY+K.topic,{method:'POST',body,mode:'no-cors'});return 'unconfirmed';}
-async function mateSend(K,body,t){const pref=S.prefs.mateVia==='post'?'post':'get',order=[pref,...MATE_VIA.filter(v=>v!==pref)];let first=null;
-  for(const via of order){try{const res=await mateSendVia(K,body,via);
-      if(via!=='nocors'&&S.prefs.mateVia!==via){S.prefs.mateVia=via;save();}mates.unconf=res==='unconfirmed'?{t,at:Date.now()}:null;return via;}
-    catch(e){if(!(e&&e.net))throw e;first=first||e;}}
-  throw first;}
-/* how long to wait after a refusal: a daily quota (42908 messages, 42905 download) pauses only that kind of request, an hour at a time;
-   anything else waits a minute, doubling to 15 */
-function mateSlow(r,code,kind){let ra=NaN;try{ra=parseInt(r.headers.get('Retry-After'),10);}catch(e){}
-  if(code===42908||code===42905){mates[code===42908?'pubHold':'pollHold']=Date.now()+(ra>0?Math.min(ra,12*3600):3600)*1000;return;}
-  mates.slow=Math.min(Math.max(60,(mates.slow||30)*2),900);mates.hold=Date.now()+(ra>0?Math.min(ra,1800):mates.slow)*1000;}
-/* after a request that got no answer at all: wait 20 s, then 40, 80 ... up to 5 minutes. Opening Hunt Mate or the Mates page tries at once */
-function mateNetFail(){mates.netFails=(mates.netFails||0)+1;mates.netHold=Date.now()+Math.min(20000*2**(mates.netFails-1),300000);}
-function mateNetOk(){mates.netFails=0;mates.netHold=0;mates.slow=0;}
-function mateErrText(e,pub){const msg=(e&&e.message)||'';
-  if(msg==='daily')return pub?`ntfy.sh's daily message limit for this internet address is used up, so your position can't go out for now. Hunt Mate tries again at ${fTime(mates.pubHold)}. You still see your mates.`:`ntfy.sh's daily download limit for this internet address is used up. Checking again at ${fTime(mates.pollHold)}.`;
-  if(msg==='slow')return `The relay is busy and asked Hunt Mate to wait. It tries again at ${fTime(mates.hold)}.`;
-  if(e&&e.net)return pub?`Couldn't reach the relay to send your position (${msg}). It tries again at ${fTime(mates.netHold)}.`:`Couldn't reach the relay (${msg}). The map shows where mates were last seen. Checking again at ${fTime(mates.netHold)}.`;
-  if(e&&e.http)return `The relay refused it (error ${e.http}${e.text?': '+e.text:''}). Hunt Mate keeps trying.`;
-  return pub?"Couldn't send your position. It tries again shortly.":"Couldn't check for mates. It tries again shortly.";}
-const MATE_DAY=150;
-function mateDayCount(){const d=todayYmd(),D=S.prefs.mateDay;return D&&D.d===d?D:(S.prefs.mateDay={d,n:0});}
-/* send your position: about every 3 minutes while you're moving and every 10 while you're still, half as often after 100 in a day,
-   and at most 150 a day: ntfy.sh allows 250 messages a day per internet address, and phones on one Wi-Fi share an address.
-   Moving means more than 50 m, or twice the GPS accuracy, so GPS wandering indoors doesn't count. Each GPS fix checks, and so does the 30-second timer */
-async function matePublish(force){const m=S.prefs.mate;if(!mateOn()||!m||!m.share||!gps.on||!gps.fix||mates.pubBusy||!window.crypto||!crypto.subtle)return false;
-  const f=gps.fix,now=Date.now();if(now-(gps.fixAt||0)>120000||now<(mates.hold||0)||now<(mates.pubHold||0))return false;   /* fresh: arrived in the last 2 minutes */
-  const D=mateDayCount(),L0=mates.last;
-  if(!force){if(now<(mates.netHold||0))return false;const slow=D.n>=100,moved=!L0.t||dist(L0,f)>=Math.max(50,2*(f.acc||0)),gap=mates.retry?20000:moved?(slow?360000:180000):(slow?1200000:600000);if(L0.t&&now-L0.t<gap)return false;}
-  if(D.n>=MATE_DAY+(force?25:0)){mates.full=true;renderMatesSheet();renderMatesBtn();return false;}
-  mates.last={t:now,lat:f.lat,lng:f.lng};
-  if(navigator.onLine===false){mates.retry=true;mates.pubErr="No reception. Your position goes out when you're back in coverage.";mates.pubWhy='';renderMatesSheet();renderMatesBtn();return false;}
-  mates.pubBusy=true;let ok=false;
-  try{const K=await mateKeys(),t=Math.abs((f.t||0)-now)<6e5?f.t:now,body=await mateEnc(K.key,{v:1,id:S.prefs.devId,n:(m.name||'Mate').slice(0,30),c:m.colour||MATE_COLS[0],lat:+f.lat.toFixed(6),lng:+f.lng.toFixed(6),acc:Math.round(f.acc||0),t});
-    await mateSend(K,body,t);
-    D.n++;mates.sentAt=m.at=Date.now();S.prefs.mateLast={t:mates.sentAt,lat:f.lat,lng:f.lng,k:mateNorm(m.code)};mates.pubErr='';mates.pubWhy='';mates.retry=false;mates.full=false;mateNetOk();ok=true;save();}
-  catch(e){mates.retry=true;if(e&&e.net)mateNetFail();mates.pubErr=mateErrText(e,true);mates.pubWhy=(e&&e.raw)||'';}
-  finally{mates.pubBusy=false;}
-  renderMatesSheet();renderMatesBtn();return ok;}
-/* a short note to the group with no position: 'hi' when you join or start sharing, 'off' when you stop or leave */
-async function mateSay(kind,K){const m=S.prefs.mate,now=Date.now();if(!m||!window.crypto||!crypto.subtle||navigator.onLine===false||now<(mates.pubHold||0)||now<(mates.hold||0))return;
-  try{K=K||await mateKeys();if(!K)return;const t=Date.now(),body=await mateEnc(K.key,{v:1,id:S.prefs.devId,n:(m.name||'Mate').slice(0,30),c:m.colour||MATE_COLS[0],[kind]:1,t});
-    await mateSend(K,body,t);mateDayCount().n++;save();}catch(e){}}
-/* what one message from a mate changes; true if the map needs redrawing. Each mate keeps a trail of up to 60 points over 12 hours */
-function mateTake(seen,o){if(o.test)return false;const x=seen[o.id],t=+o.t||Date.now(),n=String(o.n||(x&&x.n)||'Mate').slice(0,30),c=/^#[0-9a-f]{6}$/i.test(o.c||'')?o.c:(x&&x.c)||MATE_COLS[0];
+const mateMid=id=>String(id||S.prefs.devId||'').replace(/[^a-z0-9]/gi,'').slice(0,32)||'x';
+
+/* ---- a small MQTT 3.1.1 client over WebSocket: sign in, subscribe, publish (QoS 0 or 1, retained or not) and ping. No library needed ---- */
+const MQ_RC={1:"the relay doesn't accept this version of MQTT",2:"the relay turned down this phone's client ID",3:'the relay is unavailable',4:'wrong username or password',5:'this login is not authorised'};
+function mqErr(kind,raw,rc){const e=new Error(raw);e.kind=kind;e.net=kind==='net';e.raw=raw;if(rc!=null)e.rc=rc;return e;}
+const u8cat=(...a)=>{let n=0;for(const x of a)n+=x.length;const u=new Uint8Array(n);let i=0;for(const x of a){u.set(x,i);i+=x.length;}return u;};
+const mqStr=s=>{const b=tenc.encode(String(s));return u8cat(Uint8Array.of(b.length>>8,b.length&255),b);};
+const MQ0=new Uint8Array(0);
+function mqPkt(h,...parts){const b=u8cat(...parts),l=[];let n=b.length;do{let d=n%128;n=Math.floor(n/128);if(n)d|=128;l.push(d);}while(n);return u8cat(Uint8Array.of(h,...l),b);}
+function mqClient(o){const c={up:false,ws:null,buf:MQ0,pid:0,wait:new Map(),lastIn:0,lastOut:0,dead:false,opened:false,rc:null};
+  const send=u=>{const ws=c.ws;if(!ws||ws.readyState!==1)return false;try{ws.send(u);c.lastOut=Date.now();return true;}catch(e){return false;}};
+  const nid=()=>{c.pid=c.pid%65535+1;return c.pid;};
+  const req=(pkt,id,ms)=>new Promise((res,rej)=>{const tm=setTimeout(()=>{c.wait.delete(id);rej(mqErr('net',`no reply from the relay within ${Math.round(ms/1000)} s`));},ms);
+    c.wait.set(id,{res:v=>{clearTimeout(tm);res(v);},rej:e=>{clearTimeout(tm);rej(e);}});
+    if(!send(pkt)){c.wait.delete(id);clearTimeout(tm);rej(mqErr('net','not connected to the relay'));}});
+  const drop=why=>{const w=[...c.wait.values()];c.wait.clear();for(const x of w)x.rej(mqErr('net',why));};
+  const take=(h,b)=>{const ty=h>>4;
+    if(ty===2){c.rc=b[1];const w=c.wait.get('connack');if(w){c.wait.delete('connack');w.res(b[1]);}return;}   /* CONNACK */
+    if(ty===3){const qos=(h>>1)&3,tl=(b[0]<<8)|b[1],topic=tdec.decode(b.subarray(2,2+tl));let p=2+tl,id=0;if(qos){id=(b[p]<<8)|b[p+1];p+=2;}   /* PUBLISH */
+      if(qos===1)send(mqPkt(0x40,Uint8Array.of(id>>8,id&255)));else if(qos===2)send(mqPkt(0x50,Uint8Array.of(id>>8,id&255)));
+      try{if(o.onMsg)o.onMsg(topic,b.slice(p),!!(h&1));}catch(e){}return;}
+    if(ty===6){send(mqPkt(0x70,b.subarray(0,2)));return;}   /* PUBREL, for QoS 2, which Hunt Mate never asks for */
+    if(ty===4||ty===9||ty===11){const id=(b[0]<<8)|b[1],w=c.wait.get(id);if(w){c.wait.delete(id);w.res(ty===9?[...b.subarray(2)]:true);}return;}   /* PUBACK, SUBACK, UNSUBACK */
+    if(ty===13){const w=c.wait.get('ping');if(w){c.wait.delete('ping');w.res(true);}}};   /* PINGRESP */
+  /* a WebSocket message can hold part of an MQTT packet, or several */
+  const feed=u=>{const b=c.buf.length?u8cat(c.buf,u):u;let i=0;
+    while(b.length-i>=2){let k=i+1,len=0,mul=1,ok=false;for(let n=0;n<4&&k<b.length;n++){const y=b[k++];len+=(y&127)*mul;mul*=128;if(!(y&128)){ok=true;break;}}
+      if(!ok){if(k-i>4){c.kill('the relay sent something Hunt Mate could not read');return;}break;}
+      if(b.length-k<len)break;take(b[i],b.subarray(k,k+len));if(c.dead)return;i=k+len;}
+    c.buf=i<b.length?b.slice(i):MQ0;};
+  c.connect=()=>new Promise((res,rej)=>{let done=false;
+    const fin=(e,v)=>{if(done)return;done=true;clearTimeout(tm);c.wait.delete('connack');if(e){c.kill(e.raw,true);rej(e);}else res(v);};
+    const tm=setTimeout(()=>fin(mqErr('net',c.opened?"the relay didn't answer the sign-in within 15 s":'no answer within 15 s')),15000);
+    let ws;try{ws=new WebSocket(o.url,['mqtt']);}catch(e){fin(mqErr('net',`bad address (${(e&&e.message)||e})`));return;}
+    c.ws=ws;ws.binaryType='arraybuffer';
+    ws.onopen=()=>{c.opened=true;const k=o.keep||60,fl=0x02|(o.user?0x80:0)|(o.user&&o.pass?0x40:0);   /* clean session, then username and password */
+      c.wait.set('connack',{res:rc=>{if(rc===0){c.up=true;fin(null,true);}else fin(mqErr('login',MQ_RC[rc]||`sign-in refused (code ${rc})`,rc));},rej:e=>fin(e)});
+      send(mqPkt(0x10,Uint8Array.of(0,4,77,81,84,84,4,fl,k>>8,k&255),mqStr(o.id),o.user?mqStr(o.user):MQ0,o.user&&o.pass?mqStr(o.pass):MQ0));};
+    ws.onmessage=ev=>{c.lastIn=Date.now();if(ev.data instanceof ArrayBuffer)feed(new Uint8Array(ev.data));};
+    ws.onerror=()=>{};   /* the close that follows says what happened */
+    ws.onclose=ev=>{if(c.dead)return;const was=c.up,code=ev&&ev.code;c.dead=true;c.up=false;c.ws=null;
+      const why=c.opened?`the relay closed the connection${code&&code!==1006?' ('+code+')':''}`:`couldn't connect${code&&code!==1006?' ('+code+')':''}`;
+      drop(why);fin(mqErr('net',why));if(was&&o.onDown)o.onDown(why);};});
+  /* end it now: a connection that stopped answering can take minutes to close by itself */
+  c.kill=(why,quiet)=>{if(c.dead)return;const was=c.up;c.dead=true;c.up=false;const ws=c.ws;c.ws=null;
+    if(ws){ws.onclose=ws.onmessage=ws.onopen=null;try{ws.close();}catch(e){}}drop(why||'closed');if(was&&!quiet&&o.onDown)o.onDown(why||'closed');};
+  c.close=()=>{if(c.dead)return;send(Uint8Array.of(0xE0,0));c.kill('closed',true);};   /* DISCONNECT, then close */
+  c.pub=(topic,payload,opt)=>{opt=opt||{};const q=opt.qos?1:0,id=q?nid():0,pl=payload instanceof Uint8Array?payload:tenc.encode(String(payload==null?'':payload));
+    const pkt=mqPkt(0x30|(q<<1)|(opt.retain?1:0),mqStr(topic),q?Uint8Array.of(id>>8,id&255):MQ0,pl);
+    if(!q)return send(pkt)?Promise.resolve(true):Promise.reject(mqErr('net','not connected to the relay'));return req(pkt,id,opt.ms||10000);};
+  c.sub=(filter,qos)=>{const id=nid();return req(mqPkt(0x82,Uint8Array.of(id>>8,id&255),mqStr(filter),Uint8Array.of(qos||0)),id,10000);};
+  c.ping=()=>c.wait.has('ping')?Promise.resolve(true):req(Uint8Array.of(0xC0,0),'ping',8000);
+  return c;}
+
+/* ---- the relay setting: an address (wss://host:port/path, or just the host), a username and a password ---- */
+/* EMQX Serverless takes WebSocket over TLS on 8084 and HiveMQ Cloud on 8884, both at /mqtt. A plain ws:// address only works for this phone itself, for testing */
+function relayUrl(v){v=String(v||'').trim().replace(/\s+/g,'');if(!v)return '';
+  const m=v.match(/^(?:([a-z][a-z0-9+.-]*):\/\/)?([a-z0-9.-]+)(?::(\d{1,5}))?(\/[^?#]*)?/i);if(!m)return '';
+  const sch=(m[1]||'').toLowerCase(),host=m[2].toLowerCase().replace(/\.$/,''),local=/^(localhost|127\.0\.0\.1)$/.test(host),hive=/hivemq\.(cloud|com)$/.test(host);
+  if(!local&&!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(host))return '';
+  const ws=sch==='ws'||sch==='wss',tls=!(sch==='ws'&&local),given=m[3]?+m[3]:0,dflt=hive?8884:8084;
+  let port=ws&&given?given:!ws&&given&&![1883,8883,1884,8000,8083].includes(given)?given:dflt;
+  if(sch==='ws'&&!local&&({8083:1,8000:1,80:1})[port])port=port===80?443:dflt;   /* an unencrypted WebSocket port: use the encrypted one */
+  if(port<1||port>65535)return '';const path=ws&&m[4]&&m[4]!=='/'?m[4]:'/mqtt';
+  return `${tls?'wss':'ws'}://${host}:${port}${path}`;}
+const relayCfg=()=>{const r=S.prefs.mateRelay;return r&&r.url?r:null;};
+const relayKey=()=>{const r=relayCfg();return r?[r.url,r.user||'',r.pass||''].join('\n'):'';};
+const relayHost=r=>{const u=(r||relayCfg()||{}).url||'',m=u.match(/^wss?:\/\/([^/:]+)(?::(\d+))?/);return m?m[1]:'';};
+/* as it shows in the Relay box: just the host when the port and path are the usual ones */
+const relayShow=u=>{const m=String(u||'').match(/^wss:\/\/([^/:]+):(\d+)\/mqtt$/);return m&&+m[2]===(/hivemq\.(cloud|com)$/.test(m[1])?8884:8084)?m[1]:String(u||'');};
+const relayPack=R=>b64u(tenc.encode(JSON.stringify([R.url,R.user||'',R.pass||''])));
+function relayFrom(txt){const m=String(txt||'').match(/[#&?]r=([A-Za-z0-9_-]{8,2000})/);if(!m)return null;
+  try{const a=JSON.parse(tdec.decode(unb64u(m[1])));if(!Array.isArray(a))return null;const url=relayUrl(a[0]);return url?{url,user:String(a[1]||'').slice(0,200),pass:String(a[2]||'').slice(0,200)}:null;}catch(e){return null;}}
+/* ---- the live connection while Hunt Mate is open and you're in a group. After a drop it reconnects in 2 s, then 5, 10, 20, 40 and every 60;
+   every 30 s it checks the relay still answers; and it closes 20 s after you leave Hunt Mate, so a phone in a pocket doesn't hold a connection ---- */
+const MQ={c:null,busy:false,state:'off',fails:0,next:0,retryT:0,pingT:0,sleepT:0,err:'',why:'',kind:'',upAt:0,base:'',rx:0};
+const mqUp=()=>!!(MQ.c&&MQ.state==='up');
+const mqWanted=()=>mateOn()&&!!relayCfg()&&!document.hidden&&navigator.onLine!==false&&!!(window.crypto&&crypto.subtle)&&typeof WebSocket==='function';
+function mqEnsure(){if(!mqWanted()||MQ.c||MQ.busy||Date.now()<MQ.next)return;mqConnect();}
+function mqUpSoon(ms){return new Promise(res=>{const t0=Date.now(),iv=setInterval(()=>{if(mqUp()||Date.now()-t0>ms||(!MQ.c&&!MQ.busy&&Date.now()-t0>800)){clearInterval(iv);res(mqUp());}},120);});}
+async function mqConnect(){const R=relayCfg();if(!R||MQ.c||MQ.busy)return;MQ.busy=true;MQ.state='connecting';let K=null;try{K=await mateKeys();}catch(e){}
+  MQ.busy=false;if(!K||MQ.c||!mqWanted()){if(!MQ.c)MQ.state='off';return;}
+  const base='hm/'+K.topic.slice(2),id=('hm'+mateMid().slice(0,8)+Math.random().toString(36).slice(2,10)).slice(0,23);
+  const c=mqClient({url:R.url,user:R.user,pass:R.pass,id,keep:60,onMsg:(t,p)=>{mateRx(c,t,p);},onDown:why=>mqDown(c,why)});
+  MQ.c=c;MQ.base=base;renderMatesSheet();renderMatesBtn();
+  try{await c.connect();if(MQ.c!==c){c.close();return;}
+    const g=await c.sub(base+'/#',0);if(MQ.c!==c){c.close();return;}
+    if(!Array.isArray(g)||g[0]===0x80)throw mqErr('sub',"the relay won't let this login read your group's messages");
+    MQ.state='up';MQ.upAt=Date.now();MQ.err='';MQ.why='';MQ.kind='';mates.okAt=Date.now();if(mates.pubErr&&!mates.pubBusy){mates.pubErr='';mates.pubWhy='';}mqPing(c);mateFlush();}
+  catch(e){if(MQ.c===c){MQ.c=null;MQ.state='off';}c.kill('failed',true);mqFail(e);}
+  renderMatesSheet();renderMatesBtn();}
+function mqFail(e){MQ.err=mqErrText(e);MQ.why=(e&&e.raw)||'';MQ.kind=(e&&e.kind)||'net';
+  /* a refused sign-in or permission won't fix itself: try again in 10 minutes, or as soon as you change the relay or tap Test connection */
+  const d=MQ.kind==='login'||MQ.kind==='sub'?600000:[2,5,10,20,40,60][Math.min(MQ.fails++,5)]*1000;
+  MQ.next=Date.now()+d;clearTimeout(MQ.retryT);MQ.retryT=setTimeout(mqEnsure,d+50);}
+function mqDown(c,why){if(MQ.c!==c)return;MQ.c=null;MQ.state='off';clearTimeout(MQ.pingT);
+  if(Date.now()-MQ.upAt>60000)MQ.fails=0;   /* it stayed up a while, so start the back-off again */
+  mqFail(mqErr('net',why||'connection lost'));renderMatesSheet();renderMatesBtn();}
+function mqPing(c){clearTimeout(MQ.pingT);MQ.pingT=setTimeout(async()=>{if(MQ.c!==c||!c.up)return;
+    if(Date.now()-Math.max(c.lastOut,c.lastIn)>=25000){try{await c.ping();}catch(e){if(MQ.c===c)c.kill('the relay stopped answering');return;}}mqPing(c);},30000);}
+function mqStop(){clearTimeout(MQ.retryT);clearTimeout(MQ.pingT);const c=MQ.c;MQ.c=null;MQ.state='off';if(c)c.close();}
+function mqRestart(){mqStop();MQ.fails=0;MQ.next=0;MQ.err='';MQ.why='';MQ.kind='';mqEnsure();renderMatesSheet();renderMatesBtn();}
+/* leaving Hunt Mate: close after 20 s. Coming back after a locked screen: the old connection may be dead without knowing it, so start afresh */
+function mqSleep(){mates.hiddenAt=Date.now();clearTimeout(MQ.sleepT);MQ.sleepT=setTimeout(()=>{if(document.hidden)mqStop();},20000);}
+function mqWake(){clearTimeout(MQ.sleepT);const away=mates.hiddenAt?Date.now()-mates.hiddenAt:0;mates.hiddenAt=0;
+  if(away>15000&&MQ.c)mqStop();if(MQ.kind!=='login'&&MQ.kind!=='sub'){MQ.next=0;MQ.fails=0;}mqEnsure();}
+function mqErrText(e){const k=e&&e.kind,raw=(e&&e.raw)||'';
+  if(k==='login')return e.rc===4?'The relay turned down the username or password. Check them under Relay.':e.rc===5?"The relay says this login isn't allowed in. Check it in your relay's console.":`The relay refused the sign-in: ${raw}.`;
+  if(k==='sub')return "The relay won't let this login read your group's messages. Check its permissions in your relay's console.";
+  if(navigator.onLine===false)return "No reception. Hunt Mate reconnects when you're back in coverage.";
+  return `Can't reach the relay (${raw}). Hunt Mate keeps trying.`;}
+async function mqPub(K,sub,obj,opt){if(!mqUp())throw mqErr('net','not connected to the relay');const c=MQ.c,topic=`${MQ.base}/${mateMid()}${sub?'/'+sub:''}`;
+  const pl=obj===null?MQ0:await mateEnc(K.key,obj,topic);return c.pub(topic,pl,opt);}
+
+/* ---- receiving: each mate's latest position (or a stop-sharing note) on hm/<group>/<mate>, their trail on hm/<group>/<mate>/t, and tests on hm/<group>/x/… ---- */
+async function mateRx(c,topic,payload){if(MQ.c!==c||!topic.startsWith(MQ.base+'/'))return;mates.okAt=Date.now();MQ.rx++;
+  if(!payload||!payload.length)return;const K=await mateKeys();if(!K)return;
+  const part=topic.slice(MQ.base.length+1).split('/'),o=await mateDec(K.key,payload,topic);if(!o||!o.id||(part[0]!=='x'&&part[0]!==mateMid(o.id)))return;
+  if(o.id===S.prefs.devId){mateSelf(o,part);return;}
+  if(part[0]==='x'||o.test)return;
+  const seen=S.prefs.mateSeen||(S.prefs.mateSeen={});
+  if(part[1]==='t'?mateTakeTrail(seen,o):mateTake(seen,o)){mateAfter(o.id);save();renderMateMarkers();renderMatesSheet();}}
+/* your own messages come back too. If the relay still holds a position from you while you're not sharing (you stopped with no reception), replace it */
+function mateSelf(o,part){if(part[0]==='x')return;const m=S.prefs.mate||{};
+  if(!m.share&&!o.off&&(!part[1]?isFinite(o.lat):Array.isArray(o.tr)))mateSay('off');}
+/* what one message from a mate changes; true if the map needs redrawing */
+function mateTake(seen,o){const x=seen[o.id],t=+o.t||Date.now(),n=String(o.n||(x&&x.n)||'Mate').slice(0,30),c=/^#[0-9a-f]{6}$/i.test(o.c||'')?o.c:(x&&x.c)||MATE_COLS[0];
   /* 'off' and 'hi' go by the order the relay delivers them, not the phones' clocks, which can disagree */
   if(o.off){if(x&&x.src!=='text'&&!x.off){x.off=t;x.n=n;return true;}return false;}
   if(o.hi){if(!x||x.src==='text'){seen[o.id]={n,c,t,src:'live',hi:1};return true;}if(x.n!==n||x.off){x.n=n;delete x.off;return true;}return false;}
   if(!isFinite(o.lat)||!isFinite(o.lng)||Math.abs(o.lat)>90||Math.abs(o.lng)>180)return false;
-  if(x&&x.src!=='text'&&isFinite(x.lat)&&(x.t||0)>t)return false;   /* an older position than the one shown; a 'hi' with no position doesn't count */
-  const lat=+(+o.lat).toFixed(6),lng=+(+o.lng).toFixed(6);if(x&&x.t===t&&x.lat===lat&&x.lng===lng&&!x.off)return false;
+  if(x&&x.src!=='text'&&isFinite(x.lat)&&(x.t||0)>t)return false;   /* older than the position shown */
+  const lat=+(+o.lat).toFixed(6),lng=+(+o.lng).toFixed(6),u=+o.u||0;if(x&&x.t===t&&x.lat===lat&&x.lng===lng&&!x.off&&(x.u||0)===u)return false;
   const tr=x&&x.src!=='text'&&Array.isArray(x.tr)?x.tr:[],q=tr[tr.length-1];
   if(!q||(t-q[2]>=15000&&dist({lat:q[0],lng:q[1]},{lat,lng})>=8))tr.push([lat,lng,t]);else tr[tr.length-1]=[lat,lng,t];
-  while(tr.length>60||(tr.length&&t-tr[0][2]>12*36e5))tr.shift();
-  seen[o.id]={n,c,lat,lng,acc:+o.acc||0,t,src:'live',tr};return true;}
-async function matePoll(force){if(!mateOn()||mates.busy||!window.crypto||!crypto.subtle)return;const now=Date.now();
-  if(navigator.onLine===false){mates.err="No reception. The map shows where mates were last seen.";mates.errWhy='';renderMatesSheet();return;}
-  if(now<(mates.hold||0)){mates.err=mateErrText({message:'slow'});renderMatesSheet();return;}
-  if(now<(mates.pollHold||0)){mates.err=mateErrText({message:'daily'},false);renderMatesSheet();return;}
-  if(!force&&now<(mates.netHold||0)){renderMatesSheet();return;}
-  mates.busy=true;mates.pollAt=now;
-  try{const K=await mateKeys();let since=mates.since;
-    /* after a restart, carry on from the last message seen (by the relay's clock) instead of fetching 12 hours again */
-    if(!since){const ms=S.prefs.mateSync;since=ms&&ms.k===K.topic&&Date.now()/1000-ms.t<11.5*3600?String(Math.floor(ms.t)-1):'12h';}
-    /* _ makes every check a new address, so no cache can answer instead of the relay */
-    const r=await mateFetch(`${MATE_RELAY}${K.topic}/json?poll=1&since=${encodeURIComponent(since)}&_=${Date.now()}`);if(!r.ok)throw await mateRefused(r,'check');
-    const seen=S.prefs.mateSeen||(S.prefs.mateSeen={});let changed=false,maxT=0;
-    for(const line of (await r.text()).split('\n')){if(!line.trim())continue;let ev;try{ev=JSON.parse(line);}catch(e){continue;}if(ev.event!=='message')continue;if(ev.id)mates.since=ev.id;if(+ev.time>maxT)maxT=+ev.time;
-      const o=await mateDec(K.key,ev.message);if(!o||!o.id)continue;if(o.id===S.prefs.devId){if(mates.unconf&&+o.t===mates.unconf.t)mates.unconf=null;continue;}if(mateTake(seen,o))changed=true;}
-    if(maxT)S.prefs.mateSync={k:K.topic,t:maxT};
-    mates.err='';mates.errWhy='';mates.okAt=Date.now();mateNetOk();if(changed){save();renderMateMarkers();}else if(maxT)save();}
-  catch(e){if(e&&e.net)mateNetFail();mates.err=mateErrText(e,false);mates.errWhy=(e&&e.raw)||'';}
-  finally{mates.busy=false;}renderMatesSheet();renderMatesBtn();}
+  while(tr.length>400||(tr.length&&t-tr[0][2]>12*36e5))tr.shift();
+  seen[o.id]={n,c,lat,lng,acc:+o.acc||0,t,src:'live',tr,u};return true;}
+/* a mate's trail: the newest point in full, then each earlier one as [seconds earlier, change in latitude and longitude in 1/100,000 degree] */
+function trailEnc(pts){const r=pts.map(p=>[Math.round(p[0]*1e5),Math.round(p[1]*1e5),Math.round(p[2]/1000)]),n=r.length-1,o={lat:r[n][0]/1e5,lng:r[n][1]/1e5,t:r[n][2]*1000,tr:[]};
+  for(let i=n-1;i>=0;i--)o.tr.push([r[i+1][2]-r[i][2],r[i+1][0]-r[i][0],r[i+1][1]-r[i][1]]);return o;}
+function trailDec(o){if(!o||!Array.isArray(o.tr)||![o.lat,o.lng,o.t].every(Number.isFinite))return [];
+  let la=Math.round(o.lat*1e5),lo=Math.round(o.lng*1e5),ts=Math.round(o.t/1000);const out=[[la/1e5,lo/1e5,ts*1000]];
+  for(const d of o.tr.slice(0,400)){if(!Array.isArray(d)||d.length<3||!d.slice(0,3).every(Number.isFinite))break;ts-=d[0];la-=d[1];lo-=d[2];out.push([la/1e5,lo/1e5,ts*1000]);}
+  const now=Date.now();return out.reverse().filter(p=>Math.abs(p[0])<=90&&Math.abs(p[1])<=180&&now-p[2]<12*36e5&&p[2]<=now+6e5);}
+function mateTakeTrail(seen,o){const pts=trailDec(o);if(pts.length<2)return false;const x=seen[o.id],last=pts[pts.length-1];
+  if(x&&x.src!=='text'&&x.off&&x.off>=last[2])return false;   /* they've stopped sharing since */
+  if(!x||x.src==='text'){seen[o.id]={n:String(o.n||'Mate').slice(0,30),c:/^#[0-9a-f]{6}$/i.test(o.c||'')?o.c:MATE_COLS[0],lat:last[0],lng:last[1],acc:0,t:last[2],src:'live',tr:pts,u:+o.u||0};return true;}
+  /* trail times are rounded to the second, so a point within a second of the trail's newest is the same one */
+  const newer=(Array.isArray(x.tr)?x.tr:[]).filter(p=>p[2]>last[2]+1000);x.tr=[...pts,...newer];while(x.tr.length>400)x.tr.shift();
+  if(!isFinite(x.lat)||(x.t||0)<last[2]-1000){x.lat=last[0];x.lng=last[1];x.t=last[2];x.acc=0;delete x.hi;}return true;}
+/* after a mate's position changes: move the Directions target if you're heading to them, and check alerts */
+function mateAfter(id){mateNavFollow(id);mateAlertCheck(id);}
+
+/* ---- sending ---- */
+/* your position: every 30 seconds while you're moving and every 5 minutes while you're still. Moving means more than 25 m, or one and a half
+   times the GPS accuracy, so GPS wandering indoors doesn't count. Each GPS fix checks, and so does the 30-second timer */
+async function matePublish(force){const m=S.prefs.mate;if(!mateOn()||!m||!m.share||!gps.on||!gps.fix||mates.pubBusy||!window.crypto||!crypto.subtle)return false;
+  if(mateExpired()){mateShareOff('time');return false;}
+  const f=gps.fix,now=Date.now();if(now-(gps.fixAt||0)>120000)return false;   /* fresh: arrived in the last 2 minutes */
+  const L0=mates.last,moved=!L0.t||dist(L0,f)>=Math.max(25,1.5*(f.acc||0));
+  if(!force){if(now-(mates.tryAt||0)<15000)return false;if(L0.t&&now-L0.t<(moved?30000:300000))return false;}
+  mates.tryAt=now;
+  if(!relayCfg()){mates.pubErr='';renderMatesSheet();renderMatesBtn();return false;}
+  if(navigator.onLine===false){mates.retry=true;mates.pubErr="No reception. Your position goes out when you're back in coverage.";mates.pubWhy='';renderMatesSheet();renderMatesBtn();return false;}
+  if(!mqUp()){mates.retry=true;mqEnsure();if(force)await mqUpSoon(8000);
+    if(!mqUp()){mates.pubErr=MQ.err&&MQ.state!=='connecting'?MQ.err:'';mates.pubWhy=MQ.why||'';renderMatesSheet();renderMatesBtn();return false;}}
+  mates.pubBusy=true;let ok=false;
+  try{const K=await mateKeys(),t=Math.abs((f.t||0)-now)<6e5?f.t:now,lat=+f.lat.toFixed(6),lng=+f.lng.toFixed(6);
+    await mqPub(K,'',{v:2,id:S.prefs.devId,n:(m.name||'Mate').slice(0,30),c:m.colour||MATE_COLS[0],lat,lng,acc:Math.round(f.acc||0),t,u:m.until||0},{retain:true,qos:1});
+    mates.last={t:now,lat:f.lat,lng:f.lng};mates.sentAt=m.at=Date.now();S.prefs.mateLast={t:mates.sentAt,lat:f.lat,lng:f.lng,k:mateNorm(m.code)};
+    mates.pubErr='';mates.pubWhy='';mates.retry=false;mateTrailAdd(lat,lng,t);ok=true;save();}
+  catch(e){mates.retry=true;mates.pubErr=`Couldn't send your position${e&&e.raw?' ('+e.raw+')':''}. Hunt Mate tries again shortly.`;mates.pubWhy=(e&&e.raw)||'';
+    if(e&&e.net&&MQ.c&&/no reply/.test(e.raw||''))MQ.c.kill('the relay stopped answering');}
+  finally{mates.pubBusy=false;}
+  if(ok)mateTrailPub();renderMatesSheet();renderMatesBtn();return ok;}
+/* your own trail: a point every 30 m or more, kept 12 hours. Every 10 minutes while it grows, a simplified copy (150 points at most) goes to the relay */
+function mateTrailAdd(lat,lng,t){const K=mates.keys;if(!K)return;let T=S.prefs.mateTrail;if(!T||T.k!==K.topic)T=S.prefs.mateTrail={k:K.topic,pts:[]};
+  const q=T.pts[T.pts.length-1];if(!q||dist({lat:q[0],lng:q[1]},{lat,lng})>=30){T.pts.push([lat,lng,t]);mates.trailN++;}
+  const cut=Date.now()-12*36e5;while(T.pts.length&&(T.pts[0][2]<cut||T.pts.length>600))T.pts.shift();}
+function trailSimplify(pts,max){if(pts.length<=2)return pts;const k=Math.cos(pts[0][0]*RAD)*111320,xy=pts.map(p=>[p[1]*k,p[0]*110574]);
+  const keep=tol=>{const mk=new Uint8Array(pts.length);mk[0]=mk[pts.length-1]=1;const st=[[0,pts.length-1]];
+    while(st.length){const [a,b]=st.pop(),[ax,ay]=xy[a],[bx,by]=xy[b],dx=bx-ax,dy=by-ay,L2=dx*dx+dy*dy;let dm=0,im=-1;
+      for(let i=a+1;i<b;i++){const [px,py]=xy[i];let s=L2?((px-ax)*dx+(py-ay)*dy)/L2:0;s=Math.max(0,Math.min(1,s));const ex=ax+s*dx-px,ey=ay+s*dy-py,d=ex*ex+ey*ey;if(d>dm){dm=d;im=i;}}
+      if(im>0&&dm>tol*tol){mk[im]=1;st.push([a,im],[im,b]);}}
+    return pts.filter((p,i)=>mk[i]);};
+  let tol=8,r=keep(tol);while(r.length>max&&tol<5000){tol*=1.6;r=keep(tol);}return r;}
+async function mateTrailPub(force){const m=S.prefs.mate,T=S.prefs.mateTrail,K=mates.keys;if(!m||!m.share||!mqUp()||!T||!K||T.k!==K.topic)return;
+  const now=Date.now();if(!force&&(now-mates.trailAt<10*60000||!mates.trailN))return;
+  const pts=trailSimplify(T.pts.filter(p=>now-p[2]<12*36e5),150);if(pts.length<2)return;
+  mates.trailAt=now;const n0=mates.trailN;mates.trailN=0;
+  try{await mqPub(K,'t',{v:2,id:S.prefs.devId,n:(m.name||'Mate').slice(0,30),c:m.colour||MATE_COLS[0],u:m.until||0,...trailEnc(pts)},{retain:true,qos:1});}
+  catch(e){mates.trailN+=n0;mates.trailAt=now-9*60000;}}   /* try again in a minute */
+/* once connected: send what's waiting */
+function mateFlush(){const m=S.prefs.mate;if(!m||!m.share)return;if(mates.retry||!mates.sentAt)matePublish(true);else mateTrailPub();}
+/* a note kept on the relay in place of your position: 'hi' when you join, until your first position, and 'off' when you stop sharing or leave.
+   'off' also empties your trail on the relay, so mates who open Hunt Mate later don't see where you went */
+async function mateSay(kind){const m=S.prefs.mate;if(!m||!mateOn()||!relayCfg())return false;const late=()=>kind==='hi'&&(mates.sentAt||mates.pubBusy||!m.share);if(late())return false;
+  if(!mqUp()){mqEnsure();await mqUpSoon(6000);if(!mqUp()||late())return false;}
+  try{const K=await mateKeys();await mqPub(K,'',{v:2,id:S.prefs.devId,n:(m.name||'Mate').slice(0,30),c:m.colour||MATE_COLS[0],[kind]:1,t:Date.now()},{retain:true,qos:1});
+    if(kind==='off'){await mqPub(K,'t',null,{retain:true,qos:1});S.prefs.mateTrail=null;mates.trailN=0;save();}return true;}
+  catch(e){return false;}}
+/* before leaving a group: put the stop-sharing note in place, giving up after 4 seconds (with no reception, the next connection to that group does it) */
+async function mateBye(){try{await Promise.race([mateSay('off'),new Promise(r=>setTimeout(r,4000))]);}catch(e){}}
+
+/* ---- sharing for a set time: 1 hour, until the end of the day, or until you stop. Mates' phones stop showing you as live at that time too ---- */
+const MATE_DUR={'1h':'1 hour',day:'End of day',on:'Until I stop'};
+function mateUntil(d){if(d==='1h')return Date.now()+36e5;if(d==='day'){const e=new Date();e.setHours(23,59,59,999);return e.getTime();}return 0;}
+const mateExpired=()=>{const m=S.prefs.mate;return !!(m&&m.share&&m.until&&Date.now()>=m.until);};
+const mateStopped=x=>!!(x&&(x.off||(x.u&&Date.now()>=x.u)));
+const mateStopT=x=>x.off||x.u||0;
 /* GPS for sharing turns on by itself when Hunt Mate opens, unless you turned GPS off, it's blocked, or you haven't shared for 3 days (then it asks) */
 function mateGps(user){const m=S.prefs.mate;if(!mateOn()||!m||!m.share||gps.on||document.hidden||!('geolocation' in navigator))return;
   if(!user){if(gps.userOff||gps.blocked)return;
     if(Date.now()-(m.at||0)>3*864e5){if(!mates.asked){mates.asked=true;toast("You're in a Hunt Mate group. Share your position with your mates?",'Share',()=>{m.at=Date.now();save();mateGps(true);renderMatesSheet();},null,9000);}return;}}
   else{m.at=Date.now();save();}
   gpsStart(user?'mates':'quiet');gps.forMates=true;renderMatesBtn();
-  if(!user)toast('Sharing your position with your mates','Stop',mateShareOff,null,5000);}
-function mateShareOff(){const m=S.prefs.mate;if(!m)return;m.share=false;save();mateSay('off');
+  if(!user)toast(m.until?`Sharing your position with your mates until ${fTime(m.until)}`:'Sharing your position with your mates','Stop',mateShareOff,null,5000);}
+function mateShareOff(why){const m=S.prefs.mate;if(!m)return;const was=m.share;m.share=false;m.until=0;save();if(was)mateSay('off');
   if(gps.forMates&&gps.on&&!rec.on&&!(S.prefs.nav&&!S.prefs.nav.done)){gps.forMates=false;gpsStop();}
+  if(why==='time'&&was)toast(m.dur==='day'?"It's the end of the day, so Hunt Mate stopped sharing your position.":"Your sharing time is up, so Hunt Mate stopped sharing your position.",'Share again',()=>{m.share=true;m.until=mateUntil(m.dur);m.at=Date.now();mates.last={t:0,lat:0,lng:0};save();mateGps(true);matePublish();renderMatesSheet();renderMatesBtn();},null,9000);
   const sw=$('#mtShare');if(sw)sw.checked=false;renderMatesSheet();renderMatesBtn();}
-function mateTick(){if(document.hidden||!mateOn())return;mateGps();matePublish();
-  if(S.tab==='map'||$('#sheetBody [data-mates]')||Date.now()-(mates.pollAt||0)>90000)matePoll();else renderMatesSheet();}
-function mateStart(){clearInterval(mates.timer);mates.timer=null;if(!mateOn())return;
+function mateShareOn(){const m=S.prefs.mate;if(!m)return;m.share=true;m.until=mateUntil(m.dur||'on');m.at=Date.now();mates.last={t:0,lat:0,lng:0};save();mateGps(true);mateSay('hi');matePublish();}
+function mateTick(){if(document.hidden||!mateOn())return;if(mateExpired())mateShareOff('time');mateGps();mqEnsure();matePublish();mateTrailPub();renderMatesSheet();renderMatesBtn();}
+function mateStart(){clearInterval(mates.timer);mates.timer=null;mqStop();Object.assign(MQ,{fails:0,next:0,err:'',why:'',kind:''});
+  for(const k of ['mateVia','mateSync','mateDay'])delete S.prefs[k];   /* left over from the old relay */
+  if(!mateOn())return;
   /* carry on from the last position sent, so reopening Hunt Mate doesn't send again straight away */
   const L=S.prefs.mateLast;if(!mates.last.t&&L&&L.k===mateNorm(S.prefs.mate.code)){mates.last={t:L.t,lat:L.lat,lng:L.lng};mates.sentAt=mates.sentAt||L.t;}
   mates.timer=setInterval(mateTick,30000);setTimeout(mateTick,600);}
-/* Test connection: can this phone reach ntfy.sh and read its answers? Which sends get through: a plain 'test' to a brand-new topic,
-   an encrypted message to it, and a plain 'test' to your group's topic (one change at a time), then real sends as GET, POST and
-   without reading the reply? And do those arrive? The relay's cluster can take a moment to store a message, so the check waits */
+
+/* ---- Test connection, and the check behind Relay › Test and save: sign in, listen to the group, send a test message and see it come back ---- */
+async function relayProbe(R,line,K){const ms=t0=>`${Date.now()-t0} ms`,base=K?'hm/'+K.topic.slice(2):'hm/test-'+Math.random().toString(36).slice(2,10),tk=Math.random().toString(36).slice(2,10);
+  let echo=null;const got=new Promise(r=>{echo=r;}),seen=new Set(),res={ok:false,step:'connect',err:null,mates:0};
+  const c=mqClient({url:R.url,user:R.user,pass:R.pass,id:('hmt'+Math.random().toString(36).slice(2,14)).slice(0,23),keep:30,onMsg:async(t,p)=>{if(!p.length||!t.startsWith(base+'/'))return;const part=t.slice(base.length+1).split('/');
+    if(part[0]==='x'){if(part[1]!==tk)return;if(!K){if(tdec.decode(p)===tk)echo(true);return;}const o=await mateDec(K.key,p,t);if(o&&o.k===tk)echo(true);return;}
+    if(K&&!part[1]&&part[0]!==mateMid())seen.add(part[0]);}});
+  let t0=Date.now();
+  try{await c.connect();line(true,`Reached the relay and signed in (${ms(t0)})`);
+    res.step='sub';t0=Date.now();const g=await c.sub(base+'/#',0);if(!Array.isArray(g)||g[0]===0x80)throw mqErr('sub','not allowed');line(true,`${K?'Listening for your group':'Listening'} (${ms(t0)})`);
+    res.step='pub';t0=Date.now();const topic=`${base}/x/${tk}`;await c.pub(topic,K?await mateEnc(K.key,{v:2,id:S.prefs.devId,test:1,k:tk,t:Date.now()},topic):tenc.encode(tk),{qos:1});
+    line(true,`The relay took a test message (${ms(t0)})`);
+    res.step='echo';const ok=await Promise.race([got,new Promise(r=>setTimeout(()=>r(false),5000))]);
+    line(ok,ok?`The test came back through the relay (${ms(t0)})`:"The test message didn't come back within 5 seconds");
+    if(K){await new Promise(r=>setTimeout(r,250));res.mates=seen.size;line(null,res.mates?`The relay has the latest from ${res.mates} mate${res.mates===1?'':'s'} in your group`:'No mates have shared through this relay yet');}
+    res.ok=ok;}
+  catch(e){res.err=e;
+    if(res.step==='connect')line(false,e.kind==='login'?`The relay refused the sign-in: ${e.raw}`:`Couldn't reach the relay: ${e.raw}`);
+    else if(res.step==='sub')line(false,"The relay won't let this login read messages");
+    else if(res.step==='pub')line(false,`The relay didn't take the test message: ${e.raw}`);
+    else line(false,e.raw||String(e));}
+  finally{c.close();}
+  return res;}
+function relayVerdict(r,K){const e=r.err;
+  if(r.ok)return K?'All good: Hunt Mate can send and receive through your relay.':'The relay works. Start or join a group to share with your mates.';
+  if(r.step==='connect'&&e&&e.kind==='login')return e.rc===4?"Check the username and password under Relay. In EMQX they're under Access Control › Authentication, and they're not your EMQX account login.":"The relay doesn't let this login in. Check it in your relay's console.";
+  if(r.step==='connect')return navigator.onLine===false?'Your phone is offline. Try again when you have reception.':"Check the relay address under Relay. If it's an EMQX deployment, check it's running in the EMQX console: EMQX stops a deployment after 30 days with no connections. A VPN or content blocker can also block the connection.";
+  if(r.step==='sub'||r.step==='pub'||r.step==='echo')return "The relay lets this login in, but not to send or receive. Check its permissions in your relay's console (in EMQX: Access Control › Authorization).";
+  return 'Something went wrong during the test. Try again.';}
 async function mateTest(){const out=$('#mtTestOut'),btn=$('#mtTest');if(!out||!btn)return;btn.disabled=true;btn.textContent='Testing…';out.hidden=false;
-  const rows=[],line=(ok,txt)=>{rows.push((ok===null?'•':ok?'✓':'✗')+' '+txt);if(out.isConnected)out.textContent=rows.join('\n');},ms=t0=>`${Date.now()-t0} ms`,why=e=>(e&&e.raw)||(e&&e.message)||'error',
-    sleep=n=>new Promise(r=>setTimeout(r,n)),rnd=()=>Math.random().toString(36).slice(2,8);
-  let t0,reach=false,read=false,sent=null,got=null,refused=false;const sentK={},arrived={},probe={};
+  const rows=[],line=(ok,txt)=>{rows.push((ok===null?'•':ok?'✓':'✗')+' '+txt);if(out.isConnected)out.textContent=rows.join('\n');},R=relayCfg();
   line(null,`Hunt Mate ${APP_VERSION} · ${(navigator.standalone===true||matchMedia('(display-mode: standalone)').matches)?'Home Screen app':'in the browser'} · ${navigator.onLine===false?'phone says offline':'phone says online'} · ${fTime(Date.now())}`);
-  t0=Date.now();try{await mateFetch(`${MATE_RELAY}v1/health?_=${t0}`,{mode:'no-cors'});reach=true;line(true,`Reached ntfy.sh (${ms(t0)})`);}catch(e){line(false,`Can't reach ntfy.sh: ${why(e)}`);}
-  if(reach){t0=Date.now();try{const r=await mateFetch(`${MATE_RELAY}v1/health?_=${t0}`);let j=null;try{j=await r.json();}catch(e){}read=true;line(r.ok,r.ok?`The relay answered (${ms(t0)})`:`The relay answered ${r.status}${j&&j.error?': '+j.error:''}`);}catch(e){line(false,`Reached ntfy.sh, but the browser blocked its answer: ${why(e)}`);}}
-  /* a GET send that reports either way; the plain 'test' matches the link you can open in Safari, so only where it comes from differs */
-  const probeGet=async(topic,msg,what)=>{const t1=Date.now();try{const r=await mateFetch(`${MATE_RELAY}${topic}/publish?message=${encodeURIComponent(msg)}`);
-      if(r.ok){line(true,`Sent ${what} (${ms(t1)})`);return true;}const e=await mateRefused(r,'send');refused=true;line(false,`The relay refused ${what}: ${e.raw}`);return false;}
-    catch(e){line(false,`Sending ${what} failed: ${why(e)}`);return false;}};
-  if(reach&&read){const tt='huntmate-check-'+rnd();probe.a=await probeGet(tt,'test',"'test' to a brand-new topic");
-    if(mateOn()&&!refused){const K=await mateKeys(),m=S.prefs.mate,enc=k=>mateEnc(K.key,{v:1,id:S.prefs.devId,n:(m.name||'Mate').slice(0,30),test:1,k:k||rnd(),t:Date.now()});
-      probe.b=await probeGet(tt,await enc(),'an encrypted message to that topic');
-      if(!refused)probe.c=await probeGet(K.topic,'test',"'test' to your group's topic");
-      const test=async via=>{const k=rnd(),t1=Date.now();
-        try{await mateSendVia(K,await enc(k),via);sentK[via]=k;mateDayCount().n++;save();
-          line(true,via==='nocors'?`Sent a group test message without reading the reply (${ms(t1)})`:`Sent a group test message as a ${MATE_VIA_NAME[via]} request (${ms(t1)})`);return true;}
-        catch(e){if(e&&e.http)refused=true;line(false,via==='nocors'?`Sending a group test message without reading the reply failed: ${why(e)}`:`Sending a group test message as a ${MATE_VIA_NAME[via]} request failed: ${why(e)}`);return false;}};
-      if(!refused){const g=await test('get');if(!refused){const p=await test('post');if(!g&&!p&&!refused)await test('nocors');}}
-      sent=Object.keys(sentK).length>0;
-      /* check for mates, and look for the test messages; if any is missing, look again a few seconds later */
-      const check=async()=>{t0=Date.now();const r=await mateFetch(`${MATE_RELAY}${K.topic}/json?poll=1&since=2m&_=${t0}`);if(!r.ok){const e=await mateRefused(r,'check');throw Object.assign(new Error(e.raw),{raw:`refused, ${e.raw}`});}
-        const mine=new Set();let n=0;for(const ln of (await r.text()).split('\n')){let ev;try{ev=JSON.parse(ln);}catch(e){continue;}if(ev.event!=='message')continue;n++;const o=await mateDec(K.key,ev.message);if(o&&o.id===S.prefs.devId&&o.k)mine.add(o.k);}
-        return{n,mine,dt:ms(t0)};};
-      try{if(sent)await sleep(3000);let c=await check();if(sent&&Object.keys(sentK).some(v=>!c.mine.has(sentK[v]))){await sleep(5000);c=await check();}
-        got=true;line(true,`Checked for mates: ${c.n} message${c.n===1?'':'s'} in the last 2 minutes (${c.dt})`);
-        for(const via of Object.keys(sentK)){arrived[via]=c.mine.has(sentK[via]);line(arrived[via],via==='nocors'?(arrived[via]?'The group test sent without reading the reply arrived at the relay':"The group test sent without reading the reply didn't arrive at the relay, even after 8 seconds"):(arrived[via]?`Your ${MATE_VIA_NAME[via]} group test arrived at the relay`:`Your ${MATE_VIA_NAME[via]} group test didn't arrive at the relay, even after 8 seconds`));}}
-      catch(e){got=false;line(false,`Checking failed: ${why(e)}`);}
-      if(arrived.get){if(S.prefs.mateVia!=='get'){S.prefs.mateVia='get';save();}}else if(arrived.post){if(S.prefs.mateVia!=='post'){S.prefs.mateVia='post';save();}}}
-    else if(!mateOn())line(null,'Start or join a group to test sending to your group.');}
-  line(null,!reach?"Your phone can't reach ntfy.sh on this connection. The relay may have blocked this internet address for a while (it blocks addresses that send too many refused requests), or your network, a VPN or a content blocker is blocking it. Try Wi-Fi, or turn flight mode on and off to get a new mobile address."
-    :!read?"Your phone reaches ntfy.sh, but the browser won't let Hunt Mate read its answers. If you use a content blocker or VPN, try it switched off."
-    :arrived.get&&got?"All good: Hunt Mate can send and receive. If a mate still doesn't show, check you're in the same group and their Hunt Mate is open with GPS on."
-    :arrived.post&&got?'Hunt Mate can send and receive. Sending works as a POST request on this phone, so Hunt Mate sends that way.'
-    :arrived.nocors&&got?"Sending only works without reading the relay's reply on this phone. Hunt Mate sends that way, but can't confirm each one."
-    :probe.a===false&&!refused?"ntfy.sh turns away sends made from Hunt Mate's page, even a plain 'test' to a brand-new topic, though it reads fine. If the same 'test' works when Safari opens it directly, the relay is refusing sends from web pages on other sites. Tap Send a test in Safari to see its answer to a real group message."
-    :probe.a&&probe.b===false&&!refused?"ntfy.sh takes plain text from Hunt Mate but turns away its encrypted messages."
-    :probe.a&&probe.b&&probe.c===false&&!refused?"ntfy.sh turns away sends to your group's topic only. Start a new group to get a new code, then invite your mates again."
-    :refused?'The relay answers, but refused part of the test. The reason is in the lines above.'
-    :!mateOn()?(probe.a?'The relay is reachable and takes sends from Hunt Mate.':'The relay is reachable.')
-    :!got?"Checking for mates didn't work. The reason is in the lines above."
-    :"Sending doesn't get through from this phone, though checking for mates works. Use Copy results to share the details.");
-  if(sent&&got)mateNetOk();if(btn.isConnected){btn.disabled=false;btn.textContent='Test again';}
-  const cp=$('#mtTestCopy');if(cp)cp.hidden=false;const sf=$('#mtTestSafari');if(sf)sf.hidden=!(mateOn()&&reach);renderMatesSheet();renderMatesBtn();}
-/* Send a test in Safari: a real encrypted test message to your group, opened as a page, so Safari shows the relay's own answer
-   (mates' phones ignore test messages) */
-async function mateTestSafari(){if(!mateOn())return;try{const K=await mateKeys(),m=S.prefs.mate,body=await mateEnc(K.key,{v:1,id:S.prefs.devId,n:(m.name||'Mate').slice(0,30),test:1,k:'safari',t:Date.now()});
-    mateDayCount().n++;save();window.open(`${MATE_RELAY}${K.topic}/publish?message=${encodeURIComponent(body)}`,'_blank');toast("It opens in Safari. The page shows the relay's answer: a line starting {\"id\" means it took the message.",null,null,null,6000);}
-  catch(e){toast("Couldn't prepare the test message.");}}
-/* group codes: 16 letters and numbers, without I, O, 0 or 1. Takes a pasted invitation, a link, lower case or spaces */
+  if(!R){line(false,'No relay set up');line(null,'Set up your relay first: tap Set up next to Relay, and paste the address, username and password.');}
+  else{line(null,`Relay: ${relayHost(R)}${R.user?'':' (no username)'}`);let K=null;try{K=mateOn()?await mateKeys():null;}catch(e){}
+    const r=await relayProbe(R,line,K);
+    if(mateOn())line(MQ.state==='up'?true:null,MQ.state==='up'?`Hunt Mate's own connection is up, since ${fTime(MQ.upAt)}`:MQ.state==='connecting'?"Hunt Mate's own connection is connecting":`Hunt Mate's own connection is down${MQ.why?` (${MQ.why})`:''}`);
+    line(null,relayVerdict(r,K));
+    if(r.ok&&mateOn()&&!mqUp()){MQ.next=0;MQ.kind='';MQ.fails=0;mqEnsure();}}
+  if(btn.isConnected){btn.disabled=false;btn.textContent='Test again';}const cp=$('#mtTestCopy');if(cp)cp.hidden=false;renderMatesSheet();renderMatesBtn();}
+
+/* ---- group codes: 16 letters and numbers, without I, O, 0 or 1. Takes a pasted invitation, a link, lower case or spaces ---- */
 const mateCodeOk=c=>/^[A-HJ-NP-Z2-9]{16}$/.test(mateNorm(c));
 const mateCodeFmt=c=>mateCodeOk(c)?mateNorm(c).match(/.{4}/g).join('-'):String(c||'');
-function mateCodeFrom(txt){const t=String(txt||'').toUpperCase(),j=t.match(/#JOIN=([A-Z0-9-]{12,40})/),src=j?j[1]:t;
+function mateCodeFrom(txt){const t=String(txt||'').toUpperCase(),j=t.match(/#JOIN=([A-Z0-9-]{12,40})/),src=j?j[1]:t.replace(/[#&?]R=[A-Z0-9_-]{8,2000}/g,' ');
   const g=src.match(/(?:^|[^A-Z0-9])([A-HJ-NP-Z2-9]{4})[- ]?([A-HJ-NP-Z2-9]{4})[- ]?([A-HJ-NP-Z2-9]{4})[- ]?([A-HJ-NP-Z2-9]{4})(?![A-Z0-9])/);if(g)return g.slice(1,5).join('-');
   return mateCodeOk(src)?mateCodeFmt(src):'';}
-function mateInvite(code){const u=location.origin+location.pathname;return `Join my Hunt Mate group so we can see each other on the map. Tap this link: ${u}#join=${code}\nOr in Hunt Mate, tap Menu › Mates › Join with a code, and enter ${code}`;}
-function mateJoinSheet(pre){const m=S.prefs.mate||(S.prefs.mate={code:'',name:'',share:false,colour:MATE_COLS[Math.floor(Math.random()*MATE_COLS.length)]});
+/* an invite carries the group code and the relay's address and login, so a mate needs nothing else */
+function mateInviteLink(code){const R=relayCfg();return `${location.origin+location.pathname}#join=${code}${R?'&r='+relayPack(R):''}`;}
+function mateInvite(code){return `Join my Hunt Mate group so we can see each other on the map. Tap this link: ${mateInviteLink(code)}\nIt holds the group code and the relay login, so only send it to your mates. If the link doesn't open in Hunt Mate, copy this whole message, then in Hunt Mate tap Menu › Mates › Join with a code › Paste from a message.`;}
+function mateJoinSheet(pre,rel){const m=S.prefs.mate||(S.prefs.mate={code:'',name:'',share:false,colour:MATE_COLS[Math.floor(Math.random()*MATE_COLS.length)]});
   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),home=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+  let relay=rel||relayFrom(pre);
   sheet('Join a group',`<form id="mjf" class="form" novalidate><label>Group code<input id="mjCode" value="${esc(mateCodeFrom(pre)||pre||'')}" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><p class="hint" id="mjMsg" style="margin:-2px 0 8px"></p>
-   <div class="row" style="margin:0 0 8px"><button type="button" class="btn small ghost" id="mjPaste">Paste from a message</button></div>
+   <div class="row" style="margin:0 0 8px"><button type="button" class="btn small ghost" id="mjPaste">Paste from a message</button></div><p class="hint" id="mjRelay"></p>
    <label>Your name<input id="mjName" value="${esc(m.name||'')}" placeholder="How mates see you" autocomplete="off" maxlength="30"></label>
-   ${ios&&!home?'<p class="hint">On iPhone, the Hunt Mate on your Home Screen keeps its own data, apart from Safari. If you use that one, join in there: copy the code, open Hunt Mate, then Menu › Mates › Join with a code.</p>':''}
+   ${ios&&!home?'<p class="hint">On iPhone, the Hunt Mate on your Home Screen keeps its own data, apart from Safari. If you use that one, join in there: copy the whole invite message, open Hunt Mate, then Menu › Mates › Join with a code › Paste from a message.</p>':''}
    <div class="foot"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn primary" type="submit">Join</button></div></form>`);
-  const box=$('#mjCode'),msg=$('#mjMsg'),chk=()=>{const v=box.value.trim(),c=mateCodeFrom(v),n=mateNorm(v);
-    msg.textContent=!v?'Paste or type the code your mate sent.':c?"That's a Hunt Mate group code.":/[IO01]/.test(n)&&n.length<=16?"Codes don't use the letters I or O, or the numbers 0 or 1. Check it with your mate.":"That doesn't look like a Hunt Mate code. It's 16 letters and numbers, like ABCD-EFGH-JKLM-NPQR.";return c;};
+  const box=$('#mjCode'),msg=$('#mjMsg'),rl=$('#mjRelay'),chk=()=>{const v=box.value.trim(),c=mateCodeFrom(v),n=mateNorm(v);relay=relayFrom(v)||relay;
+    msg.textContent=!v?'Paste or type the code your mate sent.':c?"That's a Hunt Mate group code.":/[IO01]/.test(n)&&n.length<=16?"Codes don't use the letters I or O, or the numbers 0 or 1. Check it with your mate.":"That doesn't look like a Hunt Mate code. It's 16 letters and numbers, like ABCD-EFGH-JKLM-NPQR.";
+    const cur=relayCfg();rl.textContent=relay?`Relay: ${relayHost(relay)}, from the invite.${cur&&relayKey()!==[relay.url,relay.user,relay.pass].join('\n')?` It replaces your relay setting (${relayHost(cur)}).`:''}`
+      :cur?`Relay: ${relayHost(cur)}, your relay setting.`:"This code has no relay details, so you won't see your mates yet. Ask your mate to send the invite link, or set up the relay under Mates › Relay.";
+    rl.classList.toggle('warnbox',!relay&&!cur);if(c&&v!==c&&relayFrom(v))box.value=c;return c;};
   box.addEventListener('input',chk);chk();
   $('#mjPaste').onclick=()=>{const no=()=>{box.focus();toast('Press and hold in the code box, then Paste.');};if(!navigator.clipboard||!navigator.clipboard.readText){no();return;}
-    navigator.clipboard.readText().then(t=>{const c=mateCodeFrom(t);if(c){box.value=c;chk();}else toast("There's no Hunt Mate code in what you copied.");}).catch(no);};
+    navigator.clipboard.readText().then(t=>{const c=mateCodeFrom(t);if(c){relay=relayFrom(t)||relay;box.value=c;chk();}else toast("There's no Hunt Mate code in what you copied.");}).catch(no);};
   $('#mjf').onsubmit=ev=>{ev.preventDefault();const c=chk();if(!c){box.focus();return;}const nm=$('#mjName').value.trim().slice(0,30);
-    const join=()=>{const same=mateNorm(m.code)===mateNorm(c);if(nm)m.name=nm;m.code=c;m.share=true;m.at=Date.now();if(!same){mates.keys=null;mates.since=null;S.prefs.mateSync=null;S.prefs.mateLast=null;}mates.last={t:0,lat:0,lng:0};mates.full=false;
+    const join=()=>{const same=mateNorm(m.code)===mateNorm(c);if(nm)m.name=nm;if(relay)S.prefs.mateRelay={url:relay.url,user:relay.user,pass:relay.pass};
+      m.code=c;m.share=true;m.dur=m.dur||'on';m.until=mateUntil(m.dur);m.at=Date.now();if(!same){mates.keys=null;S.prefs.mateLast=null;S.prefs.mateTrail=null;mates.sentAt=0;}mates.last={t:0,lat:0,lng:0};
       S.prefs.layers.mates=true;save();applyLayers();mateStart();mateGps(true);mateSay('hi');openMates();
-      toast(same?"You're in this group.":'Joined. Mates show on your map once they open Hunt Mate with GPS on and reception.',null,null,null,5000);};
-    if(mateOn()&&mateNorm(m.code)!==mateNorm(c))confirmSheet('Switch groups?',"You're in another group. Joining this one stops sharing with the old group.",'Join',()=>{mateKeys().then(K=>{if(K)mateSay('off',K);}).catch(()=>{});setTimeout(join,0);},false);
+      toast(same?"You're in this group.":relayCfg()?'Joined. Mates show on your map once they open Hunt Mate with GPS on and reception.':'Joined. Set up the relay to see your mates.',null,null,null,5000);};
+    if(mateOn()&&mateNorm(m.code)!==mateNorm(c))confirmSheet('Switch groups?',"You're in another group. Joining this one stops sharing with the old group.",'Join',()=>{mateBye().finally(join);},false);
     else join();};}
 function ago(t){const m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<60?`${m} min ago`:m<1440?`${Math.round(m/60)} h ago`:`${Math.round(m/1440)} d ago`;}
 function renderMateMarkers(){if(!map)return;if(!mateLayer)mateLayer=L.layerGroup();const on=!!S.prefs.layers.mates;if(on&&!map.hasLayer(mateLayer))mateLayer.addTo(map);if(!on&&map.hasLayer(mateLayer))map.removeLayer(mateLayer);mateLayer.clearLayers();
   const now=Date.now();
-  for(const [id,m] of Object.entries(S.prefs.mateSeen||{})){if(!isFinite(m.lat)||!isFinite(m.lng))continue;const old=!!m.off||now-m.t>2*36e5,ini=esc((m.n||'?').trim().charAt(0).toUpperCase()||'?'),c=/^#[0-9a-f]{6}$/i.test(m.c||'')?m.c:'#e8590c';
+  /* alert spots: a dashed ring the size of the alert */
+  for(const a of mateOn()?S.prefs.mateAlerts||[]:[]){L.circle([a.lat,a.lng],{radius:a.r,color:'#e8590c',weight:2,opacity:.85,dashArray:'5 7',fillColor:'#e8590c',fillOpacity:.06,interactive:false}).addTo(mateLayer);
+    L.marker([a.lat,a.lng],{icon:L.divIcon({className:'malerticon',html:'<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></i>',iconSize:[26,26],iconAnchor:[13,13]}),title:`Mate alert: ${a.name}`,zIndexOffset:700,keyboard:false})
+      .on('click',ev=>{if(!modeTap(ev))mateAlertOpen(a.id);}).addTo(mateLayer);}
+  for(const [id,m] of Object.entries(S.prefs.mateSeen||{})){if(!isFinite(m.lat)||!isFinite(m.lng))continue;const stop=mateStopped(m),old=stop||now-m.t>2*36e5,ini=esc((m.n||'?').trim().charAt(0).toUpperCase()||'?'),c=/^#[0-9a-f]{6}$/i.test(m.c||'')?m.c:'#e8590c';
     /* a dotted trail of where they've been in the last 12 hours */
     const pts=Array.isArray(m.tr)?m.tr.filter(p=>now-p[2]<12*36e5).map(p=>[p[0],p[1]]):[];
     if(pts.length>1)L.polyline(pts,{color:c,weight:3.5,opacity:old?.4:.8,dashArray:'1 7',lineCap:'round',interactive:false}).addTo(mateLayer);
-    const lab=m.off?`stopped ${ago(m.off)}`:ago(m.t);
+    const lab=stop?`stopped ${ago(mateStopT(m))}`:ago(m.t);
     L.marker([m.lat,m.lng],{icon:L.divIcon({className:'mateicon'+(old?' old':''),html:`<i style="--c:${c}">${ini}</i><span>${esc(m.n)} · ${esc(lab)}</span>`,iconSize:[30,30],iconAnchor:[15,15]}),title:`${m.n}, ${lab}`,zIndexOffset:800})
       .on('click',ev=>{if(!modeTap(ev))openMate(id);}).addTo(mateLayer);}}
 /* which way a mate was heading, from their trail over the 20 minutes before their last position */
@@ -2725,13 +2857,55 @@ function mateHeading(m){const tr=Array.isArray(m.tr)?m.tr:[];if(tr.length<2)retu
 function openMate(id){const m=(S.prefs.mateSeen||{})[id];if(!m)return;
   if(!isFinite(m.lat)||!isFinite(m.lng)){sheet(m.n||'Mate',`<p class="hint" style="margin-top:0">Joined the group ${esc(ago(m.t))}, but no position has come through yet. Their phone needs Hunt Mate open, GPS on and reception.</p><div class="row"><button type="button" class="btn small ghost danger" id="mtDel">Remove</button></div>`);
     $('#mtDel').onclick=()=>{delete S.prefs.mateSeen[id];save();closeSheet();toast(`${m.n} removed`);};return;}
-  const ll={lat:m.lat,lng:m.lng},hd=m.src==='text'?null:mateHeading(m);
+  const ll={lat:m.lat,lng:m.lng},hd=m.src==='text'?null:mateHeading(m),stop=mateStopped(m),live=m.src!=='text';
   sheet(m.n||'Mate',`<p class="hint" style="margin-top:0">${m.src==='text'?'Position from a text':'Shared position'}, ${esc(ago(m.t))} (${esc(fDate(m.t))}, ${esc(fTime(m.t))})${m.acc?` · ±${Math.round(m.acc)} m`:''}</p>
-   ${m.off?`<p class="hint">Stopped sharing at ${esc(fTime(m.off))}. This is the last position they sent.</p>`:''}${hd?`<p class="hint">Heading ${esc(DNAME[dirOf(hd.b)]||dirOf(hd.b))}: about ${esc(fmtDist(hd.d))} in the ${hd.mins} min before this position.</p>`:''}${spotHTML(ll)}
-   <div class="row" style="margin-top:10px"><button type="button" class="btn small primary" id="mtGo">Show on map</button><button type="button" class="btn small ghost" id="mtMeas">Measure to them</button><button type="button" class="btn small ghost danger" id="mtDel">Remove</button></div>`);
-  spotFill(ll);$('#mtGo').onclick=()=>{closeSheet();flyTo(m.lat,m.lng,15);};
+   ${m.off?`<p class="hint">Stopped sharing at ${esc(fTime(m.off))}. This is the last position they sent.</p>`:stop?`<p class="hint">Their sharing time ran out at ${esc(fTime(m.u))}. This is the last position they sent.</p>`:m.u?`<p class="hint">Sharing until ${esc(fTime(m.u))}.</p>`:''}${hd?`<p class="hint">Heading ${esc(DNAME[dirOf(hd.b)]||dirOf(hd.b))}: about ${esc(fmtDist(hd.d))} in the ${hd.mins} min before this position.</p>`:''}${spotHTML(ll)}
+   <div class="row" style="margin-top:10px"><button type="button" class="btn small primary" id="mtDir">Directions</button><button type="button" class="btn small ghost" id="mtGo">Show on map</button><button type="button" class="btn small ghost" id="mtMeas">Measure to them</button></div>
+   <div class="row" style="margin-top:8px">${live&&mateOn()?'<button type="button" class="btn small ghost" id="mtAl">Alert if they move</button>':''}<button type="button" class="btn small ghost danger" id="mtDel">Remove</button></div>`);
+  spotFill(ll);$('#mtGo').onclick=()=>{closeSheet();flyTo(m.lat,m.lng,15);};$('#mtDir').onclick=()=>mateNav(id);
   $('#mtMeas').onclick=()=>{closeSheet();go('map');S.drawKind='line';S.drawSel=null;S.drawEdit=null;S.mapMode='measure';S.meas=[];if(gps.fix)S.meas.push({lat:+gps.fix.lat.toFixed(6),lng:+gps.fix.lng.toFixed(6)});S.meas.push({lat:m.lat,lng:m.lng});renderMapUI();renderMeas();if(!gps.fix)toast('Turn on GPS to measure from you.');};
+  const al=$('#mtAl');if(al)al.onclick=()=>mateAlertSheet({lat:m.lat,lng:m.lng,name:`where ${m.n} was at ${fTime(m.t)}`,who:id,on:'leave'});
   $('#mtDel').onclick=()=>{delete S.prefs.mateSeen[id];save();renderMateMarkers();closeSheet();toast(`${m.n} removed from your map`);};}
+/* Directions to a mate: Go To's arrow and distance, and the target moves when they do */
+function mateNav(id){const x=(S.prefs.mateSeen||{})[id];if(!x||!isFinite(x.lat))return;closeSheet();navStart({lat:x.lat,lng:x.lng,name:x.n||'Mate'});const n=S.prefs.nav;if(n){n.mate=id;save();navRender();}}
+function mateNavFollow(id){const n=S.prefs.nav,x=(S.prefs.mateSeen||{})[id];if(!n||n.mate!==id||!x||!isFinite(x.lat)||(n.lat===x.lat&&n.lng===x.lng))return;
+  const far=dist(n,x);n.lat=x.lat;n.lng=x.lng;n.name=x.n||n.name;if(far>60)n.done=false;
+  if(far>50){n.h=null;elevAt(n).then(h=>{if(S.prefs.nav===n&&h!=null){n.h=Math.round(h);save();navRender();}}).catch(()=>{});}
+  save();navDraw();navRender();}
+function mateNavTag(id){const x=(S.prefs.mateSeen||{})[id];return !x?'':mateStopped(x)?' · stopped sharing':` · ${ago(x.t)}`;}
+
+/* ---- mate alerts: a message when a mate reaches or leaves a spot, while Hunt Mate is open (and when it next opens, if it happened meanwhile) ---- */
+function mateAlertSheet(p){if(!mateOn()){toast('Join or start a group first.');return;}
+  const seen=Object.entries(S.prefs.mateSeen||{}).filter(([,x])=>x.src!=='text'&&isFinite(x.lat)),on=p.on||'arrive';
+  sheet('Mate alert',`<form id="maf" class="form" novalidate><label>Place<input id="maName" value="${esc(p.name||'This spot')}" maxlength="50" autocomplete="off"></label>
+   <label>Who<select id="maWho"><option value="*">Any mate</option>${seen.map(([id,x])=>`<option value="${esc(id)}"${p.who===id?' selected':''}>${esc(x.n)}</option>`).join('')}</select></label>
+   <div class="field"><span>Tell me when they</span><div class="seg" id="maOn" role="group" aria-label="Tell me when they">${[['arrive','Arrive'],['leave','Leave'],['both','Either']].map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${v===on}">${t}</button>`).join('')}</div></div>
+   <div class="field"><span>Within</span><div class="seg" id="maR" role="group" aria-label="Within">${[[100,'100 m'],[250,'250 m'],[500,'500 m'],[1000,'1 km']].map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${v===(p.r||250)}">${t}</button>`).join('')}</div></div>
+   <p class="hint">Alerts show while Hunt Mate is open. If it happens while Hunt Mate is closed or your phone is locked, you're told when you next open it.</p>
+   <div class="foot"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn primary" type="submit">Save alert</button></div></form>`);
+  for(const s of ['#maOn','#maR'])$(s).onclick=e=>{const b=e.target.closest('button');if(b)segSet(s,b.dataset.v);};
+  $('#maf').onsubmit=ev=>{ev.preventDefault();const pick=s=>{const b=$(`${s} button[aria-pressed=true]`);return b?b.dataset.v:'';};
+    const a={id:newId(),name:$('#maName').value.trim().slice(0,50)||'This spot',lat:+(+p.lat).toFixed(6),lng:+(+p.lng).toFixed(6),r:+pick('#maR')||250,who:$('#maWho').value||'*',on:pick('#maOn')||'arrive',st:{},at:Date.now()};
+    /* where everyone is now, so the first alert is a real change */
+    for(const [id,x] of seen)if(!mateStopped(x))a.st[id]=dist(x,a)<=a.r;
+    (S.prefs.mateAlerts||(S.prefs.mateAlerts=[])).push(a);S.prefs.layers.mates=true;save();applyLayers();renderMateMarkers();closeSheet();toast(`Alert saved: ${mateAlertText(a)}`,null,null,null,4500);};}
+function mateAlertText(a){const who=a.who==='*'?'any mate':(((S.prefs.mateSeen||{})[a.who]||{}).n||'your mate');
+  return `${who} ${a.on==='arrive'?'arrives at':a.on==='leave'?'leaves':'arrives at or leaves'} ${a.name}, within ${fmtDist(a.r)}`;}
+function mateAlertOpen(id){const a=(S.prefs.mateAlerts||[]).find(z=>z.id===id);if(!a)return;
+  sheet('Mate alert',`<p style="margin-top:0">Tells you when ${esc(mateAlertText(a))}.</p><div class="row"><button type="button" class="btn small ghost danger" id="maDel">Delete alert</button><button type="button" class="btn small ghost" data-close>Done</button></div>`);
+  $('#maDel').onclick=()=>{S.prefs.mateAlerts=(S.prefs.mateAlerts||[]).filter(z=>z.id!==id);save();renderMateMarkers();closeSheet();toast('Alert deleted');};}
+function mateAlertCheck(id){const x=(S.prefs.mateSeen||{})[id],A=S.prefs.mateAlerts||[];if(!x||x.src==='text'||!isFinite(x.lat)||!A.length)return;let ch=false;
+  for(const a of A){if(a.who!=='*'&&a.who!==id)continue;const st=a.st||(a.st={});
+    if(mateStopped(x)||(x.acc&&x.acc>Math.max(a.r,150)))continue;   /* stopped, or too rough to tell */
+    const d=dist(x,a),was=st[id],now=was?d<=a.r*1.15+15:d<=a.r;   /* a little leeway before 'left', so GPS wobble at the edge doesn't set it off */
+    if(was===undefined){st[id]=now;ch=true;continue;}if(now===was)continue;st[id]=now;ch=true;
+    if(now&&a.on!=='leave')mateAlertFire(a,x,'arrive');else if(!now&&a.on!=='arrive')mateAlertFire(a,x,'leave');}
+  if(ch)save();}
+function mateAlertFire(a,x,kind){const late=Date.now()-x.t>3*60000,txt=`${x.n} ${kind==='arrive'?'reached':'left'} ${a.name}${late?` (by ${fTime(x.t)})`:''}`;
+  const log=S.prefs.mateAlertLog||(S.prefs.mateAlertLog=[]);log.unshift({t:x.t,at:Date.now(),txt});if(log.length>20)log.length=20;
+  /* two alerts close together show as one message */
+  const both=Date.now()-mates.alertAt<12000&&mates.alertTxt?`${mates.alertTxt} · ${txt}`:txt;mates.alertAt=Date.now();mates.alertTxt=both;
+  toast(both,'Show',()=>{closeSheet();go('map');flyTo(x.lat,x.lng,15);},null,15000);try{navigator.vibrate&&navigator.vibrate([200,100,200]);}catch(e){}}
 /* coordinates in a text: NZTM (E 1892795 N 5649166, or two 7-digit numbers) or decimal degrees */
 function parsePos(txt){const t=String(txt||'');let m=t.match(/E\s*:?\s*(1\d{6}|2\d{6})(?:\.\d+)?\s*[,;/ ]*\s*N\s*:?\s*(4\d{6}|5\d{6}|6\d{6})/i)||t.match(/\b(1\d{6}|2\d{6})\s*[,;/ mE]+\s*(4\d{6}|5\d{6}|6\d{6})\b/);
   if(m){const ll=nztmInv(+m[1],+m[2]);if(ll)return ll;}
@@ -2772,55 +2946,103 @@ function addPosFromText(pre){sheet("Add a mate's text",`<form id="apf" class="fo
     (S.prefs.mateSeen||(S.prefs.mateSeen={}))[id]={n,c:'#5c940d',lat:+ll.lat.toFixed(6),lng:+ll.lng.toFixed(6),acc:P.acc||0,t:P.t||Date.now(),src:'text'};
     S.prefs.layers.mates=true;save();closeSheet();applyLayers();renderMateMarkers();flyTo(ll.lat,ll.lng,15);toast(`${n} added to the map`);};}
 function openMates(){
-  const m=S.prefs.mate||(S.prefs.mate={code:'',name:'',share:false,colour:MATE_COLS[Math.floor(Math.random()*MATE_COLS.length)]}),on=mateOn();mates.listH='';
+  const m=S.prefs.mate||(S.prefs.mate={code:'',name:'',share:false,colour:MATE_COLS[Math.floor(Math.random()*MATE_COLS.length)]}),on=mateOn(),R=relayCfg();mates.listH='';mates.alH='';
+  const relayRow=`<div class="lrow"><span class="ltx"><b>Relay</b><small id="mtRelay">${R?esc(relayHost(R)):'Not set up yet'}</small></span><button type="button" class="btn small ${R?'ghost':'primary'}" id="mtRelayBtn">${R?'Change':'Set up'}</button></div>`;
   sheet('Mates',`<div data-mates hidden></div>
    ${on?`<div class="lgrp"><div class="lrow"><span class="ltx"><b>Share my position</b><small id="mtStat"></small></span><label class="sw2"><input type="checkbox" id="mtShare"${m.share?' checked':''} aria-label="Share my position"><i></i></label></div>
+     <div class="lrow" id="mtDurRow"><div class="seg mtdur" id="mtDur" role="group" aria-label="Share for">${Object.entries(MATE_DUR).map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${v===(m.dur||'on')}">${t}</button>`).join('')}</div></div>
      <div class="lrow" id="mtGpsRow" hidden><span class="ltx"><b>GPS is off</b><small>Mates can't see you until it's on.</small></span><button type="button" class="btn small primary" id="mtGpsOn">Turn on</button></div>
      <div class="lrow" id="mtNowRow" hidden><span class="ltx"><b>Send my position now</b><small>Handy before you drop out of reception.</small></span><button type="button" class="btn small ghost" id="mtNow">Send</button></div>
-     <div class="lrow"><span class="ltx"><b>Group code</b><small><span class="code">${esc(mateCodeFmt(m.code))}</span></small></span><button type="button" class="btn small primary" id="mtSend">Invite mates</button></div></div>
+     <div class="lrow"><span class="ltx"><b>Group code</b><small><span class="code">${esc(mateCodeFmt(m.code))}</span></small></span><button type="button" class="btn small primary" id="mtSend">Invite mates</button></div>${relayRow}</div>
      ${mateCodeOk(m.code)?'':'<p class="hint warnbox">This group code doesn\'t look like a Hunt Mate code, so you may be in a group on your own. Ask your mate to send the code again, then leave this group and join with the new code.</p>'}`:
-   `<p style="margin-top:0">Start a group and send the code to your mates. Everyone with the code sees the others on their map.</p><div class="row"><button type="button" class="btn primary" id="mtNew">Start a group</button><button type="button" class="btn ghost" id="mtJoin">Join with a code</button></div>`}
+   `<p style="margin-top:0">Start a group and send the invite to your mates. Everyone in the group sees the others on their map.</p>
+     ${R?'':'<p class="hint warnbox" style="margin-top:0">Sharing goes through a relay you own, set up once for free. If a mate sent you an invite, just join with it: the invite has the relay in it.</p>'}
+     <div class="row"><button type="button" class="btn primary" id="mtNew">Start a group</button><button type="button" class="btn ghost" id="mtJoin">Join with a code</button></div><div class="lgrp" style="margin-top:12px">${relayRow}</div>`}
    <label style="margin-top:12px">Your name<input id="mtName" value="${esc(m.name)}" placeholder="How mates see you" autocomplete="off" maxlength="30"></label>
    <p class="lhd" style="margin-top:16px">On the map</p><p class="hint" id="mtNet" style="margin:0 0 4px"></p><p class="hint mtwhy" id="mtWhy" hidden></p>
-   <div class="row" style="margin:2px 0 8px"><button type="button" class="btn small ghost" id="mtTest">Test connection</button><button type="button" class="btn small ghost" id="mtTestCopy" hidden>Copy results</button><button type="button" class="btn small ghost" id="mtTestSafari" hidden>Send a test in Safari</button></div><pre class="testout" id="mtTestOut" hidden></pre>
+   <div class="row" style="margin:2px 0 8px"><button type="button" class="btn small ghost" id="mtTest">Test connection</button><button type="button" class="btn small ghost" id="mtTestCopy" hidden>Copy results</button></div><pre class="testout" id="mtTestOut" hidden></pre>
    <p class="hint" id="mtHidden" hidden style="margin:0 0 4px">Mates are hidden on your map. <button type="button" class="linkbtn" id="mtShow">Show them</button></p>
    <div id="mtList"></div>
+   ${on?`<p class="lhd" style="margin-top:16px">Alerts</p><div id="mtAlerts"></div><p class="hint" style="margin:4px 0 0">To get a message when a mate reaches or leaves a spot, tap the spot on the map, then Details › Mate alert. <button type="button" class="linkbtn" id="mtAlHere">Alert at my position</button></p>`:''}
    <p class="lhd" style="margin-top:16px">No data reception?</p><div class="row"><button type="button" class="btn ghost" id="mtText">Text my position</button><button type="button" class="btn ghost" id="mtAdd">Add a mate's text</button></div>
    <p class="hint">Phones pause web apps in the background and when they're locked, so Hunt Mate shares while it's open on screen. To keep sharing as you walk, start Record, which keeps the screen on, and tap Pocket to black it out. With no reception, the map shows where each mate was last seen and how long ago.</p>
-   <p class="hint">Positions are encrypted on your phone with the group code before they go through ntfy.sh, a free public relay, so only phones with the code can read them.${on?' <button type="button" class="linkbtn" id="mtLeave">Leave this group</button>':''}</p>`);
+   <p class="hint">Positions are encrypted on your phone with the group code before they go through your relay, so only phones with the code can read them.${on?' <button type="button" class="linkbtn" id="mtLeave">Leave this group</button>':''}</p>`);
   const nm=$('#mtName');nm.addEventListener('change',()=>{m.name=nm.value.trim().slice(0,30);save();if(mateOn()&&m.share){mates.last={t:0,lat:0,lng:0};matePublish();}});
-  if(on){$('#mtShare').onchange=e=>{if(e.target.checked){m.share=true;m.at=Date.now();mates.last={t:0,lat:0,lng:0};mates.full=false;save();if(!m.name){toast('Add your name so mates know who you are.');nm.focus();}mateGps(true);mateSay('hi');matePublish();}else mateShareOff();renderMatesSheet();renderMatesBtn();};
+  $('#mtRelayBtn').onclick=()=>openRelay(()=>openMates());
+  if(on){$('#mtShare').onchange=e=>{if(e.target.checked){mateShareOn();if(!m.name){toast('Add your name so mates know who you are.');nm.focus();}}else mateShareOff();renderMatesSheet();renderMatesBtn();};
+    $('#mtDur').onclick=e=>{const b=e.target.closest('button');if(!b)return;m.dur=b.dataset.v;segSet('#mtDur',m.dur);if(m.share){m.until=mateUntil(m.dur);mates.last={t:0,lat:0,lng:0};matePublish();}save();renderMatesSheet();renderMatesBtn();};
     $('#mtGpsOn').onclick=()=>{mateGps(true);renderMatesSheet();};
     $('#mtNow').onclick=async()=>{const b=$('#mtNow');b.disabled=true;b.textContent='Sending…';const f=await getFix();let ok=false;if(f){mates.last={t:0,lat:0,lng:0};ok=await matePublish(true);}
-      if(b.isConnected){b.disabled=false;b.textContent='Send';}toast(ok?'Position sent to your mates':f?(mates.pubErr||"Couldn't send your position."):'No GPS fix yet, so nothing was sent.');};
-    $('#mtSend').onclick=()=>{const t=mateInvite(mateCodeFmt(m.code));if(navigator.share)navigator.share({text:t}).catch(()=>{});else copyOut(t,'Invite mates','Copied. Paste it in a message to your mates.');};
-    $('#mtLeave').onclick=()=>confirmSheet('Leave this group?',"You'll stop sharing your position and stop seeing the group's positions.",'Leave',()=>{mateKeys().then(K=>{if(K)mateSay('off',K);}).catch(()=>{});
-      m.code='';m.share=false;mates.keys=null;mates.since=null;mates.err='';mates.pubErr='';S.prefs.mateSync=null;S.prefs.mateLast=null;mates.last={t:0,lat:0,lng:0};for(const [id,x] of Object.entries(S.prefs.mateSeen||{}))if(x.src!=='text')delete S.prefs.mateSeen[id];
-      if(gps.forMates&&gps.on&&!rec.on&&!(S.prefs.nav&&!S.prefs.nav.done)){gps.forMates=false;gpsStop();}save();mateStart();renderMateMarkers();renderMatesBtn();toast('You left the group');});}
-  else{$('#mtNew').onclick=()=>{m.code=newMateCode();m.share=true;m.at=Date.now();if(nm.value.trim())m.name=nm.value.trim().slice(0,30);mates.keys=null;mates.since=null;S.prefs.mateSync=null;S.prefs.mateLast=null;mates.last={t:0,lat:0,lng:0};mates.full=false;
-      S.prefs.layers.mates=true;save();applyLayers();mateStart();mateGps(true);openMates();toast('Group started. Tap Invite mates to send them the code.',null,null,null,4500);};
+      if(b.isConnected){b.disabled=false;b.textContent='Send';}toast(ok?'Position sent to your mates':!f?'No GPS fix yet, so nothing was sent.':!relayCfg()?'Set up the relay first.':(mates.pubErr||MQ.err||"Couldn't send your position."));};
+    $('#mtSend').onclick=()=>{if(!relayCfg()){openRelay(()=>openMates());toast('Set up the relay first: your invite passes it to your mates.');return;}const t=mateInvite(mateCodeFmt(m.code));
+      if(navigator.share)navigator.share({text:t}).catch(()=>{});else copyOut(t,'Invite mates','Copied. Paste it in a message to your mates.');};
+    $('#mtLeave').onclick=()=>confirmSheet('Leave this group?',"You'll stop sharing your position and stop seeing the group's positions.",'Leave',()=>{toast('Leaving the group…');mateBye().finally(()=>{
+      m.code='';m.share=false;m.until=0;mates.keys=null;mates.pubErr='';mates.sentAt=0;S.prefs.mateLast=null;S.prefs.mateTrail=null;mates.last={t:0,lat:0,lng:0};for(const [id,x] of Object.entries(S.prefs.mateSeen||{}))if(x.src!=='text')delete S.prefs.mateSeen[id];
+      if(S.prefs.nav&&S.prefs.nav.mate)navStop();
+      if(gps.forMates&&gps.on&&!rec.on&&!(S.prefs.nav&&!S.prefs.nav.done)){gps.forMates=false;gpsStop();}save();mateStart();renderMateMarkers();renderMatesBtn();toast('You left the group');});});
+    const ah=$('#mtAlHere');if(ah)ah.onclick=()=>{const f=gps.fix;if(!f||Date.now()-(gps.fixAt||0)>10*60000){toast('No GPS fix yet. Turn on GPS, or tap a spot on the map instead.');return;}mateAlertSheet({lat:f.lat,lng:f.lng,name:'your position',on:'arrive'});};
+    $('#mtAlerts').onclick=e=>{const b=e.target.closest('[data-al]');if(b)mateAlertOpen(b.dataset.al);};}
+  else{const start=()=>{m.code=newMateCode();m.share=true;m.dur=m.dur||'on';m.until=mateUntil(m.dur);m.at=Date.now();if(nm.value.trim())m.name=nm.value.trim().slice(0,30);mates.keys=null;S.prefs.mateLast=null;S.prefs.mateTrail=null;mates.sentAt=0;mates.last={t:0,lat:0,lng:0};
+      S.prefs.layers.mates=true;save();applyLayers();mateStart();mateGps(true);openMates();toast('Group started. Tap Invite mates to send them the invite.',null,null,null,4500);};
+    $('#mtNew').onclick=()=>{if(!relayCfg()){openRelay(start);return;}start();};
     $('#mtJoin').onclick=()=>mateJoinSheet('');}
   $('#mtShow').onclick=()=>{S.prefs.layers.mates=true;save();applyLayers();renderQuick();renderMatesSheet();};
-  $('#mtText').onclick=textMyPos;$('#mtAdd').onclick=()=>addPosFromText('');$('#mtTest').onclick=mateTest;$('#mtTestSafari').onclick=mateTestSafari;
+  $('#mtText').onclick=textMyPos;$('#mtAdd').onclick=()=>addPosFromText('');$('#mtTest').onclick=mateTest;
   $('#mtTestCopy').onclick=()=>{const t=$('#mtTestOut').textContent;(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copied. Paste it in a message.')).catch(()=>copyOut(t,'Test results','Copy the results.'));};
   $('#mtList').onclick=e=>{const b=e.target.closest('[data-mate]');if(b){openMate(b.dataset.mate);return;}
     if(e.target.closest('#mtClear')){const cut=Date.now()-864e5;let n=0;for(const [id,x] of Object.entries(S.prefs.mateSeen||{}))if((x.off||x.t||0)<cut){delete S.prefs.mateSeen[id];n++;}save();renderMateMarkers();renderMatesSheet();toast(`Cleared ${n} old position${n===1?'':'s'}`);}};
-  renderMatesSheet();if(on){mates.netHold=0;matePoll(true);}}
+  renderMatesSheet();if(on){MQ.next=MQ.kind==='login'||MQ.kind==='sub'?MQ.next:0;mqEnsure();}}
+/* Relay: where your positions go. Test and save signs in, sends a test message and checks it comes back */
+function openRelay(after){const R=relayCfg()||{url:'',user:'',pass:''};
+  sheet('Relay',`<form id="rlf" class="form" novalidate><p class="hint" style="margin-top:0">Hunt Mate sends positions through a relay you own: a free EMQX Serverless deployment, or any MQTT relay that takes secure WebSocket connections. Your invites pass these details on to your mates.</p>
+   <label>Address<input id="rlUrl" value="${esc(R.url?relayShow(R.url):'')}" placeholder="something.emqxsl.com" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="url"></label>
+   <label>Username<input id="rlUser" value="${esc(R.user||'')}" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+   <label>Password<input id="rlPass" type="password" value="${esc(R.pass||'')}" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+   <label class="rlshow"><input type="checkbox" id="rlShow"> Show password</label>
+   <p class="hint" id="rlMsg" hidden></p><pre class="testout" id="rlOut" hidden></pre>
+   <details class="rlhow"><summary>How to set up a free EMQX relay</summary><ol>
+    <li>Sign up at cloud-intl.emqx.com (EMQX Cloud).</li>
+    <li>Create a <b>Serverless</b> deployment. Leave <b>Spend Limit</b> at 0, so it stops rather than charging you if the free quota runs out.</li>
+    <li>In the deployment, open <b>Access Control › Authentication</b> and add a username and password just for Hunt Mate, not your EMQX login.</li>
+    <li>Copy the <b>Address</b> from the deployment's Overview and paste it above.</li></ol>
+    <p>EMQX stops a deployment when nothing has connected for 30 days. If Test connection can't reach your relay after a break, restart it in the EMQX console.</p></details>
+   <div class="foot"><button type="button" class="btn ghost" data-close>Cancel</button><button type="button" class="btn ghost" id="rlAny" hidden>Save anyway</button><button class="btn primary" type="submit" id="rlSave">Test and save</button></div></form>`);
+  $('#rlShow').onchange=e=>{$('#rlPass').type=e.target.checked?'text':'password';};
+  const msg=$('#rlMsg'),out=$('#rlOut'),any=$('#rlAny'),say=t=>{msg.textContent=t;msg.hidden=!t;};let cand=null;
+  const keep=()=>{const had=relayKey(),c=cand;S.prefs.mateRelay={url:c.url,user:c.user,pass:c.pass};save();const changed=had&&had!==relayKey();mqRestart();closeSheet();
+    toast(changed&&mateOn()?'Relay saved. Send your mates a new invite so they use it too.':'Relay saved',null,null,null,changed?6000:2500);if(after)after();};
+  any.onclick=()=>{if(cand)keep();};
+  $('#rlf').onsubmit=async ev=>{ev.preventDefault();const url=relayUrl($('#rlUrl').value);any.hidden=true;
+    if(!url){say("That doesn't look like a relay address. Paste the Address from your relay's console: something.emqxsl.com, or a wss:// address.");$('#rlUrl').focus();return;}
+    cand={url,user:$('#rlUser').value.trim(),pass:$('#rlPass').value};const b=$('#rlSave');b.disabled=true;b.textContent='Testing…';say('');out.hidden=false;out.textContent='';
+    const rows=[],line=(ok,t)=>{rows.push((ok===null?'•':ok?'✓':'✗')+' '+t);if(out.isConnected)out.textContent=rows.join('\n');};let K=null;try{K=mateOn()?await mateKeys():null;}catch(e){}
+    const r=await relayProbe(cand,line,K);if(!b.isConnected)return;b.disabled=false;b.textContent='Test and save';
+    if(r.ok){keep();return;}
+    say(relayVerdict(r,K));
+    /* with no reception now, or a relay that's down for a moment, you can still keep the settings */
+    any.hidden=!(r.step==='connect'&&!(r.err&&r.err.kind==='login'));};}
 function mateListHTML(){const now=Date.now(),seen=Object.entries(S.prefs.mateSeen||{}).sort((a,b)=>(b[1].t||0)-(a[1].t||0));
-  if(!seen.length)return `<p class="muted" style="margin:6px 0">No mates on the map yet.${mateOn()?' Mates show up once they join with your code and open Hunt Mate with GPS on and reception.':''}</p>`;
+  if(!seen.length)return `<p class="muted" style="margin:6px 0">No mates on the map yet.${mateOn()?' Mates show up once they join with your invite and open Hunt Mate with GPS on and reception.':''}</p>`;
   const oldN=seen.filter(([,x])=>now-(x.off||x.t||0)>864e5).length;
-  return `<ul class="slist">${seen.map(([id,x])=>{const has=isFinite(x.lat)&&isFinite(x.lng),mi=has?meInfo(x):null;
-    const bits=[!has?`joined ${ago(x.t)}, no position yet`:x.off?`stopped sharing ${ago(x.off)}`:ago(x.t),x.src==='text'?'from a text':'',mi?`${fmtDist(mi.d)} ${dirOf(mi.b)} of you`:''].filter(Boolean).join(' · ');
+  return `<ul class="slist">${seen.map(([id,x])=>{const has=isFinite(x.lat)&&isFinite(x.lng),mi=has?meInfo(x):null,stop=mateStopped(x);
+    const bits=[!has?`joined ${ago(x.t)}, no position yet`:stop?`stopped sharing ${ago(mateStopT(x))}`:ago(x.t),x.src==='text'?'from a text':'',!stop&&x.u?`until ${fTime(x.u)}`:'',mi?`${fmtDist(mi.d)} ${dirOf(mi.b)} of you`:''].filter(Boolean).join(' · ');
     return `<li><i class="dot" style="--c:${esc(x.c||'#e8590c')}"></i><button type="button" class="go" data-mate="${esc(id)}"><b>${esc(x.n)}</b><small>${esc(bits)}</small></button></li>`;}).join('')}</ul>${oldN?`<button type="button" class="linkbtn" id="mtClear">Clear ${oldN} position${oldN===1?'':'s'} older than a day</button>`:''}`;}
-function renderMatesSheet(){if(!$('#sheetBody [data-mates]'))return;const m=S.prefs.mate||{},now=Date.now(),st=$('#mtStat');
-  if(st){const hold=now<(mates.hold||0),ph=now<(mates.pubHold||0),fixOld=!gps.fix||now-(gps.fixAt||0)>120000;
-    st.textContent=!m.share?'Off. You still see mates who share.':gps.blocked?"Location is blocked for Hunt Mate in your phone's settings.":!gps.on?'Paused: GPS is off.':ph?mateErrText({message:'daily'},true):hold?mateErrText({message:'slow'}):mates.full?"Today's limit is used up, to stay inside the relay's free use. Sharing starts again tomorrow.":fixOld?'Waiting for a GPS fix…':mates.pubErr||(mates.unconf&&now-mates.unconf.at>90000?"Your last position went out without a reply from the relay, and hasn't shown up there yet. Tap Test connection.":mates.sentAt?`On · last sent ${ago(mates.sentAt)}`:'On · sending…');
-    st.classList.toggle('warn',!!m.share&&(!!gps.blocked||!gps.on||hold||ph||mates.full||!!mates.pubErr));}
+function mateAlertsHTML(){const A=S.prefs.mateAlerts||[],log=(S.prefs.mateAlertLog||[]).slice(0,3);
+  return (A.length?`<ul class="slist">${A.map(a=>`<li><i class="dot" style="--c:#e8590c"></i><button type="button" class="go" data-al="${esc(a.id)}"><b>${esc(a.name)}</b><small>${esc(mateAlertText(a))}</small></button></li>`).join('')}</ul>`:'<p class="muted" style="margin:6px 0">No alerts yet.</p>')
+    +(log.length?`<p class="hint" style="margin:6px 0 0">${log.map(l=>`${esc(fTime(l.at))}: ${esc(l.txt)}`).join('<br>')}</p>`:'');}
+function renderMatesSheet(){if(!$('#sheetBody [data-mates]'))return;const m=S.prefs.mate||{},now=Date.now(),st=$('#mtStat'),R=relayCfg(),up=mqUp();
+  if(st){const fixOld=!gps.fix||now-(gps.fixAt||0)>120000,live=!!m.share&&!!R&&gps.on&&!gps.blocked&&!fixOld&&up&&!mates.pubErr;
+    st.textContent=!m.share?'Off. You still see mates who share.':!R?'Set up the relay to share.':gps.blocked?"Location is blocked for Hunt Mate in your phone's settings.":!gps.on?'Paused: GPS is off.':fixOld?'Waiting for a GPS fix…'
+      :mates.pubErr?mates.pubErr:!up?(MQ.state==='connecting'||!MQ.err?'Connecting to the relay…':MQ.err):`On${m.until?` until ${fTime(m.until)}`:''} · ${mates.sentAt?`last sent ${ago(mates.sentAt)}`:'sending…'}`;
+    st.classList.toggle('warn',!!m.share&&!live&&(!R||gps.blocked||!gps.on||!!mates.pubErr||(!up&&MQ.state!=='connecting'&&!!MQ.err)));}
   const gr=$('#mtGpsRow');if(gr)gr.hidden=!(m.share&&!gps.on);const nr=$('#mtNowRow');if(nr)nr.hidden=!(m.share&&gps.on);
-  const nt=$('#mtNet');if(nt)nt.textContent=!mateOn()?'':mates.err?mates.err:mates.okAt?`Checked for mates ${ago(mates.okAt)}.`:'Checking for mates…';
-  const wy=$('#mtWhy'),why=[mates.pubErr&&mates.pubWhy?`sending: ${mates.pubWhy}`:'',mates.err&&mates.errWhy?`checking: ${mates.errWhy}`:''].filter(Boolean).join(' · ');if(wy){wy.textContent=why?`Details, ${why}`:'';wy.hidden=!why;}
+  const nt=$('#mtNet');if(nt)nt.textContent=!mateOn()?'':!R?"No relay set up, so you can't see your mates yet.":up?'Live: connected to your relay.':navigator.onLine===false?"No reception. The map shows where mates were last seen, and Hunt Mate reconnects when you're back in coverage.":MQ.state==='connecting'||!MQ.err?'Connecting to your relay…'
+    :`${MQ.err}${MQ.next>now&&MQ.kind==='net'?` Trying again at ${fTime(MQ.next)}.`:''} The map shows where mates were last seen.`;
+  const wy=$('#mtWhy'),why=[!up&&MQ.why&&MQ.err?`relay: ${MQ.why}`:'',mates.pubErr&&mates.pubWhy?`sending: ${mates.pubWhy}`:''].filter(Boolean).join(' · ');if(wy){wy.textContent=why?`Details, ${why}`:'';wy.hidden=!why;}
+  const rl=$('#mtRelay');if(rl)rl.textContent=R?`${relayHost(R)}${mateOn()?up?' · connected':MQ.state==='connecting'?' · connecting…':' · not connected':''}`:'Not set up yet';
   const hd=$('#mtHidden');if(hd)hd.hidden=!!S.prefs.layers.mates||!Object.keys(S.prefs.mateSeen||{}).length;
-  const ls=$('#mtList');if(ls){const h=mateListHTML();if(h!==mates.listH){mates.listH=h;ls.innerHTML=h;}}}
+  const ls=$('#mtList');if(ls){const h=mateListHTML();if(h!==mates.listH){mates.listH=h;ls.innerHTML=h;}}
+  const al=$('#mtAlerts');if(al){const h=mateAlertsHTML();if(h!==mates.alH){mates.alH=h;al.innerHTML=h;}}}
 
 /* ---------- events ---------- */
 /* ---------- streams and water: LINZ Topo50 water features, with an estimate of which streams may dry up ---------- */
@@ -3129,7 +3351,8 @@ async function spotIntel(p){const when=zoneWhen(),own=!(S.zt&&(S.zt.m!=null||S.z
   return parts.length?`${own?'Now':fTime(when)}: ${parts.join(' · ')}`:'';}
 /* ---------- map cards: one close button each ---------- */
 let zoneCardHidden=false;
-function renderMatesBtn(){const b=$('#matesBtn');if(!b)return;const on=mateOn(),m=S.prefs.mate||{},live=on&&m.share&&gps.on,warn=live&&(!!mates.pubErr||Date.now()<(mates.hold||0)||Date.now()<(mates.pubHold||0)||mates.full);
+function renderMatesBtn(){const b=$('#matesBtn');if(!b)return;const on=mateOn(),m=S.prefs.mate||{},live=on&&m.share&&gps.on,
+    warn=live&&(!relayCfg()||!!mates.pubErr||(!mqUp()&&MQ.state!=='connecting'&&!!MQ.err));
   b.classList.toggle('live',!!live&&!warn);b.classList.toggle('warn',!!warn);b.classList.toggle('idle',on&&!live);
   b.setAttribute('aria-label',warn?"Mates: sharing, but your position isn't getting through":live?'Mates: sharing your position':on?'Mates: not sharing your position':'Mates');}
 /* ---------- NZTM grid: blue lines with labels, like the grid in the NZ Topo app, over any base map ---------- */
@@ -3876,7 +4099,7 @@ function navInfo(){const n=S.prefs.nav;if(!n)return null;const f=gps.fix;if(!gps
 function navHere(f){if(!f||navEl.p&&dist(navEl.p,f)<40&&Date.now()-navEl.at<60000)return;navEl.p={lat:f.lat,lng:f.lng};navEl.at=Date.now();
   elevAt(f).then(h=>{if(h!=null){navEl.h=h;navRender();}}).catch(()=>{});}
 function navRender(){const c=$('#navCard');if(!c)return;const i=navInfo();c.hidden=!i||xhOn();if(!i){pkNav(null);return;}
-  $('#navName').textContent=i.n.name;const ar=$('#navArrow');
+  $('#navName').textContent=i.n.name+(i.n.mate?mateNavTag(i.n.mate):'');const ar=$('#navArrow');
   if(i.wait){$('#navDist').textContent=gps.on?'Waiting for GPS…':'GPS is off';$('#navSub').textContent='';$('#navHow').textContent=gps.on?'':'Tap the GPS button, bottom left, to turn it on.';ar.style.opacity=.3;ar.style.transform='';pkNav(i);return;}
   const here=i.d<=Math.max(15,Math.min(40,i.f.acc||15)),rot=i.hd!=null?i.b-i.hd:i.b+bearingNow();
   ar.style.opacity=here?.3:1;ar.style.transform=`rotate(${Math.round(rot)}deg)`;
@@ -3884,7 +4107,7 @@ function navRender(){const c=$('#navCard');if(!c)return;const i=navInfo();c.hidd
   const hm=navEl.h!=null?navEl.h:i.f.alt,dh=i.n.h!=null&&hm!=null?i.n.h-hm:null;navHere(i.f);
   $('#navSub').textContent=`${Math.round(i.b)}° true · ${Math.round(norm(i.b-decl(i.f.lat)))}° magnetic${dh!=null&&Math.abs(dh)>=10?` · ${dh>0?'climb':'drop'} ${Math.abs(Math.round(dh))} m`:''}`;
   $('#navHow').textContent=here?'':i.src==='phone'?'Hold the phone flat, top facing ahead':i.src==='walk'?"Going by the way you're walking":'Arrow shows the way on the map';
-  if(here&&!i.n.done){i.n.done=true;save();toast(`You're at ${i.n.name}`);try{navigator.vibrate&&navigator.vibrate(200);}catch(e){}}
+  if(here&&!i.n.done){i.n.done=true;save();toast(i.n.mate?`You're with ${i.n.name}`:`You're at ${i.n.name}`);try{navigator.vibrate&&navigator.vibrate(200);}catch(e){}}
   if(!here&&i.n.done&&i.d>80){i.n.done=false;save();}
   pkNav(i);if(Date.now()-navT>1000){navT=Date.now();navDraw();}}
 function navDraw(){if(!map)return;if(!navLayer)navLayer=L.layerGroup().addTo(map);navLayer.clearLayers();const n=S.prefs.nav;if(!n)return;
@@ -5146,18 +5369,18 @@ function bind(){bindScentChip();
   setInterval(()=>{if(S.tab==='stalk'&&!S.when){$('#when').value=toLocalInput(new Date());renderPlanner();}if(gps.on)renderGps();
     if(aidOn()&&S.tab==='map'&&!(S.zt&&S.zt.m!=null)){const q=Math.floor(Date.now()/9e5);if(q!==lastZq){lastZq=q;renderZoneCard();redrawAids();}}if(S.tab==='map'&&Object.keys(S.prefs.mateSeen||{}).length)renderMateMarkers();},30000);
   setInterval(()=>refreshDiaryWx(),30*60000);
-  addEventListener('online',()=>{renderStatus();refreshDiaryWx();dvSchedule();mates.netHold=0;mateTick();});addEventListener('offline',()=>{renderStatus();});
+  addEventListener('online',()=>{renderStatus();refreshDiaryWx();dvSchedule();mqWake();mateTick();});addEventListener('offline',()=>{renderStatus();mqStop();renderMatesSheet();renderMatesBtn();});
   addEventListener('resize',layout);addEventListener('orientationchange',()=>setTimeout(layout,300));
-  addEventListener('pagehide',()=>{saveNow();saveTrackNow();});document.addEventListener('visibilitychange',()=>{if(document.hidden){saveNow();saveTrackNow();}else{if(rec.wakeWant&&rec.on&&!rec.paused)wakeOn();gpsKick();mates.netHold=0;mateTick();renderRec();}});
+  addEventListener('pagehide',()=>{saveNow();saveTrackNow();});document.addEventListener('visibilitychange',()=>{if(document.hidden){saveNow();saveTrackNow();mqSleep();}else{if(rec.wakeWant&&rec.on&&!rec.paused)wakeOn();gpsKick();mqWake();mateTick();renderRec();}});
 }
 
-/* links that open Hunt Mate: #at= puts a mate's texted position on the map; #join= opens Join a group with the code filled in */
+/* links that open Hunt Mate: #at= puts a mate's texted position on the map; #join= opens Join a group with the code (and the relay) filled in */
 function linkHash(){const h=location.hash;let m=h.match(/^#at=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)(?:,([^,]*))?(?:,(\d{9,11}))?$/);
   if(m){history.replaceState(null,'','#map');const la=+m[1],ln=+m[2];
     if(Math.abs(la)<=90&&Math.abs(ln)<=180){let n='Mate',t=m[4]?+m[4]*1000:Date.now();try{n=decodeURIComponent(m[3]||'').trim().slice(0,30)||'Mate';}catch(e){}if(t>Date.now()+6e5||Date.now()-t>7*864e5)t=Date.now();
       (S.prefs.mateSeen||(S.prefs.mateSeen={}))['txt-'+newId()]={n,c:'#5c940d',lat:la,lng:ln,acc:0,t,src:'text'};S.prefs.layers.mates=true;save();applyLayers();renderMateMarkers();
       setTimeout(()=>{flyTo(la,ln,15);toast(`${n}'s position from the link, ${ago(t)}`);},400);}return true;}
-  m=h.match(/^#join=([A-Za-z0-9-]{12,40})$/);if(m){history.replaceState(null,'','#map');setTimeout(()=>{if(S.tab!=='map')go('map');mateJoinSheet(m[1]);},500);return true;}
+  m=h.match(/^#join=([A-Za-z0-9-]{12,40})(?:&r=([A-Za-z0-9_-]{8,2000}))?$/);if(m){const rel=relayFrom(h);history.replaceState(null,'','#map');setTimeout(()=>{if(S.tab!=='map')go('map');mateJoinSheet(m[1],rel);},500);return true;}
   return false;}
 function start(){
   load();

@@ -59,7 +59,7 @@ A personal hunting app for New Zealand that runs in your phone's browser and can
 
 ## Updating
 
-Upload the changed files to the repository (**Add file → Upload files**), then open the app with reception. Versions 1.4 to 2.0.6 change `index.html`, `sw.js` and `README.md`. Version 1.9 also adds `maplibre-gl.js`, `maplibre-gl.css` and `MAPLIBRE-LICENSE.txt`, which Fly in 3D needs. (Version 1.3 added `leaflet-rotate.js` and `LEAFLET-ROTATE-LICENSE.txt` and changed the icons, so upload those too if you skipped 1.3.)
+Upload the changed files to the repository (**Add file → Upload files**), then open the app with reception. Versions 1.4 to 2.1.0 change `index.html`, `sw.js` and `README.md`. Version 1.9 also adds `maplibre-gl.js`, `maplibre-gl.css` and `MAPLIBRE-LICENSE.txt`, which Fly in 3D needs. (Version 1.3 added `leaflet-rotate.js` and `LEAFLET-ROTATE-LICENSE.txt` and changed the icons, so upload those too if you skipped 1.3.)
 
 An app already on your Home Screen keeps its old name and icon. To get the new ones, first export a backup (**Settings → Export backup**). Then remove the app, add it to the Home Screen again, and import the backup. Removing the app can delete what it has saved on the phone. The LINZ key isn't in the backup, so paste it in again.
 
@@ -180,21 +180,64 @@ An app already on your Home Screen keeps its old name and icon. To get the new o
 
 ## Mates
 
-- Tap **Mates** (in the tools or the menu). One person taps **Start a group**, then **Invite mates**, which sends a message with a link and the group code.
-- Mates tap the link, or open Hunt Mate and use **Menu › Mates › Join with a code**. **Paste from a message** finds the code in a copied message, and Hunt Mate checks the code before joining. Codes are 16 letters and numbers and never use I, O, 0 or 1.
-- On an iPhone, a link opens in Safari, which keeps its own copy of Hunt Mate. A mate who uses Hunt Mate from the Home Screen should copy the message and join from inside that app.
-- While you're in a group with sharing on, GPS turns on by itself whenever Hunt Mate is open, so mates can see you without you having to remember. A message says so, with **Stop**. If you haven't shared for 3 days, it asks first. Turning GPS off with the satellite button pauses sharing until you turn it back on.
-- Everyone who shares shows on the map with how long ago their position was sent, and a dotted trail of where they've been over the last 12 hours. Tap a mate for the time, the grid reference, which way they were heading, **Show on map** and **Measure to them**. A mate who has joined but whose position hasn't come through yet shows in the list as "no position yet". When a mate stops sharing or leaves, their last position stays on your map, greyed and marked "stopped".
-- **Send my position now** is handy before you drop out of reception.
-- Phones pause web apps in the background and when they're locked, so Hunt Mate shares while it's open on screen. To keep sharing as you walk, start **Record** (it keeps the screen on) and tap **Pocket** to black the screen out.
-- **With no reception**, the map keeps showing where each mate was last seen and how long ago. When reception comes back, Hunt Mate picks up the positions it missed; the relay keeps them for 12 hours.
+See where your hunting mates are on the map, a bit like Find My on an iPhone.
+
+### The relay (set up once)
+
+Positions go through a relay you own: an MQTT broker that Hunt Mate reaches over a secure WebSocket. Whoever starts the group sets it up; the invite passes it on, so mates don't set anything up.
+
+A free **EMQX Serverless** deployment works well:
+
+1. Sign up at cloud-intl.emqx.com (EMQX Cloud).
+2. Create a **Serverless** deployment and pick the region nearest you. Leave **Spend Limit** at 0, so the deployment stops instead of charging you if the free quota runs out.
+3. In the deployment, open **Access Control › Authentication** and add a username and password just for Hunt Mate. Don't use your EMQX account login.
+4. Copy the **Address** from the deployment's Overview (it ends in `.emqxsl.com`).
+5. In Hunt Mate: **Mates › Relay › Set up**, paste the address, username and password, and tap **Test and save**.
+
+Good to know about EMQX's free plan, going by EMQX's documentation in December 2026 (check their site for changes):
+
+- Each month you get 1 GB of traffic and 1 million connection minutes free. A position message is about 160 bytes before network overhead. My rough estimate for a group of six sharing for eight hours is about 7 MB, so the free quota should cover a lot of hunting, but it's an estimate.
+- If nothing connects for 30 days in a row, EMQX stops the deployment. Restart it in the EMQX console. If it isn't restarted within 30 more days, EMQX may delete it, and you'd set up a new one and send new invites. Hunt Mate connects whenever it's open in a group, so opening it now and then keeps the relay going.
+- If Test connection says the login can't send or receive, check **Access Control › Authorization** in EMQX.
+
+Any other MQTT broker that takes secure WebSocket connections works too: paste its `wss://` address. (HiveMQ Cloud's free plan closes on 31 December 2026, so it isn't suggested.)
+
+### Groups and sharing
+
+- One person taps **Start a group**, then **Invite mates**. The invite is a link with the group code **and the relay's address and login**, so send it only to your mates. Anyone with the invite can use your relay, though they can't read positions without the code.
+- Mates tap the link. On an iPhone, a link opens in Safari, which keeps its own copy of Hunt Mate. A mate who uses Hunt Mate from the Home Screen copies the whole message, then uses **Menu › Mates › Join with a code › Paste from a message**. Typing just the code joins the group, but without the relay details you'd have to set the relay up by hand.
+- **Share my position** has three choices: **1 hour**, **End of day** (midnight) or **Until I stop**. When the time's up, Hunt Mate stops sharing and tells you, with **Share again**. Mates' phones stop showing you as live at that time too, even if your phone is off.
+- While you share, GPS turns on by itself whenever Hunt Mate is open. A message says so, with **Stop**. If you haven't shared for 3 days, it asks first. Turning GPS off with the satellite button pauses sharing.
+- Your position goes out every 30 seconds while you're moving and every 5 minutes while you're still. GPS wandering indoors doesn't count as moving. **Send my position now** is handy before you drop out of reception.
+- The relay keeps each mate's latest position, so when you open Hunt Mate you see everyone straight away, with how long ago each position was sent. It also keeps a simplified trail of each mate's last 12 hours, so the dotted trail shows up even if you weren't watching.
+- When someone stops sharing or leaves, their position on the relay is replaced by a stop note and their trail is emptied. Phones that already had their position keep it, greyed and marked "stopped". If you stop sharing with no reception, Hunt Mate puts this right the next time it connects.
+
+### Finding a mate
+
+- The Mates page lists everyone with how long ago their position came, how far away they are and which way, and until when they share.
+- Tap a mate for the time, the grid reference, which way they were heading, **Directions**, **Show on map** and **Measure to them**.
+- **Directions** works like Go To: an arrow, the distance and the bearing. The target moves when your mate does, and the card shows how old their position is.
+
+### Mate alerts
+
+- Get a message when a mate reaches or leaves a spot: tap the spot on the map, then **Details › Mate alert**, or use **Mate alert** on a pin, or **Alert if they move** on a mate. Choose who (or any mate), arrive, leave or either, and how close (100 m to 1 km).
+- Alert spots show on the map as dashed rings. Tap one to delete it. The Mates page lists your alerts and the last few that went off.
+- Alerts show while Hunt Mate is open. If a mate arrives or leaves while Hunt Mate is closed or your phone is locked, you're told when you next open it.
+- There's a little leeway before "left", so GPS wobble at the edge of a ring doesn't set it off.
+
+### Limits
+
+- Phones pause web apps in the background and when they're locked, so Hunt Mate shares, and alerts you, only while it's open on screen. To keep sharing as you walk, start **Record** (it keeps the screen on) and tap **Pocket** to black the screen out. Find My keeps working with the phone locked, and by satellite on newer iPhones; a web app can't do either.
+- Hunt Mate closes its connection 20 seconds after you leave it, so a phone in a pocket doesn't hold the relay open, and reconnects when you come back.
+- **With no reception**, the map keeps showing where each mate was last seen and how long ago. When reception comes back, Hunt Mate reconnects and gets everyone's latest position and trail.
 - **With no data at all**, **Text my position** writes a text with your NZTM grid reference, latitude and longitude, the time and a Hunt Mate link. It works wherever a text gets through, including satellite texting on phones and networks that support it. Your mate copies the text and uses **Add a mate's text** and **Paste**, and your name and the time come through with it.
-- Positions are encrypted on the phone with a key made from the group code. They then go through [ntfy.sh](https://ntfy.sh), a free public relay, so the relay only sees scrambled text. Like any website, it can see your phone's internet address.
-- ntfy.sh allows 250 messages a day per internet address, and phones on the same Wi-Fi share one address. To stay well inside that, Hunt Mate sends your position about every 3 minutes while you're moving and every 10 while you're still, half as often after 100 in a day, and at most 150 a day. GPS wandering indoors doesn't count as moving, and reopening Hunt Mate carries on from the last position sent.
-- If the relay refuses or can't be reached, Hunt Mate waits before trying again, longer each time, up to 5 minutes. The Mates page says why and when it will try next, with the relay's own reason under **Details**, and the Mates button turns orange. If the daily message limit is used up, only sending pauses (for an hour at a time) and you still see your mates.
-- Positions go out as GET requests, which ntfy.sh accepts as well as the usual POST. On an iPhone running Hunt Mate from the Home Screen, Safari can fail a POST to the relay while GET requests work. If a GET doesn't get through, Hunt Mate tries a POST, and last a POST whose reply it can't read, and it remembers GET or POST, whichever worked. If the relay itself refuses a send, it doesn't try another way.
-- **Test connection** on the Mates page checks, step by step, whether your phone can reach ntfy.sh and read its answers. It then tries sends that change one thing at a time: a plain "test" to a brand-new topic, an encrypted message to that topic, and a plain "test" to your group's topic. Then it sends group test messages as a GET, as a POST and, if both fail, without reading the reply, and checks they arrived. It waits a few seconds for that, as the relay can take a moment to store a message. It says what the results point to and what to try, and **Copy results** lets you paste the report into a message.
-- **Send a test in Safari** opens a real encrypted test message to your group as a page, so Safari shows the relay's own answer. A line starting `{"id"` means the relay took it. Mates' phones ignore test messages. ntfy.sh blocks internet addresses that send too many refused requests, for an hour or more; the test shows that as "Can't reach ntfy.sh". Wi-Fi, or turning flight mode on and off, often gives your phone a new address.
+
+### Privacy and troubleshooting
+
+- Positions, names and trails are encrypted on the phone with a key made from the group code before they reach the relay, so the relay only holds scrambled bytes under topic names that look random. Like any server, the relay can see each phone's internet address.
+- The relay login and your own trail aren't included in **Export backup**.
+- If the relay can't be reached, Hunt Mate tries again after 2 seconds, then 5, 10, 20, 40 and every 60. If the relay turns down the username or password, it waits 10 minutes, or until you change the relay or tap **Test connection**. The Mates page says what's wrong, and the Mates button turns orange.
+- **Test connection** signs in to the relay, listens to your group, sends a test message and checks it comes back. It also says how many mates' positions the relay holds and whether Hunt Mate's own connection is up. **Copy results** puts the report in a message. It never shows the password or username.
 
 ## Streams: perennial or intermittent?
 
@@ -246,7 +289,7 @@ The Calls page describes each call and what it tells you. Hunt Mate doesn't come
 - Species facts from DOC's deer hunting pages, checked December 2026. Red deer field notes are summarised in our own words from Paul Rattray's *Secrets of the Reds: A Complete Guide to Hunting Red Deer* (3rd edition, 2022).
 - Maps drawn with [Leaflet](https://leafletjs.com) 1.9.4 (BSD 2-Clause licence, see `LEAFLET-LICENSE.txt`).
 - Map rotation by [leaflet-rotate](https://github.com/Raruto/leaflet-rotate) 0.6.2 by Raruto and contributors, GNU GPL v3 (see `LEAFLET-ROTATE-LICENSE.txt`). Hunt Mate's copy is changed so a two-finger twist must pass 12° before the map turns; the change is marked in the file.
-- Mates' positions are relayed by [ntfy.sh](https://ntfy.sh).
+- Mates' positions go through a relay you set up: any MQTT broker that takes secure WebSocket connections, such as EMQX Serverless. Hunt Mate talks to it with its own small MQTT 3.1.1 client, so no library is loaded for it.
 - Place names for Search © OpenStreetMap contributors, ODbL.
 - The range card uses the standard G1 and G7 drag functions, from tables published by the US Army Ballistic Research Laboratory (public domain).
 - Stream catchments are worked out with the Priority-Flood method described by Barnes, Lehman and Mulla (2014), *Computers & Geosciences* 62: 117–127.
