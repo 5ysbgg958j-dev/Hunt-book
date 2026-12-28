@@ -59,7 +59,7 @@ A personal hunting app for New Zealand that runs in your phone's browser and can
 
 ## Updating
 
-Upload the changed files to the repository (**Add file → Upload files**), then open the app with reception. Versions 1.4 to 2.0.3 change `index.html`, `sw.js` and `README.md`. Version 1.9 also adds `maplibre-gl.js`, `maplibre-gl.css` and `MAPLIBRE-LICENSE.txt`, which Fly in 3D needs. (Version 1.3 added `leaflet-rotate.js` and `LEAFLET-ROTATE-LICENSE.txt` and changed the icons, so upload those too if you skipped 1.3.)
+Upload the changed files to the repository (**Add file → Upload files**), then open the app with reception. Versions 1.4 to 2.0.4 change `index.html`, `sw.js` and `README.md`. Version 1.9 also adds `maplibre-gl.js`, `maplibre-gl.css` and `MAPLIBRE-LICENSE.txt`, which Fly in 3D needs. (Version 1.3 added `leaflet-rotate.js` and `LEAFLET-ROTATE-LICENSE.txt` and changed the icons, so upload those too if you skipped 1.3.)
 
 An app already on your Home Screen keeps its old name and icon. To get the new ones, first export a backup (**Settings → Export backup**). Then remove the app, add it to the Home Screen again, and import the backup. Removing the app can delete what it has saved on the phone. The LINZ key isn't in the backup, so paste it in again.
 
@@ -190,7 +190,9 @@ An app already on your Home Screen keeps its old name and icon. To get the new o
 - **With no reception**, the map keeps showing where each mate was last seen and how long ago. When reception comes back, Hunt Mate picks up the positions it missed; the relay keeps them for 12 hours.
 - **With no data at all**, **Text my position** writes a text with your NZTM grid reference, latitude and longitude, the time and a Hunt Mate link. It works wherever a text gets through, including satellite texting on phones and networks that support it. Your mate copies the text and uses **Add a mate's text** and **Paste**, and your name and the time come through with it.
 - Positions are encrypted on the phone with a key made from the group code. They then go through [ntfy.sh](https://ntfy.sh), a free public relay, so the relay only sees scrambled text. Like any website, it can see your phone's internet address.
-- To stay inside the relay's free limits, Hunt Mate sends your position about every 2 minutes while you're moving and every 6 while you're still, and slows down after 150 in a day (220 at most). If the relay asks it to wait, the Mates page says when it will try again and the Mates button turns orange.
+- ntfy.sh allows 250 messages a day per internet address, and phones on the same Wi-Fi share one address. To stay well inside that, Hunt Mate sends your position about every 3 minutes while you're moving and every 10 while you're still, half as often after 100 in a day, and at most 150 a day. GPS wandering indoors doesn't count as moving, and reopening Hunt Mate carries on from the last position sent.
+- If the relay refuses or can't be reached, Hunt Mate waits before trying again, longer each time, up to 5 minutes. The Mates page says why and when it will try next, with the relay's own reason under **Details**, and the Mates button turns orange. If the daily message limit is used up, only sending pauses (for an hour at a time) and you still see your mates.
+- **Test connection** on the Mates page checks, step by step, whether your phone can reach ntfy.sh, read its answers, send to your group and check for mates. It says what to try if a step fails, and **Copy results** lets you paste the report into a message. ntfy.sh blocks internet addresses that send too many refused requests, for an hour or more; the test shows that as "Can't reach ntfy.sh". Wi-Fi, or turning flight mode on and off, often gives your phone a new address.
 
 ## Streams: perennial or intermittent?
 
