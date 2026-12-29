@@ -326,19 +326,20 @@ body.flying{overflow:hidden}
   <button type="button" class="msearch" id="searchBtn" aria-label="Search for a place, pin or coordinates"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>Search places, pins or grid refs</span></button>
 </div>
 <div class="mfloat mside" id="mSide">
-  <div class="mgrp">
+  <div class="mgrp" id="mapView">
     <button type="button" class="mtool" id="layersBtn" aria-label="Map layers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><span>Layers</span></button>
     <button type="button" class="basebtn" id="baseBtn" aria-label="Switch base map"><img alt="" crossorigin="anonymous" hidden><span>Aerial</span></button>
+    <button type="button" class="mtool mmore" id="offBtn" aria-label="Offline maps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Offline</span></button>
   </div>
   <div class="mgrp" id="mapModes" role="group" aria-label="Map tools">
-    <button type="button" class="mtool" data-mode="pin" aria-pressed="false" aria-label="Add a pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.4-6-10a6 6 0 0 1 12 0c0 4.6-6 10-6 10z"/><path d="M12 8v5.5M9.25 10.75h5.5"/></svg><span>Pin</span></button>
-    <button type="button" class="mtool" data-mode="measure" aria-pressed="false" aria-label="Draw lines and areas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18.5l4.5-7 4 3.5 5.5-9"/><circle cx="5" cy="18.5" r="1.7"/><circle cx="9.5" cy="11.5" r="1.7"/><circle cx="13.5" cy="15" r="1.7"/><circle cx="19" cy="6" r="1.7"/></svg><span>Draw</span></button>
     <button type="button" class="mtool" data-mode="scent" aria-pressed="false" aria-label="Scent check"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.2"/><path d="M7.5 10.8L20 5.5M7.5 13.2L20 18.5"/><path d="M13 9.5c1 1.6 1 3.4 0 5M16.5 8c1.5 2.6 1.5 5.4 0 8"/></svg><span>Scent</span></button>
+    <button type="button" class="mtool" data-mode="range" aria-pressed="false" aria-label="Rangefinder: mark an animal from its distance and bearing"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="16.5" cy="7.5" r="4.2"/><path d="M16.5 1.8v2.6M16.5 10.6v2.6M10.8 7.5h2.6M19.6 7.5h2.6"/><circle cx="4.8" cy="19.2" r="1.9"/><path d="M6.4 17.6l1.9-1.9M9.9 14.1l1.9-1.9"/></svg><span>Range</span></button>
+    <button type="button" class="mtool" data-mode="measure" aria-pressed="false" aria-label="Measure: lines, areas and distances along a track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18.5l4.5-7 4 3.5 5.5-9"/><circle cx="5" cy="18.5" r="1.7"/><circle cx="9.5" cy="11.5" r="1.7"/><circle cx="13.5" cy="15" r="1.7"/><circle cx="19" cy="6" r="1.7"/></svg><span>Measure</span></button>
+    <button type="button" class="mtool" data-mode="pin" aria-pressed="false" aria-label="Add a pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.4-6-10a6 6 0 0 1 12 0c0 4.6-6 10-6 10z"/><path d="M12 8v5.5M9.25 10.75h5.5"/></svg><span>Pin</span></button>
   </div>
-  <div class="mgrp mmore">
-    <button type="button" class="mtool" id="savedBtn" aria-label="Saved pins, tracks and areas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Saved</span></button>
-    <button type="button" class="mtool" id="offBtn" aria-label="Offline maps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Offline</span></button>
+  <div class="mgrp" id="mapMine">
     <button type="button" class="mtool" id="matesBtn" aria-label="Mates"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.8 14.1c2.3.2 4.1 1.7 4.7 4.5"/></svg><span>Mates</span></button>
+    <button type="button" class="mtool mmore" id="savedBtn" aria-label="Saved pins, tracks and areas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Saved</span></button>
   </div>
   <div class="mgrp mgfs"><button type="button" class="mtool fsbtn" id="fullBtn" aria-label="Full-screen map" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>Full</span></button></div>
 </div>
@@ -348,6 +349,7 @@ body.flying{overflow:hidden}
   <div class="newtip" id="joinTip" hidden><button type="button" id="joinTipGo">Join from copied invite: copy your mate's invite, then tap here</button><button type="button" class="cx" id="joinTipX" aria-label="Hide this">×</button></div>
   <div class="mhint" id="mapHint" hidden></div>
   <div class="scchip" id="scentChip" hidden><button type="button" id="scentChipGo"></button><button type="button" class="cx" id="scentChipX" aria-label="Remove the scent cone">×</button></div>
+  <div class="scchip" id="rgChip" hidden><button type="button" id="rgChipGo"></button><button type="button" class="cx" id="rgChipX" aria-label="Remove the range line">×</button></div>
 <div class="hleg" id="huntLeg" hidden><button type="button" class="hlb" id="huntLegBtn" aria-label="Hunting areas in view"><span class="hlc"></span><span class="hlk"></span></button><button type="button" class="cx" id="huntLegX" aria-label="Hide the key">×</button></div>
   <div class="offchip" id="offChip" hidden>Offline</div>
   <div class="offchip" id="dlChip" hidden></div>
@@ -410,7 +412,7 @@ body.flying{overflow:hidden}
   </div>
   <div class="mcard" id="measCard" hidden>
     <button type="button" class="cx" id="measX" aria-label="Close">×</button>
-    <div class="gtop"><div class="seg mkind" id="mKind" role="group" aria-label="Draw a line or an area"><button type="button" data-k="line" aria-pressed="true">Line</button><button type="button" data-k="area" aria-pressed="false">Area</button></div><b id="mTot">Draw</b><button type="button" class="btn small ghost" id="mDone">Done</button></div>
+    <div class="gtop"><div class="seg mkind" id="mKind" role="group" aria-label="Draw a line or an area, or measure along a track"><button type="button" data-k="line" aria-pressed="true">Line</button><button type="button" data-k="area" aria-pressed="false">Area</button><button type="button" data-k="track" aria-pressed="false">Track</button></div><b id="mTot">Draw</b><button type="button" class="btn small ghost" id="mDone">Done</button></div>
     <div class="gwind" id="mLeg"></div><div class="gco" id="mClimb"></div><div class="gco" id="mX"></div>
     <div class="gbtns"><button type="button" id="mDel" hidden>Delete point</button><button type="button" id="mType">Type points</button><button type="button" id="mMe">My position</button><button type="button" id="mUndo">Undo</button><button type="button" id="mClear">Clear</button><button type="button" id="mProf">Profile</button><button type="button" id="mSave">Save line</button></div>
   </div>
@@ -428,6 +430,18 @@ body.flying{overflow:hidden}
     <p id="scentTxt">Tap where you'll be standing.</p>
     <label>Cone length: <span id="coneVal">500 m</span><input type="range" id="coneLen" min="100" max="2000" step="50" value="500"></label>
     <div class="row" style="margin-top:8px"><button type="button" class="btn small ghost" id="scentMe">From my position</button><button type="button" class="btn small ghost" id="scentWindBtn">Change wind</button></div>
+  </div>
+  <div class="mcard" id="rgCard" hidden>
+    <button type="button" class="cx" id="rgX" aria-label="Close the rangefinder">×</button>
+    <div class="gtop"><b>Rangefinder</b></div>
+    <div id="rgEdit">
+      <div class="gco" id="rgFrom"></div>
+      <div class="rgrow"><label for="rgD">Distance</label><span class="rgbox"><input id="rgD" type="number" inputmode="decimal" min="1" max="5000" step="1" autocomplete="off" enterkeyhint="done"><i>m</i></span><div class="seg rgseg" id="rgLos" role="group" aria-label="What the rangefinder shows"><button type="button" data-v="los" aria-pressed="true">Straight</button><button type="button" data-v="lvl" aria-pressed="false">Horizontal</button></div></div>
+      <div class="rgrow"><label for="rgB">Bearing</label><span class="rgbox"><input id="rgB" type="number" inputmode="numeric" min="0" max="360" step="1" autocomplete="off" enterkeyhint="done"><i>°</i></span><div class="seg rgseg" id="rgRef" role="group" aria-label="The bearing is from"><button type="button" data-v="mag" aria-pressed="true">Magnetic</button><button type="button" data-v="true" aria-pressed="false">True</button></div></div>
+      <button type="button" class="btn small ghost" id="rgComp">Use phone compass</button>
+    </div>
+    <div class="rgres" id="rgRes"></div><div class="gco" id="rgSub"></div>
+    <div class="gbtns"><button type="button" id="rgShot">Mark shot</button><button type="button" id="rgGo">Go there</button><button type="button" id="rgPin">Pin it</button><button type="button" id="rgLog">Log it</button><button type="button" id="rgBal">Shot range</button><button type="button" id="rgClear">Clear</button></div>
   </div>
   <div class="mcard" id="gpsCard" hidden>
     <button type="button" class="cx" id="gX" aria-label="Close">×</button>
@@ -729,11 +743,30 @@ body.fullmap .mside{top:6px}
 #joinTipGo{border:0;background:none;color:inherit;text-align:left;font-weight:600;font-size:14px;line-height:1.25;padding:6px 6px 6px 12px;min-height:40px}
 .handoff{background:var(--on);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 4px}.handoff p,.handoff ol{margin:6px 0}.handoff ol{padding-left:20px}.handoff li{margin:3px 0}.handoff .btn{margin-top:4px}
 .pocket.sharing .pkrec{color:#4f8a5b}
+.rgrow{display:grid;grid-template-columns:auto 86px minmax(0,1fr);align-items:center;gap:8px;margin:6px 0}
+.rgrow>label{display:block;margin:0;font-size:14px;font-weight:700;color:var(--mute);min-width:62px}
+.rgbox{display:flex;align-items:center;gap:4px}.rgbox input{flex:1;min-width:0;width:100%;min-height:40px;font:700 20px/1 Barlow,sans-serif;text-align:right;padding:0 7px}
+.rgbox i{font-style:normal;font-weight:700;font-size:17px;color:var(--ink);width:13px}
+.rgseg{box-shadow:none}.rgseg button{flex:1 1 0;min-height:36px;padding:0 4px;font-size:13px;white-space:nowrap}
+#rgComp{width:100%;margin:2px 0 4px;min-height:40px}#rgComp:disabled{opacity:.6}
+#rgRes{margin:6px 0 2px;font-size:14px}#rgRes b{font:700 21px/1.2 "Barlow Condensed",sans-serif;margin-right:4px}#rgRes:empty{display:none}#rgRes .linkbtn{color:#1c6fb5;font-weight:700}
+#rgSub span{display:block}#rgSub span+span{margin-top:3px}#rgSub .linkbtn,#rgFrom .linkbtn{color:#1c6fb5;font-weight:700}
+#rgCard .gbtns button:disabled{opacity:.45}
+.rgtgt{background:none;border:0}.rgtgt i{position:absolute;inset:4px;border-radius:50%;border:3px solid #e03131;background:rgba(255,255,255,.45);box-shadow:0 0 0 2px #fff}
+.rgtgt::before,.rgtgt::after{content:"";position:absolute;background:#e03131;box-shadow:0 0 0 1px #fff}.rgtgt::before{left:14px;top:-2px;width:2px;height:34px}.rgtgt::after{top:14px;left:-2px;height:2px;width:34px}
+#rgChipGo{border:0;background:none;color:var(--ink);text-align:left;font-weight:600;font-size:14px;line-height:1.25;padding:6px 6px 6px 12px;min-height:40px}
+#rgChipGo i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#e03131;margin-right:7px;vertical-align:0}#rgChipGo span{color:#e03131;font-weight:700}
+.trkend{background:none;border:0}.trkend b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#1b1b1b;color:#ffd43b;font:700 13px/1 Barlow,sans-serif;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45)}
+.mkind button{padding:0 10px}
+#measCard .gtop{flex-wrap:wrap;row-gap:4px}
+.mside.squeeze3 .mtool{height:40px}.mside.squeeze3 .basebtn{display:none}.mside.squeeze4 #mapMine{display:none}
+.mside.clip{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 26px),transparent)}#measCard .gtop #mTot{order:3;flex:1 0 100%;font:700 20px/1.2 "Barlow Condensed",sans-serif}
+#rgCard>.gtop{min-height:34px}
 </style>
 <script>
 {
 'use strict';
-const APP_VERSION='2.2.0';
+const APP_VERSION='2.3.0';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -844,6 +877,9 @@ const OVER={
   campsites:{label:'DOC campsites',c:'#2b8a3e',url:AGO+'DOC_Campsites/FeatureServer/0',g:'pt',min:9,op:1,f:'OBJECTID,name,place,campsiteCategory,facilities,bookable,free,staticLink,dogsAllowed'}
 };
 const MINE={mates:{label:'Mates',c:'#e8590c'},pins:{label:'My pins',c:'#7b5ea7'},entries:{label:'My log entries',c:'#ff5a1f'},hunts:{label:'Hunt spots',c:'#2f7d4f'},track:{label:'Route being recorded',c:'#ff5a1f'},saved:{label:'Saved tracks',c:'#2b7bb9'},polys:{label:'Your areas',c:'#ff5a1f'},areas:{label:'Offline areas',c:'#3b4a41'},recs:{label:'Recovery trails',c:'#c92a2a'},heat:{label:'Where you see deer',c:'#c2255c'}};
+/* My layers, in the order you're likely to look for them */
+const MINE_ORDER=['mates','track','pins','saved','recs','entries','heat','hunts','polys','areas'];
+const mineOrder=()=>[...MINE_ORDER.filter(k=>MINE[k]),...Object.keys(MINE).filter(k=>!MINE_ORDER.includes(k))].map(k=>[k,MINE[k]]);
 const TRACK_COLOURS=['#2b7bb9','#7b5ea7','#12867a','#d14b8f','#c98a12','#3f8f4f','#6b4f9e','#b8892e'];
 
 /* ---------- state and storage ---------- */
@@ -852,7 +888,7 @@ const DEF_PLAN={wind:315,speed:8,aspect:'N',rel:'level',sky:'sun',place:'Taupō 
 function normPrefs(){const p=S.prefs;p.tStyle={c:'#ff5a1f',d:'solid',w:'med',...(p.tStyle||{})};p.pStyle={c:'#ff5a1f',i:'type',...(p.pStyle||{})};p.aStyle={c:'#ff5a1f',d:'solid',w:'med',f:'light',...(p.aStyle||{})};p.plan={...DEF_PLAN,...(p.plan||{})};if(p.labels===undefined)p.labels=true;if(!p.coneM)p.coneM=500;if(!p.base)p.base='topo';p.layers={hunting:true,pcl:false,tracks:true,huts:true,campsites:false,grid:false,perennial:false,intermittent:false,water:false,hill:false,slope:false,zones:false,shade:false,wind:false,mates:true,pins:true,entries:true,hunts:true,track:true,saved:true,areas:true,recs:true,heat:false,polys:true,...(p.layers||{})};p.op={...(p.op||{})};if(!p.devId)p.devId=newId()+newId();if(p.wakeV!==2){delete p.wake;p.wakeV=2;}}
 const LS='huntbook.v1',LST='huntbook.track';
 function load(){try{const j=JSON.parse(localStorage.getItem(LS)||'null');if(j){S.entries=(j.entries||[]).sort((a,b)=>b.ts-a.ts);S.pins=j.pins||[];S.tracks=j.tracks||[];S.hunts=j.hunts||[];S.places=j.places||{};S.areas=j.areas||[];S.recs=Array.isArray(j.recs)?j.recs:[];S.polys=Array.isArray(j.polys)?j.polys:[];S.prefs=j.prefs||{};}}catch(e){}normPrefs();
-  if(!S.prefs.styleV){for(const t of S.tracks)delete t.color;S.prefs.styleV=1;}S.drawKind=S.prefs.drawKind==='area'?'area':'line';
+  if(!S.prefs.styleV){for(const t of S.tracks)delete t.color;S.prefs.styleV=1;}S.drawKind=['area','track'].includes(S.prefs.drawKind)?S.prefs.drawKind:'line';
   try{const t=JSON.parse(localStorage.getItem(LST)||'null');if(t){gps.track=t.pts||[];gps.dist=t.dist||0;}recFrom(t);}catch(e){}rec.wakeWant=S.prefs.wake!==false;}
 let saveT=null;
 function save(){clearTimeout(saveT);saveT=setTimeout(saveNow,250);}
@@ -1171,13 +1207,13 @@ function renderMapUI(){
   $$('#mapModes button').forEach(b=>b.setAttribute('aria-pressed',String(!S.placing&&b.dataset.mode===S.mapMode)));
   const h=$('#mapHint');
   const tw=S.prefs.xhTap?'Tap the map':'Put the crosshair';
-  if(S.placing){h.hidden=false;h.className='mhint place';h.innerHTML=`${tw} where ${S.placing.kind==='rvani'?'the animal was standing':S.placing.kind==='entry'?'it was':'it goes'}. <button type="button" class="linkbtn" id="cancelPlace">Cancel</button>`;}
+  if(S.placing){h.hidden=false;h.className='mhint place';h.innerHTML=`${tw} where ${S.placing.kind==='rvani'?'the animal was standing':S.placing.kind==='rgfrom'?'you are standing':S.placing.kind==='rgto'?'the animal is':S.placing.kind==='entry'?'it was':'it goes'}. <button type="button" class="linkbtn" id="cancelPlace">Cancel</button>`;}
   else if(S.mapMode==='pin'){h.hidden=false;h.className='mhint';h.innerHTML=esc(S.prefs.xhTap?'Tap the map to drop a pin.':'Put the crosshair where the pin goes.')+' <button type="button" class="linkbtn" id="modeDone">Done</button>';}
   else if(S.mapMode==='scent'&&!S.scent){h.hidden=false;h.className='mhint';h.innerHTML=esc(`${tw} where you'll stand, or use your GPS position.`)+' <button type="button" class="linkbtn" id="modeDone">Done</button>';}
   else h.hidden=true;
   $('#scentCard').hidden=S.mapMode!=='scent'||!!S.placing;scentChipRender();
   if(S.mapMode!=='view'||S.placing)hideSpot();
-  renderCone();renderRec();rvRender();renderGps();renderZoneCard();renderMeas();renderHuntLegend();
+  renderCone();renderRec();rvRender();renderGps();renderZoneCard();renderMeas();renderHuntLegend();rgRender();
 }
 function startPlacing(kind,id){S.placing={kind,id};S.scent=null;go('map');const o=kind==='pin'?S.pins.find(z=>z.id===id):kind==='entry'?(S.entries.find(z=>z.id===id)||{}).gps:kind==='hunt'?(S.hunts.find(z=>z.id===id)||{}).loc:null;
   if(map&&o&&isFinite(o.lat))setTimeout(()=>{if(!map)return;gps.follow=false;renderGps();map.setView([o.lat,o.lng],Math.max(map.getZoom(),15),{animate:false});XH.pt=xhPt();xhPanTo(o,false);},90);}
@@ -1188,6 +1224,7 @@ function onMapClick(e){
   if(xhOn()&&!e.xh){const sn=xhSnapAt(e.latlng);if(sn)at={lat:sn.lat,lng:sn.lng};}
   if(S.placing){const pl=S.placing;S.placing=null;
     if(pl.kind==='rvani'){renderMapUI();rvSetAni(pl.id,at,'map');return;}
+    if(pl.kind==='rgfrom'||pl.kind==='rgto'){rgPlaced(pl.kind,at);return;}
     if(pl.kind==='hunt'){const h=S.hunts.find(z=>z.id===pl.id);renderMapUI();if(h){h.loc=at;h.wx={};let others=0;const pk=placeKey(h.place);if(pk){S.places[pk]=at;for(const o of S.hunts)if(o!==h&&!o.loc&&placeKey(o.place)===pk){o.loc=at;o.wx={};others++;}}
       save();renderMapData();toast(others?`Location set for this hunt and ${others} other${others===1?'':'s'} at ${h.place}.`:'Hunt location set.');go('diary');openHunt(h.id);refreshDiaryWx();}return;}
     if(pl.kind==='entry'){const en=S.entries.find(z=>z.id===pl.id);if(en){const had=!!en.gps;upsert('entries',{...en,gps:{...at,acc:null}});toast(had?'Location moved':'Location added');renderLog();}}
@@ -1195,7 +1232,8 @@ function onMapClick(e){
     renderMapData();renderMapUI();return;}
   if(S.mapMode==='pin'){openPin(null,at);return;}
   if(S.mapMode==='scent'){S.scent=at;renderMapData();renderMapUI();return;}
-  if(S.mapMode==='measure'){if(S.drawSel!=null){drawMove(at);return;}const P=S.meas;
+  if(S.mapMode==='range')return;
+  if(S.mapMode==='measure'){if(S.drawKind==='track'){trkTap(at);return;}if(S.drawSel!=null){drawMove(at);return;}const P=S.meas;
     if(S.drawKind==='area'&&P.length>2&&dist(P[0],at)<.5){polySave();return;}
     if(P.length&&dist(P[P.length-1],at)<.05){toast('There is already a point there. Move the map first.');return;}
     measAdd(at);return;}
@@ -1255,11 +1293,13 @@ function openLayers(keepScroll){
   const SUB={bush:'Open ground, scrub and bush from LINZ\'s LiDAR surface model. Zoom in to see it.',feed:'What grows where and how good it is for feed, with slips and their dates, from the national land cover map. Tap the map for details.',polys:'Areas you drew or brought in. Tap the edge of one for its size.',recs:'Shot spots and the blood trail you marked',heat:'Your sightings and kills, grouped. Bigger circles, more deer',hunting:'Hunting blocks and their rules. Tap inside one for details.',pcl:'Land managed by DOC',tracks:'DOC tracks and routes. Tap one for its name.',huts:'DOC huts and bivvies. Tap one for details.',campsites:'DOC campsites. Tap one for details.',wind:'Arrows for the time on the map card, bent by the terrain when zoomed in',grid:'Blue NZTM grid with labels: 100 m to 100 km lines depending on zoom, on any base map',perennial:S.prefs.linzKey?'Streams likely to flow all year (estimated from catchment size). Tap one for details.':'Needs your LINZ key (Settings)',intermittent:S.prefs.linzKey?'Small streams that may dry up in summer (estimate)':'Needs your LINZ key (Settings)',water:S.prefs.linzKey?'Lakes, tarns, ponds, swamps, springs and waterfalls':'Needs your LINZ key (Settings)',mates:'Your hunting mates, when they share their position',hill:'Shaded relief from LINZ elevation data',slope:'Ground steeper than 25°',zones:'Rule-of-thumb guide. Pick the time on the map card.',shade:'Ground in shade at the time you pick',pins:'',entries:'Sightings, sign and kills with a location',hunts:'Places from your hunting diary',track:'The route you are recording',saved:'Tracks you have saved or imported',areas:'Outlines of areas saved for offline use'};
   const LEG=(items)=>`<div class="lop legend">${items.map(([t,col])=>`<span><i style="background:${col}"></i>${t}</span>`).join('')}</div>`;
   sheet('Map layers',`<p class="lhd">Quick</p><div class="qgrid" id="qTog" role="group" aria-label="Quick layers"></div><p class="lhd">Base map</p><div class="bases" id="baseSeg">${Object.entries(BASES).map(([k,b])=>`<button type="button" class="bcard" data-v="${k}" aria-pressed="${k===bk}">${thumb(b.set)}<span>${{topo:'Topo + grid',topoclean:'Topo',aerial:'Aerial'}[k]}</span></button>`).join('')}</div>${S.prefs.linzKey?'':'<p class="hint">Add your LINZ key in Settings to show these.</p>'}
-   <p class="lhd">Grid</p><div class="lgrp">${lrow('grid',{label:'NZTM grid',c:'#0062cc'},L1.grid,SUB.grid)}${L1.grid?`<div class="lop"><label class="check" style="margin:0"><input type="checkbox" id="gxChk"${S.prefs.gridXhair!==false?' checked':''}> Crosshair showing grid coordinates and height</label></div>`+(S.prefs.base==='topo'?'<p class="hint">The Topo + grid base map also has the printed Topo50 grid. Pick Topo for the blue grid on its own.</p>':''):''}</div>
-   <p class="lhd">DOC layers</p><div class="lgrp">${Object.entries(OVER).map(([k,o])=>lrow(k,o,L1[k],SUB[k]+((S.prefs.cat||{})[k]?' Downloaded for offline use.':''),o.op)+(k==='hunting'&&L1.hunting?LEG([['Open to hunting','#e8590c'],['Roar block','#9c36b5'],['Gamebird','#4263eb'],['Restricted','#f08c00'],['Closed','#c92a2a']])+`<div class="lop"><label class="check" style="margin:0"><input type="checkbox" id="legChk"${S.prefs.huntLegend!==false?' checked':''}> Show the count and key on the map</label></div>`:k==='tracks'&&L1.tracks?LEG([['Track','#c2255c'],['Route: dashed','#c2255c']]):'')).join('')}</div>
+   <p class="lhd">Where you can hunt</p><div class="lgrp">${Object.entries(OVER).filter(([k])=>k==='hunting'||k==='pcl').map(([k,o])=>lrow(k,o,L1[k],SUB[k]+((S.prefs.cat||{})[k]?' Downloaded for offline use.':''),o.op)+(k==='hunting'&&L1.hunting?LEG([['Open to hunting','#e8590c'],['Roar block','#9c36b5'],['Gamebird','#4263eb'],['Restricted','#f08c00'],['Closed','#c92a2a']])+`<div class="lop"><label class="check" style="margin:0"><input type="checkbox" id="legChk"${S.prefs.huntLegend!==false?' checked':''}> Show the count and key on the map</label></div>`:k==='tracks'&&L1.tracks?LEG([['Track','#c2255c'],['Route: dashed','#c2255c']]):'')).join('')}</div>
+   <p class="lhd">Tracks, huts and campsites</p><div class="lgrp">${Object.entries(OVER).filter(([k])=>k!=='hunting'&&k!=='pcl').map(([k,o])=>lrow(k,o,L1[k],SUB[k]+((S.prefs.cat||{})[k]?' Downloaded for offline use.':''),o.op)+(k==='hunting'&&L1.hunting?LEG([['Open to hunting','#e8590c'],['Roar block','#9c36b5'],['Gamebird','#4263eb'],['Restricted','#f08c00'],['Closed','#c92a2a']])+`<div class="lop"><label class="check" style="margin:0"><input type="checkbox" id="legChk"${S.prefs.huntLegend!==false?' checked':''}> Show the count and key on the map</label></div>`:k==='tracks'&&L1.tracks?LEG([['Track','#c2255c'],['Route: dashed','#c2255c']]):'')).join('')}</div>
+   <p class="lhd">Hunting aids</p><div class="lgrp">${lrow('wind',{label:'Wind arrows',c:'#1c7ed6'},L1.wind,SUB.wind,1)}${L1.wind?LEG([['Wind','#ffffff'],['Thermal drift','#ffa94d'],['Eddy','#e5dbff']]):''}${lrow('zones',AIDS.zones,L1.zones,SUB.zones,1)}${L1.zones?LEG([['Possible','#ffd43b'],['Likely','#ff922b'],['Most likely','#e03131']]):''}${lrow('shade',AIDS.shade,L1.shade,SUB.shade,1)}${lrow('feed',FEEDL,L1.feed,SUB.feed,1)}${L1.feed?LEG(['open','browse','scrub','bush','farm','slip','oldslip','regrow'].map(k=>[LCC[k].l,LCC[k].c]))+'<div class="lrow"><button type="button" class="btn small ghost" id="feedInfo">About feed and slips</button></div>':''}<div class="lrow"><button type="button" class="btn small ghost" id="aidInfo">How these work</button></div></div>
+   <p class="lhd">My layers</p><div class="lgrp">${mineOrder().map(([k,o])=>lrow(k,o,L1[k],SUB[k])).join('')}<div class="lrow"><span class="lic" style="--c:#56645a"><svg viewBox="0 0 24 24" aria-hidden="true">${LICON.labels}</svg></span><span class="ltx"><b>Labels</b><small>Names next to your pins and hunt spots</small></span><label class="sw2"><input type="checkbox" id="lblChk"${S.prefs.labels?' checked':''} aria-label="Labels"><i></i></label></div><button type="button" class="lrow lstyle" id="lStyle"><span class="lic" style="--c:${esc(S.prefs.tStyle.c)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><circle cx="8" cy="16" r="3"/><path d="M14 18l6-6"/></svg></span><span class="ltx"><b>Colours and styles</b><small>Colour, line and symbol for your tracks and pins</small></span><span class="chev" aria-hidden="true">›</span></button></div>
+   <p class="lhd">Terrain</p><div class="lgrp">${lrow('hill',{label:'Hillshade',c:'#6b7a70'},L1.hill,SUB.hill,.5)}${lrow('slope',AIDS.slope,L1.slope,SUB.slope,1)}${L1.slope?LEG([['25–30°','#ffe066'],['30–35°','#ffa94d'],['35–40°','#fa5252'],['40–45°','#be4bdb'],['45°+','#5f3dc4']]):''}${lrow('bush',AIDS.bush,L1.bush,S.prefs.linzKey?SUB.bush:'Needs your LINZ key (Settings)',1)}${L1.bush?LEG(BUSH.map(b=>[b.l,`rgb(${b.c.slice(0,3).join(',')})`])):''}</div>
    <p class="lhd">Streams and water</p><div class="lgrp">${lrow('perennial',WATER.perennial,L1.perennial,SUB.perennial)}${lrow('intermittent',WATER.intermittent,L1.intermittent,SUB.intermittent)}${L1.perennial||L1.intermittent?LEG([['Likely flows all year','#1864ab'],['May dry up: dashed','#228be6']])+`<div class="lop"><span>Dashed below</span><select id="flowHa" aria-label="Catchment size below which streams are drawn dashed">${FLOW_HA.map(v=>`<option value="${v}"${v===flowHa()?' selected':''}>${v} ha catchment</option>`).join('')}</select></div>`:''}${lrow('water',WATER.water,L1.water,SUB.water)}<div class="lrow"><button type="button" class="btn small ghost" id="waterInfo">How streams are sorted</button></div></div>
-   <p class="lhd">Terrain and hunting aids</p><div class="lgrp">${lrow('hill',{label:'Hillshade',c:'#6b7a70'},L1.hill,SUB.hill,.5)}${lrow('slope',AIDS.slope,L1.slope,SUB.slope,1)}${L1.slope?LEG([['25–30°','#ffe066'],['30–35°','#ffa94d'],['35–40°','#fa5252'],['40–45°','#be4bdb'],['45°+','#5f3dc4']]):''}${lrow('zones',AIDS.zones,L1.zones,SUB.zones,1)}${L1.zones?LEG([['Possible','#ffd43b'],['Likely','#ff922b'],['Most likely','#e03131']]):''}${lrow('shade',AIDS.shade,L1.shade,SUB.shade,1)}${lrow('wind',{label:'Wind arrows',c:'#1c7ed6'},L1.wind,SUB.wind,1)}${L1.wind?LEG([['Wind','#ffffff'],['Thermal drift','#ffa94d'],['Eddy','#e5dbff']]):''}${lrow('bush',AIDS.bush,L1.bush,S.prefs.linzKey?SUB.bush:'Needs your LINZ key (Settings)',1)}${L1.bush?LEG(BUSH.map(b=>[b.l,`rgb(${b.c.slice(0,3).join(',')})`])):''}${lrow('feed',FEEDL,L1.feed,SUB.feed,1)}${L1.feed?LEG(['open','browse','scrub','bush','farm','slip','oldslip','regrow'].map(k=>[LCC[k].l,LCC[k].c]))+'<div class="lrow"><button type="button" class="btn small ghost" id="feedInfo">About feed and slips</button></div>':''}<div class="lrow"><button type="button" class="btn small ghost" id="aidInfo">How these work</button></div></div>
-   <p class="lhd">My layers</p><div class="lgrp">${Object.entries(MINE).map(([k,o])=>lrow(k,o,L1[k],SUB[k])).join('')}<div class="lrow"><span class="lic" style="--c:#56645a"><svg viewBox="0 0 24 24" aria-hidden="true">${LICON.labels}</svg></span><span class="ltx"><b>Labels</b><small>Names next to your pins and hunt spots</small></span><label class="sw2"><input type="checkbox" id="lblChk"${S.prefs.labels?' checked':''} aria-label="Labels"><i></i></label></div><button type="button" class="lrow lstyle" id="lStyle"><span class="lic" style="--c:${esc(S.prefs.tStyle.c)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><circle cx="8" cy="16" r="3"/><path d="M14 18l6-6"/></svg></span><span class="ltx"><b>Colours and styles</b><small>Colour, line and symbol for your tracks and pins</small></span><span class="chev" aria-hidden="true">›</span></button></div>
+   <p class="lhd">Grid</p><div class="lgrp">${lrow('grid',{label:'NZTM grid',c:'#0062cc'},L1.grid,SUB.grid)}${L1.grid?`<div class="lop"><label class="check" style="margin:0"><input type="checkbox" id="gxChk"${S.prefs.gridXhair!==false?' checked':''}> Crosshair showing grid coordinates and height</label></div>`+(S.prefs.base==='topo'?'<p class="hint">The Topo + grid base map also has the printed Topo50 grid. Pick Topo for the blue grid on its own.</p>':''):''}</div>
    <p class="lhd">Downloaded data</p><div class="lgrp">${catLayerRows()}<div class="lrow"><span class="ltx"><b>Data downloads</b><small>Huts, tracks, hunting areas, 1080 drops, deer ranges, access points and more, saved for use without reception</small></span><button type="button" class="btn small ghost" id="catOpenBtn">Open</button></div></div>
    <p class="lhd">Offline maps</p><div class="lgrp"><div class="lrow"><span class="ltx"><b>${S.areas.length?`${S.areas.length} saved area${S.areas.length===1?'':'s'}`:'No saved areas yet'}</b><small>Save the areas you hunt so everything works without reception</small></span><button type="button" class="btn small ghost" id="offOpen">Manage</button></div></div>
    <p class="lhd">Go to an area</p><select id="goto"><option value="">Choose an area…</option>${PLACES.map(([nm],i)=>`<option value="${i}">${esc(nm)}</option>`).join('')}</select>`);
@@ -1333,7 +1373,7 @@ function renderSat(){const b=$('#gpsBtn');if(!b)return;const q=gpsQual();b.class
 function renderGps(){
   renderSat();navRender();
   $('#centreBtn').hidden=!gps.on;
-  const card=$('#gpsCard');card.hidden=(!gps.on&&!gps.err)||(!!gps.cardHidden&&!gps.err)||(!gps.err&&!!rvCur()&&!rvMin&&!S.placing)||(!gps.err&&xhOn());renderMatesBtn();
+  const card=$('#gpsCard');card.hidden=(!gps.on&&!gps.err)||(!!gps.cardHidden&&!gps.err)||(!gps.err&&!!rvCur()&&!rvMin&&!S.placing)||(!gps.err&&xhOn())||(!gps.err&&S.mapMode==='range');renderMatesBtn();
   meArrow();if(card.hidden)return;
   const f=gps.fix,d=direction();
   $('#gDir').textContent=!gps.on?'GPS is off':!f?(gps.err||'Waiting for GPS…'):d?`${d.src} ${dirOf(d.deg)} · ${Math.round(d.deg)}°${d.src==='Facing'&&HD.acc!=null&&(HD.acc<0||HD.acc>25)?' (compass unsure: wave the phone in a figure of eight)':''}`:gps.compassNo?'Compass access was refused. Close Hunt Mate, reopen it, tap GPS and allow motion and orientation.':'Start walking to see your direction';
@@ -2388,7 +2428,7 @@ const measTotal=P=>{let d=0;for(let i=1;i<P.length;i++)d+=gdist(P[i-1],P[i]);ret
 function measAdd(ll){S.meas.push({lat:+(+ll.lat).toFixed(6),lng:+(+ll.lng).toFixed(6)});renderMeas();}
 function renderMeas(){if(!map)return;if(!measLayer)measLayer=L.layerGroup().addTo(map);measLayer.clearLayers();const on=S.mapMode==='measure'&&!S.placing,P=S.meas,area=S.drawKind==='area';
   $('#measCard').hidden=!on;renderGridRead();if(!on)return;
-  $$('#mKind button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===S.drawKind)));
+  $$('#mKind button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===S.drawKind)));if(S.drawKind==='track'){measSeq++;trkCard();return;}
   const ll=P.map(p=>[p.lat,p.lng]),n=P.length;
   if(area&&n>2){L.polygon(ll,{color:'#1b1b1b',weight:6.5,opacity:.35,fill:false,interactive:false}).addTo(measLayer);L.polygon(ll,{color:'#ffd43b',weight:3.6,dashArray:'9 6',fillColor:'#ffd43b',fillOpacity:.16,interactive:false}).addTo(measLayer);}
   else if(n>1){L.polyline(ll,{color:'#1b1b1b',weight:6.5,opacity:.4,interactive:false}).addTo(measLayer);L.polyline(ll,{color:'#ffd43b',weight:3.6,dashArray:'9 6',interactive:false}).addTo(measLayer);}
@@ -2407,7 +2447,7 @@ function renderMeas(){if(!map)return;if(!measLayer)measLayer=L.layerGroup().addT
     else $('#mLeg').textContent=n?'Line up the next point with the crosshair and tap Add point.':'Line up the crosshair and tap Start the line, or type in points.';
     measElev();}
   $('#mUndo').disabled=$('#mClear').disabled=!n;$('#mSave').disabled=area?n<3:n<2;$('#mSave').textContent=area?(S.drawEdit?'Save changes':'Save area'):'Save line';
-  $('#mProf').hidden=area;$('#mDel').hidden=!pk;measXhair();}
+  $('#mProf').hidden=area;$('#mProf').disabled=false;$('#mType').hidden=false;TRK.eseq++;TRK.eFor=null;$('#mDel').hidden=!pk;measXhair();}
 async function measElev(){const P=S.meas.slice(),seq=++measSeq,el=$('#mClimb');if(!el)return;
   if(P.length<2){el.textContent='';return;}if(!S.prefs.linzKey){el.textContent='Add your LINZ key in Settings to see the climb.';return;}
   el.textContent='Working out the climb…';const pts=[];
@@ -2415,7 +2455,7 @@ async function measElev(){const P=S.meas.slice(),seq=++measSeq,el=$('#mClimb');i
   const st=Math.ceil(pts.length/400),sm=pts.filter((_,i)=>i%st===0||i===pts.length-1);let up=0,down=0,prev=null,lo=1e9,hi=-1e9;
   for(const p of sm){const h=await elevAt(p);if(seq!==measSeq)return;if(h==null)continue;if(prev!=null){const d=h-prev;if(d>0)up+=d;else down-=d;}prev=h;lo=Math.min(lo,h);hi=Math.max(hi,h);}
   el.textContent=prev==null?'No elevation data for this line yet.':`Climb about ${Math.round(up)} m, descent ${Math.round(down)} m · ${Math.round(lo).toLocaleString('en-NZ')}–${Math.round(hi).toLocaleString('en-NZ')} m high`;}
-function measXhair(){const el=$('#mX');if(el){el.textContent='';el.hidden=true;}}
+function measXhair(){if(trkOn())return;const el=$('#mX');if(el){el.textContent='';el.hidden=true;}}
 function measFromMe(){const f=gps.fix;if(!f){toast('Turn on GPS first.','Turn on',gpsStart);return;}const me={lat:+f.lat.toFixed(6),lng:+f.lng.toFixed(6)};if(S.meas.length&&dist(S.meas[0],me)<3)return;S.meas.unshift(me);renderMeas();}
 function measSave(){const P=S.meas;if(P.length<2)return;const def=`Route ${new Date().toLocaleDateString('en-NZ',{day:'numeric',month:'short'})}`;
   sheet('Save this line',`<form id="msf" class="form" novalidate><label>Name<input id="msName" value="${esc(def)}" autocomplete="off"></label><p class="hint">${fmtDist(measTotal(P))}. Saved under Saved › Tracks, where you can show it on the map or export it as GPX.</p><div class="foot"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn primary" type="submit">Save line</button></div></form>`);
@@ -3380,10 +3420,10 @@ function pfSavedTap(t){openProfile(t.pts,{name:t.name||'Track',src:'saved',id:t.
 const QUICK=[
   {k:'hunting',label:'DOC hunting areas',short:'Hunting areas',ls:['hunting'],ic:'hunting'},
   {k:'doc',label:'Tracks, huts and campsites',short:'Huts and tracks',ls:['tracks','huts','campsites'],ic:'huts'},
-  {k:'water',label:'Streams and water',short:'Streams',ls:['perennial','intermittent','water'],ic:'perennial'},
   {k:'wind',label:'Wind arrows',short:'Wind',ls:['wind'],ic:'wind'},
   {k:'zones',label:'Likely deer zones',short:'Deer zones',ls:['zones'],ic:'zones'},
   {k:'shade',label:'Sun and shade',short:'Sun and shade',ls:['shade'],ic:'shade'},
+  {k:'water',label:'Streams and water',short:'Streams',ls:['perennial','intermittent','water'],ic:'perennial'},
   {k:'grid',label:'NZTM grid',short:'Grid',ls:['grid'],ic:'grid'}];
 function renderQuick(){const box=$('#qTog');if(!box)return;const L1=S.prefs.layers;
   if(!box.childElementCount)box.innerHTML=QUICK.map(q=>`<button type="button" class="qbtn" data-q="${q.k}" aria-pressed="false" aria-label="${esc(q.label)}"><svg viewBox="0 0 24 24" aria-hidden="true">${LICON[q.ic]||''}</svg><span>${esc(q.short||q.label)}</span></button>`).join('');
@@ -4280,11 +4320,13 @@ function rvAniAsk(){const r=rvCur();if(!r)return;
   sheet('Where the animal was',`<p class="hint" style="margin-top:0">Mark where it was standing when you shot. That's where to start looking for blood or hair.</p>
    <button type="button" class="btn primary" id="rvaMap">Tap it on the map</button>
    <div class="setsec" style="margin-top:14px"><h4>Or point your phone at it</h4><p class="hint" style="margin-top:0">Standing at the shot spot, hold the phone flat with the top pointing at where it stood.</p>
-   <p id="rvaHd" class="rvhd"></p><label>How far away<select id="rvaD">${[25,50,75,100,125,150,200,250,300,350,400,500].map(d=>`<option value="${d}"${d===100?' selected':''}>${d} m</option>`).join('')}</select></label>
-   <div class="row" style="margin-top:10px"><button type="button" class="btn ghost" id="rvaPt">Use this direction</button></div></div>`);
+   <p id="rvaHd" class="rvhd"></p><label>How far away (m)<input id="rvaD" type="number" inputmode="decimal" min="1" max="3000" step="1" value="100"></label>
+   <div class="row" style="margin-top:10px"><button type="button" class="btn ghost" id="rvaPt">Use this direction</button></div></div>
+   <div class="setsec"><h4>Or use the rangefinder</h4><p class="hint" style="margin-top:0">Type the rangefinder's distance and a bearing from the compass or the phone. It allows for the slope when it has height data.</p><button type="button" class="btn ghost" id="rvaRg">Open the rangefinder</button></div>`);
+  $('#rvaRg').onclick=()=>{closeSheet();go('map');S.placing=null;if(S.mapMode==='measure')drawLeave();S.meas=[];S.mapMode='range';rgEnter(r);renderMapData();renderMapUI();};
   $('#rvaMap').onclick=()=>{closeSheet();go('map');S.placing={kind:'rvani',id:r.id};renderMapUI();};
   const ok=()=>gps.compass!=null&&Date.now()-gps.compassAt<4000,tick=()=>{const el=$('#rvaHd');if(!el){clearInterval(t);return;}el.textContent=ok()?`Pointing ${DNAME[dirOf(gps.compass)]||dirOf(gps.compass)}, ${Math.round(gps.compass)}° true`:gps.on?'Waiting for the compass. On iPhone, allow Motion & Orientation access when asked.':'Turn GPS on to use the compass.';},t=setInterval(tick,300);tick();
-  $('#rvaPt').onclick=()=>{if(!ok()){toast("The compass isn't giving a direction yet.");return;}const d=+$('#rvaD').value,b=gps.compass;closeSheet();rvSetAni(r.id,destPt(r.shot,b,d),'point',{d,b:Math.round(b)});};}
+  $('#rvaPt').onclick=()=>{if(!ok()){toast("The compass isn't giving a direction yet.");return;}const d=Math.round(+$('#rvaD').value),b=gps.compass;if(!(d>=1&&d<=3000)){toast('Type how far away it was, in metres.');return;}closeSheet();rvSetAni(r.id,destPt(r.shot,b,d),'point',{d,b:Math.round(b)});};}
 function rvFinishAsk(found){const r=rvCur();if(!r)return;
   sheet('Finish the recovery',`<p class="hint" style="margin-top:0">${fmtDur(Date.now()-r.t0)} since the shot, ${r.marks.length} mark${r.marks.length===1?'':'s'}, ${fmtDist(rvTrail(r))} followed.</p>
    <div class="rvfin"><button type="button" class="btn primary" id="rvfKill">Found it: log the kill</button><button type="button" class="btn ghost" id="rvfFound">Found it</button><button type="button" class="btn ghost" id="rvfLost">Lost it</button><button type="button" class="btn ghost" data-close>Keep going</button></div>`);
@@ -4308,7 +4350,7 @@ function rvDraw(){if(!map)return;if(!rvLayer)rvLayer=L.layerGroup().addTo(map);r
     if(r.ani)L.marker([r.ani.lat,r.ani.lng],{icon:rvIcon('#8d6e63','A',act),title:'Where the animal was',zIndexOffset:855,opacity:op}).on('click',open).addTo(rvLayer);
     for(const m of r.marks){const k=RV_K[m.k]||RV_K.sign;L.marker([m.lat,m.lng],{icon:rvIcon(k.c,k.t,false),title:`${k.l}, ${fTime(m.t)}`,zIndexOffset:850,opacity:op}).on('click',open).addTo(rvLayer);}}}
 function rvOpen(id){const r=S.recs.find(z=>z.id===id);if(!r)return;const act=r.id===S.prefs.recOn;
-  const rows=[[r.t0,'Shot',r.shot,'#c92a2a'],...(r.ani?[[null,`Where it was${r.ani.how==='point'?`: pointed ${r.ani.b}°, ${r.ani.d} m`:''}`,r.ani,'#8d6e63']]:[]),...r.marks.map(m=>[m.t,(RV_K[m.k]||RV_K.sign).l+(m.src==='map'?' (map centre)':''),m,(RV_K[m.k]||RV_K.sign).c])];
+  const rows=[[r.t0,'Shot',r.shot,'#c92a2a'],...(r.ani?[[null,`Where it was${r.ani.how==='point'?`: pointed ${r.ani.b}°, ${r.ani.d} m`:r.ani.how==='range'?`: ranged ${r.ani.los?`${r.ani.los} m straight, `:''}${r.ani.d} m at ${r.ani.b}° true`:''}`,r.ani,'#8d6e63']]:[]),...r.marks.map(m=>[m.t,(RV_K[m.k]||RV_K.sign).l+(m.src==='map'?' (map centre)':''),m,(RV_K[m.k]||RV_K.sign).c])];
   sheet(act?'Recovery under way':'Recovery',`<p class="htitle">${esc(fDate(r.t0))}, ${esc(fTime(r.t0))}</p><p class="hint" style="margin-top:0">${r.res==='found'?'Found':r.res==='lost'?'Not found':'Still going'} · ${r.marks.length} mark${r.marks.length===1?'':'s'} · ${fmtDist(rvTrail(r))} followed${r.end?` over ${fmtDur(r.end-r.t0)}`:''}</p>
    <ul class="slist">${rows.map(([t,l,p,c])=>`<li><i class="dot" style="--c:${c}"></i><span class="go" style="display:grid"><b>${esc(l)}</b><small>${t?esc(fTime(t))+' · ':''}${esc(fmtDist(dist(r.shot,p)))} from the shot spot</small></span></li>`).join('')}</ul>
    <div class="foot"><button type="button" class="btn ghost danger" id="rvoDel">Delete</button><button type="button" class="btn ghost" id="rvoMap">Show on map</button>${act?'<button type="button" class="btn primary" id="rvoGo">Carry on</button>':''}</div>`);
@@ -4824,8 +4866,9 @@ function xhInit(){if(typeof ResizeObserver!=='function')return;const ro=new Resi
 const XH_R=22;
 const xhOn=()=>!!(map&&S.tab==='map'&&(S.placing||S.mapMode==='pin'||S.mapMode==='measure'||S.mapMode==='scent'));
 const xhKey=p=>`${(+p.lat).toFixed(5)},${(+p.lng).toFixed(5)}`;
-function xhLabel(){if(S.placing)return{pin:'Move the pin here',hunt:'The hunt is here',entry:'Put it here',rvani:'Animal was here'}[S.placing.kind]||'Put it here';
+function xhLabel(){if(S.placing)return{pin:'Move the pin here',hunt:'The hunt is here',entry:'Put it here',rvani:'Animal was here',rgfrom:"I'm standing here",rgto:"It's here"}[S.placing.kind]||'Put it here';
   if(S.mapMode==='pin')return 'Add a pin here';if(S.mapMode==='scent')return "I'll stand here";
+  if(S.mapMode==='measure'&&S.drawKind==='track')return !S.trk.a?'Start here':!S.trk.b?'End here':'Move the end here';
   if(S.mapMode==='measure'){if(S.drawSel!=null&&S.meas[S.drawSel])return `Move point ${S.drawSel+1} here`;return S.meas.length?'Add point':S.drawKind==='area'?'Start the area':'Start the line';}
   return 'Add here';}
 /* the bounding box of a list of [lat,lng], kept so snapping can skip far-away lines quickly */
@@ -4834,9 +4877,9 @@ function xhBox(a){let b=XH.bb.get(a);if(b)return b;let s=90,w=180,n=-90,e=-180;f
 const xhParts=g=>!Array.isArray(g)||!g.length?[]:typeof g[0][0]==='number'?[g]:g.filter(q=>Array.isArray(q)&&q.length&&typeof q[0][0]==='number');
 /* the nearest thing to snap to within 22 screen pixels: points first, then corners and track ends, then along a line */
 function xhSnapAt(ll){if(S.prefs.snap===false||!map||!ll)return null;const z=map.getZoom(),c=map.project([ll.lat,ll.lng],z),dLng=1.6*XH_R*360/(256*2**z),dLat=dLng*Math.cos(ll.lat*RAD),
-    L1=S.prefs.layers;let best=null;
+    L1=S.prefs.layers,trk=S.mapMode==='measure'&&!S.placing&&S.drawKind==='track';let best=null;
   const off=b=>b[2]<ll.lat-dLat||b[0]>ll.lat+dLat||b[3]<ll.lng-dLng||b[1]>ll.lng+dLng;
-  const pt=(lat,lng,bias,label)=>{if(!isFinite(lat)||!isFinite(lng)||Math.abs(lat-ll.lat)>dLat||Math.abs(lng-ll.lng)>dLng)return;const p=map.project([lat,lng],z),d=Math.hypot(p.x-c.x,p.y-c.y);
+  const pt=(lat,lng,bias,label)=>{if(trk)return;if(!isFinite(lat)||!isFinite(lng)||Math.abs(lat-ll.lat)>dLat||Math.abs(lng-ll.lng)>dLng)return;const p=map.project([lat,lng],z),d=Math.hypot(p.x-c.x,p.y-c.y);
     if(d<=XH_R&&(!best||d+bias<best.sc))best={lat,lng,sc:d+bias,label};};
   const line=(a,label)=>{if(!a||a.length<2||off(xhBox(a)))return;for(let i=1;i<a.length;i++){const A=a[i-1],B=a[i];
       if(Math.max(A[0],B[0])<ll.lat-dLat||Math.min(A[0],B[0])>ll.lat+dLat||Math.max(A[1],B[1])<ll.lng-dLng||Math.min(A[1],B[1])>ll.lng+dLng)continue;
@@ -4854,7 +4897,7 @@ function xhSnapAt(ll){if(S.prefs.snap===false||!map||!ll)return null;const z=map
     else if(k==='tracks'){const nm=`the DOC track${f.a&&f.a.TechObjectName?` “${f.a.TechObjectName}”`:''}`;xhParts(f.g).forEach(q=>line(q,nm));}}}
   for(const [id,m] of XL.cache){const g=XL.grp.get(id),e=catGet(id);if(!g||!e||!map.hasLayer(g))continue;for(const lr of m.layers)for(const f of lr.feats||[]){if(f.b&&off(f.b))continue;const t=xlTitle(lr,f)||e.name;
     if(lr.g==='pt')pt(f.g[0],f.g[1],-8,t);else if(lr.g==='line')xhParts(f.g).forEach(q=>line(q,t));}}
-  if(L1.polys!==false)for(const a of S.polys){if(a.show===false||!a.pts||a.pts.length<3||(S.drawEdit===a.id))continue;const ring=[...a.pts,a.pts[0]];if(off(xhBox(a.pts)))continue;
+  if(L1.polys!==false&&!trk)for(const a of S.polys){if(a.show===false||!a.pts||a.pts.length<3||(S.drawEdit===a.id))continue;const ring=[...a.pts,a.pts[0]];if(off(xhBox(a.pts)))continue;
     a.pts.forEach(q=>pt(q[0],q[1],-6,`a corner of your area “${a.name||'Area'}”`));line(ring,`the edge of your area “${a.name||'Area'}”`);}
   if(L1.saved!==false)for(const t of S.tracks){if(t.show===false||!t.pts||t.pts.length<2)continue;const nm=t.name||'Track',a=t.pts[0],b=t.pts[t.pts.length-1];
     pt(a[0],a[1],-6,`the start of your track “${nm}”`);pt(b[0],b[1],-6,`the end of your track “${nm}”`);line(t.pts,`your track “${nm}”`);}
@@ -4872,7 +4915,7 @@ function xhRender(){const xe=$('#xhair'),chip=$('#gridRead'),row=$('#xhRow'),sn=
   else{XH.pt=pt;xhPlace(pt);}XH.on=true;$('#xhAddTx').textContent=xhLabel();sn.setAttribute('aria-pressed',String(S.prefs.snap!==false));
   const t=xhTarget(),s=XH.snap;if(!XH.lay)XH.lay=L.layerGroup().addTo(map);XH.lay.clearLayers();
   if(s)L.marker([s.lat,s.lng],{icon:L.divIcon({className:'xhring',iconSize:[28,28],iconAnchor:[14,14]}),interactive:false,keyboard:false,zIndexOffset:2000}).addTo(XH.lay);
-  const P=S.meas,drawing=S.mapMode==='measure'&&!S.placing;let leg='';
+  const P=trkOn()?[]:S.meas,drawing=S.mapMode==='measure'&&!S.placing;let leg=trkOn()?trkLeg(t,s):'';
   if(drawing&&P.length){if(S.drawSel==null){const last=P[P.length-1];L.polyline([[last.lat,last.lng],[t.lat,t.lng]],{color:'#111',weight:2,dashArray:'4 6',opacity:.75,interactive:false}).addTo(XH.lay);
       if(S.drawKind==='area'&&P.length>=2)L.polyline([[t.lat,t.lng],[P[0].lat,P[0].lng]],{color:'#111',weight:1.5,dashArray:'2 6',opacity:.5,interactive:false}).addTo(XH.lay);
       const d=gdist(last,t);if(d>=1)leg=`${fmtDist(d)} ${dirOf(bearing(last,t))} of point ${P.length}`;}
@@ -4908,9 +4951,9 @@ function drawSelect(i){if(!S.meas[i])return;if(S.drawSel===i){S.drawSel=null;ren
   toast(`Point ${i+1}: move the map to where it should be and tap Move point ${i+1} here, or Delete point.`,null,null,null,5000);}
 function drawMove(at){const i=S.drawSel;if(i==null||!S.meas[i])return;S.meas[i]={lat:+(+at.lat).toFixed(6),lng:+(+at.lng).toFixed(6)};S.drawSel=null;renderMeas();}
 function drawDelete(){const i=S.drawSel;if(i==null||!S.meas[i])return;const p=S.meas.splice(i,1)[0];S.drawSel=null;renderMeas();toast(`Point ${i+1} deleted`,'Undo',()=>{S.meas.splice(i,0,p);renderMeas();});}
-function drawKind(k){if(k!=='line'&&k!=='area'||k===S.drawKind)return;if(S.drawEdit&&k==='line'){toast('Finish the area first: Save changes, or Done to leave it as it was.');return;}S.drawKind=k;S.prefs.drawKind=k;S.drawSel=null;save();renderMeas();}
+function drawKind(k){if(!['line','area','track'].includes(k)||k===S.drawKind)return;if(k==='track'&&S.drawEdit){toast('Finish the area first: Save changes, or Done to leave it as it was.');return;}if(S.drawEdit&&k==='line'){toast('Finish the area first: Save changes, or Done to leave it as it was.');return;}S.drawKind=k;S.prefs.drawKind=k;S.drawSel=null;if(k==='track')trkStart();save();renderMeas();}
 function drawMe(){const f=gps.fix;if(!gps.on){toast('Turn on GPS first.','Turn on',gpsStart);return;}if(!f||Date.now()-(gps.fixAt||f.t)>60000){toast('Waiting for a GPS fix. Try again in a moment.');return;}
-  const me={lat:+f.lat.toFixed(6),lng:+f.lng.toFixed(6)};if(S.drawSel!=null)drawMove(me);else measAdd(me);toast(`Added your position${f.acc?`, within about ${Math.round(f.acc)} m`:''}.`);}
+  const me={lat:+f.lat.toFixed(6),lng:+f.lng.toFixed(6)};if(S.drawKind==='track'){trkMe(me);return;}if(S.drawSel!=null)drawMove(me);else measAdd(me);toast(`Added your position${f.acc?`, within about ${Math.round(f.acc)} m`:''}.`);}
 /* type or paste points: NZTM, grid references or latitude and longitude, one a line */
 function drawType(){const c0=map?map.getCenter():{lat:-39.3,lng:176.2},last=S.meas[S.meas.length-1];
   sheet('Type in points',`<p class="hint" style="margin-top:0">One point a line, in order: NZTM easting and northing, a grid reference, or latitude and longitude. A grid reference repeats every 100 km, so each is taken as the one nearest the point before it (the first one nearest ${last?'your last point':'the crosshair'}).</p>
@@ -4928,7 +4971,7 @@ function drawType(){const c0=map?map.getCenter():{lat:-39.3,lng:176.2},last=S.me
     if(map){const all=S.meas.map(p=>[p.lat,p.lng]);if(all.length>1)map.fitBounds(L.latLngBounds(all),{padding:[60,60],maxZoom:16});else map.setView(all[0],Math.max(map.getZoom(),15));}
     toast(`${ok.length} point${ok.length===1?'':'s'} added`);};}
 /* leaving Draw with unsaved points keeps them for an Undo */
-function drawLeave(){if(S.meas.length>1&&xhSig()!==XH.savedSig){const keep={pts:S.meas.slice(),kind:S.drawKind,edit:S.drawEdit,sig:XH.savedSig};XH.last=keep;
+function drawLeave(){trkReset();if(S.meas.length>1&&xhSig()!==XH.savedSig){const keep={pts:S.meas.slice(),kind:S.drawKind,edit:S.drawEdit,sig:XH.savedSig};XH.last=keep;
     toast(keep.edit?'Changes to the area not saved':`${keep.kind==='area'?'Area':'Line'} cleared`,'Undo',()=>{S.placing=null;S.mapMode='measure';S.meas=keep.pts;S.drawKind=keep.kind;S.drawEdit=keep.edit;S.drawSel=null;XH.savedSig=keep.sig;go('map');renderMapData();renderMapUI();},null,6000);}
   const ed=S.drawEdit;S.drawSel=null;S.drawEdit=null;XH.savedSig='';if(ed)setTimeout(renderMapData,0);}
 
@@ -5321,13 +5364,13 @@ function bindMenu(){$('#menuBtn').onclick=openMenu;$('#pgMenu').onclick=openMenu
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#menu').hidden)closeMenu();});
   if(window.ResizeObserver){const ro=new ResizeObserver(()=>layoutSide());const mb=$('.mbottom');if(mb)ro.observe(mb);}
   addEventListener('resize',()=>layoutSide());}
-/* the side tools fit between the top bar and whatever is open at the bottom; on a short screen the less-used group
-   (Saved, Offline, Mates, Full) steps aside, as it's in the menu too */
+/* the side tools fit between the top bar and whatever is open at the bottom; on a short screen Offline and Saved step aside
+   (they're in the menu too), then Full, then the buttons get shorter and the base map button goes (it's in Layers), then Mates */
 function layoutSide(){const sd=$('#mSide'),mb=$('.mbottom'),tm=$('#tab-map');if(!sd||!mb||!tm||S.tab!=='map'||tm.hidden)return;
   const T=tm.getBoundingClientRect();if(!T.height)return;const top=sd.getBoundingClientRect().top-T.top;let low=T.height-24;
   for(const el of mb.children){if(el.hidden||!el.offsetParent)continue;const r=el.getBoundingClientRect();if(r.height)low=Math.min(low,r.top-T.top);}
-  const avail=Math.max(100,Math.floor(low-top-10));sd.classList.remove('squeeze','squeeze2');sd.style.maxHeight='none';
-  if(sd.scrollHeight>avail){sd.classList.add('squeeze');if(sd.scrollHeight>avail)sd.classList.add('squeeze2');}sd.style.maxHeight=avail+'px';}
+  const avail=Math.max(100,Math.floor(low-top-10)),LV=['squeeze','squeeze2','squeeze3','squeeze4'];sd.classList.remove(...LV,'clip');sd.style.maxHeight='none';
+  for(const c of LV){if(sd.scrollHeight<=avail)break;sd.classList.add(c);}sd.style.maxHeight=avail+'px';sd.classList.toggle('clip',sd.scrollHeight>avail+1);}
 
 
 /* ======================= 2.0.1 ======================= */
@@ -5386,7 +5429,7 @@ function bind(){bindScentChip();
   $('#copyCsv').onclick=async()=>{const t=csv();try{await navigator.clipboard.writeText(t);toast('Copied. Paste it into a spreadsheet.');}catch(e){sheet('Copy as CSV',`<textarea class="csvbox" readonly rows="10">${esc(t)}</textarea><p class="hint">Select all of it and copy.</p>`);}};
   $('#sheet').addEventListener('click',e=>{if(e.target.closest('[data-close]'))dismissSheet();});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)dismissSheet();});
-  $('#mapModes').addEventListener('click',e=>{const b=e.target.closest('button[data-mode]');if(!b)return;const wp=!!S.placing;S.placing=null;const was=S.mapMode;S.mapMode=!wp&&b.dataset.mode===was?'view':b.dataset.mode;if(was==='measure'&&S.mapMode!=='measure')drawLeave();if(S.mapMode==='measure'&&was!=='measure'){S.drawSel=null;S.drawEdit=null;}if(S.mapMode==='scent'){S.scentKeep=false;ensureZoneWx();}else if(was==='scent'||!S.scentKeep){S.scent=null;S.scentKeep=false;}if(S.mapMode!=='measure')S.meas=[];renderMapData();renderMapUI();});
+  $('#mapModes').addEventListener('click',e=>{const b=e.target.closest('button[data-mode]');if(!b)return;const wp=!!S.placing;S.placing=null;const was=S.mapMode;S.mapMode=!wp&&b.dataset.mode===was?'view':b.dataset.mode;if(was==='measure'&&S.mapMode!=='measure')drawLeave();if(S.mapMode==='measure'&&was!=='measure'){S.drawSel=null;S.drawEdit=null;if(S.drawKind==='track')trkStart();}if(S.mapMode==='scent'){S.scentKeep=false;ensureZoneWx();}else if(was==='scent'||!S.scentKeep){S.scent=null;S.scentKeep=false;}if(S.mapMode!=='measure')S.meas=[];if(S.mapMode==='range'&&was!=='range')rgEnter();if(was==='range'&&S.mapMode!=='range')rgLeave();renderMapData();renderMapUI();});
   $('#mapHint').addEventListener('click',e=>{if(e.target.closest('#cancelPlace')){S.placing=null;renderMapUI();}if(e.target.closest('#modeDone')){S.mapMode='view';S.scent=null;S.scentKeep=false;renderMapData();renderMapUI();}});
   $('#layersBtn').onclick=()=>openLayers();$('#offBtn').onclick=openOffline;$('#matesBtn').onclick=openMates;$('#compassBtn').onclick=northUp;
   {const b=$('#baseBtn');let lp=null,long=false;b.addEventListener('pointerdown',()=>{long=false;clearTimeout(lp);lp=setTimeout(()=>{long=true;openLayers();},550);});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>clearTimeout(lp)));b.addEventListener('click',()=>{if(long){long=false;return;}flipBase();});b.addEventListener('contextmenu',e=>e.preventDefault());}
@@ -5394,7 +5437,7 @@ function bind(){bindScentChip();
   $('#spClose').onclick=hideSpot;$('#spMore').onclick=spotDetails;$('#spPin').onclick=()=>{const p=S.spot;if(p){hideSpot();openPin(null,{lat:p.lat,lng:p.lng});}};
   $('#spMeas').onclick=()=>{const p=S.spot;if(!p)return;hideSpot();S.drawKind='line';S.drawSel=null;S.drawEdit=null;S.mapMode='measure';S.meas=[];if(gps.fix)S.meas.push({lat:+gps.fix.lat.toFixed(6),lng:+gps.fix.lng.toFixed(6)});S.meas.push({lat:p.lat,lng:p.lng});renderMapUI();if(!gps.fix)toast('Turn on GPS to measure from you, or tap more points.');};
   $('#xhAdd').onclick=xhCommit;$('#xhSnap').onclick=xhSnapToggle;$('#mKind').onclick=e=>{const b=e.target.closest('button[data-k]');if(b)drawKind(b.dataset.k);};$('#mType').onclick=drawType;$('#mDel').onclick=drawDelete;$('#mMe').onclick=drawMe;
-  $('#mUndo').onclick=()=>{S.drawSel=null;S.meas.pop();renderMeas();};$('#mClear').onclick=()=>{const keep=S.meas.slice();S.meas=[];S.drawSel=null;renderMeas();if(keep.length>1)toast('Cleared','Undo',()=>{S.meas=keep;renderMeas();});};$('#mSave').onclick=()=>{if(S.drawKind==='area')polySave();else measSave();};$('#mDone').onclick=()=>{drawLeave();S.mapMode='view';S.meas=[];renderMapUI();};
+  $('#mUndo').onclick=()=>{if(S.drawKind==='track'){trkUndo();return;}S.drawSel=null;S.meas.pop();renderMeas();};$('#mClear').onclick=()=>{if(S.drawKind==='track'){trkReset();renderMeas();return;}const keep=S.meas.slice();S.meas=[];S.drawSel=null;renderMeas();if(keep.length>1)toast('Cleared','Undo',()=>{S.meas=keep;renderMeas();});};$('#mSave').onclick=()=>{if(S.drawKind==='track')trkSave();else if(S.drawKind==='area')polySave();else measSave();};$('#mDone').onclick=()=>{drawLeave();S.mapMode='view';S.meas=[];renderMapUI();};
   $('#gText').onclick=textMyPos;
   bindCalls();
   document.addEventListener('click',e=>{const b=e.target.closest('.qgrid [data-q]');if(b){quickTap(b.dataset.q);if(!$('#sheet').hidden&&$('#qTog'))openLayers(true);}});
@@ -5407,7 +5450,7 @@ function bind(){bindScentChip();
   $('#gX').onclick=()=>{gps.cardHidden=true;renderGps();};
   $('#pfX').onclick=()=>closeProfile();$('#pfRev').onclick=()=>pfReverse();$('#pfSave').onclick=pfSaveRoute;$('#pfInfo').onclick=()=>{if(PF&&PF.o.info)PF.o.info();};$('#pfFly').onclick=()=>{if(PF&&PF.o.id){const id=PF.o.id;closeProfile();flyOpen(id);}};
   {const c=$('#pfChart');let down=false;c.addEventListener('pointerdown',e=>{down=true;try{c.setPointerCapture(e.pointerId);}catch(x){}pfScrub(e);});c.addEventListener('pointermove',e=>{if(down)pfScrub(e);});['pointerup','pointercancel','lostpointercapture'].forEach(t=>c.addEventListener(t,()=>{down=false;}));}
-  $('#mProf').onclick=()=>{if(S.meas.length<2){toast('Add at least two points first.');return;}const pts=S.meas.slice();S.mapMode='view';S.meas=[];renderMapUI();openProfile(pts,{name:'Measured route',src:'meas'});};
+  $('#mProf').onclick=()=>{if(S.drawKind==='track'){if(!TRK.path)return;const pts=TRK.path.slice();trkReset();S.mapMode='view';S.meas=[];renderMapUI();openProfile(pts,{name:'Along the track',src:'meas'});return;}if(S.meas.length<2){toast('Add at least two points first.');return;}const pts=S.meas.slice();S.mapMode='view';S.meas=[];renderMapUI();openProfile(pts,{name:'Measured route',src:'meas'});};
   bind17();xhInit();bindFly();
   $('#planBtn').onclick=()=>editHunt(null);$('#dImport').onclick=openImport;
   $('#dCopyAll').onclick=()=>{if(!S.hunts.length){toast('Your diary is empty.');return;}copyOut(diaryText(),'Copy your diary','Diary copied. Paste it into Notes.');};
@@ -5457,10 +5500,250 @@ function linkHash(){const h=location.hash;let m=h.match(/^#at=(-?\d+(?:\.\d+)?),
       setTimeout(()=>{flyTo(la,ln,15);toast(`${n}'s position from the link, ${ago(t)}`);},400);}return true;}
   m=h.match(/^#join=([A-Za-z0-9-]{12,40})(?:&r=([A-Za-z0-9_-]{8,2000}))?$/);if(m){const rel=relayFrom(h);history.replaceState(null,'','#map');setTimeout(()=>{if(S.tab!=='map')go('map');mateJoinSheet(m[1],rel,true);},500);return true;}
   return false;}
+/* ======================= 2.3.0: the rangefinder, and measuring along a track ======================= */
+/* Range: where an animal is, from where you stand, the rangefinder's distance and a bearing (the phone's compass, or typed).
+   A straight (line-of-sight) reading is turned into the distance across the map with the LINZ elevation model when there is
+   one: the height difference along the bearing is looked up and the level distance worked out from it, a few times over. */
+let rgLayer=null,rgT=null,rgSeq=0,rgCT=null,rgPD=0;
+const rgNew=()=>({o:null,oSrc:'',oAcc:null,oT:0,d:'',los:S.prefs.rgLos!==false,b:'',ref:S.prefs.rgRef==='true'?'true':'mag',bSrc:'',acc:null,bt:null,res:null,lvl:null,dh:null,busy:false,note:'',rec:null,fit:false,edit:true});
+const rgFixNow=()=>{const f=gps.fix;return gps.on&&f&&Date.now()-(gps.fixAt||f.t)<30000?f:null;};
+const rgLive=()=>gps.compass!=null&&Date.now()-gps.compassAt<4000;
+const rgNum=v=>{const t=String(v??'').trim().replace(',','.');return t===''?NaN:+t;};
+const rgDeg=v=>Math.round(norm(v))%360;
+const rgSet=(el,h)=>{if(el&&el._h!==h){el._h=h;el.innerHTML=h;}};
+const rgHalf=()=>{const a=S.rg&&S.rg.acc;return a>0?Math.round(Math.min(30,Math.max(3,a))):5;};
+function rgLat(){const R=S.rg,f=rgFixNow();return R&&R.o?R.o.lat:f?f.lat:-41;}
+function rgOriginNow(R){const f=rgFixNow();if(!f)return false;R.o={lat:+f.lat.toFixed(6),lng:+f.lng.toFixed(6)};R.oSrc='gps';R.oAcc=Math.round(f.acc||0);R.oT=Date.now();return true;}
+function rgEnter(rec){if(!S.rg||rec)S.rg=rgNew();const R=S.rg;
+  if(rec){R.o={lat:rec.shot.lat,lng:rec.shot.lng};R.oSrc='shot';R.oAcc=rec.shot.acc||null;R.oT=rec.t0;R.rec=rec.id;}
+  if(!gps.on)gpsStart('range');compassAsk();clearInterval(rgT);rgT=setInterval(rgTick,250);}
+function rgLeave(){clearInterval(rgT);rgT=null;if(S.rg&&!S.rg.res)S.rg=null;}
+function rgTick(){if(S.mapMode!=='range'||S.tab!=='map'||!S.rg){clearInterval(rgT);rgT=null;return;}const R=S.rg;if(!R.res||R.edit){rgCompBtn();rgDraw();if(!R.o)rgSet($('#rgFrom'),rgFromHTML());}}
+function rgFromHTML(){const R=S.rg,f=rgFixNow();if(!R)return '';
+  if(R.o)return `${R.oSrc==='shot'?'From the shot spot':R.oSrc==='map'?'From where you put yourself':`From you at ${esc(fTime(R.oT))}${R.oAcc?` (±${R.oAcc} m)`:''}`} · <button type="button" class="linkbtn" data-rg="here">From here now</button>`;
+  if(f)return `From you (GPS ±${Math.round(f.acc||0)} m) · <button type="button" class="linkbtn" data-rg="set">Put me on the map</button>`;
+  return gps.on?'Waiting for a GPS fix… <button type="button" class="linkbtn" data-rg="set">Put me on the map</button>':'GPS is off. <button type="button" class="linkbtn" data-rg="gps">Turn on GPS</button> <button type="button" class="linkbtn" data-rg="set">Put me on the map</button>';}
+function rgCompBtn(){const b=$('#rgComp'),R=S.rg;if(!b||!R)return;let t,dis=false;
+  if(rgLive()){const v=R.ref==='true'?gps.compass:gps.compass-decl(rgLat());t=`Use compass: ${rgDeg(v)}° ${dirOf(gps.compass)}`;}
+  else if(gps.compassNo&&!gps.compassAt){t='Compass not allowed: type the bearing';dis=true;}
+  else if(!window.DeviceOrientationEvent){t='No compass here: type the bearing';dis=true;}
+  else t=gps.compassOn?'Waiting for the compass…':'Use phone compass';
+  if(b.textContent!==t)b.textContent=t;b.disabled=dis;}
+function renderRgCard(){const c=$('#rgCard');if(!c)return;const R=S.rg,on=!!R&&S.mapMode==='range'&&!S.placing&&S.tab==='map';c.hidden=!on;if(!on)return;if(!rgT)rgT=setInterval(rgTick,250);
+  /* typing in the numbers shows the boxes; once there's an answer the card shrinks to it, so the map shows you and the animal */
+  const edit=R.edit||!R.res,ae=document.activeElement,typing=edit&&!!ae&&(ae.id==='rgD'||ae.id==='rgB');$('#rgEdit').hidden=!edit;
+  if(edit){rgSet($('#rgFrom'),rgFromHTML());
+    const dI=$('#rgD'),bI=$('#rgB');if(document.activeElement!==dI&&dI.value!==String(R.d))dI.value=R.d;if(document.activeElement!==bI&&bI.value!==String(R.b))bI.value=R.b;
+    $$('#rgLos button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.v==='los')===R.los)));
+    $$('#rgRef button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===R.ref)));rgCompBtn();}
+  const sub=[];let res='';
+  if(R.res&&!typing){const [E,N]=nztm(R.res.lat,R.res.lng),side=Math.max(1,Math.round(R.lvl*Math.tan(RAD)));
+    res=`<b>${esc(fmtDist(R.lvl))} ${dirOf(R.bt)} · ${rgDeg(R.bt)}° true</b>${edit?'':' <button type="button" class="linkbtn" data-rg="edit">Change</button>'}`;
+    let l1=R.los?`${Math.round(rgNum(R.d))} m straight`:'';const add=t=>{l1=l1?`${l1} · ${t}`:t;};
+    if(R.busy)add('allowing for the slope…');
+    else if(R.dh!=null){const up=R.dh>0;add(Math.abs(R.dh)<3?'about level with you':`${Math.round(Math.abs(R.dh))} m ${up?'above':'below'} you, ${Math.round(Math.abs(Math.atan2(R.dh,R.lvl)/RAD))}° ${up?'up':'down'}`);if(!R.los&&R.bSrc==='map')add(`${Math.round(Math.hypot(R.lvl,R.dh))} m straight`);}
+    else if(R.los&&R.note==='noh')add("no height data, so the slope isn't allowed for");
+    else if(R.los&&R.note==='nokey')add('add your LINZ key in Settings to allow for the slope');
+    if(l1)sub.push(l1.charAt(0).toUpperCase()+l1.slice(1));
+    sub.push(`${rgDeg(R.bt-decl(R.o.lat))}° magnetic · grid ref ${gridRef(E,N)} · 1° off is ${side} m sideways${R.bSrc==='compass'?` (shaded: ±${rgHalf()}°)`:''}`);}
+  else{sub.push('Type the distance, then hold the phone flat with its top pointing at the animal and tap Use compass, or type a bearing.');
+    sub.push('<button type="button" class="linkbtn" data-rg="map">Tap it on the map instead</button> · <button type="button" class="linkbtn" data-rg="info">How it works</button>');}
+  rgSet($('#rgRes'),res);rgSet($('#rgSub'),sub.filter(Boolean).map(x=>`<span>${x}</span>`).join(''));
+  c.querySelector('.gbtns').hidden=!R.res||typing;$('#rgShot').textContent=R.rec||rvCur()?'Set where it stood':'Mark shot';}
+function rgInfo(){const dc=Math.round(decl(rgLat()));
+  sheet('Rangefinder: how it works',`<p class="hint" style="margin-top:0">Range marks where an animal is from where you stand, using the distance from your rangefinder and a bearing.</p>
+   <div class="setsec"><h4>The bearing</h4><p style="margin-top:0">Hold the phone flat with its top pointing straight at the animal, and tap Use compass. Keep it away from metal and magnets, such as your rifle or a magnetic case or mount: they pull a phone's compass off. A bearing from a hand compass, or a rangefinder with a compass, is usually magnetic: pick Magnetic and the app adds the difference from true north (about ${dc}° east here, worked out roughly from how far south you are).</p></div>
+   <div class="setsec"><h4>The distance</h4><p style="margin-top:0">Most rangefinders show the straight-line distance. Across a slope that's further than the distance on the map, so with Straight the app works out the level distance from the LINZ elevation model, when your LINZ key is in and heights can load: with reception, or in an offline area saved with Terrain. Some rangefinders also show an angle-corrected reading: a horizontal distance (HD), or a ballistic "shoot as" range, which isn't the same thing. If you're not sure which yours shows, type the plain reading and pick Straight.</p></div>
+   <div class="setsec"><h4>How close it is</h4><p style="margin-top:0">Each degree the bearing is out moves the mark sideways by about 1.7% of the distance: 5 m at 300 m. The shaded wedge shows where it would be if the phone's compass is out by up to ±${rgHalf()}°. Heights from the elevation model and your GPS position are both approximate, so search around the mark.</p></div>
+   <div class="setsec"><h4>Then</h4><p style="margin-top:0">Mark shot starts a recovery with where the animal stood (or sets it on the one under way). Go there points you to it. Pin it and Log it keep it. Shot range opens the shot calculator for your rifle.</p></div>`);}
+function rgDraw(){if(!map)return;if(!rgLayer)rgLayer=L.layerGroup().addTo(map);rgLayer.clearLayers();const R=S.rg;if(!R||S.tab!=='map')return;
+  const dot=o=>L.circleMarker([o.lat,o.lng],{radius:6,color:'#1b1b1b',weight:2,fillColor:'#fff',fillOpacity:1,interactive:false}).addTo(rgLayer);let shown=false;
+  if(R.res&&R.o){const o=R.o,t=R.res;shown=true;
+    if(R.bSrc==='compass'){const h=rgHalf(),ring=[[o.lat,o.lng]];for(let a=-h;a<=h+1e-9;a+=Math.max(.5,h/12)){const q=destPt(o,R.bt+a,R.lvl*1.06);ring.push([q.lat,q.lng]);}L.polygon(ring,{stroke:false,fillColor:'#e03131',fillOpacity:.13,interactive:false}).addTo(rgLayer);}
+    L.polyline([[o.lat,o.lng],[t.lat,t.lng]],{color:'#fff',weight:7,opacity:.85,interactive:false}).addTo(rgLayer);
+    L.polyline([[o.lat,o.lng],[t.lat,t.lng]],{color:'#e03131',weight:3.5,dashArray:'10 7',interactive:false}).addTo(rgLayer);dot(o);
+    L.marker([t.lat,t.lng],{icon:L.divIcon({className:'rgtgt',html:'<i></i>',iconSize:[30,30],iconAnchor:[15,15]}),interactive:false,keyboard:false,zIndexOffset:900}).addTo(rgLayer);
+    L.marker([(o.lat+t.lat)/2,(o.lng+t.lng)/2],{icon:L.divIcon({className:'measlab',html:`<span>${fmtDist(R.lvl)}</span>`,iconSize:[0,0]}),interactive:false,keyboard:false}).addTo(rgLayer);}
+  if(S.mapMode!=='range'||(shown&&!R.edit))return;const f=rgFixNow(),o=R.o||(f?{lat:f.lat,lng:f.lng}:null);if(!o)return;
+  const b=rgNum(R.b);let bt=null;if(!shown&&b>=0&&b<=360)bt=R.ref==='true'?b:norm(b+decl(o.lat));else if(rgLive())bt=gps.compass;
+  if(bt!=null){const d=rgNum(R.d)>=1?Math.min(5000,rgNum(R.d)):1000,q=destPt(o,bt,d);
+    L.polyline([[o.lat,o.lng],[q.lat,q.lng]],{color:'#fff',weight:5,opacity:.7,interactive:false}).addTo(rgLayer);
+    L.polyline([[o.lat,o.lng],[q.lat,q.lng]],{color:'#1b1b1b',weight:2.5,dashArray:'4 7',interactive:false}).addTo(rgLayer);}
+  if(!shown)dot(o);}
+function rgChipRender(){const ch=$('#rgChip');if(!ch)return;const R=S.rg,on=!!(R&&R.res&&S.mapMode!=='range'&&!S.placing&&S.tab==='map'&&!xhOn());ch.hidden=!on;if(!on)return;
+  rgSet($('#rgChipGo'),`<i></i>Ranged ${esc(fmtDist(R.lvl))} ${dirOf(R.bt)} <span>›</span>`);$('#rgChipGo').setAttribute('aria-label','Range line: show the rangefinder');}
+function rgRender(){renderRgCard();rgDraw();rgChipRender();}
+/* make room on the screen for you and the animal, above the card */
+function rgFit(){const R=S.rg;if(!map||!R||!R.res||!R.o||R.fit)return;R.fit=true;const c=$('#rgCard'),chh=c&&!c.hidden?c.getBoundingClientRect().height:0,sz=map.getSize();
+  const vis=p=>{const q=map.latLngToContainerPoint([p.lat,p.lng]);return q.x>64&&q.x<sz.x-16&&q.y>72&&q.y<sz.y-chh-24;};if(vis(R.o)&&vis(R.res))return;
+  gps.follow=false;renderGps();map.fitBounds(L.latLngBounds([[R.o.lat,R.o.lng],[R.res.lat,R.res.lng]]),{paddingTopLeft:[72,84],paddingBottomRight:[28,Math.round(chh)+36],maxZoom:16,animate:false});}
+async function rgCalc(){const R=S.rg;if(!R)return;const d=rgNum(R.d),b=rgNum(R.b);
+  if(!(d>=1&&d<=5000)||!(b>=0&&b<=360)){rgSeq++;R.res=null;R.lvl=R.dh=null;R.busy=false;rgRender();return;}
+  if(!R.o&&!rgOriginNow(R)){R.res=null;rgRender();return;}
+  const seq=++rgSeq,o=R.o;R.bt=R.ref==='true'?norm(b):norm(b+decl(o.lat));R.lvl=d;R.dh=null;R.note='';R.res=destPt(o,R.bt,d);R.busy=!!S.prefs.linzKey;rgRender();rgFit();
+  if(!S.prefs.linzKey){R.note='nokey';rgRender();return;}
+  let h0=null;try{h0=await elevAt(o);}catch(e){}if(seq!==rgSeq)return;
+  if(h0==null){R.busy=false;R.note='noh';rgRender();return;}
+  let lv=d,dh=null;
+  for(let k=0;k<6;k++){let h=null;try{h=await elevAt(destPt(o,R.bt,lv));}catch(e){}if(seq!==rgSeq)return;if(h==null){dh=null;break;}
+    dh=h-h0;if(!R.los)break;const nl=Math.sqrt(Math.max(d*d*.04,d*d-dh*dh)),done=Math.abs(nl-lv)<.5;lv=nl;if(done)break;}
+  if(dh==null){lv=d;R.note='noh';}
+  R.busy=false;R.lvl=lv;R.dh=dh;R.res=destPt(o,R.bt,lv);rgRender();}
+function rgSoon(){clearTimeout(rgCT);rgCT=setTimeout(rgCalc,350);}
+function rgPlaced(kind,at){const R=S.rg||(S.rg=rgNew());
+  if(kind==='rgfrom'){R.o={lat:+(+at.lat).toFixed(6),lng:+(+at.lng).toFixed(6)};R.oSrc='map';R.oAcc=null;R.oT=Date.now();R.fit=false;renderMapUI();rgCalc();return;}
+  if(!R.o&&!rgOriginNow(R)){renderMapUI();toast('First turn on GPS, or put yourself on the map.');return;}
+  const o=R.o,lv=gdist(o,at),bt=bearing(o,at);if(lv<1){renderMapUI();toast("That's where you are. Put the crosshair where the animal is.");return;}
+  R.los=false;R.d=String(Math.round(lv));R.b=String(rgDeg(R.ref==='true'?bt:bt-decl(o.lat)));R.bSrc='map';R.acc=null;R.fit=true;R.edit=false;renderMapUI();rgCalc();}
+/* mark the shot: a new recovery from where you stood, or the one under way, with where the animal was */
+function rgShot(){const R=S.rg;if(!R||!R.res||!R.o)return;let r=R.rec?S.recs.find(z=>z.id===R.rec&&!z.end):null;if(!r)r=rvCur();
+  if(!r){const h=huntOn(Date.now());r={id:newId(),t0:Date.now(),shot:{lat:R.o.lat,lng:R.o.lng,acc:R.oAcc||0},ani:null,marks:[],end:0,res:'',hunt:h?h.id:'',note:''};S.recs.push(r);}
+  S.prefs.recOn=r.id;rvMin=false;const at=R.res,ex={d:Math.round(R.lvl),b:rgDeg(R.bt)};if(R.los&&rgNum(R.d)>=1)ex.los=Math.round(rgNum(R.d));
+  clearInterval(rgT);rgT=null;rgSeq++;S.rg=null;S.mapMode='view';rvSetAni(r.id,at,'range',ex);renderMapData();renderMapUI();}
+
+/* Along a track: two points on a track and the distance between them following it. Every line you can see counts: DOC tracks,
+   imported lines, your saved tracks and the route you're recording. Lines are joined where their ends meet, or where one
+   ends on another, so a route can follow one track onto the next. Distances are worked out in NZTM metres and scaled back to
+   the ground, as for lines. */
+S.trk={a:null,b:null};
+const TRK={G:null,tree:null,path:null,d:null,nmA:'',eFor:null,eseq:0,rbT:null};
+const trkOn=()=>S.mapMode==='measure'&&!S.placing&&S.drawKind==='track';
+function trkReset(){S.trk={a:null,b:null};TRK.tree=null;TRK.path=null;TRK.d=null;TRK.nmA='';TRK.eFor=null;TRK.eseq++;}
+function trkStart(){trkReset();if(!S.prefs.layers.tracks){S.prefs.layers.tracks=true;save();applyLayers();toast('DOC tracks turned on, so you can measure along them.',null,null,null,3200);}}
+function trkSig(){const L1=S.prefs.layers;let xl=0;if(map)for(const g of XL.grp.values())if(map.hasLayer(g))xl++;
+  return [L1.tracks?DV.feats.size:0,L1.saved===false?0:S.tracks.length+':'+S.tracks.filter(t=>t.show!==false).length,gps.track?gps.track.length:0,XL.cache.size+':'+xl].join('|');}
+function trkLines(bx){const out=[],L1=S.prefs.layers,hit=b=>!(b[2]<bx[0]||b[0]>bx[2]||b[3]<bx[1]||b[1]>bx[3]);
+  if(L1.tracks)for(const [key,f] of DV.feats){if(!key.startsWith('tracks:')||!f||!f.g||typeof f.g[0]==='number')continue;if(f.b&&!hit(f.b))continue;
+    const nm=f.a&&f.a.TechObjectName?`the DOC track “${f.a.TechObjectName}”`:'a DOC track';for(const q of xhParts(f.g))if(q.length>1)out.push({p:q,nm});}
+  if(map)for(const [id,m] of XL.cache){const g=XL.grp.get(id),e=catGet(id);if(!g||!e||!map.hasLayer(g))continue;for(const lr of m.layers)if(lr.g==='line')for(const f of lr.feats||[]){if(f.b&&!hit(f.b))continue;const nm=xlTitle(lr,f)||e.name;for(const q of xhParts(f.g))if(q.length>1)out.push({p:q,nm});}}
+  if(L1.saved!==false)for(const t of S.tracks){if(t.show===false||!t.pts||t.pts.length<2||!hit(xhBox(t.pts)))continue;out.push({p:t.pts,nm:`your track “${t.name||'Track'}”`});}
+  if(gps.track&&gps.track.length>1)out.push({p:gps.track.map(q=>[q.lat,q.lng]),nm:'the track you are recording'});
+  return out;}
+function trkBuild(bx){const N=[],E=[],cell=new Map(),TOL=3,C=4,EC=50,idx=new Map();
+  const node=(lat,lng)=>{const q=nztm(lat,lng),x=q[0],y=q[1],cx=Math.floor(x/C),cy=Math.floor(y/C);
+    for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const a=cell.get((cx+i)*2e6+cy+j);if(a)for(const id of a){const n=N[id];if(Math.hypot(n.x-x,n.y-y)<=TOL)return id;}}
+    const id=N.length;N.push({x,y,lat,lng,deg:0});const k=cx*2e6+cy,a=cell.get(k);if(a)a.push(id);else cell.set(k,[id]);return id;};
+  for(const ln of trkLines(bx)){let pv=-1;for(const q of ln.p){const la=+q[0],lo=+q[1];if(!isFinite(la)||!isFinite(lo))continue;const id=node(la,lo);
+    if(pv>=0&&pv!==id){E.push({u:pv,v:id,nm:ln.nm,w:0,dead:false});N[pv].deg++;N[id].deg++;}pv=id;}}
+  /* each segment goes in the 50 m squares it passes through */
+  const ix=ei=>{const e=E[ei],a=N[e.u],b=N[e.v],n=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/(EC/2)));let last=NaN;
+    for(let k=0;k<=n;k++){const key=Math.floor((a.x+(b.x-a.x)*k/n)/EC)*2e6+Math.floor((a.y+(b.y-a.y)*k/n)/EC);if(key===last)continue;last=key;const s=idx.get(key);if(s)s.push(ei);else idx.set(key,[ei]);}};
+  for(let i=0;i<E.length;i++)ix(i);
+  const near=(x,y,r,skip)=>{let best=null;const x0=Math.floor((x-r)/EC)-1,x1=Math.floor((x+r)/EC)+1,y0=Math.floor((y-r)/EC)-1,y1=Math.floor((y+r)/EC)+1,seen=new Set();
+    for(let cx=x0;cx<=x1;cx++)for(let cy=y0;cy<=y1;cy++){const s=idx.get(cx*2e6+cy);if(!s)continue;for(const ei of s){if(seen.has(ei))continue;seen.add(ei);const e=E[ei];if(e.dead||(skip&&skip(e)))continue;
+      const A=N[e.u],B=N[e.v],vx=B.x-A.x,vy=B.y-A.y,L2=vx*vx+vy*vy,t=L2?Math.max(0,Math.min(1,((x-A.x)*vx+(y-A.y)*vy)/L2)):0,qx=A.x+vx*t,qy=A.y+vy*t,d=Math.hypot(qx-x,qy-y);
+      if(d<=r&&(!best||d<best.d))best={ei,t,d,qx,qy};}}return best;};
+  /* a loose end within 8 m of another line joins it there: a side track meeting the middle of a main one */
+  const n0=N.length;
+  for(let id=0;id<n0;id++){if(N[id].deg!==1)continue;const n=N[id],h=near(n.x,n.y,8,e=>e.u===id||e.v===id);if(!h)continue;const e=E[h.ei];let m;
+    if(h.t<=.001)m=e.u;else if(h.t>=.999)m=e.v;
+    else{m=N.length;const A=N[e.u],B=N[e.v];N.push({x:h.qx,y:h.qy,lat:A.lat+(B.lat-A.lat)*h.t,lng:A.lng+(B.lng-A.lng)*h.t,deg:2});e.dead=true;
+      E.push({u:e.u,v:m,nm:e.nm,w:0,dead:false});ix(E.length-1);E.push({u:m,v:e.v,nm:e.nm,w:0,dead:false});ix(E.length-1);}
+    if(m!==id){E.push({u:id,v:m,nm:e.nm,w:0,dead:false});ix(E.length-1);N[id].deg++;N[m].deg++;}}
+  const adj=N.map(()=>[]);E.forEach((e,i)=>{if(e.dead)return;const a=N[e.u],b=N[e.v];e.w=Math.hypot(b.x-a.x,b.y-a.y)/nzKLine(a.x,b.x,(a.lat+b.lat)/2);adj[e.u].push(i);adj[e.v].push(i);});
+  return{N,E,adj,near,box:bx,sig:trkSig(),at:Date.now()};}
+function trkLoc(G,ll,r){if(!G||!ll)return null;const q=nztm(+ll.lat,+ll.lng),h=G.near(q[0],q[1],r);if(!h)return null;const e=G.E[h.ei],A=G.N[e.u],B=G.N[e.v];
+  return{ei:h.ei,t:h.t,d:h.d,lat:A.lat+(B.lat-A.lat)*h.t,lng:A.lng+(B.lng-A.lng)*h.t};}
+/* shortest distances along the lines from a point on them (Dijkstra) */
+function trkTree(G,loc){const n=G.N.length,D=new Float64Array(n).fill(Infinity),P=new Int32Array(n).fill(-1),e=G.E[loc.ei],H=[];
+  const push=(d,v)=>{H.push([d,v]);let i=H.length-1;while(i>0){const p=(i-1)>>1;if(H[p][0]<=H[i][0])break;const t=H[p];H[p]=H[i];H[i]=t;i=p;}};
+  const pop=()=>{const top=H[0],last=H.pop();if(H.length){H[0]=last;let i=0;for(;;){const l=2*i+1,r=l+1;let m=i;if(l<H.length&&H[l][0]<H[m][0])m=l;if(r<H.length&&H[r][0]<H[m][0])m=r;if(m===i)break;const t=H[m];H[m]=H[i];H[i]=t;i=m;}}return top;};
+  D[e.u]=loc.t*e.w;P[e.u]=-2;D[e.v]=(1-loc.t)*e.w;P[e.v]=-2;push(D[e.u],e.u);push(D[e.v],e.v);
+  while(H.length){const [d,u]=pop();if(d>D[u])continue;for(const ei of G.adj[u]){const ed=G.E[ei],v=ed.u===u?ed.v:ed.u,nd=d+ed.w;if(nd<D[v]){D[v]=nd;P[v]=u;push(nd,v);}}}
+  return{D,P,loc};}
+function trkAlong(G,T,loc){const e=G.E[loc.ei],du=T.D[e.u]+loc.t*e.w,dv=T.D[e.v]+(1-loc.t)*e.w;let d=Math.min(du,dv),via=du<=dv?e.u:e.v;
+  if(loc.ei===T.loc.ei){const dd=Math.abs(loc.t-T.loc.t)*e.w;if(dd<=d){d=dd;via=-1;}}return{d,via};}
+function trkPath(G,T,loc,r){const A=[T.loc.lat,T.loc.lng],B=[loc.lat,loc.lng];if(r.via===-1)return[A,B];const out=[B];let u=r.via,g=0;
+  while(u>=0&&g++<2e6){out.push([G.N[u].lat,G.N[u].lng]);const p=T.P[u];if(p===-2)break;u=p;}out.push(A);return out.reverse();}
+/* the graph covers the points and the view (when zoomed in), with a margin of about 7 km */
+function trkBox(pts){let s=90,w=180,n=-90,e=-180;const add=p=>{if(!p)return;s=Math.min(s,+p.lat);n=Math.max(n,+p.lat);w=Math.min(w,+p.lng);e=Math.max(e,+p.lng);};pts.forEach(add);
+  if(map){const b=map.getBounds();if(b.getNorth()-b.getSouth()<.5&&b.getEast()-b.getWest()<.5){add({lat:b.getSouth(),lng:b.getWest()});add({lat:b.getNorth(),lng:b.getEast()});}}
+  if(s>n)return[0,0,0,0];const pl=Math.max(.06,(n-s)*.5),pg=Math.max(.08,(e-w)*.5);return[s-pl,w-pg,n+pl,e+pg];}
+const trkIn=(b,p)=>p.lat>=b[0]&&p.lat<=b[2]&&p.lng>=b[1]&&p.lng<=b[3];
+function trkEnsure(pts,now){const G=TRK.G,need=pts.filter(Boolean);
+  if(G&&!need.some(p=>!trkIn(G.box,p))&&(G.sig===trkSig()||(!now&&Date.now()-G.at<1500)))return G;
+  TRK.G=trkBuild(trkBox([S.trk.a,S.trk.b,...need]));trkRefresh();return TRK.G;}
+function trkRefresh(){const G=TRK.G,A=S.trk.a,B=S.trk.b;TRK.tree=null;TRK.path=null;TRK.d=null;if(!G||!A)return;
+  const la=trkLoc(G,A,25);if(!la)return;TRK.tree=trkTree(G,la);if(!TRK.nmA)TRK.nmA=G.E[la.ei].nm;if(!B)return;
+  const lb=trkLoc(G,B,25);if(!lb)return;const r=trkAlong(G,TRK.tree,lb);if(!isFinite(r.d))return;TRK.d=r.d;TRK.path=trkPath(G,TRK.tree,lb,r);}
+/* how near the crosshair has to be to a line: about 32 screen pixels */
+function trkR(){if(!map)return 30;const z=map.getZoom(),lat=map.getCenter().lat;return Math.max(12,Math.min(80,32*156543.034*Math.cos(lat*RAD)/2**z));}
+function trkSoon(t){clearTimeout(TRK.rbT);TRK.rbT=setTimeout(()=>{if(!trkOn())return;TRK.G=trkBuild(trkBox([S.trk.a,S.trk.b,t]));trkRefresh();renderMeas();},120);}
+/* the readout above the crosshair while you move along the track, with the route drawn */
+function trkLeg(t,s){if(!trkOn())return '';if(!S.trk.a)return s?'':'Not on a track yet';const G=TRK.G;
+  if(!G||!trkIn(G.box,t)||(G.sig!==trkSig()&&Date.now()-G.at>1500))trkSoon(t);
+  if(!G||!TRK.tree)return 'Finding the track…';const loc=trkLoc(G,t,s?4:trkR()*.6);if(!loc)return 'Not on a track';
+  const r=trkAlong(G,TRK.tree,loc);if(!isFinite(r.d))return 'Not joined to the start by a track';
+  const path=trkPath(G,TRK.tree,loc,r);if(path.length>1&&XH.lay){L.polyline(path,{color:'#fff',weight:8,opacity:.6,interactive:false}).addTo(XH.lay);L.polyline(path,{color:'#ff5a1f',weight:4,opacity:.9,interactive:false}).addTo(XH.lay);}
+  return `${fmtDist(r.d)} along from the start`;}
+function trkTap(at,rad){const G=trkEnsure([at],true),loc=trkLoc(G,at,rad||trkR());
+  if(!loc){toast(S.prefs.layers.tracks||S.tracks.length||(gps.track&&gps.track.length)?"That isn't on a track. Line the crosshair up with a track: DOC, saved, imported or the one you're recording.":'Turn on DOC tracks, or show a saved track, to measure along it.',null,null,null,4500);return false;}
+  const p={lat:+loc.lat.toFixed(6),lng:+loc.lng.toFixed(6)};
+  if(!S.trk.a){S.trk.a=p;S.trk.b=null;TRK.nmA=G.E[loc.ei].nm;TRK.tree=trkTree(G,loc);TRK.path=null;TRK.d=null;renderMeas();return true;}
+  if(!TRK.tree)trkRefresh();if(!TRK.tree){toast('Tap Clear, then pick the start again.');return false;}
+  const r=trkAlong(G,TRK.tree,loc);if(!isFinite(r.d)){toast("That isn't joined to the start by a track I can see. Zoom out a little so the whole track loads, or measure with Line.",null,null,null,5000);return false;}
+  S.trk.b=p;TRK.d=r.d;TRK.path=trkPath(G,TRK.tree,loc,r);TRK.eFor=null;renderMeas();return true;}
+function trkMe(me){const G=trkEnsure([me],true),loc=trkLoc(G,me,60);if(!loc){toast("You're more than 60 m from a track on the map.");return;}const wasA=!!S.trk.a;
+  if(trkTap({lat:loc.lat,lng:loc.lng},5))toast(`${wasA?'End':'Start'} set at the nearest point on the track to you${loc.d>=5?`, ${Math.round(loc.d)} m away`:''}.`);}
+function trkUndo(){if(S.trk.b){S.trk.b=null;TRK.path=null;TRK.d=null;TRK.eFor=null;TRK.eseq++;}else trkReset();renderMeas();}
+function trkCard(){const A=S.trk.a,B=S.trk.b;
+  if(TRK.path&&TRK.path.length>1){L.polyline(TRK.path,{color:'#1b1b1b',weight:9,opacity:.35,interactive:false}).addTo(measLayer);L.polyline(TRK.path,{color:'#ffd43b',weight:5,interactive:false}).addTo(measLayer);}
+  for(const [q,lab] of [[A,'A'],[B,'B']])if(q)L.marker([q.lat,q.lng],{icon:L.divIcon({className:'trkend',html:`<b>${lab}</b>`,iconSize:[24,24],iconAnchor:[12,12]}),interactive:false,keyboard:false,zIndexOffset:950}).addTo(measLayer);
+  $('#mTot').textContent=B&&TRK.d!=null?`${fmtDist(TRK.d)} along the track`:'Along a track';
+  $('#mLeg').textContent=!A?'Put the crosshair on a track and tap Start here. DOC tracks, saved and imported tracks and the route you’re recording all work.':!B?'Now move along the track to where you want to measure to, and tap End here.':'A to B following the track. Move the crosshair and tap to move B, or Undo.';
+  const x=$('#mX');if(A&&B&&TRK.d!=null){x.hidden=false;x.textContent=`${fmtDist(gdist(A,B))} in a straight line`;}else{x.hidden=true;x.textContent='';}
+  trkElev();$('#mType').hidden=true;$('#mDel').hidden=true;$('#mUndo').disabled=$('#mClear').disabled=!A;$('#mSave').disabled=!TRK.path;$('#mSave').textContent='Save route';$('#mProf').hidden=false;$('#mProf').disabled=!TRK.path;}
+async function trkElev(){const el=$('#mClimb'),P=TRK.path;if(!el)return;if(!P||P.length<2){TRK.eFor=null;TRK.eseq++;el.textContent='';return;}if(TRK.eFor===P)return;TRK.eFor=P;const seq=++TRK.eseq;
+  if(!S.prefs.linzKey){el.textContent='Add your LINZ key in Settings to see the climb.';return;}el.textContent='Working out the climb…';const pts=[];
+  for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],n=Math.max(1,Math.min(80,Math.round(gdist(a,b)/30)));for(let k=i===1?0:1;k<=n;k++)pts.push({lat:a[0]+(b[0]-a[0])*k/n,lng:a[1]+(b[1]-a[1])*k/n});}
+  const st=Math.ceil(pts.length/400),sm=pts.filter((_,i)=>i%st===0||i===pts.length-1);let up=0,down=0,prev=null,lo=1e9,hi=-1e9;
+  for(const q of sm){const h=await elevAt(q);if(seq!==TRK.eseq)return;if(h==null)continue;if(prev!=null){const d=h-prev;if(d>0)up+=d;else down-=d;}prev=h;lo=Math.min(lo,h);hi=Math.max(hi,h);}
+  el.textContent=prev==null?'No elevation data for this route yet.':`Climb about ${Math.round(up)} m, descent ${Math.round(down)} m · ${nf(Math.round(lo))}–${nf(Math.round(hi))} m high`;}
+function trkSave(){const P=TRK.path;if(!P||P.length<2)return;const def=`Along the track ${new Date().toLocaleDateString('en-NZ',{day:'numeric',month:'short'})}`;
+  sheet('Save this route',`<form id="tsf" class="form" novalidate><label>Name<input id="tsName" value="${esc(def)}" autocomplete="off"></label><p class="hint">${fmtDist(TRK.d)} along the track. Saved under Saved › Tracks, where you can show it on the map or export it as GPX.</p><div class="foot"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn primary" type="submit">Save route</button></div></form>`);
+  $('#tsf').onsubmit=ev=>{ev.preventDefault();const t={id:newId(),name:$('#tsName').value.trim()||def,created:Date.now(),pts:P.map(q=>[+(+q[0]).toFixed(6),+(+q[1]).toFixed(6)]),dist:Math.round(TRK.d),show:true,src:'plan'};
+    S.tracks.push(t);S.prefs.layers.saved=true;save();closeSheet();applyLayers();renderMapData();toast('Route saved under Saved, Tracks');};}
+
+function bind23(){
+  addEventListener('deviceorientation',e=>{if(typeof e.webkitCompassAccuracy==='number')gps.compassAcc=e.webkitCompassAccuracy;},true);
+  const c=$('#rgCard');if(!c)return;c.addEventListener('pointerdown',()=>{rgPD=Date.now();},true);
+  for(const id of ['rgD','rgB'])$('#'+id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur();}});
+  $('#rgD').addEventListener('input',e=>{if(!S.rg)return;S.rg.d=e.target.value;rgSoon();});
+  $('#rgB').addEventListener('input',e=>{if(!S.rg)return;S.rg.b=e.target.value;S.rg.bSrc='typed';S.rg.acc=null;rgSoon();});
+  $('#rgLos').onclick=e=>{const b=e.target.closest('button[data-v]');if(!b||!S.rg)return;S.rg.los=b.dataset.v==='los';S.prefs.rgLos=S.rg.los;save();rgCalc();};
+  $('#rgRef').onclick=e=>{const b=e.target.closest('button[data-v]');if(!b||!S.rg)return;const R=S.rg,nv=b.dataset.v;if(nv===R.ref)return;
+    /* a direction from the compass stays the same direction; a typed number keeps its number */
+    if(R.bSrc!=='typed'&&rgNum(R.b)>=0){const v=rgNum(R.b),dc=decl(rgLat());R.b=String(rgDeg(nv==='true'?v+dc:v-dc));}
+    R.ref=nv;S.prefs.rgRef=nv;save();rgCalc();};
+  $('#rgComp').onclick=()=>{const R=S.rg;if(!R)return;
+    if(!gps.compassOn){compassAsk();toast(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'?'Allow Motion & Orientation access when asked, then tap again.':'Waiting for the compass…');return;}
+    if(!rgLive()){toast("The compass isn't giving a direction yet. Hold the phone flat and try again.");return;}
+    if(!R.o)rgOriginNow(R);const v=R.ref==='true'?gps.compass:gps.compass-decl(rgLat());R.b=String(rgDeg(v));R.bSrc='compass';R.acc=gps.compassAcc>0?gps.compassAcc:null;if(rgNum(R.d)>=1){clearTimeout(rgCT);R.edit=false;const ae=document.activeElement;if(ae&&(ae.id==='rgD'||ae.id==='rgB'))ae.blur();}rgCalc();
+    if(!(rgNum(R.d)>=1))toast('Direction set. Now type the rangefinder distance.');};
+  c.addEventListener('click',e=>{const a=e.target.closest('[data-rg]');if(!a)return;const k=a.dataset.rg,R=S.rg;if(!R)return;
+    if(k==='gps'){gpsStart('range');compassAsk();renderRgCard();}
+    else if(k==='set'){S.placing={kind:'rgfrom',id:''};renderMapUI();}
+    else if(k==='map'){if(!R.o&&!rgFixNow()){toast('First turn on GPS, or put yourself on the map.');return;}S.placing={kind:'rgto',id:''};renderMapUI();}
+    else if(k==='here'){if(!rgOriginNow(R)){toast(gps.on?'Waiting for a GPS fix.':'Turn on GPS first.');return;}R.fit=false;rgCalc();}
+    else if(k==='edit'){R.edit=true;renderRgCard();rgDraw();}
+    else if(k==='info')rgInfo();});
+  /* when the keyboard closes with an answer, the card shrinks to it */
+  for(const id of ['rgD','rgB'])$('#'+id).addEventListener('blur',()=>setTimeout(()=>{const a=document.activeElement,R=S.rg;if(!R||(a&&(a.id==='rgD'||a.id==='rgB')))return;
+    const ok=rgNum(R.d)>=1&&rgNum(R.d)<=5000&&rgNum(R.b)>=0&&rgNum(R.b)<=360;if(ok&&R.edit&&Date.now()-rgPD>700){clearTimeout(rgCT);R.edit=false;rgCalc();}else renderRgCard();},300));
+  $('#rgShot').onclick=rgShot;
+  $('#rgGo').onclick=()=>{const R=S.rg;if(!R||!R.res)return;clearInterval(rgT);rgT=null;S.mapMode='view';navStart({lat:R.res.lat,lng:R.res.lng,name:'Ranged spot'});renderMapUI();};
+  $('#rgPin').onclick=()=>{const R=S.rg;if(!R||!R.res)return;openPin(null,{lat:R.res.lat,lng:R.res.lng,type:'other',name:`Ranged ${Math.round(R.lvl)} m ${dirOf(R.bt)}`});};
+  $('#rgLog').onclick=()=>{const R=S.rg;if(!R||!R.res)return;openEntry('sighting',null,{gps:{lat:R.res.lat,lng:R.res.lng,acc:null},notes:`Ranged ${R.los?`${Math.round(rgNum(R.d))} m straight, `:''}${Math.round(R.lvl)} m across the map at ${rgDeg(R.bt)}° true.`});};
+  $('#rgBal').onclick=()=>{const R=S.rg;if(R&&R.res)rcShot({lat:R.res.lat,lng:R.res.lng});};
+  $('#rgClear').onclick=()=>{const keep=S.rg;rgSeq++;S.rg=rgNew();if(keep&&keep.rec){S.rg.rec=keep.rec;S.rg.o=keep.o;S.rg.oSrc=keep.oSrc;S.rg.oAcc=keep.oAcc;S.rg.oT=keep.oT;}rgRender();if(keep&&keep.res)toast('Cleared','Undo',()=>{S.rg=keep;rgRender();});};
+  $('#rgX').onclick=()=>{rgLeave();S.mapMode='view';renderMapData();renderMapUI();};
+  $('#rgChipGo').onclick=()=>{if(!S.rg)return;S.placing=null;if(S.mapMode==='measure')drawLeave();S.meas=[];S.mapMode='range';rgEnter();renderMapData();renderMapUI();};
+  $('#rgChipX').onclick=()=>{rgSeq++;S.rg=null;rgRender();};}
+
 function start(){
   load();
   $('#aspect').innerHTML=ASPECTS.map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
-  applyPlanControls();bind();renderSpecies();renderLog();renderDiary();renderPlanner();renderStatus();layout();
+  applyPlanControls();bind();bind23();renderSpecies();renderLog();renderDiary();renderPlanner();renderStatus();layout();
   setTimeout(()=>refreshDiaryWx(),1500);setTimeout(hpGC,8000);
   mateStart();
   linkHash();

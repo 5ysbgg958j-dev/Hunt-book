@@ -6,7 +6,8 @@ A personal hunting app for New Zealand that runs in your phone's browser and can
 
 - **The map is the home screen.** It fills the screen, with a search bar at the top.
 - **The menu** (☰, top left) has the other sections: **Log**, **Diary**, **Stalk planner**, **Species** and **Calls**. It also has the map tools (Layers, Saved, Offline maps, Data downloads, Mates, Search) and **Settings**. Each section opens as a page. Anything you open from the menu (a page, or Layers, Saved, Settings and so on) closes back to the menu: a page's back button says **‹ Menu**, and your phone's Back button does the same. Tap **Map** in the menu, or pick something to see on the map (a search result or a saved pin), to go straight to the map.
-- **The tools** run down the left side of the map, in groups: **Layers** and the base map; **Pin**, **Draw** and **Scent**; **Saved**, **Offline** and **Mates**; and **Full** (full screen). Tap a tool again, or **Done**, to turn it off. On a small screen, when a card is open, Saved, Offline and Mates step aside to make room; they're in the menu too.
+- **The tools** run down the left side of the map in four groups: the map itself (**Layers**, the base map button and **Offline**), the field tools (**Scent**, **Range**, **Measure** and **Pin**), people and your things (**Mates** and **Saved**), and **Full** (full screen). Tap a tool again, or **Done** or ×, to turn it off. On a small screen with a card open, Offline and Saved step aside first (they're in the menu too), then Full; on the smallest screens the buttons get a little shorter and the base map button and Mates step aside as well.
+- **Layers** lists things in the order you're most likely to want them: the quick switches, the base map, where you can hunt (DOC hunting areas and conservation land), tracks, huts and campsites, hunting aids (wind, deer zones, sun and shade, deer feed and slips), your own layers (mates first), then terrain, streams and water, and the grid.
 - **GPS** and **Record** are at the bottom left, above any card that's open.
 
 ## What's in it
@@ -21,10 +22,11 @@ A personal hunting app for New Zealand that runs in your phone's browser and can
   - **Search** (the bar at the top): any peak, saddle, river, hut or place by name, without reception, or coordinates in any form.
   - **Go here** on any spot, pin or search result: an arrow, distance and bearing that point the way, also on the Pocket screen.
   - **What can I see from here**: shades the ground you could see from a spot, for picking glassing spots, and can allow for bush and trees.
-  - **Recovery**: **Mark shot** on the GPS card marks the shot spot, then one tap marks each spot of blood, hair or sign as you follow up.
+  - **Range** (rangefinder): where an animal is from your rangefinder's distance and a compass bearing, allowing for the slope, with **Mark shot**, **Go there**, **Pin it** and **Log it**.
+  - **Recovery**: **Mark shot** on the GPS card or the rangefinder marks the shot spot, then one tap marks each spot of blood, hair or sign as you follow up.
   - NZ Topo50 (with or without grid) and aerial maps from LINZ, switched with the round button on the map.
   - Two-finger rotation. While the map is turned, a compass shows at the top right; tap it to put north back up.
-  - Quick switches at the top of **Layers** turn hunting areas, huts and tracks, streams, wind, deer zones, sun and shade, and the grid on and off.
+  - Quick switches at the top of **Layers** turn hunting areas, huts and tracks, wind, deer zones, sun and shade, streams, and the grid on and off.
   - A blue NZTM grid like NZ Topo's, labelled and spaced to suit the zoom (100 m to 100 km), on any base map. A crosshair in the middle shows its grid coordinates and height.
   - A satellite button for GPS: tap it to turn GPS on or off. Grey is off, flashing amber is searching, green is a good fix (within 20 m), amber is fair (20 to 50 m) and red is weak or blocked. The number under it is the accuracy in metres.
   - The blue arrow on your position shows which way the phone is pointing, from its compass, turned to true north on the map. It follows the phone as you turn, whether it's flat or held up in front of you. With no compass (or if motion access is refused) it shows the way you're walking instead. If the GPS card says the compass is unsure, wave the phone in a figure of eight.
@@ -38,7 +40,7 @@ A personal hunting app for New Zealand that runs in your phone's browser and can
   - **Deer feed and slips**: what grows where and how good it is for feed, with slips and the years they came down, from the national land cover map.
   - **Fly in 3D**: replay a saved track over the terrain, and save it as a video.
   - Route recording that keeps the screen on, with a black **Pocket** screen for your pocket and dashed lines where the track has gaps.
-  - **Draw** lines and areas from known points: put each point with the crosshair, type in coordinates, or use your GPS position. Points snap onto nearby pins, huts, tracks and corners. Lines show their length, bearings, climb and a profile; areas show their size and the distance around.
+  - **Measure** lines and areas from known points: put each point with the crosshair, type in coordinates, or use your GPS position. Points snap onto nearby pins, huts, tracks and corners. Lines show their length, bearings, climb and a profile; areas show their size and the distance around. **Track** measures the distance along a track between two points.
   - A crosshair for placing anything (pins, drawing, moving a pin, where an animal stood), and a spot card for any place you tap, showing the slope, which way it faces, and the wind and sun at the time you pick.
   - **Full** (at the bottom of the tools) hides the search bar and tools so only the map shows; **Exit** brings them back.
   - Every card and window has a × in the corner to close it.
@@ -59,7 +61,7 @@ A personal hunting app for New Zealand that runs in your phone's browser and can
 
 ## Updating
 
-Upload the changed files to the repository (**Add file → Upload files**), then open the app with reception. Versions 1.4 to 2.2.0 change `index.html`, `sw.js` and `README.md`. Version 1.9 also adds `maplibre-gl.js`, `maplibre-gl.css` and `MAPLIBRE-LICENSE.txt`, which Fly in 3D needs. (Version 1.3 added `leaflet-rotate.js` and `LEAFLET-ROTATE-LICENSE.txt` and changed the icons, so upload those too if you skipped 1.3.)
+Upload the changed files to the repository (**Add file → Upload files**), then open the app with reception. Versions 1.4 to 2.3.0 change `index.html`, `sw.js` and `README.md`. Version 1.9 also adds `maplibre-gl.js`, `maplibre-gl.css` and `MAPLIBRE-LICENSE.txt`, which Fly in 3D needs. (Version 1.3 added `leaflet-rotate.js` and `LEAFLET-ROTATE-LICENSE.txt` and changed the icons, so upload those too if you skipped 1.3.)
 
 An app already on your Home Screen keeps its old name and icon. To get the new ones, first export a backup (**Settings → Export backup**). Then remove the app, add it to the Home Screen again, and import the backup. Removing the app can delete what it has saved on the phone. The LINZ key isn't in the backup, so paste it in again.
 
@@ -73,20 +75,27 @@ An app already on your Home Screen keeps its old name and icon. To get the new o
 
 ## Adding points with the crosshair
 
-- In **Pin**, **Draw** and **Scent**, and whenever you move something (a pin, a hunt's spot, where an animal stood), a crosshair marks the spot in the middle of the part of the map you can see.
+- In **Pin**, **Measure** and **Scent**, and whenever you put something on the map (a pin, a hunt's spot, where an animal stood, yourself or the animal in **Range**), a crosshair marks the spot in the middle of the part of the map you can see.
 - Tap the map and that spot slides under the crosshair; drag to fine-tune it. Then tap the green button (**Add a pin here**, **Add point**, **Move the pin here** and so on). The readout above the crosshair gives its NZTM coordinates and height, and when drawing, the distance and direction from the last point.
 - Near one of your pins, a DOC hut or campsite, a track (yours, DOC's or a download), the start or end of a track, or a corner or edge of one of your areas, the crosshair turns orange and the point snaps exactly onto it. The readout says what it snaps to. The magnet button next to the green button turns snapping off and on.
 - Prefer tapping to place points straight away? Turn on **Settings → Map → Tapping the map adds points straight away**. Snapping still works.
 
-## Drawing lines and areas
+## Measuring: lines, areas and along a track
 
-- Tap **Draw** on the map, then **Line** or **Area**.
+- Tap **Measure** on the map (it used to be called Draw), then **Line**, **Area** or **Track**.
 - Add points in order with the crosshair, with **My position** (your GPS fix), or with **Type points**: one point a line, as NZTM easting and northing, a grid reference, or latitude and longitude, typed or pasted as a list. Each line is checked as you type, and anything it can't read or that's outside New Zealand is left out and says why. A grid reference is taken as the one nearest the point before it, and it marks a square, so Hunt Mate uses the middle of it.
 - Tap a point to pick it: move the map to where it should go and tap **Move point here**, or **Delete point**.
 - Lines show their length, the last leg's distance and bearing (true and magnetic) and the climb. **Save line** keeps it under **Saved → Tracks**.
 - Areas show their size (m², hectares or km²) and the distance around, and warn you if two sides cross. Snap to point 1 to close the area, or tap **Save area**. Saved areas are under **Saved → Areas** and on the map as **Your areas** (Layers → My layers), with their name when labels are on.
 - Tap the edge of an area for its sheet: rename it, add notes, give it its own colour, line and fill, **Edit shape**, **Share**, **Export KML** (opens in Google Earth and most map apps) or **Delete**. Tapping a spot inside an area shows its name on the spot card.
 - Lengths and areas are worked out on the GRS80 ellipsoid through NZTM, allowing for NZTM's scale factor (lengths on the grid differ from those on the ground by up to about 0.3%, depending on how far east or west you are). Checked against PROJ around New Zealand, lengths from 50 m to 50 km came within 2 mm per km and areas within 0.001%. Typed and snapped points are exact; a point you line up by eye is as good as your aim, about half a metre at the closest zoom. Other distances in the app, such as GPS tracks and Go here, use a simpler round-earth sum that can be up to about 0.3% out.
+
+### Along a track
+
+- Pick **Track**, put the crosshair on a track and tap **Start here**, then move along the track and tap **End here**. While you move, the readout above the crosshair shows the distance along the track from the start, and the route is drawn. Tap again to move the end.
+- It works on DOC tracks (Track turns them on for you), lines from your data downloads and imports, your saved tracks and the route you're recording. Where tracks meet, it follows the route from one onto the next, by the shortest way along them. The crosshair snaps only to tracks while you do this.
+- The card shows the distance along the track, the straight-line distance between the two points and the climb. **My position** starts (or ends) at the nearest point on a track to you, within 60 m. **Profile** shows the heights and the walking time, and **Save route** keeps it under **Saved → Tracks**.
+- DOC's track lines come slightly simplified (to within a few metres), so a winding track can measure a little shorter than you'd walk it. Tracks are joined where their ends meet, or where one ends within about 8 m of another; with a bigger gap on the map, they're treated as separate.
 
 ## Photos in the diary
 
@@ -151,10 +160,22 @@ An app already on your Home Screen keeps its old name and icon. To get the new o
 ## Recovery
 
 - After a shot, tap **Mark shot** on the GPS card. Your GPS position becomes the shot spot.
-- **Where it stood**: put the crosshair where the animal was and tap **Animal was here**, or point the phone at it and pick the distance.
+- **Where it stood**: put the crosshair where the animal was and tap **Animal was here**, or point the phone at it and type the distance, or open the rangefinder from the shot spot (see below).
 - As you follow up, tap **Blood**, **Hair**, **Sign** or **Lost trail** to mark where you're standing. The marks are joined into a line from the shot spot. With GPS off they go at the map centre.
 - **Back to shot** and **To last blood** use Go here to take you back. **Found** finishes, and can open a kill entry with the place and time filled in.
 - Recoveries are kept under **Saved → Recoveries**, and show on the map as **Recovery trails** (Layers → My layers).
+
+## Rangefinder
+
+- Tap **Range** on the map. With GPS on, it measures from where you are; GPS turns on if it's off.
+- Type the **Distance** your rangefinder shows. **Straight** is the plain reading along your line of sight, which is what most rangefinders show. **Horizontal** is for an angle-corrected horizontal distance (HD), if yours shows one. Some rangefinders' angle mode gives a ballistic "shoot as" range instead, which isn't the same thing; if you're not sure, use the plain reading with Straight.
+- For the **Bearing**, hold the phone flat with its top pointing at the animal and tap **Use compass**; the line on the map swings with the phone as you aim. Or type a bearing from a hand compass, or a rangefinder with a compass, and pick **Magnetic** or **True**. A magnetic bearing gets New Zealand's magnetic declination added, using the same rough approximation from your latitude as the rest of the app.
+- The animal's spot goes on the map with a red line from you, and the card shows its distance across the map, direction, true and magnetic bearings and grid reference. With Straight, the distance across the map is worked out from the LINZ elevation model, which also gives how far above or below you it is and the angle. That needs your LINZ key and the heights: with reception, or in an offline area saved with Terrain. Without them, the reading goes on the map as it is, and the card says so.
+- A bearing from the phone's compass gets a shaded wedge showing where the animal would be if the compass is out by up to 5° (or by the iPhone's own accuracy figure, when it gives one). Each degree out moves the spot sideways by about 1.7% of the distance: 5 m at 300 m. Metal and magnets close to the phone, such as your rifle or a magnetic case or mount, pull its compass off. Treat the spot as the middle of where to look.
+- Once the numbers are in, the card shrinks so you can see the map; tap **Change** to edit them. **Tap it on the map instead** puts the crosshair on the animal and gives the distance and bearing to it.
+- **Mark shot** starts a recovery from where you stood, with where the animal was (or sets it on the recovery under way). **Go there** points you to it. **Pin it** and **Log it** keep it. **Shot range** opens the shot calculator below for your rifle.
+- The start stays where you stood when you walk on. **From here now** moves it to where you are, and **Put me on the map** lets you place yourself with the crosshair when GPS is poor. From a recovery's **Where it stood**, **Open the rangefinder** starts from the shot spot.
+- Close the card and the line stays on the map with a chip at the top: tap the chip to bring the card back, or × to clear it.
 
 ## Range card
 
