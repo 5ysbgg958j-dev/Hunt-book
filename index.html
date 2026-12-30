@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hunt Mate</title>
+<title>DeerFever</title>
 <meta name="description" content="Personal hunting app for New Zealand: hunting diary and log, NZ Topo maps with GPS, DOC layers, route recording and mates on the map, stalk planner and NZ deer guide.">
 <meta name="theme-color" content="#1b3828">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Hunt Mate">
+<meta name="apple-mobile-web-app-title" content="DeerFever">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -160,7 +160,7 @@ body.flying{overflow:hidden}
 </style>
 <header class="top" id="top">
   <button type="button" class="pgback" id="pgBack" aria-label="Back to the map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Map</span></button>
-  <h1 id="pgTitle">Hunt Mate</h1>
+  <h1 id="pgTitle">DeerFever</h1>
   <div class="tright"><button type="button" class="iconbtn" id="pgMenu" aria-label="Menu" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 </header>
 
@@ -246,7 +246,7 @@ body.flying{overflow:hidden}
 <div id="dList"></div>
 <div class="acts"><button class="btn ghost" type="button" id="dIns">Insights</button><button class="btn ghost" type="button" id="dImport">Import from Notes</button><button class="btn ghost" type="button" id="dCopyAll">Copy diary as text</button></div>
 <div class="card" id="dPerm"></div>
-<p class="src">Weather comes from Open-Meteo's forecast and model data (CC BY 4.0) for the spot you set, not from a weather station. Moon, sun and thermal times are calculated on your phone. Conditions fill in whenever you open Hunt Mate with reception, so open it before you leave.</p>
+<p class="src">Weather comes from Open-Meteo's forecast and model data (CC BY 4.0) for the spot you set, not from a weather station. Moon, sun and thermal times are calculated on your phone. Conditions fill in whenever you open DeerFever with reception, so open it before you leave.</p>
 </section>
 
 <section class="tab maptab" data-tab="map" id="tab-map" hidden>
@@ -625,7 +625,7 @@ body.fullmap .fsbtn{background:var(--bush);color:var(--on)}
 @media (max-height:720px){.qbtn{width:36px;height:36px;border-radius:11px}.qbtn svg{width:20px;height:20px}.qtog{gap:5px}}
 </style>
 <div id="menu" class="menu" hidden><div class="mscrim" data-mclose></div><nav class="mpanel" aria-label="Menu">
-  <div class="mphead"><span class="mplogo"><svg class="logo2" viewBox="70 50 372 400" aria-hidden="true"><g fill="none" stroke="#fff" stroke-linecap="round"><path d="M223.2 217.4C189.7 174.5 132.8 151.1 145.2 80.9" stroke-width="23"/><path d="M205.7 198L155.8 193.4" stroke-width="19"/><path d="M173.3 166.4L182.6 104" stroke-width="20"/><path d="M146.1 121.1L172.6 72.8" stroke-width="19"/><path d="M288.8 217.4C322.3 174.5 379.2 151.1 366.8 80.9" stroke-width="23"/><path d="M306.3 198L356.2 193.4" stroke-width="19"/><path d="M338.7 166.4L329.4 104" stroke-width="20"/><path d="M365.9 121.1L339.4 72.8" stroke-width="19"/></g><path d="M256 440L186.9 308.2A78 78 0 1 1 325.1 308.2Z" fill="#ff5a1f"/><circle cx="256" cy="272" r="31.2" fill="#1b3828"/></svg></span><b>Hunt Mate</b><button type="button" class="cx" data-mclose aria-label="Close the menu">×</button></div>
+  <div class="mphead"><span class="mplogo"><svg class="logo2" viewBox="70 50 372 400" aria-hidden="true"><g fill="none" stroke="#fff" stroke-linecap="round"><path d="M223.2 217.4C189.7 174.5 132.8 151.1 145.2 80.9" stroke-width="23"/><path d="M205.7 198L155.8 193.4" stroke-width="19"/><path d="M173.3 166.4L182.6 104" stroke-width="20"/><path d="M146.1 121.1L172.6 72.8" stroke-width="19"/><path d="M288.8 217.4C322.3 174.5 379.2 151.1 366.8 80.9" stroke-width="23"/><path d="M306.3 198L356.2 193.4" stroke-width="19"/><path d="M338.7 166.4L329.4 104" stroke-width="20"/><path d="M365.9 121.1L339.4 72.8" stroke-width="19"/></g><path d="M256 440L186.9 308.2A78 78 0 1 1 325.1 308.2Z" fill="#ff5a1f"/><circle cx="256" cy="272" r="31.2" fill="#1b3828"/></svg></span><b>DeerFever</b><button type="button" class="cx" data-mclose aria-label="Close the menu">×</button></div>
   <div class="mgridm"><button type="button" data-go="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.4-6-10a6 6 0 0 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg><span>Map</span></button><button type="button" data-go="log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6z"/><path d="M6 3v18M10 8h6M10 12h6M10 16h4"/></svg><span>Log</span></button><button type="button" data-go="diary"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h3M8 17h6"/></svg><span>Diary</span></button><button type="button" data-go="stalk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Stalk planner</span></button><button type="button" data-go="species"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-7M12 14c-3 0-5-2-5-5V4M7 8L4 6M12 14c3 0 5-2 5-5V4M17 8l3-2M9.3 11.6L6.5 13M14.7 11.6l2.8 1.4"/></svg><span>Species</span></button><button type="button" data-go="calls"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Calls</span></button></div>
   <p class="mplab">Map tools</p>
   <div class="mgridm"><button type="button" data-mact="layers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><span>Layers</span></button><button type="button" data-mact="saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Saved</span></button><button type="button" data-mact="offline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Offline maps</span></button><button type="button" data-mact="downloads"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg><span>Data downloads</span></button><button type="button" data-mact="mates"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.8 14.1c2.3.2 4.1 1.7 4.7 4.5"/></svg><span>Mates</span></button><button type="button" data-mact="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>Search</span></button></div>
@@ -766,7 +766,7 @@ body.fullmap .mside{top:6px}
 <script>
 {
 'use strict';
-const APP_VERSION='2.3.0';
+const APP_VERSION='2.3.1';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -966,7 +966,7 @@ function layout(){const onPage=S.tab&&S.tab!=='map',t=onPage?$('#top').getBoundi
 function go(t){const prevTab=S.tab,fromMenu=!!S.navFromMenu;S.navFromMenu=false;closeMenu();
   if(!['log','diary','map','stalk','species','calls'].includes(t))t='map';if(t!=='map'&&S.full)setFull(false);
   if(t!=='calls'&&typeof callStop==='function'){callStop();if(callRec&&callRec.mr.state!=='inactive')callRec.mr.stop();}
-  S.tab=t;$$('.tab').forEach(s=>s.hidden=s.dataset.tab!==t);{const pt=$('#pgTitle');if(pt)pt.textContent=PAGES[t]||'Hunt Mate';}let backToMenu=false;if(t!=='map')S.menuReturn=fromMenu||(!!S.menuReturn&&prevTab!=='map');else{backToMenu=!!(prevTab&&prevTab!=='map'&&S.menuReturn&&!fromMenu);S.menuReturn=false;}{const bb=$('#pgBack');if(bb){bb.querySelector('span').textContent=S.menuReturn?'Menu':'Map';bb.setAttribute('aria-label',S.menuReturn?'Back to the menu':'Back to the map');}}if(backToMenu)setTimeout(openMenu,60);
+  S.tab=t;$$('.tab').forEach(s=>s.hidden=s.dataset.tab!==t);{const pt=$('#pgTitle');if(pt)pt.textContent=PAGES[t]||'DeerFever';}let backToMenu=false;if(t!=='map')S.menuReturn=fromMenu||(!!S.menuReturn&&prevTab!=='map');else{backToMenu=!!(prevTab&&prevTab!=='map'&&S.menuReturn&&!fromMenu);S.menuReturn=false;}{const bb=$('#pgBack');if(bb){bb.querySelector('span').textContent=S.menuReturn?'Menu':'Map';bb.setAttribute('aria-label',S.menuReturn?'Back to the menu':'Back to the map');}}if(backToMenu)setTimeout(openMenu,60);
   $$('.tabs button').forEach(b=>b.dataset.go===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   document.body.classList.toggle('onmap',t==='map');$('#status').hidden=t==='map'||!$('#status').innerHTML;
   if(t==='map'){window.scrollTo(0,0);layout();initMap();if(map)setTimeout(()=>map.invalidateSize(),60);renderMapUI();renderZoneCard();renderHuntLegend();renderMatesBtn();}
@@ -987,7 +987,7 @@ function renderStatus(){
   const el=$('#status');let h='';
   if(!navigator.onLine)h='<span>You\'re offline. Your log and any saved maps still work.</span>';
   else if(tiOverdue().length){const x=tiOverdue()[0];h=`<span>You're past your back-out time from ${esc(x.intent.where||x.place||'your hunt')}. Let ${esc(x.intent.cName||'your contact')} know you're safe.</span><button type="button" class="btn small" data-tisafe="${esc(x.id)}">I'm out safe</button>`;}
-  else if(isIOS&&!standalone&&!S.prefs.installHidden)h='<span>Add Hunt Mate to your Home Screen: in Safari tap Share, then Add to Home Screen.</span><button type="button" class="btn small ghost" id="hideInstall">Got it</button>';
+  else if(isIOS&&!standalone&&!S.prefs.installHidden)h='<span>Add DeerFever to your Home Screen: in Safari tap Share, then Add to Home Screen.</span><button type="button" class="btn small ghost" id="hideInstall">Got it</button>';
   el.innerHTML=h;el.hidden=!h||S.tab==='map';$('#offChip').hidden=navigator.onLine;
 }
 
@@ -1141,7 +1141,7 @@ let map=null,baseLayer=null,hillLayer=null,pinLayer=null,entryLayer=null,savedLa
 const linzUrl=set=>`${LINZ}${set}/WebMercatorQuad/{z}/{x}/{y}.webp?api=${encodeURIComponent(S.prefs.linzKey||'')}`;
 function initMap(){
   if(map)return;
-  if(!window.L){$('#map').innerHTML='<div class="mcard keycard mfloat"><h3>The map didn\'t load</h3><p>Open Hunt Mate once with a connection so it can save the map code for offline use.</p></div>';return;}
+  if(!window.L){$('#map').innerHTML='<div class="mcard keycard mfloat"><h3>The map didn\'t load</h3><p>Open DeerFever once with a connection so it can save the map code for offline use.</p></div>';return;}
   const v=S.prefs.view||{lat:-41.2,lng:174.2,z:6},rot=!!L.Map.prototype.setBearing;
   map=L.map('map',{zoomControl:false,minZoom:5,maxZoom:18,tap:true,...(rot?{rotate:true,bearing:v.b||0,touchRotate:!S.prefs.noRotate,rotateControl:false,shiftKeyRotate:true,pitchDrag:false,touchPitch:false,compassBearing:false,rotateThreshold:12}:{})}).setView([v.lat,v.lng],v.z);
   map.attributionControl.setPrefix(false);
@@ -1353,7 +1353,7 @@ function fixToMap(f){if(!map)return;const ll=[f.lat,f.lng];
     if(!accCircle)accCircle=L.circle(ll,{radius:f.acc,color:'#2b7bb9',weight:1,fillColor:'#2b7bb9',fillOpacity:.12,interactive:false}).addTo(map);else{accCircle.setLatLng(ll);accCircle.setRadius(f.acc);}
     if(gps.follow)map.setView(ll,Math.max(map.getZoom(),14),{animate:true});meArrow();}
 function onFixErr(e){
-  if(e.code===1){gps.blocked=true;gps.err="Location is blocked for Hunt Mate. Allow it in your phone's settings (on iPhone: Settings > Privacy & Security > Location Services > Safari Websites), then tap GPS again.";gpsStop();toast('GPS permission was refused.');}
+  if(e.code===1){gps.blocked=true;gps.err="Location is blocked for DeerFever. Allow it in your phone's settings (on iPhone: Settings > Privacy & Security > Location Services > Safari Websites), then tap GPS again.";gpsStop();toast('GPS permission was refused.');}
   else if(e.code===2)gps.err="Can't get a GPS fix yet. Try somewhere with a clearer view of the sky.";
   else gps.err='Still looking for a GPS fix…';
   renderGps();fixWaiters.splice(0).forEach(fn=>fn(null));
@@ -1376,7 +1376,7 @@ function renderGps(){
   const card=$('#gpsCard');card.hidden=(!gps.on&&!gps.err)||(!!gps.cardHidden&&!gps.err)||(!gps.err&&!!rvCur()&&!rvMin&&!S.placing)||(!gps.err&&xhOn())||(!gps.err&&S.mapMode==='range');renderMatesBtn();
   meArrow();if(card.hidden)return;
   const f=gps.fix,d=direction();
-  $('#gDir').textContent=!gps.on?'GPS is off':!f?(gps.err||'Waiting for GPS…'):d?`${d.src} ${dirOf(d.deg)} · ${Math.round(d.deg)}°${d.src==='Facing'&&HD.acc!=null&&(HD.acc<0||HD.acc>25)?' (compass unsure: wave the phone in a figure of eight)':''}`:gps.compassNo?'Compass access was refused. Close Hunt Mate, reopen it, tap GPS and allow motion and orientation.':'Start walking to see your direction';
+  $('#gDir').textContent=!gps.on?'GPS is off':!f?(gps.err||'Waiting for GPS…'):d?`${d.src} ${dirOf(d.deg)} · ${Math.round(d.deg)}°${d.src==='Facing'&&HD.acc!=null&&(HD.acc<0||HD.acc>25)?' (compass unsure: wave the phone in a figure of eight)':''}`:gps.compassNo?'Compass access was refused. Close DeerFever, reopen it, tap GPS and allow motion and orientation.':'Start walking to see your direction';
   $('#gSpd').textContent=[f&&f.speed!=null&&f.speed>=0?`${(f.speed*3.6).toFixed(1)} km/h`:'',rec.on&&gps.dist?`${fmtDist(gps.dist)} recorded`:''].filter(Boolean).join(' · ');
   if(f){const [E,N]=nztm(f.lat,f.lng),q=gpsQual();$('#gCo').textContent=`${q.k==='good'?'Good fix':q.k==='fair'?'Fair fix':q.k==='poor'?'Weak fix':'Signal lost'} · E ${Math.round(E)} N ${Math.round(N)} · grid ref ${gridRef(E,N)} · ±${Math.round(f.acc)} m${f.alt!=null?` · ${Math.round(f.alt)} m high`:''}`;}else $('#gCo').textContent=gps.err&&!gps.on?gps.err:'';
   $('#gWind').textContent=windRel(d);
@@ -1405,7 +1405,7 @@ function openSaved(tab){
   const show=v=>{if(v==='recs'&&!S.recs.length)v='places';segSet('#svSeg',v);$('#svPlaces').hidden=v!=='places';$('#svTracks').hidden=v!=='tracks';$('#svRecs').hidden=v!=='recs';$('#svAreas').hidden=v!=='areas';};show(tab);
   $('#svAreas').addEventListener('change',e=>{const c=e.target.closest('[data-pshow]');if(!c)return;const a=S.polys.find(z=>z.id===c.dataset.pshow);if(a){a.show=c.checked;if(c.checked){S.prefs.layers.polys=true;applyLayers();}save();renderMapData();}});
   $('#svAreas').addEventListener('click',e=>{const b=e.target.closest('.go[data-poly]');if(b)polyOpen(b.dataset.poly);});
-  {const kb=$('#svKml');if(kb)kb.onclick=()=>downloadText(polyKml(S.polys),`hunt-mate-areas-${dayKey(Date.now())}.kml`,'application/vnd.google-earth.kml+xml');}
+  {const kb=$('#svKml');if(kb)kb.onclick=()=>downloadText(polyKml(S.polys),`deerfever-areas-${dayKey(Date.now())}.kml`,'application/vnd.google-earth.kml+xml');}
   $('#svStyle').onclick=()=>stOpen(()=>openSaved(tab));
   $('#svRecs').onclick=e=>{const b=e.target.closest('[data-rec]');if(b)rvOpen(b.dataset.rec);};$('#shPasteB').onclick=shPaste;
   $('#svSeg').onclick=e=>{const b=e.target.closest('button[data-v]');if(b)show(b.dataset.v);};
@@ -1415,7 +1415,7 @@ function openSaved(tab){
   const ts=$('#trSave');if(ts)ts.onclick=()=>{closeSheet();recStop();};
   const tc=$('#trClear');if(tc)tc.onclick=()=>confirmSheet('Discard the current track?','This deletes the track being recorded and stops recording. Saved tracks are not affected.','Discard',()=>{recDiscard();toast('Current track discarded');});
   $('#geoFile').onchange=e=>{const fs=[...e.target.files];e.target.value='';if(fs.length)importFiles(fs);};
-  $('#gpxAll').onclick=()=>downloadGPX(buildGPX(S.pins,S.entries.filter(e=>e.gps),S.tracks,true),`hunt-mate-${dayKey(Date.now())}.gpx`);
+  $('#gpxAll').onclick=()=>downloadGPX(buildGPX(S.pins,S.entries.filter(e=>e.gps),S.tracks,true),`deerfever-${dayKey(Date.now())}.gpx`);
 }
 function saveCurrentTrack(){recStop();}
 function openTrackItem(id){
@@ -1437,7 +1437,7 @@ function openTrackItem(id){
 }
 function buildGPX(pins,entries,tracks,withCurrent){
   const x=v=>esc(v),iso=ts=>new Date(ts).toISOString();
-  let o='<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Hunt Mate" xmlns="http://www.topografix.com/GPX/1/1">\n';
+  let o='<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="DeerFever" xmlns="http://www.topografix.com/GPX/1/1">\n';
   for(const p of pins){const t=PIN_TYPES[p.type]||PIN_TYPES.other;o+=`<wpt lat="${p.lat}" lon="${p.lng}"><name>${x(p.name||t.label)}</name><desc>${x([t.label,p.notes].filter(Boolean).join(': '))}</desc><type>${x(t.label)}</type></wpt>\n`;}
   for(const e of entries)o+=`<wpt lat="${e.gps.lat}" lon="${e.gps.lng}"><time>${iso(e.ts)}</time><name>${x(entryShort(e))}</name><desc>${x([entryTitle(e),e.place,e.notes].filter(Boolean).join(' · '))}</desc><type>${x((TYPES[e.type]||{}).label||'')}</type></wpt>\n`;
   const trk=(name,pts,gi)=>`<trk><name>${x(name)}</name>${splitGaps(pts,gi).segs.map(sg=>`<trkseg>${sg.map(p=>`<trkpt lat="${p[0]}" lon="${p[1]}"/>`).join('')}</trkseg>`).join('')}</trk>\n`;
@@ -1529,15 +1529,15 @@ async function storeKey(raw){
   return true;
 }
 async function openSettings(){
-  let est='';try{if(navigator.storage&&navigator.storage.estimate){const e=await navigator.storage.estimate();est=`Hunt Mate is using about ${Math.round((e.usage||0)/1048576)} MB on this phone.`;}}catch(e){}
-  sheet('Settings',`<div class="setsec"><h4>LINZ map key</h4><p class="hint" style="margin-top:0">NZ Topo and aerial maps need a free LINZ key. Open basemaps.linz.govt.nz, copy an API link from its menu, and paste it below. A developer key from LINZ doesn't expire (ask basemaps@linz.govt.nz).</p><p class="hint">LINZ asks apps to fetch no more than about 10 of its tiles a second and 250,000 a day, so Hunt Mate paces its own downloads. Today: ${linzToday().toLocaleString('en-NZ')} tiles.</p>
+  let est='';try{if(navigator.storage&&navigator.storage.estimate){const e=await navigator.storage.estimate();est=`DeerFever is using about ${Math.round((e.usage||0)/1048576)} MB on this phone.`;}}catch(e){}
+  sheet('Settings',`<div class="setsec"><h4>LINZ map key</h4><p class="hint" style="margin-top:0">NZ Topo and aerial maps need a free LINZ key. Open basemaps.linz.govt.nz, copy an API link from its menu, and paste it below. A developer key from LINZ doesn't expire (ask basemaps@linz.govt.nz).</p><p class="hint">LINZ asks apps to fetch no more than about 10 of its tiles a second and 250,000 a day, so DeerFever paces its own downloads. Today: ${linzToday().toLocaleString('en-NZ')} tiles.</p>
     <label>Key or link<input id="setKey" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(S.prefs.linzKey||'')}" placeholder="Paste the key or the whole link"></label>
     <div class="row" style="margin-top:10px"><button type="button" class="btn primary" id="setKeySave">Save key</button><a class="btn ghost" href="https://basemaps.linz.govt.nz" target="_blank" rel="noopener">Open LINZ Basemaps</a></div></div>
   <div class="setsec"><h4>Map</h4><label class="check"><input type="checkbox" id="setRot"${S.prefs.noRotate?'':' checked'}> Twist two fingers to turn the map</label><p class="hint">The compass button on the map puts north back up.</p><label class="check"><input type="checkbox" id="setXhTap"${S.prefs.xhTap?' checked':''}> Tapping the map adds points straight away</label><p class="hint" style="margin-bottom:0">When this is off, tapping the map moves that spot under the crosshair and the button adds it, which is easier to get exact. Snapping works either way.</p></div>
   <div class="setsec"><h4>Backup</h4><p class="hint" style="margin-top:0">Your log, diary, pins and photos are saved on this phone only. Export a backup now and then, and keep it somewhere safe.</p><div class="row"><button type="button" class="btn ghost" id="expBtn">Export backup</button><label class="btn ghost">Import backup<input type="file" id="impFile" accept="application/json,.json" hidden></label></div></div>
   <div class="setsec"><h4>Offline maps</h4><p class="hint" style="margin-top:0">${esc(est||'Saved map tiles are kept on this phone.')}</p><div class="row"><button type="button" class="btn ghost" id="offMgr">Offline maps</button><button type="button" class="btn ghost" id="clrTiles">Delete all saved map tiles</button></div></div>
   <div class="setsec"><h4>Start again</h4><button type="button" class="btn ghost danger" id="wipe">Delete all my data</button></div>
-  <div class="setsec"><h4>About</h4><p class="hint" style="margin-top:0">Hunt Mate ${APP_VERSION}. Topo and aerial maps © Toitū Te Whenua LINZ, CC BY 4.0. Elevation and Topo50 map data © Toitū Te Whenua LINZ, CC BY 4.0. Hunting areas, huts, campsites, tracks and conservation land © Department of Conservation, CC BY 4.0, from DOC's open data. Weather data by Open-Meteo.com, CC BY 4.0. Place names for Search © OpenStreetMap contributors (ODbL). The range card uses the standard G1 and G7 drag functions from the US Army Ballistic Research Laboratory (public domain). Map rotation uses leaflet-rotate by Raruto and contributors (GNU GPL v3; see LEAFLET-ROTATE-LICENSE.txt). Stream catchments are worked out with the Priority-Flood method (Barnes, Lehman and Mulla, 2014); which streams may dry up is an estimate, not survey data. Mates' positions are encrypted on your phone and passed on by a relay you set up (an MQTT broker, such as EMQX Serverless). Sun and moon calculations adapted from SunCalc by Vladimir Agafonkin (BSD licence). Species facts from DOC's deer hunting pages, checked December 2026; red deer field notes summarised from Paul Rattray's Secrets of the Reds. Wind, thermal, deer-zone and compass guidance is approximate.</p></div>`);
+  <div class="setsec"><h4>About</h4><p class="hint" style="margin-top:0">DeerFever ${APP_VERSION}. Topo and aerial maps © Toitū Te Whenua LINZ, CC BY 4.0. Elevation and Topo50 map data © Toitū Te Whenua LINZ, CC BY 4.0. Hunting areas, huts, campsites, tracks and conservation land © Department of Conservation, CC BY 4.0, from DOC's open data. Weather data by Open-Meteo.com, CC BY 4.0. Place names for Search © OpenStreetMap contributors (ODbL). The range card uses the standard G1 and G7 drag functions from the US Army Ballistic Research Laboratory (public domain). Map rotation uses leaflet-rotate by Raruto and contributors (GNU GPL v3; see LEAFLET-ROTATE-LICENSE.txt). Stream catchments are worked out with the Priority-Flood method (Barnes, Lehman and Mulla, 2014); which streams may dry up is an estimate, not survey data. Mates' positions are encrypted on your phone and passed on by a relay you set up (an MQTT broker, such as EMQX Serverless). Sun and moon calculations adapted from SunCalc by Vladimir Agafonkin (BSD licence). Species facts from DOC's deer hunting pages, checked December 2026; red deer field notes summarised from Paul Rattray's Secrets of the Reds. Wind, thermal, deer-zone and compass guidance is approximate.</p></div>`);
   $('#setKeySave').onclick=async()=>{if(await storeKey($('#setKey').value))closeSheet();};
   $('#expBtn').onclick=exportBackup;$('#offMgr').onclick=openOffline;
   $('#setXhTap').onchange=e=>{S.prefs.xhTap=e.target.checked;save();if(map)renderMapUI();};$('#setRot').onchange=e=>{S.prefs.noRotate=!e.target.checked;save();if(map&&map.touchRotate){if(S.prefs.noRotate){map.touchRotate.disable();map.setBearing(0);}else map.touchRotate.enable();}renderCompass();};
@@ -1550,7 +1550,7 @@ async function exportBackup(){
   for(const id of [...S.entries.map(e=>e.photo),...S.hunts.flatMap(hpIds)]){if(!id)continue;try{const b=await idb.get(id);if(b)photos[id]=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(b);});}catch(err){}}
   const data={app:'hunt-book',version:1,exported:new Date().toISOString(),entries:S.entries,pins:S.pins,tracks:S.tracks,hunts:S.hunts,places:S.places,recs:S.recs,polys:S.polys,prefs:{...S.prefs,linzKey:undefined,nav:undefined,recOn:undefined,mateRelay:undefined,mateTrail:undefined},track:{pts:gps.track,dist:gps.dist},photos};
   const blob=new Blob([JSON.stringify(data)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');
-  a.href=u;a.download=`hunt-mate-backup-${dayKey(Date.now())}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);
+  a.href=u;a.download=`deerfever-backup-${dayKey(Date.now())}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);
   toast('Backup exported');
 }
 function dataUrlToBlob(u){const [h,b]=u.split(',');const bin=atob(b);const a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:(h.match(/data:([^;]+)/)||[])[1]||'image/jpeg'});}
@@ -1562,7 +1562,7 @@ async function importBackup(file){
     let nh=0;for(const h of j.hunts||[])if(h&&h.id&&h.start&&!S.hunts.some(z=>z.id===h.id)){S.hunts.push(h);nh++;}Object.assign(S.places,j.places||{});for(const r of j.recs||[])if(r&&r.id&&r.shot&&!S.recs.some(z=>z.id===r.id))S.recs.push(r);for(const a of j.polys||[])if(a&&a.id&&Array.isArray(a.pts)&&a.pts.length>2&&!S.polys.some(z=>z.id===a.id))S.polys.push(a);{const jp=j.prefs||{},P=S.prefs;for(const k of ['rifles','permits'])if(Array.isArray(jp[k]))for(const x of jp[k])if(x&&x.id&&!(P[k]||[]).some(z=>z.id===x.id))(P[k]||(P[k]=[])).push(x);if(jp.checkT&&!P.checkT)P.checkT=jp.checkT;if(jp.tStyle)P.tStyle={...P.tStyle,...jp.tStyle};if(jp.pStyle)P.pStyle={...P.pStyle,...jp.pStyle};if(jp.aStyle)P.aStyle={...P.aStyle,...jp.aStyle};if(jp.intent&&!P.intent)P.intent=jp.intent;if(jp.rcAir&&!P.rcAir)P.rcAir=jp.rcAir;}
     for(const [id,u] of Object.entries(j.photos||{})){try{if(typeof u==='string'&&u.startsWith('data:image/'))await idb.put(id,dataUrlToBlob(u));}catch(e){}}
     S.entries.sort((a,b)=>b.ts-a.ts);saveNow();renderLog();renderDiary();renderMapData();closeSheet();toast(`Imported ${n} new entries${nh?` and ${nh} hunts`:''}.`);
-  }catch(e){toast("That file isn't a Hunt Mate backup.");}
+  }catch(e){toast("That file isn't a DeerFever backup.");}
 }
 
 /* ---------- dates ---------- */
@@ -2242,13 +2242,13 @@ async function runDownload(area,list){
   area.tiles=keys.length;area.bytes=bytes;area.updated=Date.now();area.status=stopped?'partial':fail?'partial':'done';
   const i=S.areas.findIndex(a=>a.id===area.id);if(i>=0)S.areas[i]=area;else S.areas.push(area);save();askPersist();
   dl=null;renderDl();renderMapData();if($('#sheetBody [data-offline]'))openOffline();
-  toast(quota?`This phone's storage for Hunt Mate is full, so ${area.name} is only partly saved. Delete an offline area or save a smaller one.`:stopped?`Stopped. ${area.name} is partly saved.`:fail?`${area.name} saved, but ${fail} tile${fail===1?'':'s'} failed. Tap Update with better reception.`:`${area.name} saved for offline use: ${keys.length.toLocaleString('en-NZ')} tiles, about ${Math.max(1,Math.round(bytes/1048576))} MB${nDocT?', plus DOC huts, tracks and hunting areas':''}${nLc?', and land cover for Deer feed':''}.`,null,null,null,7000);
+  toast(quota?`This phone's storage for DeerFever is full, so ${area.name} is only partly saved. Delete an offline area or save a smaller one.`:stopped?`Stopped. ${area.name} is partly saved.`:fail?`${area.name} saved, but ${fail} tile${fail===1?'':'s'} failed. Tap Update with better reception.`:`${area.name} saved for offline use: ${keys.length.toLocaleString('en-NZ')} tiles, about ${Math.max(1,Math.round(bytes/1048576))} MB${nDocT?', plus DOC huts, tracks and hunting areas':''}${nLc?', and land cover for Deer feed':''}.`,null,null,null,7000);
 }
 async function openOffline(){
-  let est='';try{if(navigator.storage&&navigator.storage.estimate){const e=await navigator.storage.estimate();est=`Hunt Mate is using about ${Math.round((e.usage||0)/1048576).toLocaleString('en-NZ')} MB on this phone.`;}}catch(e){}
+  let est='';try{if(navigator.storage&&navigator.storage.estimate){const e=await navigator.storage.estimate();est=`DeerFever is using about ${Math.round((e.usage||0)/1048576).toLocaleString('en-NZ')} MB on this phone.`;}}catch(e){}
   const rows=S.areas.slice().sort((a,b)=>b.created-a.created).map(a=>`<li style="display:grid;gap:8px"><span class="go" style="display:grid;min-height:0"><b>${esc(a.name)}</b><small>${esc(`${fDate(a.updated||a.created)} · ${(a.tiles||0).toLocaleString('en-NZ')} tiles · about ${Math.max(1,Math.round((a.bytes||0)/1048576))} MB${a.status==='partial'?' · not complete, tap Update':''}`)}</small></span><span class="row"><button type="button" class="btn small ghost" data-ashow="${esc(a.id)}">Show on map</button><button type="button" class="btn small ghost" data-aupd="${esc(a.id)}">Update</button><button type="button" class="btn small ghost danger" data-adel="${esc(a.id)}">Delete</button></span></li>`).join('');
   sheet('Offline maps',`<div data-offline hidden></div><p class="hint" style="margin-top:0">Save the areas you hunt before you go. Saved areas keep the topo map, DOC huts, tracks, campsites, hunting areas and conservation land, and terrain data for deer zones, slope, shade, wind arrows, streams, heights and track profiles, all without reception.</p>
-   ${dl?`<div class="card" style="margin:0 0 12px"><p id="dlTxt" style="margin:0"></p><div class="prog"><i id="dlBar"></i></div><p class="hint" style="margin:0 0 8px">It keeps going if you close this, as long as Hunt Mate stays open.</p><button type="button" class="btn small ghost" id="dlStop">Stop</button></div>`:''}
+   ${dl?`<div class="card" style="margin:0 0 12px"><p id="dlTxt" style="margin:0"></p><div class="prog"><i id="dlBar"></i></div><p class="hint" style="margin:0 0 8px">It keeps going if you close this, as long as DeerFever stays open.</p><button type="button" class="btn small ghost" id="dlStop">Stop</button></div>`:''}
    ${rows?`<ul class="slist">${rows}</ul>`:'<div class="empty">No saved areas yet.</div>'}
    <div class="row" style="margin-top:12px"><button type="button" class="btn primary" id="offNew"${dl?' disabled':''}>Save the area on screen</button><button type="button" class="btn ghost" id="offCat">Data downloads</button></div>
    <p class="hint">${esc(est)} Areas you've only browsed are kept too, but older ones are cleared to save space.</p>`);
@@ -2284,7 +2284,7 @@ async function openOfflineNew(){
     <div class="foot"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn primary" type="submit" id="ofGo">Save area</button></div></form>`);
   let det=16;segSet('#ofDet','16');
   const plan=(vecTpl)=>{const p={bases:[],z1:det,hill:$('#ofHill').checked,docs:[],terrain:$('#ofTer').checked||$('#ofDsm').checked,dsm:$('#ofDsm').checked,feed:$('#ofFeed').checked,docData:$('#ofDoc').checked,vecTpl};if($('#ofTopo').checked)p.bases.push(S.prefs.base==='topoclean'?'topoclean':'topo');if($('#ofAer').checked)p.bases.push('aerial');return p;};
-  const upd=()=>{const p=plan('https://basemaps.linz.govt.nz/v1/tiles/topographic/WebMercatorQuad/{z}/{x}/{y}.pbf'),list=areaTiles(b,p),n=list.length;$('#ofEst').textContent=n?`About ${n.toLocaleString('en-NZ')} tiles, roughly ${estMB(list).toLocaleString('en-NZ')} MB, taking about ${fmtMins(list.filter(t=>isLinz(t.url)).length/LQ.rate)} (LINZ asks for no more than 10 tiles a second). Keep Hunt Mate open while it saves.${n>12000?' That’s too big: zoom in to a smaller area or choose Standard.':n>6000?' That’s a big download, so use wifi if you can.':''}`:'Choose something to save.';$('#ofGo').disabled=!n||n>12000;};
+  const upd=()=>{const p=plan('https://basemaps.linz.govt.nz/v1/tiles/topographic/WebMercatorQuad/{z}/{x}/{y}.pbf'),list=areaTiles(b,p),n=list.length;$('#ofEst').textContent=n?`About ${n.toLocaleString('en-NZ')} tiles, roughly ${estMB(list).toLocaleString('en-NZ')} MB, taking about ${fmtMins(list.filter(t=>isLinz(t.url)).length/LQ.rate)} (LINZ asks for no more than 10 tiles a second). Keep DeerFever open while it saves.${n>12000?' That’s too big: zoom in to a smaller area or choose Standard.':n>6000?' That’s a big download, so use wifi if you can.':''}`:'Choose something to save.';$('#ofGo').disabled=!n||n>12000;};
   $('#ofDet').onclick=e=>{const bt=e.target.closest('button[data-v]');if(!bt)return;det=+bt.dataset.v;segSet('#ofDet',bt.dataset.v);upd();};
   $('#ofF').addEventListener('change',upd);upd();
   $('#ofF').onsubmit=async ev=>{ev.preventDefault();if(!navigator.onLine){toast('Saving an area needs reception.');return;}const name=$('#ofName').value.trim()||name0,p=plan(null);if(p.terrain)p.vecTpl=await topoTemplate();
@@ -2473,7 +2473,7 @@ function renderBaseBtn(){const b=$('#baseBtn');if(!b)return;const nk=nextBase(),
 function flipBase(){S.prefs.base=nextBase();save();setBase();renderBaseBtn();toast(BASES[S.prefs.base].label);}
 
 /* ---------- recording your route ---------- */
-/* The route records while Hunt Mate is on screen: phones pause web apps while they're locked. Screen on, the Pocket screen and dashed gaps are in the block before bind(). */
+/* The route records while DeerFever is on screen: phones pause web apps while they're locked. Screen on, the Pocket screen and dashed gaps are in the block before bind(). */
 const rec={on:false,paused:false,start:0,acc:0,since:0,up:0,down:0,altRef:null,wake:null,wakeWant:false,tick:null};
 function recFrom(t){const r=t&&t.rec;if(r)Object.assign(rec,{on:!!r.on,paused:!!r.on,start:r.start||0,acc:r.acc||0,since:Date.now(),up:r.up||0,down:r.down||0,resumeAsk:!!(r.on&&!r.paused)});
   else if(gps.track.length>1)Object.assign(rec,{on:true,paused:true,start:gps.track[0].t||Date.now(),acc:0,since:Date.now(),legacy:true});}
@@ -2486,7 +2486,7 @@ function recStart(){if(rec.on){if(rec.cardHidden){rec.cardHidden=false;renderRec
   recBegin();}
 function recBegin(){gps.track=[];gps.dist=0;Object.assign(rec,{on:true,paused:false,start:Date.now(),acc:0,since:Date.now(),up:0,down:0,altRef:null,resumeAsk:false});
   rec.gapNext=false;drawLiveTrack();S.prefs.layers.track=true;applyLayers();gps.follow=true;gpsStart();saveTrack();renderRec();if(rec.wakeWant)wakeOn();
-  toast(rec.wakeWant&&('wakeLock' in navigator)?'Recording. The screen stays on so the track keeps going. Tap Pocket before you put the phone away.':'Recording. Keep Hunt Mate on screen: phones pause web apps while they are locked.',null,null,null,6000);}
+  toast(rec.wakeWant&&('wakeLock' in navigator)?'Recording. The screen stays on so the track keeps going. Tap Pocket before you put the phone away.':'Recording. Keep DeerFever on screen: phones pause web apps while they are locked.',null,null,null,6000);}
 function recPause(){if(!rec.on)return;rec.legacy=false;if(rec.paused){rec.paused=false;rec.since=Date.now();rec.altRef=null;rec.resumeAsk=false;rec.gapNext=true;gpsStart();if(rec.wakeWant)wakeOn();}else{rec.paused=true;rec.acc+=Date.now()-rec.since;wakeOff();}saveTrack();renderRec();}
 function recStop(){pocketOff();if(!rec.on&&gps.track.length<2)return;if(rec.on&&!rec.paused){rec.acc+=Date.now()-rec.since;rec.paused=true;}rec.on=true;saveTrack();wakeOff();renderRec();openSaveTrack();}
 function recDiscard(){gps.track=[];gps.dist=0;Object.assign(rec,{on:false,paused:false,acc:0,up:0,down:0,altRef:null,resumeAsk:false});wakeOff();pocketOff();saveTrack();drawLiveTrack();renderRec();renderMapData();renderGps();}
@@ -2507,7 +2507,7 @@ function openSaveTrack(){
 function renderRec(){renderPocket();const card=$('#recCard'),btn=$('#recBtn');if(!card)return;const show=rec.on&&(gps.track.length>0||!rec.paused);
   btn.classList.toggle('on',rec.on&&!rec.paused);btn.classList.toggle('paused',rec.on&&rec.paused);btn.setAttribute('aria-label',rec.on?'Stop and save your track':'Record your route');{const l=btn.querySelector('.rlab');if(l)l.textContent=rec.on?'Stop':'Record';}
   card.hidden=!show||S.tab!=='map'||!!rec.cardHidden||xhOn();clearInterval(rec.tick);rec.tick=null;if(card.hidden)return;
-  $('#rcTitle').textContent=rec.paused?(rec.legacy?'Unsaved track from before':rec.resumeAsk?'Recording stopped when Hunt Mate closed':'Recording paused'):'Recording';$('#rcTitle').classList.toggle('live',!rec.paused);
+  $('#rcTitle').textContent=rec.paused?(rec.legacy?'Unsaved track from before':rec.resumeAsk?'Recording stopped when DeerFever closed':'Recording paused'):'Recording';$('#rcTitle').classList.toggle('live',!rec.paused);
   const upd=()=>{$('#rcStats').textContent=`${fmtDur(recDur())} · ${fmtDist(gps.dist)} · ↑ ${Math.round(rec.up)} m ↓ ${Math.round(rec.down)} m`;$('#rcNote').textContent=recNote();};upd();if(!rec.paused)rec.tick=setInterval(upd,15000);
   $('#rcPause').textContent=rec.paused?'Resume':'Pause';$('#rcWake').setAttribute('aria-pressed',String(!!rec.wakeWant));
   $('#rcPocket').hidden=!!rec.paused;}
@@ -2557,7 +2557,7 @@ function windStory(){const w=windNow(),z=map?map.getZoom():0;if(!w||!isFinite(w.
 
 /* ---------- mates: see where your hunting mates are ---------- */
 /* 2.1: positions go through your own relay: an MQTT broker reached over secure WebSocket, such as a free EMQX Serverless deployment.
-   Each phone keeps its latest position on the relay as a retained message, so a mate who opens Hunt Mate later sees it at once.
+   Each phone keeps its latest position on the relay as a retained message, so a mate who opens DeerFever later sees it at once.
    Everything is encrypted on the phone with a key made from your group code, so the relay only holds scrambled bytes.
    It needs mobile data at both ends; with no reception, mates see your last position and how old it is. */
 const MATE_ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',MATE_COLS=['#e8590c','#1c7ed6','#2f9e44','#ae3ec9','#f08c00','#0c8599','#c2255c','#5c940d'];
@@ -2601,13 +2601,13 @@ function mqClient(o){const c={up:false,ws:null,buf:MQ0,pid:0,wait:new Map(),last
     if(ty===3){const qos=(h>>1)&3,tl=(b[0]<<8)|b[1],topic=tdec.decode(b.subarray(2,2+tl));let p=2+tl,id=0;if(qos){id=(b[p]<<8)|b[p+1];p+=2;}   /* PUBLISH */
       if(qos===1)send(mqPkt(0x40,Uint8Array.of(id>>8,id&255)));else if(qos===2)send(mqPkt(0x50,Uint8Array.of(id>>8,id&255)));
       try{if(o.onMsg)o.onMsg(topic,b.slice(p),!!(h&1));}catch(e){}return;}
-    if(ty===6){send(mqPkt(0x70,b.subarray(0,2)));return;}   /* PUBREL, for QoS 2, which Hunt Mate never asks for */
+    if(ty===6){send(mqPkt(0x70,b.subarray(0,2)));return;}   /* PUBREL, for QoS 2, which DeerFever never asks for */
     if(ty===4||ty===9||ty===11){const id=(b[0]<<8)|b[1],w=c.wait.get(id);if(w){c.wait.delete(id);w.res(ty===9?[...b.subarray(2)]:true);}return;}   /* PUBACK, SUBACK, UNSUBACK */
     if(ty===13){const w=c.wait.get('ping');if(w){c.wait.delete('ping');w.res(true);}}};   /* PINGRESP */
   /* a WebSocket message can hold part of an MQTT packet, or several */
   const feed=u=>{const b=c.buf.length?u8cat(c.buf,u):u;let i=0;
     while(b.length-i>=2){let k=i+1,len=0,mul=1,ok=false;for(let n=0;n<4&&k<b.length;n++){const y=b[k++];len+=(y&127)*mul;mul*=128;if(!(y&128)){ok=true;break;}}
-      if(!ok){if(k-i>4){c.kill('the relay sent something Hunt Mate could not read');return;}break;}
+      if(!ok){if(k-i>4){c.kill('the relay sent something DeerFever could not read');return;}break;}
       if(b.length-k<len)break;take(b[i],b.subarray(k,k+len));if(c.dead)return;i=k+len;}
     c.buf=i<b.length?b.slice(i):MQ0;};
   c.connect=()=>new Promise((res,rej)=>{let done=false;
@@ -2653,8 +2653,8 @@ const relayShow=u=>{const m=String(u||'').match(/^wss:\/\/([^/:]+):(\d+)\/mqtt$/
 const relayPack=R=>b64u(tenc.encode(JSON.stringify([R.url,R.user||'',R.pass||''])));
 function relayFrom(txt){const m=String(txt||'').match(/[#&?]r=([A-Za-z0-9_-]{8,2000})/);if(!m)return null;
   try{const a=JSON.parse(tdec.decode(unb64u(m[1])));if(!Array.isArray(a))return null;const url=relayUrl(a[0]);return url?{url,user:String(a[1]||'').slice(0,200),pass:String(a[2]||'').slice(0,200)}:null;}catch(e){return null;}}
-/* ---- the live connection while Hunt Mate is open and you're in a group. After a drop it reconnects in 2 s, then 5, 10, 20, 40 and every 60;
-   every 30 s it checks the relay still answers; and it closes 20 s after you leave Hunt Mate, so a phone in a pocket doesn't hold a connection ---- */
+/* ---- the live connection while DeerFever is open and you're in a group. After a drop it reconnects in 2 s, then 5, 10, 20, 40 and every 60;
+   every 30 s it checks the relay still answers; and it closes 20 s after you leave DeerFever, so a phone in a pocket doesn't hold a connection ---- */
 const MQ={c:null,busy:false,state:'off',fails:0,next:0,retryT:0,pingT:0,sleepT:0,err:'',why:'',kind:'',upAt:0,base:'',rx:0};
 const mqUp=()=>!!(MQ.c&&MQ.state==='up');
 const mqWanted=()=>mateOn()&&!!relayCfg()&&!document.hidden&&navigator.onLine!==false&&!!(window.crypto&&crypto.subtle)&&typeof WebSocket==='function';
@@ -2682,15 +2682,15 @@ function mqPing(c){clearTimeout(MQ.pingT);MQ.pingT=setTimeout(async()=>{if(MQ.c!
     if(Date.now()-Math.max(c.lastOut,c.lastIn)>=25000){try{await c.ping();}catch(e){if(MQ.c===c)c.kill('the relay stopped answering');return;}}mqPing(c);},30000);}
 function mqStop(){clearTimeout(MQ.retryT);clearTimeout(MQ.pingT);const c=MQ.c;MQ.c=null;MQ.state='off';if(c)c.close();}
 function mqRestart(){mqStop();MQ.fails=0;MQ.next=0;MQ.err='';MQ.why='';MQ.kind='';mqEnsure();renderMatesSheet();renderMatesBtn();}
-/* leaving Hunt Mate: close after 20 s. Coming back after a locked screen: the old connection may be dead without knowing it, so start afresh */
+/* leaving DeerFever: close after 20 s. Coming back after a locked screen: the old connection may be dead without knowing it, so start afresh */
 function mqSleep(){mates.hiddenAt=Date.now();clearTimeout(MQ.sleepT);MQ.sleepT=setTimeout(()=>{if(document.hidden)mqStop();},20000);}
 function mqWake(){clearTimeout(MQ.sleepT);const away=mates.hiddenAt?Date.now()-mates.hiddenAt:0;mates.hiddenAt=0;if(away>120000)mateAwayTip();
   if(away>15000&&MQ.c)mqStop();if(MQ.kind!=='login'&&MQ.kind!=='sub'){MQ.next=0;MQ.fails=0;}mqEnsure();}
 function mqErrText(e){const k=e&&e.kind,raw=(e&&e.raw)||'';
   if(k==='login')return e.rc===4?'The relay turned down the username or password. Check them under Relay.':e.rc===5?"The relay says this login isn't allowed in. Check it in your relay's console.":`The relay refused the sign-in: ${raw}.`;
   if(k==='sub')return "The relay won't let this login read your group's messages. Check its permissions in your relay's console.";
-  if(navigator.onLine===false)return "No reception. Hunt Mate reconnects when you're back in coverage.";
-  return `Can't reach the relay (${raw}). Hunt Mate keeps trying.`;}
+  if(navigator.onLine===false)return "No reception. DeerFever reconnects when you're back in coverage.";
+  return `Can't reach the relay (${raw}). DeerFever keeps trying.`;}
 async function mqPub(K,sub,obj,opt){if(!mqUp())throw mqErr('net','not connected to the relay');const c=MQ.c,topic=`${MQ.base}/${mateMid()}${sub?'/'+sub:''}`;
   const pl=obj===null?MQ0:await mateEnc(K.key,obj,topic);return c.pub(topic,pl,opt);}
 
@@ -2756,7 +2756,7 @@ async function matePublish(force){const m=S.prefs.mate;if(!mateOn()||!m||!m.shar
     await mqPub(K,'',{v:2,id:S.prefs.devId,n:(m.name||'Mate').slice(0,30),c:m.colour||MATE_COLS[0],lat,lng,acc:Math.round(f.acc||0),t,u:m.until||0},{retain:true,qos:1});
     mates.last={t:now,lat:f.lat,lng:f.lng};mates.lastT=t;mates.sentAt=m.at=Date.now();S.prefs.mateLast={t:mates.sentAt,lat:f.lat,lng:f.lng,k:mateNorm(m.code),mt:t};
     mates.pubErr='';mates.pubWhy='';mates.retry=false;mateTrailAdd(lat,lng,t);ok=true;save();}
-  catch(e){mates.retry=true;mates.pubErr=`Couldn't send your position${e&&e.raw?' ('+e.raw+')':''}. Hunt Mate tries again shortly.`;mates.pubWhy=(e&&e.raw)||'';
+  catch(e){mates.retry=true;mates.pubErr=`Couldn't send your position${e&&e.raw?' ('+e.raw+')':''}. DeerFever tries again shortly.`;mates.pubWhy=(e&&e.raw)||'';
     if(e&&e.net&&MQ.c&&/no reply/.test(e.raw||''))MQ.c.kill('the relay stopped answering');}
   finally{mates.pubBusy=false;}
   if(ok){mateTrailPub();if(pocket.on)renderPocket();}renderMatesSheet();renderMatesBtn();return ok;}
@@ -2790,7 +2790,7 @@ async function mateSay(kind){const m=S.prefs.mate;if(!m||!mateOn()||!relayCfg())
 async function mateBye(){try{await Promise.race([mateSay('off'),new Promise(r=>setTimeout(r,4000))]);}catch(e){}}
 
 /* ---- Live, like Find My: while you look at a mate (their card, Directions to them, or the Mates page), your phone asks the group's phones
-   to send every 5 seconds or so for the next 2 minutes, and asks again each minute while you keep looking. Only phones with Hunt Mate open on screen can answer ---- */
+   to send every 5 seconds or so for the next 2 minutes, and asks again each minute while you keep looking. Only phones with DeerFever open on screen can answer ---- */
 function mateLiveAsk(who){if(!mqUp()||document.hidden||!mateOn())return;const now=Date.now();who=who||'*';
   if(now-(mates.liveAskAt||0)<50000&&(mates.liveWho===who||mates.liveWho==='*'))return;mates.liveAskAt=now;mates.liveWho=who;
   const c=MQ.c,topic=`${MQ.base}/live`;mateKeys().then(K=>mateEnc(K.key,{v:2,id:S.prefs.devId,live:1,who,until:now+120000,t:now},topic)).then(pl=>{if(MQ.c===c&&c.up)return c.pub(topic,pl,{qos:0});}).catch(()=>{});}
@@ -2800,9 +2800,9 @@ function mateLiveTake(o){const who=o.who||'*';if(who!=='*'&&who!==S.prefs.devId)
   if(now-(mates.last.t||0)>10000)matePublish(true);else if(!was)matePublish();}
 function mateLiveTick(){if(document.hidden||!mqUp())return;const card=$('#sheetBody [data-matecard]'),n=S.prefs.nav;
   if(card)mateLiveAsk(card.dataset.matecard);else if(n&&n.mate&&!n.done)mateLiveAsk(n.mate);else if($('#sheetBody [data-mates]'))mateLiveAsk('*');}
-/* a sharing mate whose position hasn't changed for 4 minutes: their phone is probably locked, Hunt Mate isn't on their screen, or there's no reception */
+/* a sharing mate whose position hasn't changed for 4 minutes: their phone is probably locked, DeerFever isn't on their screen, or there's no reception */
 const mateStale=x=>!!(x&&x.src!=='text'&&isFinite(x.lat)&&!mateStopped(x)&&Date.now()-(x.t||0)>4*60000);
-/* ---- Pocket while sharing, no Record needed: the screen stays on but black, so the phone doesn't lock and pause Hunt Mate. Slide to unlock ---- */
+/* ---- Pocket while sharing, no Record needed: the screen stays on but black, so the phone doesn't lock and pause DeerFever. Slide to unlock ---- */
 const mwake={lock:null,busy:false,err:false};
 async function mateWakeOn(){if(mwake.lock||mwake.busy||document.hidden||!pocket.share||!('wakeLock' in navigator))return;mwake.busy=true;
   try{const w=await navigator.wakeLock.request('screen');if(!pocket.on||!pocket.share)w.release().catch(()=>{});else{mwake.lock=w;mwake.err=false;w.addEventListener('release',()=>{if(mwake.lock===w)mwake.lock=null;});}}
@@ -2812,18 +2812,18 @@ function mateWakeOff(){try{if(mwake.lock)mwake.lock.release();}catch(e){}mwake.l
 function matePocket(){const m=S.prefs.mate;if(!mateOn()||!m||!m.share){toast('Turn on Share my position first.');return;}
   closeSheet();if(rec.on){pocketOn();return;}   /* Record keeps the screen on already */
   if(!gps.on)mateGps(true);pocket.share=true;pocket.on=true;$('#pocket').hidden=false;mateWakeOn();renderPocket();clearInterval(pocket.t);pocket.t=setInterval(renderPocket,20000);
-  if(!('wakeLock' in navigator))toast("This phone won't let Hunt Mate keep the screen on. To keep sharing as you walk, set Auto-Lock to Never for now (Settings › Display & Brightness › Auto-Lock).",null,null,null,10000);}
+  if(!('wakeLock' in navigator))toast("This phone won't let DeerFever keep the screen on. To keep sharing as you walk, set Auto-Lock to Never for now (Settings › Display & Brightness › Auto-Lock).",null,null,null,10000);}
 const matePkTag=()=>{const m=S.prefs.mate;return mateOn()&&m&&m.share?' · sharing':'';};
 function matePkStats(){const m=S.prefs.mate||{};if(!m.share)return 'Not sharing';
   const live=Object.values(S.prefs.mateSeen||{}).filter(x=>x.src!=='text'&&isFinite(x.lat)&&!mateStopped(x)&&!mateStale(x)).length;
   return `${mates.sentAt?`Last sent ${ago(mates.sentAt)}`:'Sending…'}${live?` · ${live} mate${live===1?'':'s'} live`:''}`;}
 function matePkNote(){const m=S.prefs.mate||{};if(!m.share)return 'Sharing has stopped. Slide to unlock.';
-  if(mwake.err)return "This phone won't keep the screen on. If it locks, Hunt Mate stops sharing.";
+  if(mwake.err)return "This phone won't keep the screen on. If it locks, DeerFever stops sharing.";
   if(mates.pubErr)return mates.pubErr;if(!mqUp())return navigator.onLine===false?'No reception. Your position goes out when you have it.':'Connecting to the relay…';
   return m.until?`Sharing until ${fTime(m.until)}.`:'';}
 /* back after more than 2 minutes away while sharing: once a day, say why mates couldn't see you move */
 function mateAwayTip(){const m=S.prefs.mate;if(!mateOn()||!m||!m.share||pocket.on)return;const d=new Date().toDateString();if(S.prefs.mateAwayTip===d)return;S.prefs.mateAwayTip=d;save();
-  toast("While Hunt Mate was off screen, your mates couldn't see you move. To keep sharing as you walk, use Pocket.",'Pocket',matePocket,null,10000);}
+  toast("While DeerFever was off screen, your mates couldn't see you move. To keep sharing as you walk, use Pocket.",'Pocket',matePocket,null,10000);}
 
 /* ---- sharing for a set time: 1 hour, until the end of the day, or until you stop. Mates' phones stop showing you as live at that time too ---- */
 const MATE_DUR={'1h':'1 hour',day:'End of day',on:'Until I stop'};
@@ -2831,23 +2831,23 @@ function mateUntil(d){if(d==='1h')return Date.now()+36e5;if(d==='day'){const e=n
 const mateExpired=()=>{const m=S.prefs.mate;return !!(m&&m.share&&m.until&&Date.now()>=m.until);};
 const mateStopped=x=>!!(x&&(x.off||(x.u&&Date.now()>=x.u)));
 const mateStopT=x=>x.off||x.u||0;
-/* GPS for sharing turns on by itself when Hunt Mate opens, unless you turned GPS off, it's blocked, or you haven't shared for 3 days (then it asks) */
+/* GPS for sharing turns on by itself when DeerFever opens, unless you turned GPS off, it's blocked, or you haven't shared for 3 days (then it asks) */
 function mateGps(user){const m=S.prefs.mate;if(!mateOn()||!m||!m.share||gps.on||document.hidden||!('geolocation' in navigator))return;
   if(!user){if(gps.userOff||gps.blocked)return;
-    if(Date.now()-(m.at||0)>3*864e5){if(!mates.asked){mates.asked=true;toast("You're in a Hunt Mate group. Share your position with your mates?",'Share',()=>{m.at=Date.now();save();mateGps(true);renderMatesSheet();},null,9000);}return;}}
+    if(Date.now()-(m.at||0)>3*864e5){if(!mates.asked){mates.asked=true;toast("You're in a DeerFever group. Share your position with your mates?",'Share',()=>{m.at=Date.now();save();mateGps(true);renderMatesSheet();},null,9000);}return;}}
   else{m.at=Date.now();save();}
   gpsStart(user?'mates':'quiet');gps.forMates=true;renderMatesBtn();
   if(!user)toast(m.until?`Sharing your position with your mates until ${fTime(m.until)}`:'Sharing your position with your mates','Stop',mateShareOff,null,5000);}
 function mateShareOff(why){const m=S.prefs.mate;if(!m)return;const was=m.share;m.share=false;m.until=0;save();if(was)mateSay('off');if(pocket.on&&pocket.share)pocketOff();
   if(gps.forMates&&gps.on&&!rec.on&&!(S.prefs.nav&&!S.prefs.nav.done)){gps.forMates=false;gpsStop();}
-  if(why==='time'&&was)toast(m.dur==='day'?"It's the end of the day, so Hunt Mate stopped sharing your position.":"Your sharing time is up, so Hunt Mate stopped sharing your position.",'Share again',()=>{m.share=true;m.until=mateUntil(m.dur);m.at=Date.now();mates.last={t:0,lat:0,lng:0};save();mateGps(true);matePublish();renderMatesSheet();renderMatesBtn();},null,9000);
+  if(why==='time'&&was)toast(m.dur==='day'?"It's the end of the day, so DeerFever stopped sharing your position.":"Your sharing time is up, so DeerFever stopped sharing your position.",'Share again',()=>{m.share=true;m.until=mateUntil(m.dur);m.at=Date.now();mates.last={t:0,lat:0,lng:0};save();mateGps(true);matePublish();renderMatesSheet();renderMatesBtn();},null,9000);
   const sw=$('#mtShare');if(sw)sw.checked=false;renderMatesSheet();renderMatesBtn();}
 function mateShareOn(){const m=S.prefs.mate;if(!m)return;m.share=true;m.until=mateUntil(m.dur||'on');m.at=Date.now();mates.last={t:0,lat:0,lng:0};save();mateGps(true);mateSay('hi');matePublish();}
 function mateTick(){if(document.hidden||!mateOn())return;if(mateExpired())mateShareOff('time');mateGps();mqEnsure();matePublish();mateTrailPub();mateLiveTick();renderMatesSheet();renderMatesBtn();}
 function mateStart(){joinTipRender();clearInterval(mates.timer);mates.timer=null;mqStop();Object.assign(MQ,{fails:0,next:0,err:'',why:'',kind:''});
   for(const k of ['mateVia','mateSync','mateDay'])delete S.prefs[k];   /* left over from the old relay */
   if(!mateOn())return;
-  /* carry on from the last position sent, so reopening Hunt Mate doesn't send again straight away */
+  /* carry on from the last position sent, so reopening DeerFever doesn't send again straight away */
   const L=S.prefs.mateLast;if(!mates.last.t&&L&&L.k===mateNorm(S.prefs.mate.code)){mates.last={t:L.t,lat:L.lat,lng:L.lng};mates.sentAt=mates.sentAt||L.t;mates.lastT=Math.max(mates.lastT||0,+L.mt||0);}
   mates.timer=setInterval(mateTick,30000);setTimeout(mateTick,600);}
 
@@ -2874,18 +2874,18 @@ async function relayProbe(R,line,K){const ms=t0=>`${Date.now()-t0} ms`,base=K?'h
   finally{c.close();}
   return res;}
 function relayVerdict(r,K){const e=r.err;
-  if(r.ok)return K?'All good: Hunt Mate can send and receive through your relay.':'The relay works. Start or join a group to share with your mates.';
+  if(r.ok)return K?'All good: DeerFever can send and receive through your relay.':'The relay works. Start or join a group to share with your mates.';
   if(r.step==='connect'&&e&&e.kind==='login')return e.rc===4?"Check the username and password under Relay. In EMQX they're under Access Control › Authentication, and they're not your EMQX account login.":"The relay doesn't let this login in. Check it in your relay's console.";
   if(r.step==='connect')return navigator.onLine===false?'Your phone is offline. Try again when you have reception.':"Check the relay address under Relay. If it's an EMQX deployment, check it's running in the EMQX console: EMQX stops a deployment after 30 days with no connections. A VPN or content blocker can also block the connection.";
   if(r.step==='sub'||r.step==='pub'||r.step==='echo')return "The relay lets this login in, but not to send or receive. Check its permissions in your relay's console (in EMQX: Access Control › Authorization).";
   return 'Something went wrong during the test. Try again.';}
 async function mateTest(){const out=$('#mtTestOut'),btn=$('#mtTest');if(!out||!btn)return;btn.disabled=true;btn.textContent='Testing…';out.hidden=false;
   const rows=[],line=(ok,txt)=>{rows.push((ok===null?'•':ok?'✓':'✗')+' '+txt);if(out.isConnected)out.textContent=rows.join('\n');},R=relayCfg();
-  line(null,`Hunt Mate ${APP_VERSION} · ${(navigator.standalone===true||matchMedia('(display-mode: standalone)').matches)?'Home Screen app':'in the browser'} · ${navigator.onLine===false?'phone says offline':'phone says online'} · ${fTime(Date.now())}`);
+  line(null,`DeerFever ${APP_VERSION} · ${(navigator.standalone===true||matchMedia('(display-mode: standalone)').matches)?'Home Screen app':'in the browser'} · ${navigator.onLine===false?'phone says offline':'phone says online'} · ${fTime(Date.now())}`);
   if(!R){line(false,'No relay set up');line(null,'Set up your relay first: tap Set up next to Relay, and paste the address, username and password.');}
   else{line(null,`Relay: ${relayHost(R)}${R.user?'':' (no username)'}`);let K=null;try{K=mateOn()?await mateKeys():null;}catch(e){}
     const r=await relayProbe(R,line,K);
-    if(mateOn())line(MQ.state==='up'?true:null,MQ.state==='up'?`Hunt Mate's own connection is up, since ${fTime(MQ.upAt)}`:MQ.state==='connecting'?"Hunt Mate's own connection is connecting":`Hunt Mate's own connection is down${MQ.why?` (${MQ.why})`:''}`);
+    if(mateOn())line(MQ.state==='up'?true:null,MQ.state==='up'?`DeerFever's own connection is up, since ${fTime(MQ.upAt)}`:MQ.state==='connecting'?"DeerFever's own connection is connecting":`DeerFever's own connection is down${MQ.why?` (${MQ.why})`:''}`);
     line(null,relayVerdict(r,K));
     if(r.ok&&mateOn()&&!mqUp()){MQ.next=0;MQ.kind='';MQ.fails=0;mqEnsure();}}
   if(btn.isConnected){btn.disabled=false;btn.textContent='Test again';}const cp=$('#mtTestCopy');if(cp)cp.hidden=false;renderMatesSheet();renderMatesBtn();}
@@ -2898,47 +2898,47 @@ function mateCodeFrom(txt){const t=String(txt||'').toUpperCase(),j=t.match(/#JOI
   return mateCodeOk(src)?mateCodeFmt(src):'';}
 /* an invite carries the group code and the relay's address and login, so a mate needs nothing else */
 function mateInviteLink(code){const R=relayCfg();return `${location.origin+location.pathname}#join=${code}${R?'&r='+relayPack(R):''}`;}
-function mateInvite(code){return `Join my Hunt Mate group so we can see each other on the map. Tap this link: ${mateInviteLink(code)}\nIt holds the group code and the relay login, so only send it to your mates. On an iPhone, if you use Hunt Mate from your Home Screen, the link shows you how to bring the invite across. Or copy this whole message, then in Hunt Mate tap Menu › Mates › Join from copied invite.`;}
-/* on an iPhone, the Hunt Mate on the Home Screen keeps its own data, apart from Safari (Android shares it), so an invite opened in Safari is brought across by copying it */
+function mateInvite(code){return `Join my DeerFever group so we can see each other on the map. Tap this link: ${mateInviteLink(code)}\nIt holds the group code and the relay login, so only send it to your mates. On an iPhone, if you use DeerFever from your Home Screen, the link shows you how to bring the invite across. Or copy this whole message, then in DeerFever tap Menu › Mates › Join from copied invite.`;}
+/* on an iPhone, the DeerFever on the Home Screen keeps its own data, apart from Safari (Android shares it), so an invite opened in Safari is brought across by copying it */
 const hmIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const hmHome=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
 function mateJoinFromClipboard(){const no=()=>{mateJoinSheet('');toast('Press and hold in the code box, then Paste.',null,null,null,5000);};
   if(!navigator.clipboard||!navigator.clipboard.readText){no();return;}
-  navigator.clipboard.readText().then(t=>{const c=mateCodeFrom(t);if(!c){toast(hmIOS()?"There's no Hunt Mate invite in what you copied. Open the invite link in Safari and tap Copy invite, then come back.":"There's no Hunt Mate invite in what you copied. Copy the whole invite message, then try again.",null,null,null,8000);return;}
+  navigator.clipboard.readText().then(t=>{const c=mateCodeFrom(t);if(!c){toast(hmIOS()?"There's no DeerFever invite in what you copied. Open the invite link in Safari and tap Copy invite, then come back.":"There's no DeerFever invite in what you copied. Copy the whole invite message, then try again.",null,null,null,8000);return;}
     mateJoinSheet(c,relayFrom(t));}).catch(no);}
 /* Safari to Home Screen when you've already joined in Safari: copy the invite for the Home Screen app, and take this copy off mates' maps so you don't show up twice */
 function mateMoveOut(){const m=S.prefs.mate;if(!mateOn())return;const link=mateInviteLink(mateCodeFmt(m.code));
   const stop=()=>{m.share=false;m.until=0;save();mateSay('gone');if(gps.forMates&&gps.on&&!rec.on&&!(S.prefs.nav&&!S.prefs.nav.done)){gps.forMates=false;gpsStop();}const sw=$('#mtShare');if(sw)sw.checked=false;renderMatesSheet();renderMatesBtn();};
   (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(link):Promise.reject()).then(()=>{stop();
-      toast("Copied. Now open Hunt Mate from your Home Screen and tap Join from copied invite. Safari has stopped sharing, so you won't show up twice.",null,null,null,10000);})
-    .catch(()=>{stop();copyOut(link,'Copy the invite','Copy this, then open Hunt Mate from your Home Screen and tap Join from copied invite.');});}
+      toast("Copied. Now open DeerFever from your Home Screen and tap Join from copied invite. Safari has stopped sharing, so you won't show up twice.",null,null,null,10000);})
+    .catch(()=>{stop();copyOut(link,'Copy the invite','Copy this, then open DeerFever from your Home Screen and tap Join from copied invite.');});}
 function mateJoinSheet(pre,rel,fromLink){const m=S.prefs.mate||(S.prefs.mate={code:'',name:'',share:false,colour:MATE_COLS[Math.floor(Math.random()*MATE_COLS.length)]});
   const ios=hmIOS(),home=hmHome(),hand=ios&&!home&&!!fromLink;
   let relay=rel||relayFrom(pre);
-  sheet('Join a group',`<form id="mjf" class="form" novalidate>${hand?`<div class="handoff"><b>Use Hunt Mate from your Home Screen?</b><p>It keeps its own data, apart from Safari, so the invite has to go in there:</p>
-     <ol><li>Tap <b>Copy invite</b>.</li><li>Open Hunt Mate from your Home Screen. No icon yet? First tap Share, then <b>Add to Home Screen</b>, then open it.</li><li>Tap <b>Join from copied invite</b> at the top of the map.</li></ol>
+  sheet('Join a group',`<form id="mjf" class="form" novalidate>${hand?`<div class="handoff"><b>Use DeerFever from your Home Screen?</b><p>It keeps its own data, apart from Safari, so the invite has to go in there:</p>
+     <ol><li>Tap <b>Copy invite</b>.</li><li>Open DeerFever from your Home Screen. No icon yet? First tap Share, then <b>Add to Home Screen</b>, then open it.</li><li>Tap <b>Join from copied invite</b> at the top of the map.</li></ol>
      <button type="button" class="btn primary" id="mjCopy">Copy invite</button></div><p class="lhd" style="margin:14px 0 6px">Or join here in Safari</p>`:''}<label>Group code<input id="mjCode" value="${esc(mateCodeFrom(pre)||pre||'')}" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><p class="hint" id="mjMsg" style="margin:-2px 0 8px"></p>
    <div class="row" style="margin:0 0 8px"><button type="button" class="btn small ghost" id="mjPaste">Paste from a message</button></div><p class="hint" id="mjRelay"></p>
    <label>Your name<input id="mjName" value="${esc(m.name||'')}" placeholder="How mates see you" autocomplete="off" maxlength="30"></label>
-   ${ios&&!home&&!hand?'<p class="hint">On iPhone, the Hunt Mate on your Home Screen keeps its own data, apart from Safari. If you use that one, join in there: copy the whole invite message, open Hunt Mate from your Home Screen, then tap Join from copied invite.</p>':''}
+   ${ios&&!home&&!hand?'<p class="hint">On iPhone, the DeerFever on your Home Screen keeps its own data, apart from Safari. If you use that one, join in there: copy the whole invite message, open DeerFever from your Home Screen, then tap Join from copied invite.</p>':''}
    <div class="foot"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn primary" type="submit">Join</button></div></form>`);
   const box=$('#mjCode'),msg=$('#mjMsg'),rl=$('#mjRelay'),chk=()=>{const v=box.value.trim(),c=mateCodeFrom(v),n=mateNorm(v);relay=relayFrom(v)||relay;
-    msg.textContent=!v?'Paste or type the code your mate sent.':c?"That's a Hunt Mate group code.":/[IO01]/.test(n)&&n.length<=16?"Codes don't use the letters I or O, or the numbers 0 or 1. Check it with your mate.":"That doesn't look like a Hunt Mate code. It's 16 letters and numbers, like ABCD-EFGH-JKLM-NPQR.";
+    msg.textContent=!v?'Paste or type the code your mate sent.':c?"That's a DeerFever group code.":/[IO01]/.test(n)&&n.length<=16?"Codes don't use the letters I or O, or the numbers 0 or 1. Check it with your mate.":"That doesn't look like a DeerFever code. It's 16 letters and numbers, like ABCD-EFGH-JKLM-NPQR.";
     const cur=relayCfg();rl.textContent=relay?`Relay: ${relayHost(relay)}, from the invite.${cur&&relayKey()!==[relay.url,relay.user,relay.pass].join('\n')?` It replaces your relay setting (${relayHost(cur)}).`:''}`
       :cur?`Relay: ${relayHost(cur)}, your relay setting.`:"This code has no relay details, so you won't see your mates yet. Ask your mate to send the invite link, or set up the relay under Mates › Relay.";
     rl.classList.toggle('warnbox',!relay&&!cur);if(c&&v!==c&&relayFrom(v))box.value=c;return c;};
   box.addEventListener('input',chk);chk();
   const cp=$('#mjCopy');if(cp)cp.onclick=()=>{const c=chk();if(!c){toast('Paste or type the code first.');box.focus();return;}
     const link=`${location.origin+location.pathname}#join=${c}${relay?'&r='+relayPack(relay):''}`;
-    (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(link):Promise.reject()).then(()=>{cp.textContent='Copied';toast('Copied. Now open Hunt Mate from your Home Screen and tap Join from copied invite.',null,null,null,9000);})
-      .catch(()=>copyOut(link,'Copy the invite','Copy this, then open Hunt Mate from your Home Screen and tap Join from copied invite.'));};
+    (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(link):Promise.reject()).then(()=>{cp.textContent='Copied';toast('Copied. Now open DeerFever from your Home Screen and tap Join from copied invite.',null,null,null,9000);})
+      .catch(()=>copyOut(link,'Copy the invite','Copy this, then open DeerFever from your Home Screen and tap Join from copied invite.'));};
   $('#mjPaste').onclick=()=>{const no=()=>{box.focus();toast('Press and hold in the code box, then Paste.');};if(!navigator.clipboard||!navigator.clipboard.readText){no();return;}
-    navigator.clipboard.readText().then(t=>{const c=mateCodeFrom(t);if(c){relay=relayFrom(t)||relay;box.value=c;chk();}else toast("There's no Hunt Mate code in what you copied.");}).catch(no);};
+    navigator.clipboard.readText().then(t=>{const c=mateCodeFrom(t);if(c){relay=relayFrom(t)||relay;box.value=c;chk();}else toast("There's no DeerFever code in what you copied.");}).catch(no);};
   $('#mjf').onsubmit=ev=>{ev.preventDefault();const c=chk();if(!c){box.focus();return;}const nm=$('#mjName').value.trim().slice(0,30);
     const join=()=>{const same=mateNorm(m.code)===mateNorm(c);if(nm)m.name=nm;if(relay)S.prefs.mateRelay={url:relay.url,user:relay.user,pass:relay.pass};
       m.code=c;m.share=true;m.dur=m.dur||'on';m.until=mateUntil(m.dur);m.at=Date.now();if(!same){mates.keys=null;S.prefs.mateLast=null;S.prefs.mateTrail=null;mates.sentAt=0;}mates.last={t:0,lat:0,lng:0};
       S.prefs.layers.mates=true;save();applyLayers();mateStart();mateGps(true);mateSay('hi');openMates();
-      toast(same?"You're in this group.":relayCfg()?'Joined. Mates show on your map once they open Hunt Mate with GPS on and reception.':'Joined. Set up the relay to see your mates.',null,null,null,5000);};
+      toast(same?"You're in this group.":relayCfg()?'Joined. Mates show on your map once they open DeerFever with GPS on and reception.':'Joined. Set up the relay to see your mates.',null,null,null,5000);};
     if(mateOn()&&mateNorm(m.code)!==mateNorm(c))confirmSheet('Switch groups?',"You're in another group. Joining this one stops sharing with the old group.",'Join',()=>{mateBye().finally(join);},false);
     else join();};}
 /* the Home Screen app on an iPhone, not in a group yet: a chip on the map to join from an invite copied in Safari (the 2.0 layout tip waits) */
@@ -2962,11 +2962,11 @@ function renderMateMarkers(){if(!map)return;if(!mateLayer)mateLayer=L.layerGroup
 function mateHeading(m){const tr=Array.isArray(m.tr)?m.tr:[];if(tr.length<2)return null;const last=tr[tr.length-1],p0=tr.find(p=>last[2]-p[2]<=20*60000);if(!p0||p0===last)return null;
   const a={lat:p0[0],lng:p0[1]},b={lat:last[0],lng:last[1]},d=dist(a,b);if(d<40)return null;return{d,b:bearing(a,b),mins:Math.max(1,Math.round((last[2]-p0[2])/60000))};}
 function openMate(id){const m=(S.prefs.mateSeen||{})[id];if(!m)return;
-  if(!isFinite(m.lat)||!isFinite(m.lng)){sheet(m.n||'Mate',`<p class="hint" style="margin-top:0">Joined the group ${esc(ago(m.t))}, but no position has come through yet. Their phone needs Hunt Mate open, GPS on and reception.</p><div class="row"><button type="button" class="btn small ghost danger" id="mtDel">Remove</button></div>`);
+  if(!isFinite(m.lat)||!isFinite(m.lng)){sheet(m.n||'Mate',`<p class="hint" style="margin-top:0">Joined the group ${esc(ago(m.t))}, but no position has come through yet. Their phone needs DeerFever open, GPS on and reception.</p><div class="row"><button type="button" class="btn small ghost danger" id="mtDel">Remove</button></div>`);
     $('#mtDel').onclick=()=>{delete S.prefs.mateSeen[id];save();closeSheet();toast(`${m.n} removed`);};return;}
   const ll={lat:m.lat,lng:m.lng},hd=m.src==='text'?null:mateHeading(m),stop=mateStopped(m),live=m.src!=='text';
   sheet(m.n||'Mate',`${live?`<div data-matecard="${esc(id)}" data-lat="${m.lat}" data-lng="${m.lng}" data-at="${Date.now()}" hidden></div>`:''}<p class="hint" style="margin-top:0">${m.src==='text'?'Position from a text':'Shared position'}, <span id="mtAge">${esc(ago(m.t))} (${esc(fDate(m.t))}, ${esc(fTime(m.t))})</span>${m.acc?` · ±${Math.round(m.acc)} m`:''}</p>
-   ${mateStale(m)?`<p class="hint warnbox">Not updating: nothing new from ${esc(m.n)}'s phone since ${esc(fTime(m.t))}. Their phone may be locked, Hunt Mate may not be open on their screen, or they may be out of reception.</p>`:''}
+   ${mateStale(m)?`<p class="hint warnbox">Not updating: nothing new from ${esc(m.n)}'s phone since ${esc(fTime(m.t))}. Their phone may be locked, DeerFever may not be open on their screen, or they may be out of reception.</p>`:''}
    ${m.off?`<p class="hint">Stopped sharing at ${esc(fTime(m.off))}. This is the last position they sent.</p>`:stop?`<p class="hint">Their sharing time ran out at ${esc(fTime(m.u))}. This is the last position they sent.</p>`:m.u?`<p class="hint">Sharing until ${esc(fTime(m.u))}.</p>`:''}${hd?`<p class="hint">Heading ${esc(DNAME[dirOf(hd.b)]||dirOf(hd.b))}: about ${esc(fmtDist(hd.d))} in the ${hd.mins} min before this position.</p>`:''}${spotHTML(ll)}
    <div class="row" style="margin-top:10px"><button type="button" class="btn small primary" id="mtDir">Directions</button><button type="button" class="btn small ghost" id="mtGo">Show on map</button><button type="button" class="btn small ghost" id="mtMeas">Measure to them</button></div>
    <div class="row" style="margin-top:8px">${live&&mateOn()?'<button type="button" class="btn small ghost" id="mtAl">Alert if they move</button>':''}<button type="button" class="btn small ghost danger" id="mtDel">Remove</button></div>`);
@@ -2986,14 +2986,14 @@ function mateNavFollow(id){const n=S.prefs.nav,x=(S.prefs.mateSeen||{})[id];if(!
   save();navDraw();navRender();}
 function mateNavTag(id){const x=(S.prefs.mateSeen||{})[id];return !x?'':mateStopped(x)?' · stopped sharing':` · ${ago(x.t)}`;}
 
-/* ---- mate alerts: a message when a mate reaches or leaves a spot, while Hunt Mate is open (and when it next opens, if it happened meanwhile) ---- */
+/* ---- mate alerts: a message when a mate reaches or leaves a spot, while DeerFever is open (and when it next opens, if it happened meanwhile) ---- */
 function mateAlertSheet(p){if(!mateOn()){toast('Join or start a group first.');return;}
   const seen=Object.entries(S.prefs.mateSeen||{}).filter(([,x])=>x.src!=='text'&&isFinite(x.lat)),on=p.on||'arrive';
   sheet('Mate alert',`<form id="maf" class="form" novalidate><label>Place<input id="maName" value="${esc(p.name||'This spot')}" maxlength="50" autocomplete="off"></label>
    <label>Who<select id="maWho"><option value="*">Any mate</option>${seen.map(([id,x])=>`<option value="${esc(id)}"${p.who===id?' selected':''}>${esc(x.n)}</option>`).join('')}</select></label>
    <div class="field"><span>Tell me when they</span><div class="seg" id="maOn" role="group" aria-label="Tell me when they">${[['arrive','Arrive'],['leave','Leave'],['both','Either']].map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${v===on}">${t}</button>`).join('')}</div></div>
    <div class="field"><span>Within</span><div class="seg" id="maR" role="group" aria-label="Within">${[[100,'100 m'],[250,'250 m'],[500,'500 m'],[1000,'1 km']].map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${v===(p.r||250)}">${t}</button>`).join('')}</div></div>
-   <p class="hint">Alerts show while Hunt Mate is open. If it happens while Hunt Mate is closed or your phone is locked, you're told when you next open it.</p>
+   <p class="hint">Alerts show while DeerFever is open. If it happens while DeerFever is closed or your phone is locked, you're told when you next open it.</p>
    <div class="foot"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn primary" type="submit">Save alert</button></div></form>`);
   for(const s of ['#maOn','#maR'])$(s).onclick=e=>{const b=e.target.closest('button');if(b)segSet(s,b.dataset.v);};
   $('#maf').onsubmit=ev=>{ev.preventDefault();const pick=s=>{const b=$(`${s} button[aria-pressed=true]`);return b?b.dataset.v:'';};
@@ -3032,8 +3032,8 @@ function nztmInv(E,N){const a=6378137,f=1/298.257222101,k0=.9996,e2=f*(2-f),ep2=
   const lat=p1-(N1*t/R1)*(D*D/2-(5+3*T1+10*C1-4*C1*C1-9*ep2)*D**4/24+(61+90*T1+298*C1+45*T1*T1-252*ep2-3*C1*C1)*D**6/720);
   const lng=173*RAD+(D-(1+2*T1+C1)*D**3/6+(5-2*C1+28*T1-3*C1*C1+8*ep2+24*T1*T1)*D**5/120)/c;const out={lat:lat/RAD,lng:lng/RAD};return isFinite(out.lat)&&isFinite(out.lng)?out:null;}
 function posText(){const f=gps.fix;if(!f)return '';const [E,N]=nztm(f.lat,f.lng),nm=(S.prefs.mate&&S.prefs.mate.name)||'',t=f.t||Date.now();
-  return `${nm?nm+"'s":'My'} position at ${fTime(t)}: E${Math.round(E)} N${Math.round(N)} (${f.lat.toFixed(5)}, ${f.lng.toFixed(5)}) ±${Math.round(f.acc||0)} m. Hunt Mate: ${location.origin+location.pathname}#at=${f.lat.toFixed(5)},${f.lng.toFixed(5)},${encodeURIComponent(nm)},${Math.round(t/1000)}`;}
-/* who, when and how accurate, from a texted position: the Hunt Mate link carries the name and time; otherwise "Sam's position at 3:05 pm" */
+  return `${nm?nm+"'s":'My'} position at ${fTime(t)}: E${Math.round(E)} N${Math.round(N)} (${f.lat.toFixed(5)}, ${f.lng.toFixed(5)}) ±${Math.round(f.acc||0)} m. DeerFever: ${location.origin+location.pathname}#at=${f.lat.toFixed(5)},${f.lng.toFixed(5)},${encodeURIComponent(nm)},${Math.round(t/1000)}`;}
+/* who, when and how accurate, from a texted position: the DeerFever link carries the name and time; otherwise "Sam's position at 3:05 pm" */
 function posMeta(tx){tx=String(tx||'');const o={n:'',t:0,acc:0},a=tx.match(/#at=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)(?:,([^,\s]*))?(?:,(\d{9,11}))?/);
   if(a){if(a[3]){try{o.n=decodeURIComponent(a[3]).trim().slice(0,30);}catch(e){}}if(a[4])o.t=+a[4]*1000;}
   if(!o.n){const m=tx.match(/^\s*(.{1,30}?)['’]s position/);if(m&&m[1]!=='My')o.n=m[1].trim();}
@@ -3066,8 +3066,8 @@ function openMates(){
      <div class="lrow" id="mtGpsRow" hidden><span class="ltx"><b>GPS is off</b><small>Mates can't see you until it's on.</small></span><button type="button" class="btn small primary" id="mtGpsOn">Turn on</button></div>
      <div class="lrow" id="mtPkRow" hidden><span class="ltx"><b>Keep sharing as you walk</b><small>Pocket keeps the screen on but black, so your phone doesn't lock. Slide to unlock.</small></span><button type="button" class="btn small primary" id="mtPocket">Pocket</button></div>
      <div class="lrow" id="mtNowRow" hidden><span class="ltx"><b>Send my position now</b><small>Handy before you drop out of reception.</small></span><button type="button" class="btn small ghost" id="mtNow">Send</button></div>
-     <div class="lrow"><span class="ltx"><b>Group code</b><small><span class="code">${esc(mateCodeFmt(m.code))}</span></small></span><button type="button" class="btn small primary" id="mtSend">Invite mates</button></div>${relayRow}${hmIOS()&&!hmHome()?'<div class="lrow"><span class="ltx"><b>Use the Home Screen app instead?</b><small>Copies the invite for Hunt Mate on your Home Screen, and Safari stops sharing so you don\'t show up twice.</small></span><button type="button" class="btn small ghost" id="mtMove">Copy invite</button></div>':''}</div>
-     ${mateCodeOk(m.code)?'':'<p class="hint warnbox">This group code doesn\'t look like a Hunt Mate code, so you may be in a group on your own. Ask your mate to send the code again, then leave this group and join with the new code.</p>'}`:
+     <div class="lrow"><span class="ltx"><b>Group code</b><small><span class="code">${esc(mateCodeFmt(m.code))}</span></small></span><button type="button" class="btn small primary" id="mtSend">Invite mates</button></div>${relayRow}${hmIOS()&&!hmHome()?'<div class="lrow"><span class="ltx"><b>Use the Home Screen app instead?</b><small>Copies the invite for DeerFever on your Home Screen, and Safari stops sharing so you don\'t show up twice.</small></span><button type="button" class="btn small ghost" id="mtMove">Copy invite</button></div>':''}</div>
+     ${mateCodeOk(m.code)?'':'<p class="hint warnbox">This group code doesn\'t look like a DeerFever code, so you may be in a group on your own. Ask your mate to send the code again, then leave this group and join with the new code.</p>'}`:
    `<p style="margin-top:0">Start a group and send the invite to your mates. Everyone in the group sees the others on their map.</p>
      ${R?'':'<p class="hint warnbox" style="margin-top:0">Sharing goes through a relay you own, set up once for free. If a mate sent you an invite, just join with it: the invite has the relay in it.</p>'}
      <div class="row">${hmIOS()&&hmHome()?'<button type="button" class="btn primary" id="mtPaste">Join from copied invite</button>':''}<button type="button" class="btn ${hmIOS()&&hmHome()?'ghost':'primary'}" id="mtNew">Start a group</button><button type="button" class="btn ghost" id="mtJoin">Join with a code</button>${hmIOS()&&hmHome()?'':'<button type="button" class="btn ghost" id="mtPaste">Join from copied invite</button>'}</div>
@@ -3079,7 +3079,7 @@ function openMates(){
    <div id="mtList"></div>
    ${on?`<p class="lhd" style="margin-top:16px">Alerts</p><div id="mtAlerts"></div><p class="hint" style="margin:4px 0 0">To get a message when a mate reaches or leaves a spot, tap the spot on the map, then Details › Mate alert. <button type="button" class="linkbtn" id="mtAlHere">Alert at my position</button></p>`:''}
    <p class="lhd" style="margin-top:16px">No data reception?</p><div class="row"><button type="button" class="btn ghost" id="mtText">Text my position</button><button type="button" class="btn ghost" id="mtAdd">Add a mate's text</button></div>
-   <p class="hint">Phones pause web apps in the background and when they're locked, so Hunt Mate only shares while it's open on screen. To keep sharing as you walk, tap Pocket: the screen stays on but black, and you slide to unlock. While you look at a mate, Hunt Mate asks their phone to send every few seconds (Live). With no reception, the map shows where each mate was last seen and how long ago.</p>
+   <p class="hint">Phones pause web apps in the background and when they're locked, so DeerFever only shares while it's open on screen. To keep sharing as you walk, tap Pocket: the screen stays on but black, and you slide to unlock. While you look at a mate, DeerFever asks their phone to send every few seconds (Live). With no reception, the map shows where each mate was last seen and how long ago.</p>
    <p class="hint">Positions are encrypted on your phone with the group code before they go through your relay, so only phones with the code can read them.${on?' <button type="button" class="linkbtn" id="mtLeave">Leave this group</button>':''}</p>`);
   const nm=$('#mtName');nm.addEventListener('change',()=>{m.name=nm.value.trim().slice(0,30);save();if(mateOn()&&m.share){mates.last={t:0,lat:0,lng:0};matePublish();}});
   $('#mtRelayBtn').onclick=()=>openRelay(()=>openMates());
@@ -3109,7 +3109,7 @@ function openMates(){
   renderMatesSheet();if(on){MQ.next=MQ.kind==='login'||MQ.kind==='sub'?MQ.next:0;mqEnsure();mateLiveAsk('*');}}
 /* Relay: where your positions go. Test and save signs in, sends a test message and checks it comes back */
 function openRelay(after){const R=relayCfg()||{url:'',user:'',pass:''};
-  sheet('Relay',`<form id="rlf" class="form" novalidate><p class="hint" style="margin-top:0">Hunt Mate sends positions through a relay you own: a free EMQX Serverless deployment, or any MQTT relay that takes secure WebSocket connections. Your invites pass these details on to your mates.</p>
+  sheet('Relay',`<form id="rlf" class="form" novalidate><p class="hint" style="margin-top:0">DeerFever sends positions through a relay you own: a free EMQX Serverless deployment, or any MQTT relay that takes secure WebSocket connections. Your invites pass these details on to your mates.</p>
    <label>Address<input id="rlUrl" value="${esc(R.url?relayShow(R.url):'')}" placeholder="something.emqxsl.com" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="url"></label>
    <label>Username<input id="rlUser" value="${esc(R.user||'')}" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
    <label>Password<input id="rlPass" type="password" value="${esc(R.pass||'')}" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
@@ -3118,7 +3118,7 @@ function openRelay(after){const R=relayCfg()||{url:'',user:'',pass:''};
    <details class="rlhow"><summary>How to set up a free EMQX relay</summary><ol>
     <li>Sign up at cloud-intl.emqx.com (EMQX Cloud).</li>
     <li>Create a <b>Serverless</b> deployment. Leave <b>Spend Limit</b> at 0, so it stops rather than charging you if the free quota runs out.</li>
-    <li>In the deployment, open <b>Access Control › Authentication</b> and add a username and password just for Hunt Mate, not your EMQX login.</li>
+    <li>In the deployment, open <b>Access Control › Authentication</b> and add a username and password just for DeerFever, not your EMQX login.</li>
     <li>Copy the <b>Address</b> from the deployment's Overview and paste it above.</li></ol>
     <p>EMQX stops a deployment when nothing has connected for 30 days. If Test connection can't reach your relay after a break, restart it in the EMQX console.</p></details>
    <div class="foot"><button type="button" class="btn ghost" data-close>Cancel</button><button type="button" class="btn ghost" id="rlAny" hidden>Save anyway</button><button class="btn primary" type="submit" id="rlSave">Test and save</button></div></form>`);
@@ -3137,7 +3137,7 @@ function openRelay(after){const R=relayCfg()||{url:'',user:'',pass:''};
     /* with no reception now, or a relay that's down for a moment, you can still keep the settings */
     any.hidden=!(r.step==='connect'&&!(r.err&&r.err.kind==='login'));};}
 function mateListHTML(){const now=Date.now(),seen=Object.entries(S.prefs.mateSeen||{}).sort((a,b)=>(b[1].t||0)-(a[1].t||0));
-  if(!seen.length)return `<p class="muted" style="margin:6px 0">No mates on the map yet.${mateOn()?' Mates show up once they join with your invite and open Hunt Mate with GPS on and reception.':''}</p>`;
+  if(!seen.length)return `<p class="muted" style="margin:6px 0">No mates on the map yet.${mateOn()?' Mates show up once they join with your invite and open DeerFever with GPS on and reception.':''}</p>`;
   const oldN=seen.filter(([,x])=>now-(x.off||x.t||0)>864e5).length;
   return `<ul class="slist">${seen.map(([id,x])=>{const has=isFinite(x.lat)&&isFinite(x.lng),mi=has?meInfo(x):null,stop=mateStopped(x);
     const bits=[!has?`joined ${ago(x.t)}, no position yet`:stop?`stopped sharing ${ago(mateStopT(x))}`:mateStale(x)?`${ago(x.t)}, not updating`:ago(x.t),x.src==='text'?'from a text':'',!stop&&x.u?`until ${fTime(x.u)}`:'',mi?`${fmtDist(mi.d)} ${dirOf(mi.b)} of you`:''].filter(Boolean).join(' · ');
@@ -3147,11 +3147,11 @@ function mateAlertsHTML(){const A=S.prefs.mateAlerts||[],log=(S.prefs.mateAlertL
     +(log.length?`<p class="hint" style="margin:6px 0 0">${log.map(l=>`${esc(fTime(l.at))}: ${esc(l.txt)}`).join('<br>')}</p>`:'');}
 function renderMatesSheet(){if(!$('#sheetBody [data-mates]'))return;const m=S.prefs.mate||{},now=Date.now(),st=$('#mtStat'),R=relayCfg(),up=mqUp();
   if(st){const fixOld=!gps.fix||now-(gps.fixAt||0)>120000,live=!!m.share&&!!R&&gps.on&&!gps.blocked&&!fixOld&&up&&!mates.pubErr;
-    st.textContent=!m.share?'Off. You still see mates who share.':!R?'Set up the relay to share.':gps.blocked?"Location is blocked for Hunt Mate in your phone's settings.":!gps.on?'Paused: GPS is off.':fixOld?'Waiting for a GPS fix…'
+    st.textContent=!m.share?'Off. You still see mates who share.':!R?'Set up the relay to share.':gps.blocked?"Location is blocked for DeerFever in your phone's settings.":!gps.on?'Paused: GPS is off.':fixOld?'Waiting for a GPS fix…'
       :mates.pubErr?mates.pubErr:!up?(MQ.state==='connecting'||!MQ.err?'Connecting to the relay…':MQ.err):`On${m.until?` until ${fTime(m.until)}`:''} · ${mates.sentAt?`last sent ${ago(mates.sentAt)}`:'sending…'}`;
     st.classList.toggle('warn',!!m.share&&!live&&(!R||gps.blocked||!gps.on||!!mates.pubErr||(!up&&MQ.state!=='connecting'&&!!MQ.err)));}
   const gr=$('#mtGpsRow');if(gr)gr.hidden=!(m.share&&!gps.on);const nr=$('#mtNowRow');if(nr)nr.hidden=!(m.share&&gps.on);const pr=$('#mtPkRow');if(pr)pr.hidden=!m.share;
-  const nt=$('#mtNet');if(nt)nt.textContent=!mateOn()?'':!R?"No relay set up, so you can't see your mates yet.":up?'Live: connected to your relay.':navigator.onLine===false?"No reception. The map shows where mates were last seen, and Hunt Mate reconnects when you're back in coverage.":MQ.state==='connecting'||!MQ.err?'Connecting to your relay…'
+  const nt=$('#mtNet');if(nt)nt.textContent=!mateOn()?'':!R?"No relay set up, so you can't see your mates yet.":up?'Live: connected to your relay.':navigator.onLine===false?"No reception. The map shows where mates were last seen, and DeerFever reconnects when you're back in coverage.":MQ.state==='connecting'||!MQ.err?'Connecting to your relay…'
     :`${MQ.err}${MQ.next>now&&MQ.kind==='net'?` Trying again at ${fTime(MQ.next)}.`:''} The map shows where mates were last seen.`;
   const wy=$('#mtWhy'),why=[!up&&MQ.why&&MQ.err?`relay: ${MQ.why}`:'',mates.pubErr&&mates.pubWhy?`sending: ${mates.pubWhy}`:''].filter(Boolean).join(' · ');if(wy){wy.textContent=why?`Details, ${why}`:'';wy.hidden=!why;}
   const rl=$('#mtRelay');if(rl)rl.textContent=R?`${relayHost(R)}${mateOn()?up?' · connected':MQ.state==='connecting'?' · connecting…':' · not connected':''}`:'Not set up yet';
@@ -3161,7 +3161,7 @@ function renderMatesSheet(){if(!$('#sheetBody [data-mates]'))return;const m=S.pr
 
 /* ---------- events ---------- */
 /* ---------- streams and water: LINZ Topo50 water features, with an estimate of which streams may dry up ---------- */
-/* NZ's national map data doesn't record whether a stream flows all year. Hunt Mate estimates it from the area of land that
+/* NZ's national map data doesn't record whether a stream flows all year. DeerFever estimates it from the area of land that
    drains to each point (its catchment), worked out on the phone from the LINZ elevation model. Small catchments are the
    streams most likely to dry up in a dry summer. It's a guide only: rainfall, rock type and springs change it. */
 const WATER={perennial:{label:'Perennial streams',c:'#1864ab'},intermittent:{label:'Intermittent streams',c:'#4dabf7'},water:{label:'Lakes, tarns and swamps',c:'#0c8599'}};
@@ -3316,7 +3316,7 @@ async function waterAt(ll){if(!map||!waterOn()||!S.prefs.linzKey)return null;con
   return null;}
 function waterText(w){if(!w)return '';if(w.k==='stream'){const nm=w.n||'Stream';return [nm,w.a!=null?`catchment ${fmtHa(w.a)}`:'',w.cl==='p'?'likely flows all year (estimate)':w.cl==='i'?'may dry up in summer (estimate)':''].filter(Boolean).join(' · ');}
   return w.n||(w.k==='swamp'?'Swamp':w.k==='river'?'River':'Lake or pond');}
-function openWaterInfo(){sheet('How streams are sorted',`<p>LINZ Topo50 data shows where streams are, but not whether they flow all year. Hunt Mate estimates that from each stream's <b>catchment</b>: the area of land that drains to that point, worked out on your phone from the LINZ elevation model.</p>
+function openWaterInfo(){sheet('How streams are sorted',`<p>LINZ Topo50 data shows where streams are, but not whether they flow all year. DeerFever estimates that from each stream's <b>catchment</b>: the area of land that drains to that point, worked out on your phone from the LINZ elevation model.</p>
   <p>Streams with a catchment under the size you choose are drawn <b>dashed</b>, because small headwater streams are the ones most likely to dry up in a dry summer or autumn. Bigger streams are drawn solid, and thicker as their catchment grows.</p>
   <p>It's a rough guide, not a survey. Rainfall, rock type, springs, swamps and the time of year all change it: in wet ranges small streams often keep running, while in dry country or on pumice even big ones can disappear underground. Use your own knowledge of the area, and carry water.</p>
   <p class="hint">Sorting starts at zoom 12 (when the scale bar shows about 1 km) and needs your LINZ key. Tap a stream with the layer on to see its estimated catchment. Lakes, ponds, swamps, springs and waterfalls come straight from LINZ Topo50 data.</p>`);}
@@ -3583,9 +3583,9 @@ function bindCalls(){$('#callList').addEventListener('click',e=>{const b=e.targe
     if(a==='play')callPlay(id);else if(a==='add')callPick(id);else if(a==='rec')callRecord(id);else if(a==='del')callDelete(id);});
   $('#callFile').addEventListener('change',callFileChosen);}
 /* ---------- recording: gaps, screen on, Pocket screen ---------- */
-/* iPhones pause web apps while the phone is locked, so Hunt Mate can't get GPS then. While recording, the screen is kept on
+/* iPhones pause web apps while the phone is locked, so DeerFever can't get GPS then. While recording, the screen is kept on
    so the phone doesn't lock, and the Pocket screen covers it in your pocket. Any stretch that couldn't be tracked (the phone
-   was locked, Hunt Mate was closed, recording was paused or GPS was lost for a while) is drawn as a dashed line. */
+   was locked, DeerFever was closed, recording was paused or GPS was lost for a while) is drawn as a dashed line. */
 
 /* a point with g:1 starts after a gap; saved tracks keep the same thing as a list of indexes in t.gaps */
 function gapIdx(pts){const g=[];for(let i=1;i<pts.length;i++)if(pts[i].g)g.push(i);return g;}
@@ -3604,7 +3604,7 @@ function recNote(){if(!rec.on)return '';
   if(!gps.fix||Date.now()-(gps.fixAt||0)>60000)return 'Waiting for GPS…';
   if(!rec.wakeWant)return "The screen can lock. While it's locked, the track has a gap.";
   if(!rec.wake&&!rec.wakeBusy)return 'wakeLock' in navigator?'The screen may still lock. Tap the screen once to keep it on.':
-    "This phone won't let Hunt Mate keep the screen on. Set Auto-Lock to Never (Settings > Display & Brightness) while you hunt.";
+    "This phone won't let DeerFever keep the screen on. Set Auto-Lock to Never (Settings > Display & Brightness) while you hunt.";
   return '';}
 
 /* keeping the screen on: iOS drops the lock whenever the app goes off screen, and sometimes refuses to take it back
@@ -3620,7 +3620,7 @@ function wakeRetryOnTap(){if(rec.wakeTap||!('wakeLock' in navigator))return;rec.
   const ev=['pointerup','touchend','keydown'],h=()=>{ev.forEach(n=>removeEventListener(n,h,true));rec.wakeTap=false;if(rec.wakeWant&&rec.on&&!rec.paused)wakeOn();};
   ev.forEach(n=>addEventListener(n,h,true));}
 function toggleWake(){rec.wakeWant=!rec.wakeWant;S.prefs.wake=rec.wakeWant;save();if(rec.wakeWant&&rec.on&&!rec.paused)wakeOn();else wakeOff();renderRec();
-  toast(rec.wakeWant?('wakeLock' in navigator?'The screen stays on while recording. Tap Pocket before it goes in your pocket.':"This phone won't let Hunt Mate keep the screen on. Set Auto-Lock to Never in Settings while you hunt."):"The screen can lock now. While it's locked, the track has a gap.",null,null,null,4000);}
+  toast(rec.wakeWant?('wakeLock' in navigator?'The screen stays on while recording. Tap Pocket before it goes in your pocket.':"This phone won't let DeerFever keep the screen on. Set Auto-Lock to Never in Settings while you hunt."):"The screen can lock now. While it's locked, the track has a gap.",null,null,null,4000);}
 
 /* after the phone is unlocked iOS normally starts sending positions again; if none arrive within 8 seconds, GPS is restarted */
 function gpsKick(){if(!gps.on)return;const t0=Date.now();clearTimeout(gps.kickT);
@@ -3649,7 +3649,7 @@ function bindPocket(){const k=$('#pkKnob'),tr=$('#pkSlide');let x0=null,dx=0,max
 /* ---------- importing pins and tracks from other apps ---------- */
 /* Reads GPX, KML and KMZ (Google Earth and Google My Maps), GeoJSON (including Google's saved places), Garmin TCX, CSV with
    latitude and longitude or NZTM easting and northing columns, and zip files holding any of these. Several files can be picked
-   at once. Anything already in Hunt Mate is skipped, and the whole import can be undone. */
+   at once. Anything already in DeerFever is skipped, and the whole import can be undone. */
 async function unzipEntries(buf,want){const dv=new DataView(buf),u8=new Uint8Array(buf),n0=buf.byteLength;let e=-1;
   for(let i=n0-22;i>=Math.max(0,n0-65557);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break;}
   if(e<0)throw new Error('zip');const cnt=dv.getUint16(e+10,true),td=new TextDecoder(),out=[];let p=dv.getUint32(e+16,true);
@@ -3745,7 +3745,7 @@ function geoTrack(t0,now){const G=new Set(t0.gaps||[]);let a=[];
   if(a.length<2)return null;const pts=a.map(q=>[q[0],q[1]]),gaps=[];a.forEach((q,i)=>{if(i&&q[2])gaps.push(i);});
   const t={id:newId(),name:String(t0.name||'Imported track').slice(0,60),created:now,pts,dist:Math.round(pathLen(pts)),show:true,src:'import'};if(gaps.length)t.gaps=gaps;return t;}
 async function importFiles(files){files=[...files].filter(Boolean);if(!files.length)return;
-  {const sh=[],rest=[];for(const f of files){if(/\.(huntmate|json)$/i.test(f.name||'')&&f.size<30e6){try{const j=JSON.parse(await f.text());if(j&&j.app==='hunt-mate-share'){sh.push(j);continue;}}catch(e){}}rest.push(f);}
+  {const sh=[],rest=[];for(const f of files){if(/\.(huntmate|deerfever|json)$/i.test(f.name||'')&&f.size<30e6){try{const j=JSON.parse(await f.text());if(j&&j.app==='hunt-mate-share'){sh.push(j);continue;}}catch(e){}}rest.push(f);}
    if(sh.length){const m={app:'hunt-mate-share',from:sh[0].from||'',pins:sh.flatMap(j=>j.pins||[]),tracks:sh.flatMap(j=>j.tracks||[]),hunts:sh.flatMap(j=>j.hunts||[]),polys:sh.flatMap(j=>j.polys||[])};shReceive(m,'');if(!rest.length)return;}files=rest;}
   const got={pins:[],tracks:[],polys:[]},bad=[];let fit=false,zipErr=false;
   for(const f of files){if(f.size>60e6){bad.push(f.name);continue;}
@@ -3761,7 +3761,7 @@ async function importFiles(files){files=[...files].filter(Boolean);if(!files.len
   const kA=a=>`${String(a.name||'').toLowerCase()}|${a.pts.length}|${a.pts[0].join()}`,haveA=new Set(S.polys.filter(a=>a.pts&&a.pts.length).map(kA)),polyIds=[];
   for(const a0 of got.polys){const a=geoArea(a0,now);if(!a)continue;const k=kA(a);if(haveA.has(k)){dup++;continue;}haveA.add(k);S.polys.push(a);polyIds.push(a.id);}
   const np=pinIds.length,nt=trkIds.length,na=polyIds.length,many=files.length>1;
-  if(!np&&!nt&&!na){toast(dup?`Nothing new: ${dup===1&&!many?"it's":'they are'} already in Hunt Mate.`:fit?"Garmin .fit files can't be read here. Export the activity as GPX instead.":zipErr?"This phone can't open zipped files like KMZ. Save it as KML instead.":`No pins, tracks or areas found in ${many?'those files':'that file'}. Hunt Mate reads GPX, KML, KMZ, GeoJSON, TCX and CSV.`,null,null,null,7000);return;}
+  if(!np&&!nt&&!na){toast(dup?`Nothing new: ${dup===1&&!many?"it's":'they are'} already in DeerFever.`:fit?"Garmin .fit files can't be read here. Export the activity as GPX instead.":zipErr?"This phone can't open zipped files like KMZ. Save it as KML instead.":`No pins, tracks or areas found in ${many?'those files':'that file'}. DeerFever reads GPX, KML, KMZ, GeoJSON, TCX and CSV.`,null,null,null,7000);return;}
   S.prefs.layers.pins=true;S.prefs.layers.saved=true;if(na)S.prefs.layers.polys=true;save();askPersist();closeSheet();applyLayers();renderMapData();
   const P=new Set(pinIds),T=new Set(trkIds),A=new Set(polyIds);
   let msg=na?`Imported ${np} pin${np===1?'':'s'}, ${nt} track${nt===1?'':'s'} and ${na} area${na===1?'':'s'}.`:`Imported ${np} pin${np===1?'':'s'} and ${nt} track${nt===1?'':'s'}.`;if(dup)msg+=` ${dup} already here.`;if(cap)msg+=' Stopped at 3000 pins.';if(bad.length)msg+=` Couldn't read ${bad.length===1?bad[0]:bad.length+' files'}.`;
@@ -3770,8 +3770,8 @@ async function importFiles(files){files=[...files].filter(Boolean);if(!files.len
   if(all.length){go('map');setTimeout(()=>{if(map)map.fitBounds(L.latLngBounds(all),{padding:[40,40],maxZoom:15});},150);}}
 async function importGeo(file){return importFiles([file]);}
 /* ---------- diary photos ---------- */
-/* A hunt's photos are made smaller (2048 px on the long side, still sharp on a phone) and kept in Hunt Mate's database on this
-   phone, with a small copy for the strips. A photo taken with "Take Photo" from Hunt Mate isn't in your Photos library until you
+/* A hunt's photos are made smaller (2048 px on the long side, still sharp on a phone) and kept in DeerFever's database on this
+   phone, with a small copy for the strips. A photo taken with "Take Photo" from DeerFever isn't in your Photos library until you
    use "Save or share". */
 const HP_MAX=2048,HP_Q=.85,HP_TH=420;
 async function hpAdd(files){const out=[];
@@ -4460,11 +4460,11 @@ async function rcShot(p){const r=rcRifle();if(!r){go('stalk');setTimeout(()=>{rc
   ['rsD','rsA','rsW'].forEach(id=>$('#'+id).addEventListener('input',calc));calc();}
 
 /* ======================= 1.7: Trip intentions, gear checklists, permits and reminders ======================= */
-/* ---- calendar files (.ics): reminders go into the phone's calendar, which can alert you even when Hunt Mate is closed ---- */
+/* ---- calendar files (.ics): reminders go into the phone's calendar, which can alert you even when DeerFever is closed ---- */
 const icsEsc=s=>String(s||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
 const icsUTC=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
 function icsFold(l){const o=[];while(l.length>70){o.push(l.slice(0,70));l=' '+l.slice(70);}o.push(l);return o.join('\r\n');}
-function icsText(evs){const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Hunt Mate//NZ//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
+function icsText(evs){const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//DeerFever//NZ//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
   for(const e of evs){L.push('BEGIN:VEVENT',`UID:${e.uid}@huntmate`,`DTSTAMP:${icsUTC(new Date())}`);
     if(e.day){const d=e.day.replace(/-/g,''),n=addD(e.day,1).replace(/-/g,'');L.push(`DTSTART;VALUE=DATE:${d}`,`DTEND;VALUE=DATE:${n}`);}
     else L.push(`DTSTART:${icsUTC(e.start)}`,`DTEND:${icsUTC(new Date(e.start.getTime()+(e.mins||15)*60000))}`);
@@ -4488,7 +4488,7 @@ function tiText(h,i){const loc=h.loc?(()=>{const [E,N]=nztm(h.loc.lat,h.loc.lng)
   const body=[i.where&&`Going to: ${i.where}`,i.from&&`Starting from: ${i.from}`,i.route&&`Route and where we'll stay: ${i.route}`,i.alt&&`If plans change: ${i.alt}`,i.party&&`Who's going: ${i.party}`,
     i.leave&&`Leaving: ${dtNice(i.leave)}`,`Back out by: ${dtNice(i.back)}`,i.vehicle&&`Vehicle: ${i.vehicle}`,(i.gear||[]).length?`Emergency gear: ${i.gear.join(', ')}`:'',i.cover&&`Phone coverage: ${i.cover}`,i.other&&`Also: ${i.other}`,loc&&`Location: ${loc}`].filter(Boolean);
   return [`Trip intentions from ${i.me||'me'}${i.myPh?` (${i.myPh})`:''}`,'',...body,'',
-    `If I'm not back by ${dtNice(i.back)}: call and text me, and the others with me. If there's no answer, wait an hour and try again, and check with the others' emergency contacts.${i.alarm?` If there's still no word by ${dtNice(i.alarm)}`:" If there's still no word"}, call 111, ask for the Police and give them this message.`,'','Sent from Hunt Mate.'].join('\n');}
+    `If I'm not back by ${dtNice(i.back)}: call and text me, and the others with me. If there's no answer, wait an hour and try again, and check with the others' emergency contacts.${i.alarm?` If there's still no word by ${dtNice(i.alarm)}`:" If there's still no word"}, call 111, ask for the Police and give them this message.`,'','Sent from DeerFever.'].join('\n');}
 function tiSafeText(h,i){return `Hi${i.cName?' '+i.cName:''}, I'm out safe from ${i.where||h.place||'my trip'} (${dtNice(new Date().toISOString())}). Thanks for being my contact. ${i.me||''}`.trim();}
 function tiOpen(id,back){const h=S.hunts.find(z=>z.id===id);if(!h)return;const i=tiDefaults(h),g=new Set(i.gear||[]);
   const ta=(k,l,ph,rows)=>`<label>${l}<textarea id="ti_${k}" rows="${rows||2}" placeholder="${esc(ph||'')}">${esc(i[k]||'')}</textarea></label>`,inp=(k,l,ph,type)=>`<label>${l}<input id="ti_${k}" type="${type||'text'}" value="${esc(i[k]||'')}" placeholder="${esc(ph||'')}" autocomplete="off"></label>`;
@@ -4518,7 +4518,7 @@ function tiOpen(id,back){const h=S.hunts.find(z=>z.id===id);if(!h)return;const i
   $('#tiMail').onclick=()=>{const o=read();if(!check(o))return;if(!o.cMail){toast("Put in your contact's email first.");$('#ti_cMail').focus();return;}openHref(`mailto:${encodeURIComponent(o.cMail)}?subject=${encodeURIComponent('Trip intentions: '+(o.where||h.place||'hunt'))}&body=${encodeURIComponent(tiText(h,o))}`);sent(o);};
   $('#tiCal').onclick=async()=>{const o=read();if(!check(o))return;keep(o);const b=new Date(o.back);
     const ev=[{uid:'ti-'+h.id,start:b,title:`Tell ${o.cName||'your contact'} you're out safe`,desc:`You told ${o.cName||'your contact'} you'd be out of ${o.where||h.place||'the hunt'} by ${dtNice(o.back)}.`,alarms:['PT0M','PT1H']}];
-    const r=await icsSend('hunt-mate-back-by.ics',icsText(ev));if(r==='download')toast('Calendar file saved. Open it to add the reminder.');};
+    const r=await icsSend('deerfever-back-by.ics',icsText(ev));if(r==='download')toast('Calendar file saved. Open it to add the reminder.');};
   $('#tiPrev').onclick=()=>{const o=read();keep(o);sheet('Your message',`<textarea class="csvbox" readonly rows="16">${esc(tiText(h,o))}</textarea><div class="foot"><button type="button" class="btn primary" id="tiBack">Back</button></div>`);$('#tiBack').onclick=()=>tiOpen(h.id,back);};
   const sf=$('#tiSafe');if(sf)sf.onclick=()=>{const o=read();keep(o);tiSafe(h.id);};}
 async function tiSafe(id){const h=S.hunts.find(z=>z.id===id);if(!h||!h.intent)return;const i=h.intent,txt=tiSafeText(h,i);
@@ -4529,7 +4529,7 @@ function tiLine(h){const i=h.intent;if(!i||!i.sent)return 'Not sent yet';return 
 
 /* ---- gear checklists ---- */
 const CK_DEF={
- day:['Rifle and bolt','Ammunition','Firearms licence','Hunting permit','Binoculars','Rangefinder','Knife and steel','Game bags','Headlamp and spare batteries','Raincoat','Warm layer','Beanie and gloves','Water','Lunch and snacks','First aid kit','PLB','Phone and power bank','Offline map saved in Hunt Mate','Blaze orange','Toilet paper and trowel'],
+ day:['Rifle and bolt','Ammunition','Firearms licence','Hunting permit','Binoculars','Rangefinder','Knife and steel','Game bags','Headlamp and spare batteries','Raincoat','Warm layer','Beanie and gloves','Water','Lunch and snacks','First aid kit','PLB','Phone and power bank','Offline map saved in DeerFever','Blaze orange','Toilet paper and trowel'],
  night:['Tent or fly','Sleeping bag','Sleeping mat','Stove, fuel and lighter','Pot and spoon','Dinners and breakfasts','Water treatment','Spare socks and thermals','Hut tickets or pass'],
  fly:['Flight time and pick-up confirmed','Pack weighed against the weight limit','A spare day of food','Satellite messenger or mountain radio','Plan for getting the meat out']};
 const CK_NAME={day:'Day hunt',night:'Overnight',fly:'Fly-in'};
@@ -4568,7 +4568,7 @@ const pmWhen=d=>d<0?`expired ${-d} day${d===-1?'':'s'} ago`:d===0?'expires today
 function pmRender(){const el=$('#dPerm');if(!el)return;const ps=(S.prefs.permits||[]).slice().sort((a,b)=>(a.exp||'9').localeCompare(b.exp||'9'));
   el.innerHTML=`<div class="pmhead"><h3>Permits and licence</h3><button type="button" class="btn small ghost" id="pmAdd">Add</button></div>
    ${ps.length?`<ul class="slist">${ps.map(p=>{const d=pmDays(p),c=d==null?'#7d8a80':d<0?'#c92a2a':d<=30?'#e8590c':'#2f7d4f';return `<li><i class="dot" style="--c:${c}"></i><button type="button" class="go" data-pm="${esc(p.id)}"><b>${esc(p.name)}</b><small>${p.exp?`${esc(fmtRange(p.exp,p.exp))} · ${esc(pmWhen(d))}`:'No expiry date'}${p.note?' · '+esc(p.note):''}</small></button></li>`;}).join('')}</ul>`
-     :'<p class="hint" style="margin:0">Add your firearms licence and hunting permits with their expiry dates. Hunt Mate warns you a month before, and can put reminders in your calendar.</p>'}`;
+     :'<p class="hint" style="margin:0">Add your firearms licence and hunting permits with their expiry dates. DeerFever warns you a month before, and can put reminders in your calendar.</p>'}`;
   $('#pmAdd').onclick=()=>pmEdit(null);el.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>pmEdit((S.prefs.permits||[]).find(p=>p.id===b.dataset.pm)));}
 function pmEdit(p0){const p=p0?{...p0}:{id:newId(),name:'DOC hunting permit',exp:'',note:''},known=PM_NAMES.includes(p.name);
   sheet(p0?'Permit or licence':'Add a permit or licence',`<form id="pmf" class="form" novalidate>
@@ -4582,9 +4582,9 @@ function pmEdit(p0){const p=p0?{...p0}:{id:newId(),name:'DOC hunting permit',exp
   const keep=o=>{const ps=S.prefs.permits||(S.prefs.permits=[]),i=ps.findIndex(x=>x.id===o.id);if(i>=0)ps[i]=o;else ps.push(o);save();pmRender();renderStatus();renderDiary();};
   $('#pmf').onsubmit=e=>{e.preventDefault();keep(read());closeSheet();toast('Saved');};
   $('#pmCal').onclick=async()=>{const o=read();if(!o.exp){toast('Put in the expiry date first.');return;}keep(o);
-    const r=await icsSend('hunt-mate-'+o.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.ics',icsText([{uid:'pm-'+o.id,day:o.exp,title:`${o.name} expires`,desc:`Your ${o.name}${o.note?' ('+o.note+')':''} expires today. Saved in Hunt Mate.`,alarms:['P30D','P7D']}]));
+    const r=await icsSend('deerfever-'+o.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.ics',icsText([{uid:'pm-'+o.id,day:o.exp,title:`${o.name} expires`,desc:`Your ${o.name}${o.note?' ('+o.note+')':''} expires today. Saved in DeerFever.`,alarms:['P30D','P7D']}]));
     if(r==='download')toast('Calendar file saved. Open it to add the reminders.');};
-  if(p0)$('#pmDel').onclick=()=>confirmSheet(`Delete ${p.name}?`,'This removes it from Hunt Mate. Any calendar reminders you added stay in your calendar.','Delete',()=>{S.prefs.permits=(S.prefs.permits||[]).filter(x=>x.id!==p.id);save();pmRender();renderStatus();toast('Deleted');});}
+  if(p0)$('#pmDel').onclick=()=>confirmSheet(`Delete ${p.name}?`,'This removes it from DeerFever. Any calendar reminders you added stay in your calendar.','Delete',()=>{S.prefs.permits=(S.prefs.permits||[]).filter(x=>x.id!==p.id);save();pmRender();renderStatus();toast('Deleted');});}
 /* warnings at the top of the Diary: overdue from a trip, and permits running out */
 function dWarnRender(){const el=$('#dWarn');if(!el)return;const od=tiOverdue(),pw=pmWarn(),nx=S.hunts.filter(h=>h.start>=todayYmd()).sort((a,b)=>a.start.localeCompare(b.start))[0],L=[];
   for(const h of od)L.push(`<div class="dwarn bad"><span>You're past your back-out time from ${esc(h.intent.where||h.place||'your hunt')}. Let ${esc(h.intent.cName||'your contact')} know you're safe.</span><button type="button" class="btn small" data-tisafe="${esc(h.id)}">I'm out safe</button></div>`);
@@ -4672,20 +4672,20 @@ function shPack(sel){const me=(S.prefs.intent&&S.prefs.intent.me)||(S.prefs.mate
 function shCount(o){const n=(k,one,many)=>{const c=(o[k]||[]).length;return c?`${c} ${c===1?one:many}`:'';};return [n('hunts','hunt','hunts'),n('tracks','track','tracks'),n('polys','area','areas'),n('pins','pin','pins')].filter(Boolean).join(', ')||'nothing';}
 const shBase=()=>location.origin+location.pathname;
 async function shOpen(sel,title){const o=shPack(sel);
-  sheet('Share',`<p class="htitle">${esc(title)}</p><p class="hint" style="margin-top:0">${esc(shCount(o))}${o.hunts.length?', with your notes':''}. Your mate opens the link on their phone and adds it to their Hunt Mate. Photos and weather aren't included.</p>
+  sheet('Share',`<p class="htitle">${esc(title)}</p><p class="hint" style="margin-top:0">${esc(shCount(o))}${o.hunts.length?', with your notes':''}. Your mate opens the link on their phone and adds it to their DeerFever. Photos and weather aren't included.</p>
    <div class="row"><button type="button" class="btn primary" id="shLink">Send a link</button><button type="button" class="btn ghost" id="shCopy">Copy the link</button></div>
    <div class="row" style="margin-top:8px"><button type="button" class="btn ghost" id="shFile">Send as a file</button>${o.pins.length||o.tracks.length?'<button type="button" class="btn ghost" id="shGpx">GPX for other apps</button>':''}${o.polys.length&&!o.pins.length&&!o.tracks.length?'<button type="button" class="btn ghost" id="shKml">KML for other apps</button>':''}</div>
    <p class="hint" id="shNote"></p>`);
   const code=await shEncode(o),url=`${shBase()}#share=${code}`,note=$('#shNote');if(!note)return;
   note.textContent=url.length>40000?`This link is long (${Math.round(url.length/1000)} thousand characters). If it doesn't come through whole, send it as a file instead.`:'Anyone with the link can see what\'s in it, so send it only to your mates.';
-  const label=`${o.from?o.from+' shared ':''}${shCount(o)} from Hunt Mate`;
-  $('#shLink').onclick=async()=>{try{if(navigator.share){await navigator.share({title:'Hunt Mate',text:label,url});return;}}catch(e){if(e&&e.name==='AbortError')return;}copyOut(url,'Copy the link','Link copied. Paste it in a message to your mate.');};
+  const label=`${o.from?o.from+' shared ':''}${shCount(o)} from DeerFever`;
+  $('#shLink').onclick=async()=>{try{if(navigator.share){await navigator.share({title:'DeerFever',text:label,url});return;}}catch(e){if(e&&e.name==='AbortError')return;}copyOut(url,'Copy the link','Link copied. Paste it in a message to your mate.');};
   $('#shCopy').onclick=()=>copyOut(url,'Copy the link','Link copied. Paste it in a message to your mate.');
   $('#shFile').onclick=async()=>{const name=(title||'shared').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-').slice(0,40)||'shared',blob=new Blob([JSON.stringify(shPack({...sel,cap:20000}))],{type:'application/json'}),file=new File([blob],name+'.huntmate',{type:'application/json'});
-    try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Hunt Mate',text:label});return;}}catch(e){if(e&&e.name==='AbortError')return;}
-    const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name+'.huntmate';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);toast('File saved. Your mate opens it in Hunt Mate with Saved, Import files.');};
+    try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'DeerFever',text:label});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+    const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name+'.huntmate';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);toast('File saved. Your mate opens it in DeerFever with Saved, Import files.');};
   const kb=$('#shKml');if(kb)kb.onclick=()=>downloadText(polyKml(sel.polys),polyFile({name:title}),'application/vnd.google-earth.kml+xml');
-  const g=$('#shGpx');if(g)g.onclick=()=>downloadGPX(buildGPX(sel.pins||[],[],sel.tracks||[],false),`${(title||'hunt-mate').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-')||'hunt-mate'}.gpx`);}
+  const g=$('#shGpx');if(g)g.onclick=()=>downloadGPX(buildGPX(sel.pins||[],[],sel.tracks||[],false),`${(title||'deerfever').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-')||'deerfever'}.gpx`);}
 function shMerge(j){const kP=p=>`${String(p.name||'').toLowerCase()}|${(+p.lat).toFixed(5)}|${(+p.lng).toFixed(5)}`,kT=t=>`${t.pts.length}|${t.pts[0].join()}|${t.pts[t.pts.length-1].join()}`;
   const haveP=new Set(S.pins.map(kP)),haveT=new Set(S.tracks.filter(t=>t.pts&&t.pts.length).map(kT)),from=String(j.from||'').slice(0,40),now=Date.now(),got={pins:[],tracks:[],hunts:[],polys:[]};let dup=0;
   const kA=a=>`${a.pts.length}|${(+a.pts[0][0]).toFixed(5)},${(+a.pts[0][1]).toFixed(5)}|${(+a.pts[a.pts.length-1][0]).toFixed(5)},${(+a.pts[a.pts.length-1][1]).toFixed(5)}`,haveA=new Set(S.polys.filter(a=>a.pts&&a.pts.length>2).map(kA));
@@ -4705,9 +4705,9 @@ async function shReceive(j,raw){const inSafari=isIOS&&!standalone;
   const items=[...(j.hunts||[]).map(h=>[`${h.place||'Hunt'}`,`Hunt, ${fmtRange(h.start,h.end)}`,'#2f7d4f']),...(j.tracks||[]).map(t=>[t.name||'Track',`Track, ${fmtDist(t.dist||0)}`,tsOf(null).c]),...(j.polys||[]).map(a=>[a.name||'Area',`Area, ${fmtArea(polyArea(a.pts||[]))}`,asOf(null).c]),...(j.pins||[]).map(p=>{const t=PIN_TYPES[p.type]||PIN_TYPES.other;return[p.name||t.label,`Pin, ${t.label}`,psOf(p).c];})];
   sheet('Shared with you',`<p class="htitle">${esc(j.from?j.from+' shared':'Shared')} ${esc(shCount(j))}</p>
    <ul class="slist">${items.slice(0,40).map(([n,s,c])=>`<li><i class="dot" style="--c:${c}"></i><span class="go" style="display:grid"><b>${esc(n)}</b><small>${esc(s)}</small></span></li>`).join('')}${items.length>40?`<li class="muted">and ${items.length-40} more</li>`:''}</ul>
-   ${inSafari&&raw?`<div class="dwarn stack"><span>You're in Safari, which keeps its own copy of Hunt Mate. To put these in the Hunt Mate on your Home Screen, copy the link, open Hunt Mate, then Map, Saved, Paste a shared link.</span><button type="button" class="btn small" id="shCp">Copy the link</button></div>`:''}
-   <div class="foot"><button type="button" class="btn ghost" data-close>Not now</button><button type="button" class="btn primary" id="shAdd">Add to Hunt Mate${inSafari&&raw?' in Safari':''}</button></div>`);
-  const cp=$('#shCp');if(cp)cp.onclick=()=>copyOut(raw,'Copy the link','Link copied. Now open Hunt Mate from your Home Screen.');
+   ${inSafari&&raw?`<div class="dwarn stack"><span>You're in Safari, which keeps its own copy of DeerFever. To put these in the DeerFever on your Home Screen, copy the link, open DeerFever, then Map, Saved, Paste a shared link.</span><button type="button" class="btn small" id="shCp">Copy the link</button></div>`:''}
+   <div class="foot"><button type="button" class="btn ghost" data-close>Not now</button><button type="button" class="btn primary" id="shAdd">Add to DeerFever${inSafari&&raw?' in Safari':''}</button></div>`);
+  const cp=$('#shCp');if(cp)cp.onclick=()=>copyOut(raw,'Copy the link','Link copied. Now open DeerFever from your Home Screen.');
   $('#shAdd').onclick=()=>{const {got,dup}=shMerge(j),n=got.pins.length+got.tracks.length+got.hunts.length+got.polys.length;closeSheet();
     if(!n){toast(dup?"You've already got everything in it.":'Nothing in it could be added.');return;}
     S.prefs.layers.pins=true;S.prefs.layers.saved=true;S.prefs.layers.hunts=true;if(got.polys.length)S.prefs.layers.polys=true;save();askPersist();renderDiary();renderLog();
@@ -4715,8 +4715,8 @@ async function shReceive(j,raw){const inSafari=isIOS&&!standalone;
     toast(`Added ${shCount({pins:got.pins,tracks:got.tracks,hunts:got.hunts,polys:got.polys})}${dup?`. ${dup} already here`:''}.`,'Undo',()=>{S.pins=S.pins.filter(p=>!P.has(p.id));S.polys=S.polys.filter(a=>!A.has(a.id));S.tracks=S.tracks.filter(t=>!T.has(t.id));S.hunts=S.hunts.filter(h=>!Hh.has(h.id));save();renderMapData();renderDiary();toast('Removed again');},null,8000);
     const all=[];for(const t of S.tracks)if(T.has(t.id))for(const q of t.pts)all.push(q);for(const p of S.pins)if(P.has(p.id))all.push([p.lat,p.lng]);for(const h of S.hunts)if(Hh.has(h.id)&&h.loc)all.push([h.loc.lat,h.loc.lng]);for(const a of S.polys)if(A.has(a.id))for(const q of a.pts)all.push(q);
     go('map');setTimeout(()=>{applyLayers();renderMapData();if(map&&all.length)map.fitBounds(L.latLngBounds(all),{padding:[40,40],maxZoom:15});},150);};}
-function shPaste(){sheet('Paste a shared link',`<p class="hint" style="margin-top:0">Paste a Hunt Mate link a mate sent you.</p><textarea id="shTa" rows="5" placeholder="https://…#share=…" autocapitalize="off" spellcheck="false"></textarea><div class="foot"><button type="button" class="btn primary" id="shGo">Open it</button></div>`);
-  $('#shGo').onclick=async()=>{const v=$('#shTa').value;try{const j=await shDecode(v);shReceive(j,'');}catch(e){toast(e&&e.message==='nodeflate'?"This phone's browser can't unpack the link. Ask your mate to send it as a file.":"That doesn't look like a whole Hunt Mate link.");}};}
+function shPaste(){sheet('Paste a shared link',`<p class="hint" style="margin-top:0">Paste a DeerFever link a mate sent you.</p><textarea id="shTa" rows="5" placeholder="https://…#share=…" autocapitalize="off" spellcheck="false"></textarea><div class="foot"><button type="button" class="btn primary" id="shGo">Open it</button></div>`);
+  $('#shGo').onclick=async()=>{const v=$('#shTa').value;try{const j=await shDecode(v);shReceive(j,'');}catch(e){toast(e&&e.message==='nodeflate'?"This phone's browser can't unpack the link. Ask your mate to send it as a file.":"That doesn't look like a whole DeerFever link.");}};}
 
 let rvFixT=0;function rvOnFix(){if(!S.prefs.recOn||Date.now()-rvFixT<5000)return;rvFixT=Date.now();rvRender();}
 function bind17(){$('#searchBtn').onclick=sqOpen;$('#navX').onclick=()=>{navStop();toast('Stopped going there');};
@@ -4727,7 +4727,7 @@ function bind17(){$('#searchBtn').onclick=sqOpen;$('#navX').onclick=()=>{navStop
 /* ======================= 1.8: one style for your tracks and pins, with your own choices ======================= */
 /* Every recorded, imported and saved track uses the same colour, line and width, and every pin the same colour, unless you
    give one its own. Pins also show a symbol: its type's, one symbol for all, or one you pick for that pin. */
-const ST_C=[['#ff5a1f','Hunt Mate orange'],['#e03131','Red'],['#c2255c','Crimson'],['#e64980','Pink'],['#ae3ec9','Purple'],['#7048e8','Violet'],['#1c7ed6','Blue'],['#1098ad','Teal'],
+const ST_C=[['#ff5a1f','DeerFever orange'],['#e03131','Red'],['#c2255c','Crimson'],['#e64980','Pink'],['#ae3ec9','Purple'],['#7048e8','Violet'],['#1c7ed6','Blue'],['#1098ad','Teal'],
   ['#2f9e44','Green'],['#74b816','Lime'],['#fab005','Yellow'],['#f08c00','Orange'],['#8d6e63','Brown'],['#212529','Black'],['#ffffff','White']];
 const ST_D={solid:{l:'Solid'},dash:{l:'Dashed'},dot:{l:'Dotted'},long:{l:'Long dash'}};
 const ST_W={thin:{l:'Thin',w:3},med:{l:'Medium',w:4.5},thick:{l:'Thick',w:6.5}};
@@ -4989,7 +4989,7 @@ function polyHas(a,p){const P=a.pts;let ins=false;for(let i=0,j=P.length-1;i<P.l
 function polySpotTags(p){if(S.prefs.layers.polys===false)return;const hs=S.polys.filter(a=>a.show!==false&&a.pts&&a.pts.length>2&&polyHas(a,p));if(!hs.length)return;const d=$('#spDoc');
   d.insertAdjacentHTML('beforeend',hs.slice(0,3).map(a=>`<span class="sptag" style="--c:${asOf(a).c}">Your area: ${esc(a.name||'Area')}</span>`).join(''));d.hidden=false;}
 function polyKml(list){const x=s=>String(s||'').replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&apos;'}[c]));
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Hunt Mate areas</name>\n${list.map(a=>{const st=asOf(a),hx=st.c.replace('#',''),ab=c=>`${c.slice(4,6)}${c.slice(2,4)}${c.slice(0,2)}`,fa=Math.round(AF[st.f].f*255).toString(16).padStart(2,'0'),ring=[...a.pts,a.pts[0]].map(q=>`${(+q[1]).toFixed(6)},${(+q[0]).toFixed(6)},0`).join(' ');
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>DeerFever areas</name>\n${list.map(a=>{const st=asOf(a),hx=st.c.replace('#',''),ab=c=>`${c.slice(4,6)}${c.slice(2,4)}${c.slice(0,2)}`,fa=Math.round(AF[st.f].f*255).toString(16).padStart(2,'0'),ring=[...a.pts,a.pts[0]].map(q=>`${(+q[1]).toFixed(6)},${(+q[0]).toFixed(6)},0`).join(' ');
     return `<Placemark><name>${x(a.name||'Area')}</name>${a.notes?`<description>${x(a.notes)}</description>`:''}<Style><LineStyle><color>ff${ab(hx)}</color><width>${ST_W[st.w].w}</width></LineStyle><PolyStyle><color>${fa}${ab(hx)}</color></PolyStyle></Style><Polygon><outerBoundaryIs><LinearRing><coordinates>${ring}</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>`;}).join('\n')}\n</Document></kml>\n`;}
 function downloadText(text,name,type){const blob=new Blob([text],{type}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);}
 const polyFile=a=>`${(a.name||'area').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-')||'area'}.kml`;
@@ -5032,7 +5032,7 @@ function geoArea(a0,now){let pts=(a0.pts||[]).filter(q=>geoOk(q)).map(q=>[+(+q[0
   if(pts.length<3)return null;return{id:newId(),name:String(a0.name||'Imported area').slice(0,60),notes:geoTxt(a0.desc||'').slice(0,500),pts,created:now,src:'import',show:true};}
 
 /* ======================= 1.9: LINZ tiles: pacing, a daily count, the surface model and bush height ======================= */
-/* LINZ asked Hunt Mate to keep its downloads to about 10 tiles a second and under 250,000 a day. Hunt Mate's own fetches
+/* LINZ asked DeerFever to keep its downloads to about 10 tiles a second and under 250,000 a day. DeerFever's own fetches
    (offline areas, terrain, bush height, the 3D view) wait their turn here; tiles already saved on the phone don't count. */
 const LQ={tok:20,cap:20,rate:10,t:0,q:[[],[]],timer:0};
 const LINZ_DAY_MAX=250000;
@@ -5492,7 +5492,7 @@ function bind(){bindScentChip();
   addEventListener('pagehide',()=>{saveNow();saveTrackNow();});document.addEventListener('visibilitychange',()=>{if(document.hidden){saveNow();saveTrackNow();mqSleep();}else{if(rec.wakeWant&&rec.on&&!rec.paused)wakeOn();if(pocket.on&&pocket.share)mateWakeOn();gpsKick();mqWake();mateTick();renderRec();}});
 }
 
-/* links that open Hunt Mate: #at= puts a mate's texted position on the map; #join= opens Join a group with the code (and the relay) filled in */
+/* links that open DeerFever: #at= puts a mate's texted position on the map; #join= opens Join a group with the code (and the relay) filled in */
 function linkHash(){const h=location.hash;let m=h.match(/^#at=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)(?:,([^,]*))?(?:,(\d{9,11}))?$/);
   if(m){history.replaceState(null,'','#map');const la=+m[1],ln=+m[2];
     if(Math.abs(la)<=90&&Math.abs(ln)<=180){let n='Mate',t=m[4]?+m[4]*1000:Date.now();try{n=decodeURIComponent(m[3]||'').trim().slice(0,30)||'Mate';}catch(e){}if(t>Date.now()+6e5||Date.now()-t>7*864e5)t=Date.now();

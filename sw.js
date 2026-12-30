@@ -1,5 +1,5 @@
-/* Hunt Mate service worker: keeps the app, the areas you save for offline use, and the map tiles you've viewed available without reception. */
-const V = 'hb-v22';
+/* DeerFever service worker: keeps the app, the areas you save for offline use, and the map tiles you've viewed available without reception. */
+const V = 'hb-v23';
 const TILES = 'hb-tiles-v1';   // areas you save under Offline maps: kept until you delete them
 const BROWSE = 'hb-browse-v1'; // LINZ map, terrain and bush tiles you've viewed: oldest cleared first
 const FONTS = 'hb-fonts-v1';
@@ -32,7 +32,7 @@ self.addEventListener('fetch', e => {
   if (/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) { e.respondWith(swr(r, FONTS)); return; }
   if (u.origin === location.origin) {
     if (r.mode === 'navigate') {
-      /* only a real copy of Hunt Mate is saved, never an error page or a Wi-Fi sign-in page;
+      /* only a real copy of DeerFever is saved, never an error page or a Wi-Fi sign-in page;
          if the site returns an error (say index.html went missing), the saved copy is used */
       e.respondWith(fetch(r).then(res => {
         if (res.ok) {

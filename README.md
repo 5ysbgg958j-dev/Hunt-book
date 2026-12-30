@@ -1,6 +1,6 @@
-# Hunt Mate
+# DeerFever
 
-A personal hunting app for New Zealand that runs in your phone's browser and can be added to your Home Screen. It was called Hunt book before version 1.3.
+A personal hunting app for New Zealand that runs in your phone's browser and can be added to your Home Screen. It was called Hunt book before version 1.3, and Hunt Mate before version 2.3.1.
 
 ## Getting around
 
@@ -16,7 +16,7 @@ A personal hunting app for New Zealand that runs in your phone's browser and can
 - **Diary:** a hunting diary with dropdowns for every field. Moon phase, wind, temperature, visibility, weather and season fill in automatically from the place and dates. You can import an existing diary from Notes, copy entries back out as text, and see patterns across your hunts. Add photos to each hunt, such as the deer you shot, with captions and a full-screen viewer.
   - **Trip intentions** for each hunt, sent as a text or email to someone at home, with a calendar reminder for your back-out time and an **I'm out safe** button.
   - **Gear checklists** for day hunts, overnighters and fly-ins, ticked off per hunt.
-  - **Permits and licence** with their expiry dates: Hunt Mate warns you a month before, and can add calendar reminders.
+  - **Permits and licence** with their expiry dates: DeerFever warns you a month before, and can add calendar reminders.
   - **Insights**: how often you've seen deer by wind, moon, season, month and place, when in the day you see them, and a map of where.
 - **Map:**
   - **Search** (the bar at the top): any peak, saddle, river, hut or place by name, without reception, or coordinates in any form.
@@ -48,7 +48,7 @@ A personal hunting app for New Zealand that runs in your phone's browser and can
   - Offline areas that keep all of this on your phone.
   - **Data downloads** (Layers → Data downloads): whole datasets saved on your phone, like NZ Topo's layer list. They include DOC huts, campsites, tracks, hunting areas and conservation land; DOC pesticide (1080) operations; deer, tahr, chamois, pig and goat ranges; WARO concessions; avalanche terrain (ATES); DOC mountain bike tracks and roads; customary fisheries areas; Fish & Game hunting and fishing access points; public access land and Te Araroa from Herenga ā Nuku; the NZ Cycle Trail; mineral permits; and OpenStreetMap 4WD tracks and off-road cycling routes. Each has Install, Update and Delete, and **Show all** or **Installed only**. **Update** checks each download against its source and lists anything new DOC has published.
 - **Stalk planner:** wind (fill it in from the forecast), thermals through the day, and first and last light. A **range card** for your rifle and load, and a **shot range** for any spot you tap on the map, corrected for shooting up or down a slope.
-- **Share** pins, tracks, areas and hunts with mates as a link or a file that opens in their Hunt Mate.
+- **Share** pins, tracks, areas and hunts with mates as a link or a file that opens in their DeerFever.
 - **Species:** the seven NZ deer species, with rut timing and DOC's access rules, plus red deer field notes.
 - **Calls:** what each NZ deer species sounds like, including stag, hind, fawn and distress calls, with recordings you add yourself to play back in the field.
 
@@ -61,16 +61,16 @@ A personal hunting app for New Zealand that runs in your phone's browser and can
 
 ## Updating
 
-Upload the changed files to the repository (**Add file → Upload files**), then open the app with reception. Versions 1.4 to 2.3.0 change `index.html`, `sw.js` and `README.md`. Version 1.9 also adds `maplibre-gl.js`, `maplibre-gl.css` and `MAPLIBRE-LICENSE.txt`, which Fly in 3D needs. (Version 1.3 added `leaflet-rotate.js` and `LEAFLET-ROTATE-LICENSE.txt` and changed the icons, so upload those too if you skipped 1.3.)
+Upload the changed files to the repository (**Add file → Upload files**), then open the app with reception. Versions 1.4 to 2.3.1 change `index.html`, `sw.js` and `README.md`. Version 2.3.1 (the new name) also changes `manifest.webmanifest`. Version 1.9 also adds `maplibre-gl.js`, `maplibre-gl.css` and `MAPLIBRE-LICENSE.txt`, which Fly in 3D needs. (Version 1.3 added `leaflet-rotate.js` and `LEAFLET-ROTATE-LICENSE.txt` and changed the icons, so upload those too if you skipped 1.3.)
 
-An app already on your Home Screen keeps its old name and icon. To get the new ones, first export a backup (**Settings → Export backup**). Then remove the app, add it to the Home Screen again, and import the backup. Removing the app can delete what it has saved on the phone. The LINZ key isn't in the backup, so paste it in again.
+An app already on your Home Screen keeps its old name and icon. To get the new ones, first export a backup (**Settings → Export backup**). Then remove the app, add it to the Home Screen again, and import the backup. Removing the app can delete what it has saved on the phone. The LINZ key and the relay login aren't in the backup, so paste the key in again and open a mate's invite link (or set up the relay again) to get back into your group. The app you already have keeps working under its old name if you'd rather not.
 
 ## Bringing in pins and tracks from other apps
 
 - Tap **Saved** (in the tools or the menu), then **Import files**. You can pick several files at once from the Files app, including iCloud Drive and Google Drive.
-- Hunt Mate reads GPX, KML and KMZ (Google Earth and Google My Maps), GeoJSON (including Google's saved places export), Garmin TCX, CSV files with latitude and longitude (or NZTM easting and northing) columns, and zip files holding any of these.
+- DeerFever reads GPX, KML and KMZ (Google Earth and Google My Maps), GeoJSON (including Google's saved places export), Garmin TCX, CSV files with latitude and longitude (or NZTM easting and northing) columns, and zip files holding any of these.
 - Waypoints and placemarks become pins, lines become tracks, and shapes (polygons) become areas. Where a GPS track has breaks, the missing parts show as dashed lines.
-- Anything already in Hunt Mate is skipped, and **Undo** removes the whole import.
+- Anything already in DeerFever is skipped, and **Undo** removes the whole import.
 - Garmin .fit files can't be read: export them as GPX instead.
 
 ## Adding points with the crosshair
@@ -83,7 +83,7 @@ An app already on your Home Screen keeps its old name and icon. To get the new o
 ## Measuring: lines, areas and along a track
 
 - Tap **Measure** on the map (it used to be called Draw), then **Line**, **Area** or **Track**.
-- Add points in order with the crosshair, with **My position** (your GPS fix), or with **Type points**: one point a line, as NZTM easting and northing, a grid reference, or latitude and longitude, typed or pasted as a list. Each line is checked as you type, and anything it can't read or that's outside New Zealand is left out and says why. A grid reference is taken as the one nearest the point before it, and it marks a square, so Hunt Mate uses the middle of it.
+- Add points in order with the crosshair, with **My position** (your GPS fix), or with **Type points**: one point a line, as NZTM easting and northing, a grid reference, or latitude and longitude, typed or pasted as a list. Each line is checked as you type, and anything it can't read or that's outside New Zealand is left out and says why. A grid reference is taken as the one nearest the point before it, and it marks a square, so DeerFever uses the middle of it.
 - Tap a point to pick it: move the map to where it should go and tap **Move point here**, or **Delete point**.
 - Lines show their length, the last leg's distance and bearing (true and magnetic) and the climb. **Save line** keeps it under **Saved → Tracks**.
 - Areas show their size (m², hectares or km²) and the distance around, and warn you if two sides cross. Snap to point 1 to close the area, or tap **Save area**. Saved areas are under **Saved → Areas** and on the map as **Your areas** (Layers → My layers), with their name when labels are on.
@@ -101,7 +101,7 @@ An app already on your Home Screen keeps its old name and icon. To get the new o
 
 - Open a hunt in the **Diary** and tap **Add photos**, or add them while editing the hunt. You can take a photo or pick several from your library.
 - Tap a photo to see it full screen. Swipe or use the arrows, add a caption, **Save or share** it, or delete it (with Undo).
-- Photos are made smaller (2048 pixels on the long side) and kept inside Hunt Mate on this phone. A photo taken with **Take Photo** from Hunt Mate isn't in your Photos library until you use **Save or share**.
+- Photos are made smaller (2048 pixels on the long side) and kept inside DeerFever on this phone. A photo taken with **Take Photo** from DeerFever isn't in your Photos library until you use **Save or share**.
 - Backups include the diary photos, so a backup file can be large.
 
 ## Data downloads
@@ -118,7 +118,7 @@ An app already on your Home Screen keeps its old name and icon. To get the new o
 
 - Tap the search bar at the top of the map and type a name: peaks, saddles, ridges, rivers, streams, lakes, huts, campsites, places, DOC tracks and hunting areas, and your own pins, hunt spots and tracks. Spelling with or without macrons both work, and **Mt** finds **Mount**.
 - For names anywhere in New Zealand without reception, install **Place names for Search** in **Data downloads** (on Wi-Fi). It comes from OpenStreetMap and isn't drawn on the map; the topo map already shows names.
-- Coordinates work too: NZTM easting and northing (E 1891300 N 5646300), a grid reference like 913 463 (or 9130 4635), decimal degrees (−39.28, 176.38) or degrees and minutes (39°17′S 176°22′E). A grid reference repeats every 100 km, so Hunt Mate picks the one nearest you, or the map centre if GPS is off.
+- Coordinates work too: NZTM easting and northing (E 1891300 N 5646300), a grid reference like 913 463 (or 9130 4635), decimal degrees (−39.28, 176.38) or degrees and minutes (39°17′S 176°22′E). A grid reference repeats every 100 km, so DeerFever picks the one nearest you, or the map centre if GPS is off.
 - **Go here** shows a card with an arrow, the distance, the true and magnetic bearing, and the climb, and draws a dashed line on the map. With the compass, the arrow points the way when you hold the phone flat; while you walk it goes by your direction of travel; otherwise it shows the way on the map. It's a straight line, not a route, so watch for bluffs and rivers. Tap × to stop.
 
 ## What can I see from here
@@ -130,7 +130,7 @@ An app already on your Home Screen keeps its old name and icon. To get the new o
 
 ## Bush height
 
-- Turn on **Bush height** in **Layers → Terrain and hunting aids** and zoom in until it shows (Hunt Mate tells you if you need to zoom in further). Yellow is open ground (grass, tussock, slips, scree), light green low scrub under 3 m, green tall scrub 3 to 10 m, and dark green bush and forest over 10 m.
+- Turn on **Bush height** in **Layers → Terrain and hunting aids** and zoom in until it shows (DeerFever tells you if you need to zoom in further). Yellow is open ground (grass, tussock, slips, scree), light green low scrub under 3 m, green tall scrub 3 to 10 m, and dark green bush and forest over 10 m.
 - It's the LINZ surface model (the top of the vegetation, from LiDAR) minus the bare-earth model, so it shows what's growing there rather than a guess. Tap a spot to see the height and which LiDAR survey it came from, with its years. With the aerial map on, the spot card gives the year of the photo too.
 - It's blank where LINZ has no LiDAR surface model. A survey can be several years old, so newer slips, windfall and scrub clearing won't show, and narrow gaps and single trees blur together.
 - New open ground in bush, such as a recent slip or windfall, is worth a look: the young growth that follows is good feed.
@@ -140,13 +140,13 @@ An app already on your Home Screen keeps its old name and icon. To get the new o
 - Turn on **Deer feed and slips** in **Layers → Terrain and hunting aids** and zoom in until it shows. Each patch is coloured by what grows there and how deer use it: **open feed** (tussock, grass, herbfield, cut-over), **browse** (broadleaf, shrubland and fern), **scrub cover** (mānuka, kānuka, gorse), **bush and pine** (cover with little feed) and **farmland** (private land: ask before you go).
 - Slips are red if they're new since summer 2012/13, orange if older, and purple once they're growing over. Zoom in closer and each slip is labelled with when it came down: **2013–2019** means it wasn't on the map made in summer 2012/13 and was on the one made in summer 2018/19. Tap a slip or any patch for details, such as **Old slip (1997–2002), now fernland**. **About feed and slips** in Layers explains it all.
 - It comes from the New Zealand Land Cover Database (LCDB) version 5.0 by Manaaki Whenua – Landcare Research, mapped from satellite images taken in summer 1996/97, 2001/02, 2008/09, 2012/13 and 2018/19. It maps blocks of about a hectare and up, so small slips and clearings aren't in it.
-- The newest images are from 2018/19, so slips since then, including those from Cyclone Gabrielle in 2023, aren't shown. Look for them with **Bush height** (newer LiDAR surveys show them as open ground in the bush) and on the aerial photos, whose dates are on the spot card. A newer version, LCDB 6.0, has been published, but it needs an account to download; Hunt Mate uses the open copy of version 5.0.
+- The newest images are from 2018/19, so slips since then, including those from Cyclone Gabrielle in 2023, aren't shown. Look for them with **Bush height** (newer LiDAR surveys show them as open ground in the bush) and on the aerial photos, whose dates are on the spot card. A newer version, LCDB 6.0, has been published, but it needs an account to download; DeerFever uses the open copy of version 5.0.
 - The feed ratings are rules of thumb. Tick **Deer feed and slips** when you save an offline area to have it without reception.
 
 ## Fly in 3D
 
 - Tap one of your saved tracks on the map, or open it under **Saved → Tracks**, and tap **Fly in 3D**. The track is drawn over the terrain, with your log entries and pins along it as coloured dots.
-- Tap **Play**. The first time, Hunt Mate steps along the track loading the map so the run is smooth; tap **Skip** to start straight away. Pick the speed (½× to 4×) and **Topo** or **Aerial**, or drag the slider to jump. As you pass a kill, sighting or pin, the line under the map says what it was. Where a hill would block the view, the camera rises over it.
+- Tap **Play**. The first time, DeerFever steps along the track loading the map so the run is smooth; tap **Skip** to start straight away. Pick the speed (½× to 4×) and **Topo** or **Aerial**, or drag the slider to jump. As you pass a kill, sighting or pin, the line under the map says what it was. Where a hill would block the view, the camera rises over it.
 - **Save video** plays the track from the start and records it, then opens the share sheet (or downloads it) at the end. If your phone's browser can't record it, use the phone's own screen recording instead.
 - It needs the LINZ key, and works best with reception. Offline it uses the map and terrain saved on your phone, and anything missing shows blank or less detailed.
 
@@ -188,15 +188,15 @@ An app already on your Home Screen keeps its old name and icon. To get the new o
 
 - In the **Diary**, tap **Intentions** on the next hunt (or **Fill in** on any planned hunt). Fill in where you're going, your route, who's going, your vehicle, emergency gear, and when you'll be back out, then **Send**, **Text it** or **Email it** to someone you trust who isn't coming. NZ Mountain Safety Council advises against relying on a phone call, as your contact has to remember it all.
 - The message tells your contact what to do if you're overdue: try you and the others, wait an hour and try again, check with the others' emergency contacts, then call 111 and ask for the Police.
-- **Calendar reminder** adds an alert at your back-out time. Web apps can't send alerts when they're closed, so the phone's calendar does it. If you're past your back-out time, Hunt Mate shows a warning until you tap **I'm out safe**, which texts your contact.
+- **Calendar reminder** adds an alert at your back-out time. Web apps can't send alerts when they're closed, so the phone's calendar does it. If you're past your back-out time, DeerFever shows a warning until you tap **I'm out safe**, which texts your contact.
 - **Checklist** opens a gear list for the hunt: day hunt, overnight (adds to the day list) or fly-in (adds to both). Tick things off as you pack, add extras for one hunt, or change the lists with **Edit the lists**.
-- **Permits and licence** at the bottom of the Diary: add each one with its expiry date. Hunt Mate warns you from 30 days out, and when one runs out before a planned hunt. **Calendar reminders** adds alerts 30 days and 7 days before.
+- **Permits and licence** at the bottom of the Diary: add each one with its expiry date. DeerFever warns you from 30 days out, and when one runs out before a planned hunt. **Calendar reminders** adds alerts 30 days and 7 days before.
 
 ## Sharing with mates
 
-- Tap **Share** on a pin, a saved track, an area or a hunt in the Diary (a hunt brings its tracks along). **Send a link** opens the phone's share sheet; **Send as a file** sends a `.huntmate` file; **GPX for other apps** (or **KML** for an area) suits other map apps.
+- Tap **Share** on a pin, a saved track, an area or a hunt in the Diary (a hunt brings its tracks along). **Send a link** opens the phone's share sheet; **Send as a file** sends a `.huntmate` file (the old name, kept so mates on older versions can still open it); **GPX for other apps** (or **KML** for an area) suits other map apps.
 - Everything is inside the link itself, so nothing is stored on a server, but anyone with the link can see what's in it. Photos and weather aren't included.
-- Your mate taps the link and then **Add to Hunt Mate**. On an iPhone, links open in Safari, which keeps its own copy of Hunt Mate; to add the items to the Hunt Mate on the Home Screen, copy the link, open Hunt Mate, and use **Saved → Paste a shared link**. A `.huntmate` file opens with **Saved → Import files**.
+- Your mate taps the link and then **Add to DeerFever**. On an iPhone, links open in Safari, which keeps its own copy of DeerFever; to add the items to the DeerFever on the Home Screen, copy the link, open DeerFever, and use **Saved → Paste a shared link**. A `.huntmate` file opens with **Saved → Import files**.
 - A long track makes a long link. If a link doesn't come through whole, send a file instead.
 
 ## Mates
@@ -205,20 +205,20 @@ See where your hunting mates are on the map, a bit like Find My on an iPhone.
 
 ### The relay (set up once)
 
-Positions go through a relay you own: an MQTT broker that Hunt Mate reaches over a secure WebSocket. Whoever starts the group sets it up; the invite passes it on, so mates don't set anything up.
+Positions go through a relay you own: an MQTT broker that DeerFever reaches over a secure WebSocket. Whoever starts the group sets it up; the invite passes it on, so mates don't set anything up.
 
 A free **EMQX Serverless** deployment works well:
 
 1. Sign up at cloud-intl.emqx.com (EMQX Cloud).
 2. Create a **Serverless** deployment and pick the region nearest you. Leave **Spend Limit** at 0, so the deployment stops instead of charging you if the free quota runs out.
-3. In the deployment, open **Access Control › Authentication** and add a username and password just for Hunt Mate. Don't use your EMQX account login.
+3. In the deployment, open **Access Control › Authentication** and add a username and password just for DeerFever. Don't use your EMQX account login.
 4. Copy the **Address** from the deployment's Overview (it ends in `.emqxsl.com`).
-5. In Hunt Mate: **Mates › Relay › Set up**, paste the address, username and password, and tap **Test and save**.
+5. In DeerFever: **Mates › Relay › Set up**, paste the address, username and password, and tap **Test and save**.
 
 Good to know about EMQX's free plan, going by EMQX's documentation in December 2026 (check their site for changes):
 
 - Each month you get 1 GB of traffic and 1 million connection minutes free. A position message is about 160 bytes before network overhead. My rough estimate for a group of six sharing for eight hours is about 15 MB, so the free quota should cover a lot of hunting, but it's an estimate.
-- If nothing connects for 30 days in a row, EMQX stops the deployment. Restart it in the EMQX console. If it isn't restarted within 30 more days, EMQX may delete it, and you'd set up a new one and send new invites. Hunt Mate connects whenever it's open in a group, so opening it now and then keeps the relay going.
+- If nothing connects for 30 days in a row, EMQX stops the deployment. Restart it in the EMQX console. If it isn't restarted within 30 more days, EMQX may delete it, and you'd set up a new one and send new invites. DeerFever connects whenever it's open in a group, so opening it now and then keeps the relay going.
 - If Test connection says the login can't send or receive, check **Access Control › Authorization** in EMQX.
 
 Any other MQTT broker that takes secure WebSocket connections works too: paste its `wss://` address. (HiveMQ Cloud's free plan closes on 31 December 2026, so it isn't suggested.)
@@ -226,24 +226,24 @@ Any other MQTT broker that takes secure WebSocket connections works too: paste i
 ### Groups and sharing
 
 - One person taps **Start a group**, then **Invite mates**. The invite is a link with the group code **and the relay's address and login**, so send it only to your mates. Anyone with the invite can use your relay, though they can't read positions without the code.
-- Mates tap the link. On an iPhone the link opens in Safari, and the Hunt Mate on the Home Screen keeps its own data, apart from Safari. So the join page offers to hand the invite over:
+- Mates tap the link. On an iPhone the link opens in Safari, and the DeerFever on the Home Screen keeps its own data, apart from Safari. So the join page offers to hand the invite over:
   1. Tap **Copy invite**.
-  2. Open Hunt Mate from the Home Screen. No icon yet? Tap Share, then **Add to Home Screen** first.
+  2. Open DeerFever from the Home Screen. No icon yet? Tap Share, then **Add to Home Screen** first.
   3. Tap **Join from copied invite** at the top of the map (it's on the Mates page too), then **Join**.
 
   Or join right there in Safari. On Android, the browser and the installed app share their data, so there's nothing to hand over.
 - Already joined in Safari? **Mates › Use the Home Screen app instead › Copy invite** copies the invite for the Home Screen app and takes the Safari copy off your mates' maps, so you don't show up twice.
 - Typing just the code joins the group, but without the relay details you'd have to set the relay up by hand. Copying the whole invite message and tapping **Mates › Join from copied invite** brings both.
-- **Share my position** has three choices: **1 hour**, **End of day** (midnight) or **Until I stop**. When the time's up, Hunt Mate stops sharing and tells you, with **Share again**. Mates' phones stop showing you as live at that time too, even if your phone is off.
-- While you share, GPS turns on by itself whenever Hunt Mate is open. A message says so, with **Stop**. If you haven't shared for 3 days, it asks first. Turning GPS off with the satellite button pauses sharing.
+- **Share my position** has three choices: **1 hour**, **End of day** (midnight) or **Until I stop**. When the time's up, DeerFever stops sharing and tells you, with **Share again**. Mates' phones stop showing you as live at that time too, even if your phone is off.
+- While you share, GPS turns on by itself whenever DeerFever is open. A message says so, with **Stop**. If you haven't shared for 3 days, it asks first. Turning GPS off with the satellite button pauses sharing.
 - Your position goes out every 15 seconds while you're moving (more than 10 m, or more than the GPS accuracy) and every 2 minutes while you're still, so GPS wandering doesn't count as moving. **Send my position now** is handy before you drop out of reception.
 - **Live**, like Find My: while someone has your card open, has Directions to you, or has the Mates page open, their phone asks yours to send every 5 seconds once you've moved 5 m, for 2 minutes at a time, and asks again each minute while they keep looking.
-- The relay keeps each mate's latest position, so when you open Hunt Mate you see everyone straight away, with how long ago each position was sent. It also keeps a simplified trail of each mate's last 12 hours, so the dotted trail shows up even if you weren't watching.
-- When someone stops sharing or leaves, their position on the relay is replaced by a stop note and their trail is emptied. Phones that already had their position keep it, greyed and marked "stopped". If you stop sharing with no reception, Hunt Mate puts this right the next time it connects.
+- The relay keeps each mate's latest position, so when you open DeerFever you see everyone straight away, with how long ago each position was sent. It also keeps a simplified trail of each mate's last 12 hours, so the dotted trail shows up even if you weren't watching.
+- When someone stops sharing or leaves, their position on the relay is replaced by a stop note and their trail is emptied. Phones that already had their position keep it, greyed and marked "stopped". If you stop sharing with no reception, DeerFever puts this right the next time it connects.
 
 ### Finding a mate
 
-- The Mates page lists everyone with how long ago their position came, how far away they are and which way, and until when they share. A sharing mate whose position hasn't changed for 4 minutes is marked **not updating**, and their card says why that usually happens: their phone is locked, Hunt Mate isn't open on their screen, or they're out of reception.
+- The Mates page lists everyone with how long ago their position came, how far away they are and which way, and until when they share. A sharing mate whose position hasn't changed for 4 minutes is marked **not updating**, and their card says why that usually happens: their phone is locked, DeerFever isn't open on their screen, or they're out of reception.
 - An open mate card keeps up as they move.
 - Tap a mate for the time, the grid reference, which way they were heading, **Directions**, **Show on map** and **Measure to them**.
 - **Directions** works like Go To: an arrow, the distance and the bearing. The target moves when your mate does, and the card shows how old their position is.
@@ -252,28 +252,28 @@ Any other MQTT broker that takes secure WebSocket connections works too: paste i
 
 - Get a message when a mate reaches or leaves a spot: tap the spot on the map, then **Details › Mate alert**, or use **Mate alert** on a pin, or **Alert if they move** on a mate. Choose who (or any mate), arrive, leave or either, and how close (100 m to 1 km).
 - Alert spots show on the map as dashed rings. Tap one to delete it. The Mates page lists your alerts and the last few that went off.
-- Alerts show while Hunt Mate is open. If a mate arrives or leaves while Hunt Mate is closed or your phone is locked, you're told when you next open it.
+- Alerts show while DeerFever is open. If a mate arrives or leaves while DeerFever is closed or your phone is locked, you're told when you next open it.
 - There's a little leeway before "left", so GPS wobble at the edge of a ring doesn't set it off.
 
 ### Limits
 
-- Phones pause web apps in the background and when they're locked, so Hunt Mate shares, and alerts you, only while it's open on screen. This is the big difference from Find My, which is part of the iPhone and keeps working with the phone locked (and by satellite on newer iPhones). A web app can't do either.
-- To keep sharing as you walk, tap **Pocket** on the Mates page (no need to record). The screen stays on but black, showing the time and when your position last went out; slide to unlock. Keeping the screen on works in Safari, and in the Home Screen app from iOS 18.4. If a phone won't keep the screen on, Hunt Mate says to set Auto-Lock to Never for the walk. Keeping the screen and GPS on uses more battery than a locked phone. While recording, Record's own Pocket does the same.
-- Come back to Hunt Mate after more than 2 minutes away while sharing, and once a day it reminds you that mates couldn't see you move, with a **Pocket** button.
-- Hunt Mate closes its connection 20 seconds after you leave it, so a phone in a pocket doesn't hold the relay open, and reconnects when you come back.
-- **With no reception**, the map keeps showing where each mate was last seen and how long ago. When reception comes back, Hunt Mate reconnects and gets everyone's latest position and trail.
-- **With no data at all**, **Text my position** writes a text with your NZTM grid reference, latitude and longitude, the time and a Hunt Mate link. It works wherever a text gets through, including satellite texting on phones and networks that support it. Your mate copies the text and uses **Add a mate's text** and **Paste**, and your name and the time come through with it.
+- Phones pause web apps in the background and when they're locked, so DeerFever shares, and alerts you, only while it's open on screen. This is the big difference from Find My, which is part of the iPhone and keeps working with the phone locked (and by satellite on newer iPhones). A web app can't do either.
+- To keep sharing as you walk, tap **Pocket** on the Mates page (no need to record). The screen stays on but black, showing the time and when your position last went out; slide to unlock. Keeping the screen on works in Safari, and in the Home Screen app from iOS 18.4. If a phone won't keep the screen on, DeerFever says to set Auto-Lock to Never for the walk. Keeping the screen and GPS on uses more battery than a locked phone. While recording, Record's own Pocket does the same.
+- Come back to DeerFever after more than 2 minutes away while sharing, and once a day it reminds you that mates couldn't see you move, with a **Pocket** button.
+- DeerFever closes its connection 20 seconds after you leave it, so a phone in a pocket doesn't hold the relay open, and reconnects when you come back.
+- **With no reception**, the map keeps showing where each mate was last seen and how long ago. When reception comes back, DeerFever reconnects and gets everyone's latest position and trail.
+- **With no data at all**, **Text my position** writes a text with your NZTM grid reference, latitude and longitude, the time and a DeerFever link. It works wherever a text gets through, including satellite texting on phones and networks that support it. Your mate copies the text and uses **Add a mate's text** and **Paste**, and your name and the time come through with it.
 
 ### Privacy and troubleshooting
 
 - Positions, names and trails are encrypted on the phone with a key made from the group code before they reach the relay, so the relay only holds scrambled bytes under topic names that look random. Like any server, the relay can see each phone's internet address.
 - The relay login and your own trail aren't included in **Export backup**.
-- If the relay can't be reached, Hunt Mate tries again after 2 seconds, then 5, 10, 20, 40 and every 60. If the relay turns down the username or password, it waits 10 minutes, or until you change the relay or tap **Test connection**. The Mates page says what's wrong, and the Mates button turns orange.
-- **Test connection** signs in to the relay, listens to your group, sends a test message and checks it comes back. It also says how many mates' positions the relay holds and whether Hunt Mate's own connection is up. **Copy results** puts the report in a message. It never shows the password or username.
+- If the relay can't be reached, DeerFever tries again after 2 seconds, then 5, 10, 20, 40 and every 60. If the relay turns down the username or password, it waits 10 minutes, or until you change the relay or tap **Test connection**. The Mates page says what's wrong, and the Mates button turns orange.
+- **Test connection** signs in to the relay, listens to your group, sends a test message and checks it comes back. It also says how many mates' positions the relay holds and whether DeerFever's own connection is up. **Copy results** puts the report in a message. It never shows the password or username.
 
 ## Streams: perennial or intermittent?
 
-LINZ's Topo50 data shows where streams are, but New Zealand's national map data doesn't record whether a stream flows all year. Hunt Mate estimates it:
+LINZ's Topo50 data shows where streams are, but New Zealand's national map data doesn't record whether a stream flows all year. DeerFever estimates it:
 
 - For each point along a stream, the phone works out the stream's **catchment** (the area of land that drains to that point) from the LINZ elevation model, using the Priority-Flood method.
 - Streams with a catchment under the size you choose (10, 25, 50 or 100 ha; 25 ha to start with) are drawn dashed as **intermittent**, because small headwater streams are the ones most likely to dry up in a dry summer. Bigger ones are drawn solid as **perennial**, thicker as the catchment grows.
@@ -282,7 +282,7 @@ LINZ's Topo50 data shows where streams are, but New Zealand's national map data 
 
 ## Calls
 
-The Calls page describes each call and what it tells you. Hunt Mate doesn't come with recordings: most deer recordings online are copyrighted, so you add your own.
+The Calls page describes each call and what it tells you. DeerFever doesn't come with recordings: most deer recordings online are copyrighted, so you add your own.
 
 - **Add file** takes an audio file from your phone (MP3, M4A or WAV work best on iPhone).
 - **Record** records with the phone's microphone, for up to 2 minutes.
@@ -292,8 +292,8 @@ The Calls page describes each call and what it tells you. Hunt Mate doesn't come
 
 ## LINZ tiles: pacing and saving
 
-- LINZ asks apps not to fetch more than about 10 of its tiles a second, or 250,000 a day for one person. The tiles Hunt Mate fetches itself (offline saves, the 3D view, and the elevation data for profiles, streams, bush height and What can I see) are paced at no more than 10 a second, with offline saves waiting behind everything else. The map you're looking at loads as you move it, like any map, and counts toward the day's total, which **Settings** shows. Hunt Mate won't start an offline save that would take the day over 250,000.
-- Saving an offline area takes a while at that pace, so Hunt Mate shows how long it should take and keeps the screen on while it saves. Keep it open until it's done.
+- LINZ asks apps not to fetch more than about 10 of its tiles a second, or 250,000 a day for one person. The tiles DeerFever fetches itself (offline saves, the 3D view, and the elevation data for profiles, streams, bush height and What can I see) are paced at no more than 10 a second, with offline saves waiting behind everything else. The map you're looking at loads as you move it, like any map, and counts toward the day's total, which **Settings** shows. DeerFever won't start an offline save that would take the day over 250,000.
+- Saving an offline area takes a while at that pace, so DeerFever shows how long it should take and keeps the screen on while it saves. Keep it open until it's done.
 - LINZ doesn't usually allow its tiles to be kept on a device, but agreed to it for this personal app in December 2026. If you use this code for your own app, ask LINZ first.
 
 ## Good to know
@@ -301,8 +301,8 @@ The Calls page describes each call and what it tells you. Hunt Mate doesn't come
 - Your log, diary, pins, photos, tracks and areas are stored only on your phone. Use **Settings → Export backup** now and then.
 - Weather fills in whenever you open the app with reception; web apps can't fetch in the background. Open it before you leave so the forecast for your hunt is saved.
 - Save the areas you hunt under **Offline maps** before you go. The DOC layers, streams and terrain data are saved with them, so stream sorting and track profiles work offline too. Areas you've only browsed are kept too, but older map tiles are cleared to save space.
-- Web apps can't use GPS while the phone is locked, because iPhones pause them. So while you record, Hunt Mate keeps the screen on (**Keep screen on** on the recording card, on by default). On an iPhone this needs iOS 18.4 or later when Hunt Mate is opened from the Home Screen; if your screen still locks, set Auto-Lock to Never while you hunt. Tap **Pocket** before the phone goes in your pocket: the black screen stops bumps pressing buttons and, on phones with OLED screens, uses far less battery than the map. Slide to unlock.
-- If the phone is locked anyway, you switch apps, Hunt Mate is closed, you pause, or GPS drops out for a while, the stretch it missed shows as a dashed line. Recording picks up again as soon as you're back; after Hunt Mate has been closed, tap **Resume**. Dashed gaps are kept in saved tracks and in GPX files (as separate track segments).
+- Web apps can't use GPS while the phone is locked, because iPhones pause them. So while you record, DeerFever keeps the screen on (**Keep screen on** on the recording card, on by default). On an iPhone this needs iOS 18.4 or later when DeerFever is opened from the Home Screen; if your screen still locks, set Auto-Lock to Never while you hunt. Tap **Pocket** before the phone goes in your pocket: the black screen stops bumps pressing buttons and, on phones with OLED screens, uses far less battery than the map. Slide to unlock.
+- If the phone is locked anyway, you switch apps, DeerFever is closed, you pause, or GPS drops out for a while, the stretch it missed shows as a dashed line. Recording picks up again as soon as you're back; after DeerFever has been closed, tap **Resume**. Dashed gaps are kept in saved tracks and in GPX files (as separate track segments).
 - For an unbroken track with the phone locked away, record in a native app that tracks in the background and import the GPX file under **Saved → Bring pins and tracks across**.
 - Browsers don't say how many satellites the phone can see, so the satellite button's colour comes from the accuracy the phone reports.
 - The compass is corrected for New Zealand's magnetic declination using an approximation, so treat it and the magnetic bearings as a guide. The walking direction from GPS doesn't depend on it.
@@ -320,8 +320,8 @@ The Calls page describes each call and what it tells you. Hunt Mate doesn't come
 - Sun and moon calculations adapted from [SunCalc](https://github.com/mourner/suncalc) © Vladimir Agafonkin (BSD 2-Clause licence), with extra moon terms from Jean Meeus's *Astronomical Algorithms*.
 - Species facts from DOC's deer hunting pages, checked December 2026. Red deer field notes are summarised in our own words from Paul Rattray's *Secrets of the Reds: A Complete Guide to Hunting Red Deer* (3rd edition, 2022).
 - Maps drawn with [Leaflet](https://leafletjs.com) 1.9.4 (BSD 2-Clause licence, see `LEAFLET-LICENSE.txt`).
-- Map rotation by [leaflet-rotate](https://github.com/Raruto/leaflet-rotate) 0.6.2 by Raruto and contributors, GNU GPL v3 (see `LEAFLET-ROTATE-LICENSE.txt`). Hunt Mate's copy is changed so a two-finger twist must pass 12° before the map turns; the change is marked in the file.
-- Mates' positions go through a relay you set up: any MQTT broker that takes secure WebSocket connections, such as EMQX Serverless. Hunt Mate talks to it with its own small MQTT 3.1.1 client, so no library is loaded for it.
+- Map rotation by [leaflet-rotate](https://github.com/Raruto/leaflet-rotate) 0.6.2 by Raruto and contributors, GNU GPL v3 (see `LEAFLET-ROTATE-LICENSE.txt`). DeerFever's copy is changed so a two-finger twist must pass 12° before the map turns; the change is marked in the file.
+- Mates' positions go through a relay you set up: any MQTT broker that takes secure WebSocket connections, such as EMQX Serverless. DeerFever talks to it with its own small MQTT 3.1.1 client, so no library is loaded for it.
 - Place names for Search © OpenStreetMap contributors, ODbL.
 - The range card uses the standard G1 and G7 drag functions, from tables published by the US Army Ballistic Research Laboratory (public domain).
 - Stream catchments are worked out with the Priority-Flood method described by Barnes, Lehman and Mulla (2014), *Computers & Geosciences* 62: 117–127.
